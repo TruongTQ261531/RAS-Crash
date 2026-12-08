@@ -1,13 +1,15 @@
 """Small, protocol-neutral evaluation and split auditing utilities."""
 
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from numbers import Integral
 
 import numpy as np
-from numpy.typing import ArrayLike
+from numpy.typing import ArrayLike, NDArray
+
+from .degradations import seeded_rng
 
 
 @dataclass(frozen=True)
@@ -72,6 +74,181 @@ def evaluate_binary(
         false_positive=int(np.count_nonzero(~positive & selected)),
         true_negative=int(np.count_nonzero(~positive & ~selected)),
         false_negative=int(np.count_nonzero(positive & ~selected)),
+    )
+
+
+@dataclass(frozen=True)
+class SelectiveEvaluation:
+    conditional: BinaryEvaluation
+    total_positive: int
+    total_negative: int
+
+    @property
+    def coverage(self) -> float:
+        return self.conditional.coverage
+
+    @property
+    def positive_coverage(self) -> float | None:
+        return self.conditional.positive_support / self.total_positive if self.total_positive else None
+
+    @property
+    def negative_coverage(self) -> float | None:
+        return self.conditional.negative_support / self.total_negative if self.total_negative else None
+
+    @property
+    def unconditional_recall(self) -> float | None:
+        return self.conditional.true_positive / self.total_positive if self.total_positive else None
+
+    @property
+    def unconditional_fpr(self) -> float | None:
+        return self.conditional.false_positive / self.total_negative if self.total_negative else None
+
+    @property
+    def conditional_fpr(self) -> float | None:
+        count = self.conditional.negative_support
+        return self.conditional.false_positive / count if count else None
+
+    @property
+    def selective_risk(self) -> float | None:
+        accepted = self.conditional.evaluated
+        errors = self.conditional.false_negative + self.conditional.false_positive
+        return errors / accepted if accepted else None
+
+
+def _selective_inputs(
+    labels: ArrayLike, alarms: ArrayLike, accepted: ArrayLike,
+) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
+    truth, alarms, accepted = map(np.asarray, (labels, alarms, accepted))
+    if (
+        truth.ndim != 1 or not truth.size or truth.shape != alarms.shape
+        or truth.shape != accepted.shape or truth.dtype.kind not in "biu"
+        or not np.all((truth == 0) | (truth == 1))
+        or alarms.dtype.kind != "b" or accepted.dtype.kind != "b"
+    ):
+        raise ValueError("expected aligned binary labels and boolean alarm and acceptance masks")
+    if np.any(alarms & ~accepted):
+        raise ValueError("abstained rows cannot produce alarms")
+    return truth.astype(bool), alarms, accepted
+
+
+def _selective_summary(
+    truth: NDArray[np.bool_], alarms: NDArray[np.bool_], accepted: NDArray[np.bool_],
+) -> SelectiveEvaluation:
+    positives = int(np.count_nonzero(truth))
+    conditional = evaluate_binary(truth, alarms.astype(np.uint8), threshold=1, valid=accepted)
+    return SelectiveEvaluation(conditional, positives, len(truth) - positives)
+
+
+def evaluate_selective(
+    labels: ArrayLike, alarms: ArrayLike, *, accepted: ArrayLike,
+) -> SelectiveEvaluation:
+    """Count abstentions as non-detections in unconditional recall and FPR."""
+    return _selective_summary(*_selective_inputs(labels, alarms, accepted))
+
+
+def _group_rows(groups: ArrayLike, count: int) -> dict[str, NDArray[np.intp]]:
+    values = np.asarray(groups, dtype=object)
+    if values.shape != (count,) or any(
+        not isinstance(value, str) or not value.strip() for value in values
+    ):
+        raise ValueError("group IDs must be aligned nonempty strings")
+    names, codes, sizes = np.unique(values, return_inverse=True, return_counts=True)
+    rows = np.split(np.argsort(codes, kind="stable"), np.cumsum(sizes)[:-1])
+    return dict(zip(names, rows, strict=True))
+
+
+@dataclass(frozen=True)
+class WorstGroupFPR:
+    group: str | None
+    fpr: float | None
+    minimum_negatives: int
+    per_group: tuple[tuple[str, SelectiveEvaluation], ...]
+
+
+def worst_group_fpr(
+    labels: ArrayLike, alarms: ArrayLike, *, accepted: ArrayLike, groups: ArrayLike,
+    minimum_negatives: int = 1,
+) -> WorstGroupFPR:
+    """Find the highest unconditional FPR among observed groups with enough negatives.
+
+    Report all observed groups with their coverage and support. On a tie, return
+    the first group in sorted order. Callers verify that required groups appear.
+    """
+    if type(minimum_negatives) is not int or minimum_negatives < 1:
+        raise ValueError("minimum_negatives must be a positive integer")
+    truth, decisions, mask = _selective_inputs(labels, alarms, accepted)
+    per_group = tuple(
+        (name, _selective_summary(truth[rows], decisions[rows], mask[rows]))
+        for name, rows in _group_rows(groups, len(truth)).items()
+    )
+    supported = [
+        (name, result.unconditional_fpr) for name, result in per_group
+        if result.total_negative >= minimum_negatives
+    ]
+    group, fpr = max(supported, key=lambda item: item[1]) if supported else (None, None)
+    return WorstGroupFPR(group, fpr, minimum_negatives, per_group)
+
+
+@dataclass(frozen=True)
+class GroupBootstrapInterval:
+    estimate: float | None
+    lower: float | None
+    upper: float | None
+    confidence: float
+    group_count: int
+    usable_resamples: int
+    discarded_resamples: int
+
+
+def group_bootstrap_ci(
+    groups: ArrayLike, statistic: Callable[[NDArray[np.intp]], float | None], *,
+    seed: int, resamples: int, confidence: float,
+) -> GroupBootstrapInterval:
+    """Percentile interval from resampling whole independent groups with replacement.
+
+    The callback receives the sampled row indices, including all rows each time
+    a group is drawn. Use the same indices for paired comparisons. Return None
+    for undefined statistics. Bounds require a point estimate and two usable draws.
+    """
+    if type(resamples) is not int or resamples < 2:
+        raise ValueError("resamples must be an integer of at least two")
+    if (
+        not np.isscalar(confidence) or np.asarray(confidence).dtype.kind not in "fiu"
+        or not 0 < confidence < 1
+    ):
+        raise ValueError("confidence must be between 0 and 1, exclusive")
+    values = np.asarray(groups, dtype=object)
+    if values.ndim != 1 or not values.size:
+        raise ValueError("groups must be a nonempty vector")
+    by_group = tuple(_group_rows(values, len(values)).values())
+    group_count = len(by_group)
+    if group_count < 2:
+        raise ValueError("cluster bootstrap requires at least two independent groups")
+    rng = seeded_rng(seed, "group-bootstrap")
+
+    def evaluate(rows: NDArray[np.intp]) -> float | None:
+        score = statistic(rows)
+        if score is None:
+            return None
+        if not np.isscalar(score) or np.asarray(score).dtype.kind not in "fiu" or not np.isfinite(score):
+            raise ValueError("bootstrap statistic must return a finite number or None")
+        return float(score)
+
+    estimate = evaluate(np.arange(len(values), dtype=np.intp))
+    samples = []
+    for _ in range(resamples):
+        sampled = rng.integers(group_count, size=group_count)
+        result = evaluate(np.concatenate([by_group[index] for index in sampled]))
+        if result is not None:
+            samples.append(result)
+    lower = upper = None
+    if estimate is not None and len(samples) >= 2:
+        tail = (1 - confidence) / 2
+        bounds = np.quantile(samples, [tail, 1 - tail])
+        lower, upper = map(float, bounds)
+    return GroupBootstrapInterval(
+        estimate, lower, upper, float(confidence), group_count,
+        len(samples), resamples - len(samples),
     )
 
 

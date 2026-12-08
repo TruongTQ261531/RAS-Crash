@@ -2,7 +2,10 @@ import unittest
 
 import numpy as np
 
-from ras_crash.evaluation import SplitWindow, audit_split_leakage, evaluate_binary
+from ras_crash.evaluation import (
+    SplitWindow, audit_split_leakage, evaluate_binary, evaluate_selective,
+    group_bootstrap_ci, worst_group_fpr,
+)
 
 
 class EvaluationTests(unittest.TestCase):
@@ -64,3 +67,80 @@ class EvaluationTests(unittest.TestCase):
             SplitWindow("a", "test", "trip", 0, 1, (("session", "a"), ("session", "b")))
         with self.assertRaises(ValueError):
             SplitWindow("a", "test", "trip", 0, 1, ("xy",))
+
+
+class SelectiveEvaluationTests(unittest.TestCase):
+    def test_unconditional_metrics_account_for_abstentions(self):
+        result = evaluate_selective(
+            [1, 1, 0, 0], [True, False, True, False], accepted=[True, False, True, False],
+        )
+        self.assertEqual(result.coverage, 0.5)
+        self.assertEqual((result.positive_coverage, result.negative_coverage), (0.5, 0.5))
+        self.assertEqual(result.conditional.recall, 1.0)
+        self.assertEqual(result.unconditional_recall, 0.5)
+        self.assertEqual(result.conditional_fpr, 1.0)
+        self.assertEqual(result.unconditional_fpr, 0.5)
+        self.assertEqual(result.selective_risk, 0.5)
+        with self.assertRaises(ValueError):
+            evaluate_selective([0], [True], accepted=[False])
+
+    def test_abstention_and_no_class_support(self):
+        result = evaluate_selective([1], [False], accepted=[False])
+        self.assertEqual(result.unconditional_recall, 0)
+        self.assertEqual(result.coverage, 0)
+        self.assertIsNone(result.unconditional_fpr)
+        self.assertEqual(result.positive_coverage, 0)
+        self.assertIsNone(result.negative_coverage)
+        self.assertIsNone(result.selective_risk)
+
+    def test_worst_group_checks_support_and_preserves_coverage(self):
+        result = worst_group_fpr(
+            [0, 0, 0, 0, 0, 1], [True, False, True, True, True, False],
+            accepted=[True, False, True, True, True, False],
+            groups=["a", "a", "b", "b", "rare", "no_negatives"], minimum_negatives=2,
+        )
+        self.assertEqual((result.group, result.fpr), ("b", 1.0))
+        groups = dict(result.per_group)
+        self.assertEqual(groups["a"].coverage, 0.5)
+        self.assertEqual(groups["rare"].total_negative, 1)
+        self.assertIsNone(groups["no_negatives"].unconditional_fpr)
+        self.assertIsNone(worst_group_fpr(
+            [1], [False], accepted=[True], groups=["a"],
+        ).group)
+
+
+class BootstrapTests(unittest.TestCase):
+    def test_bootstrap_draws_whole_groups_and_keeps_pairs_aligned(self):
+        groups = ["s1", "s2", "s1"]
+        a = np.array([1.0, 8.0, 4.0])
+        b = np.array([0.0, 0.0, 1.0])
+
+        def difference(rows):
+            selected = list(rows)
+            self.assertEqual(selected.count(0), selected.count(2))
+            self.assertEqual(selected.count(0) + selected.count(1), 2)
+            return (a[rows] - b[rows]).mean()
+
+        kwargs = {"seed": 9, "resamples": 300, "confidence": 0.90}
+        result = group_bootstrap_ci(groups, difference, **kwargs)
+        self.assertEqual(result, group_bootstrap_ci(groups, difference, **kwargs))
+        self.assertEqual((result.estimate, result.lower, result.upper), (4, 2, 8))
+        self.assertEqual((result.group_count, result.usable_resamples, result.discarded_resamples),
+                         (2, 300, 0))
+
+    def test_undefined_resamples_are_reported(self):
+        kwargs = {"seed": 11, "resamples": 100, "confidence": 0.90}
+        result = group_bootstrap_ci(["a", "b"], lambda rows: 0.5 if 0 in rows else None, **kwargs)
+        self.assertEqual(result.lower, 0.5)
+        self.assertGreater(result.discarded_resamples, 0)
+        self.assertEqual(result.discarded_resamples + result.usable_resamples, 100)
+        result = group_bootstrap_ci(["a", "b"], lambda rows: None, **kwargs)
+        self.assertEqual((result.estimate, result.lower, result.upper), (None, None, None))
+        self.assertEqual(result.discarded_resamples, 100)
+
+    def test_bootstrap_requires_independent_groups_and_valid_statistics(self):
+        kwargs = {"seed": 1, "resamples": 10, "confidence": 0.95}
+        with self.assertRaises(ValueError):
+            group_bootstrap_ci(["a", "a"], lambda rows: 0.5, **kwargs)
+        with self.assertRaises(ValueError):
+            group_bootstrap_ci(["a", "b"], lambda rows: np.inf, **kwargs)

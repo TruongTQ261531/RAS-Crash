@@ -19,3 +19,15 @@ The split auditor depends on the caller providing correctly scoped timelines, gr
 2. Run the installed package tests and the smoke script twice on cloud CPU. Compare manifests generated on the same revision in the same environment.
 3. Review P01.0 for exact eligible releases and P02 for validated research claims before implementing a dataset binding or freezing a protocol. Once both inputs support an empirical path, implement a streaming adapter, map clocks and source groups, and run a small split/leakage and schema validation pass.
 4. If either dependency remains unresolved, continue synthetic CI and independent engineering. Keep the affected empirical work blocked.
+
+## P01.2 diagnostics, calibration and evaluation
+
+| API | Contract |
+| --- | --- |
+| `diagnose_stream` | Per-channel represented-sample missing counts and longest missing run, adjacent exact repeats and distinct observed values. Optional declared lower/upper rail hits and longest same-rail run are saturation indicators. Optional zero-origin grid agreement describes compatibility with a caller-specified step. Repeated values and grid agreement can also reflect signal dynamics. |
+| `modality_availability` | Boolean mask in the caller's modality order, with True for any observed value in the supplied recording window. Absent and fully masked modalities are unavailable. Use the existing timestamp summary to inspect gaps when entire sample rows are absent. |
+| `fit_quantile_calibration` | Fit a higher empirical quantile on development normals, pooled or by observed quality category. Caller supplies quantile and minimum support. Decisions use scores at or above the threshold. Missing scores and unsupported categories abstain. Ties, dependence and distribution shift can invalidate target-rate expectations. |
+| `evaluate_selective` and `worst_group_fpr` | Evaluate actual alarms and acceptance masks. Unconditional recall divides by all positives. Unconditional FPR divides by all negatives. Conditional FPR uses accepted negatives. Compare against overall and class-specific coverage and accepted-row risk. The worst supported observed group comes with per-group supports and coverage. Callers verify all required groups are represented. |
+| `group_bootstrap_ci` | Resample whole independent groups with replacement and call a statistic on the sampled row indices. A paired statistic takes both methods from the same indices. Reports usable and undefined draws. The utility requires at least two groups, and useful inference depends on adequate independent groups for the estimand. |
+
+Quality strata, evaluation groups, and independent bootstrap clusters have distinct roles. Build quality strata from observed diagnostics and acquisition metadata available at decision time. Keep event variants under the original source group during splitting and resampling. Preserve evaluation groups for sensitivity checks without using their synthetic corruption settings as inference features. [P01.2 verification and scientific feasibility](P01_2_FEASIBILITY_20261208.md)
