@@ -1,13 +1,12 @@
 # Master execution status
-
 | Workstream | Status | Evidence or dependency |
 | --- | --- | --- |
-| P00.5 Cloud feasibility | Complete for the CPU engineering scope | [Cloud capability and measurements](docs/research/P00_5_CLOUD_CAPABILITY.md) |
-| P01.1 Repository bootstrap | Complete | Research scaffolding, documented open-data policy, register, tests and Actions workflow |
-| Dataset-independent engineering | Complete | [Implementation contracts and handoff](docs/research/DATASET_INDEPENDENT_ENGINEERING.md) |
-| Synthetic technical verification | Passed in the hosted workspace and GitHub Actions | 22 unit tests and byte-identical synthetic smoke manifests from two processes. [Verified CI run](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/48012629944) |
-| P01.0 Open Dataset & License Audit | Separate ChatGPT workstream | Documentation-only candidate notes are in the register. No empirical data are eligible yet. |
-| P02 Novelty & Research Gap Validation | Separate ChatGPT workstream | Research validation is pending from that workstream. |
-| Empirical crash evaluation | Blocked | A suitable eligible release and a defensible, validated protocol are pending. |
-
-The project currently has software verification evidence. The scientific evidence workstreams remain open.
+| P00.5 Cloud feasibility | Complete for CPU engineering | [Cloud capability](docs/research/P00_5_CLOUD_CAPABILITY.md) |
+| P01.1 Repository bootstrap | Complete | Existing scaffolding, policy and CI |
+| Dataset-independent engineering | Complete | [Engineering handoff](docs/research/DATASET_INDEPENDENT_ENGINEERING.md) |
+| Synthetic technical verification | Previously passed | 22 tests and byte-identical smoke manifests, [CI](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/48012629944); not rerun in this documentation-only audit |
+| P01.0 Open Dataset & License Audit | Targeted audit complete; eligibility unresolved | [Audit](docs/research/P01_0_OPEN_DATA_AUDIT_20261208.md), no eligible release |
+| P02 Novelty & Research Gap | Targeted review complete; validation open | [Review](docs/research/P02_NOVELTY_REVIEW_20261208.md), conditional candidate |
+| P03 protocol | Blocked | Rights, data contract and full-text overlap checks |
+| Empirical crash evaluation | Blocked | No eligible naturalistic crash release |
+| Co-work next | Ready for independent tasks | [Handoff](docs/research/P01_P02_COWORK_HANDOFF_20261208.md) |

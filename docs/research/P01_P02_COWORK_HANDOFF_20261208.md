@@ -1,0 +1,7 @@
+# Co-work handoff — 2026-12-08
+Read AGENTS.md and the two dated audit/review reports. Preserve current engineering and verified CI. P00.5/P01.1 already complete; do not repeat.
+1. Independently resolve official STRIDE v4 and RoadSens v3 metadata, precise sensor file rights and privacy evidence (no payload access while HOLD). Exclude coordinates, timestamps identifying trips, video and personal fields from published artifacts; assess residual reidentification risk. Resolve 100-Car DOI via official public metadata only. No emails, accounts, permission requests or excluded data.
+2. Report evidence per release and exact file subset with URLs, version, attribution, rights and privacy basis. Only if all policy conditions are evidenced, update register to ELIGIBLE and then run bounded cloud sample/schema checks: labels, units, clocks, independent session groups, event windows, normal-label validity, duplicate hashes, resource usage. If no eligible source, stop data-dependent branch, not independent work.
+3. Add generic observed quality diagnostics and tests only where missing: saturation flag vs actual large value, block missingness, quantization, no oracle severity, preserve original masks. Synthetic tests are technical only. Do not freeze model or train until P03.
+4. Run existing tests and smoke, report actual results and commit changes without overwriting concurrent research edits.
+5. Return a decision whether candidate A or B has adequate independent labeled events and normal training/calibration groups; C separate. No claim of scientific PASS.
