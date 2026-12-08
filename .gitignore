@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RAS-Crash inputs, private records and generated outputs
+/data/
+/datasets/
+/private/
+/records/
+/checkpoints/
+/models/
+/runs/
+/artifacts/
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.pt
+*.pth
+*.ckpt
+*.onnx

@@ -1,0 +1,38 @@
+# Synthetic software test only. These settings define no scientific protocol.
+seed = 20261208
+
+[[operations]]
+name = "axis_clip"
+stream = "accelerometer"
+operator = "clip"
+parameters = { lower = { x = -8, y = -3, z = 0 }, upper = { x = 8, y = 3, z = 15 } }
+
+[[operations]]
+name = "round_samples"
+stream = "accelerometer"
+operator = "quantize"
+parameters = { step = 0.125 }
+
+[[operations]]
+name = "angular_noise"
+stream = "gyroscope"
+operator = "gaussian_noise"
+parameters = { std = { x = 0.03, y = 0.04, z = 0.02 } }
+
+[[operations]]
+name = "sparse_gaps"
+stream = "accelerometer"
+operator = "random_missing"
+parameters = { probability = 0.1 }
+
+[[operations]]
+name = "contiguous_gap"
+stream = "gyroscope"
+operator = "block_missing"
+parameters = { length = 8 }
+
+[[operations]]
+name = "gps_unavailable"
+stream = "gps"
+operator = "modality_dropout"
+parameters = {}
