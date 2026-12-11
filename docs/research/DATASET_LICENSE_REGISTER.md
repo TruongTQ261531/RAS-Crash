@@ -1,4 +1,4 @@
-# Dataset license register — 2026-12-08
+# Dataset license register — 2026-12-11
 
 **Zero releases are ELIGIBLE.** The [P01.2 feasibility report](P01_2_FEASIBILITY_20261208.md) supersedes the priority-release findings in the historical [P01.0 audit](P01_0_OPEN_DATA_AUDIT_20261208.md). Rights, privacy and scientific fit require separate evidence.
 
@@ -10,6 +10,8 @@
 | NHTSA vehicle crash tests | Public catalog and VEHDB API 1.0.0 verified. Public-copying terms and mixed NHTSA/contractor provenance require file-specific commercial modification and redistribution evidence. | HOLD |
 | DriverSVT v1 | Official CC BY 4.0. Privacy and columns pending. | HOLD |
 | Smartphone IMU Road Accident | Secondary CC0/simulation lead. Official rights unverified. | HOLD |
+| D11 — road-event acceleration/vibration publisher supplements | https://www.mdpi.com/2076-3417/15/18/10203 and https://www.mdpi.com/2624-8921/8/1/4; indexed JSON description, data-specific license, exact files, privacy and independence unverified | HOLD |
+| D12 — Road Pavement Health Monitoring v1 | https://data.mendeley.com/datasets/4hmyws7cbc/1 official CC BY 4.0; GPS, driver not informed, label images; exact privacy-screened subset pending | HOLD |
 | VZCrash | Official NC and gated. | REJECT |
 | SimRa | V3 NC exclusion. | REJECT |
 | OpenLKA full release | Email/agreement. | REJECT |

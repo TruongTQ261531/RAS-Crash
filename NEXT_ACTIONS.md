@@ -1,6 +1,5 @@
-# Next actions
-
-1. ChatGPT integrates [P01.2 feasibility](docs/research/P01_2_FEASIBILITY_20261208.md) with [P02.5 focused validation](docs/research/P02_5_FOCUSED_NOVELTY_VALIDATION_20261208.md), resolves the closest RC-WMRAD method overlap where full text is available, and retains B′ as a conditional alternative until data and scope support final protocol selection.
-2. Recheck official metadata for an exact authorized and privacy-screened subset of a priority release. Apply the [open-data policy](docs/research/OPEN_DATA_POLICY.md) and update the [register](docs/research/DATASET_LICENSE_REGISTER.md). Keep HOLD and REJECT payloads untouched.
-3. When a subset is eligible, run the bounded CPU inspection. Report schemas, units and clocks, existing label provenance, normal and independent group counts, original missingness, overlap, duplicates and measured resource use. For B′, check whether defensible rails affect enough development events and whether the two sources support a common IMU-only representation. [P02.5 evidence requirements](docs/research/P02_5_P03_HANDOFF_20261208.md)
-4. Keep empirical training and P03 blocked pending the data contract, closest-method comparison and final scope.
+# Next actions — 2026-12-11
+1. Co-work: execute the [bounded P02.6 handoff](docs/research/P02_6_COWORK_HANDOFF_20261211.md). Priority new lead D11 publisher supplement metadata; exact rights and privacy before payload. Do not repeat completed generic engineering or identical license checks.
+2. Only for ELIGIBLE data: bounded development sample contract, group/event counts, normal label provenance and physically justified rail interaction with alarm thresholds. Check shared route/lineage across STRIDE/RoadSens and any supplementary sources.
+3. ChatGPT: integrate new evidence against [P02.6 decision and conditional protocol](docs/research/P02_6_SCIENTIFIC_FEASIBILITY_DECISION_20261211.md); P03 only if gates met. RC-WMRAD indexed limitation clarified but full-text access gap remains.
+4. If bounded follow-up yields no eligible release, empirical NO-GO; do not keep re-auditing identical metadata. No full model training, surveys, new annotation, permissions requests, paid compute or local work.

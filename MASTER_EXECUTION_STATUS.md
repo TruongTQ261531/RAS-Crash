@@ -10,6 +10,7 @@
 | P01.2 Bounded empirical inspection | Blocked | Zero eligible inputs. Schema, grouping, label and runtime checks require an eligible subset. |
 | P02 Novelty & Research Gap | Targeted review complete, validation open | [Prior-art review](docs/research/P02_NOVELTY_REVIEW_20261208.md) |
 | P02.5 Focused validation | Focused round complete. CONDITIONAL GO for B′ as a candidate | [Focused review](docs/research/P02_5_FOCUSED_NOVELTY_VALIDATION_20261208.md). RC-WMRAD method overlap remains open. |
-| P03 protocol | Blocked | Data eligibility and contract, closest-method overlap and final protocol selection |
+| P02.6 Scientific feasibility | Focused round complete; B′ conditional; empirical NO-GO today | [Decision and analytical checks](docs/research/P02_6_SCIENTIFIC_FEASIBILITY_DECISION_20261211.md) |
+| P03 protocol | Blocked; conditional draft only | Zero eligible releases, data contract, remaining exact prior-art overlap and scope |
 | Empirical crash evaluation | Blocked | No eligible naturalistic crash release |
-| ChatGPT next | Handoff ready | [P01.2 results and A/B/C feasibility](docs/research/P01_2_FEASIBILITY_20261208.md) and [P02.5 evidence requirements](docs/research/P02_5_P03_HANDOFF_20261208.md) |
+| Co-work next | Bounded metadata-only delta, then eligible-only inspection | [P02.6 handoff](docs/research/P02_6_COWORK_HANDOFF_20261211.md) |
