@@ -10,7 +10,7 @@
 | NHTSA vehicle crash tests | Public catalog and VEHDB API 1.0.0 verified. Public-copying terms and mixed NHTSA/contractor provenance require file-specific commercial modification and redistribution evidence. | HOLD |
 | DriverSVT v1 | Official CC BY 4.0. Privacy and columns pending. | HOLD |
 | Smartphone IMU Road Accident | Secondary CC0/simulation lead. Official rights unverified. | HOLD |
-| D11 — road-event acceleration/vibration publisher supplements | https://www.mdpi.com/2076-3417/15/18/10203 and https://www.mdpi.com/2624-8921/8/1/4; indexed JSON description, data-specific license, exact files, privacy and independence unverified | HOLD |
+| D11 — road-event acceleration/vibration publisher supplements | Both publisher papers describe the same four Puebla trip files. The 2026 paper declares public supplements. File-specific reuse, package contents and privacy remain unresolved. [Publisher metadata follow-up](P01_2_DEVELOPMENT_EVIDENCE_20261211.md#d11-publisher-metadata) | HOLD |
 | D12 — Road Pavement Health Monitoring v1 | https://data.mendeley.com/datasets/4hmyws7cbc/1 official CC BY 4.0; GPS, driver not informed, label images; exact privacy-screened subset pending | HOLD |
 | VZCrash | Official NC and gated. | REJECT |
 | SimRa | V3 NC exclusion. | REJECT |
