@@ -1,5 +1,5 @@
 # Next actions — 2026-12-13
-1. Preserve original traffic collision topic. Full R1 NO-GO from P01.4-R; no real crash evaluation, no industrial pivot. Keep all ISO/test and HOLD records untouched.
-2. [R2a completed](docs/research/R2A.md). Replication requires unseen eligible development trajectories, varied prehistory and independent normal calibration. Keep ISO/testData sealed. Compare against matched peak before considering SSL.
-3. R2b SSL and P03 remain blocked until sufficient independent normal fitting/calibration and credible evaluation basis, and meaningful contribution versus simple controls. R3 is separate reserve smoke only if R2a insufficient. No full training or false real-world/device claims.
-4. No repeat of P01.3, no access requests, surveys, new labels, paid or local work. New optional leads in P02.9 metadata-only HOLD, no payload or mandatory dependency.
+1. Preserve traffic collision topic, full R1 NO-GO and real crash branch blocked. Keep DaRUS ISO/testData and HOLD records untouched. 
+2. [P02.10](docs/research/P02_10_EMPIRICAL_NOVELTY_20261213.md) audited all R2a CSVs and identified a short-deadline baseline challenge. Follow [bounded handoff](docs/research/P02_10_COWORK_HANDOFF_20261213.md) for new exact source metadata only (S1 scooter, S2 optional); no payload until ELIGIBLE. Register unchanged.
+3. If new eligible independent development evidence exists, verify normal calibration, lineage, onset, sensor model and prehistory before a small frozen baseline comparison. If not, fixed-corpus descriptive findings only; no tuning on heldout, no R2b or P03 freeze. R3 reserve limited feasibility.
+4. No old P01.3 repeats, no human tasks, permission requests, paid or local work. No unsupported novelty, device or real-world claims.
