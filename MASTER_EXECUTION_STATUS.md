@@ -17,4 +17,4 @@
 | P03 protocol | Blocked. Conditional draft only | Exact eligible release, development feasibility, remaining novelty validation and scope decision. [P03 handoff](docs/research/P01_3_P03_HANDOFF_20261211.md) |
 | Empirical crash evaluation | Blocked | No eligible naturalistic crash release |
 | D11 metadata follow-up | Complete. HOLD | One acquisition lineage. Both supplement endpoints returned HTTP 403 to HEAD. File-specific grant, package and privacy remain unverified. [D11 evidence](docs/research/P01_3_FINAL_OPEN_DATA_FEASIBILITY_20261211.md#d11--publisher-supplements-for-puebla-road-events) |
-| Co-work next | P01.4-R bounded simulation feasibility | [P02.8 handoff](docs/research/P02_8_COWORK_HANDOFF_20261213.md); no old audit, no full model training |
+| P01.4-R | Full R1 NO-GO. Simulation development inspected | [Evidence and P03 handoff](docs/research/P01_4_R.md). Independent groups, frame and velocity history unresolved. ISO and test locked. |
