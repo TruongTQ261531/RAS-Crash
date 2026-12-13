@@ -14,7 +14,9 @@
 | P02.6 Scientific feasibility | Focused round complete; B′ conditional; empirical NO-GO today | [Decision and analytical checks](docs/research/P02_6_SCIENTIFIC_FEASIBILITY_DECISION_20261211.md) |
 | P02.7 Post-NO-GO contribution reassessment | Complete; B′ method claim weakened, alternative scope not adopted | [Analytical falsification and scope candidates](docs/research/P02_7_POST_NOGO_REASSESSMENT_20261213.md). Finite mathematical checks, not empirical data. |
 | P02.8 Original topic recovery | Complete targeted round; conditional GO simulation-only R1; original real crash NO-GO | [Recovery report](docs/research/P02_8_ORIGINAL_TOPIC_RECOVERY_20261213.md). DaRUS scoped public file metadata, analytical checks; no payload or training. |
+| P02.9 Scope recovery | Targeted round complete; R2a conditional development-only audit; R1 NO-GO, R2b HOLD, R3 reserve | [Decision and timing check](docs/research/P02_9_SCOPE_RECOVERY_20261213.md) |
 | P03 protocol | Blocked. Conditional draft only | Exact eligible release, development feasibility, remaining novelty validation and scope decision. [P03 handoff](docs/research/P01_3_P03_HANDOFF_20261211.md) |
 | Empirical crash evaluation | Blocked | No eligible naturalistic crash release |
 | D11 metadata follow-up | Complete. HOLD | One acquisition lineage. Both supplement endpoints returned HTTP 403 to HEAD. File-specific grant, package and privacy remain unverified. [D11 evidence](docs/research/P01_3_FINAL_OPEN_DATA_FEASIBILITY_20261211.md#d11--publisher-supplements-for-puebla-road-events) |
-| P01.4-R | Full R1 NO-GO. Simulation development inspected | [Evidence and P03 handoff](docs/research/P01_4_R.md). Independent groups, frame and velocity history unresolved. ISO and test locked. |
+| P01.4-R | Full R1 NO-GO. Simulation development inspected | [Evidence](docs/research/P01_4_R.md). Independent groups, frame and velocity history unresolved. ISO and test locked. |
+| Co-work next | R2a bounded audit only | [P02.9 handoff](docs/research/P02_9_COWORK_HANDOFF_20261213.md); no full model or held-out access. |
