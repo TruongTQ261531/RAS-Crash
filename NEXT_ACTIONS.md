@@ -1,5 +1,5 @@
 # Next actions — 2026-12-13
-1. Preserve traffic collision topic, full R1 NO-GO and real crash branch blocked. Keep DaRUS ISO/testData and HOLD records untouched. 
-2. [P02.10](docs/research/P02_10_EMPIRICAL_NOVELTY_20261213.md) audited all R2a CSVs and identified a short-deadline baseline challenge. Follow [bounded handoff](docs/research/P02_10_COWORK_HANDOFF_20261213.md) for new exact source metadata only (S1 scooter, S2 optional); no payload until ELIGIBLE. Register unchanged.
-3. If new eligible independent development evidence exists, verify normal calibration, lineage, onset, sensor model and prehistory before a small frozen baseline comparison. If not, fixed-corpus descriptive findings only; no tuning on heldout, no R2b or P03 freeze. R3 reserve limited feasibility.
-4. No old P01.3 repeats, no human tasks, permission requests, paid or local work. No unsupported novelty, device or real-world claims.
+
+[P01.5-R](docs/research/P01_5_R.md) closes the [P02.10](docs/research/P02_10_EMPIRICAL_NOVELTY_20261213.md) evidence check with **NO-GO**. Retain the [fixed-corpus collision findings](docs/research/R2A.md). No prospective baseline comparison, R2b training or P03 freeze.
+
+Reopen only on new eligible evidence with independently timed comparable contacts, documented sensor cadence and prehistory, and separable normal calibration groups. Preserve the traffic collision scope. Leave DaRUS ISO/testData and HOLD/REJECT payloads sealed. No further exploratory tuning on the existing corpus.

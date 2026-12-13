@@ -21,3 +21,4 @@
 | P01.4-R | Full R1 NO-GO. Simulation development inspected | [Evidence](docs/research/P01_4_R.md). Independent groups, frame and velocity history unresolved. ISO and test locked. |
 | R2a | DEV experiment complete. Conditional replication only | [Phase evidence](docs/research/R2A.md). R2b training and P03 blocked. |
 | P02.10 | Aggregate audit complete; conditional independent-evidence gate | [Audit, baseline challenge, prior art and scope](docs/research/P02_10_EMPIRICAL_NOVELTY_20261213.md). 1416 rows, 6539 checks, no failures; no independent replication or training. |
+| P01.5-R | Independent replication NO-GO. R2a descriptive only | [Official evidence](docs/research/P01_5_R.md). Scooter v1.1 HOLD. No timed collision reference or verified independent calibration. No baseline comparison or R2b training. |
