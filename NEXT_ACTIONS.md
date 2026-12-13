@@ -1,5 +1,5 @@
-# Next actions — 2026-12-13 (P02.11 scope reset)
-1. [P02.11](docs/research/P02_11_SCOPE_RESET_20261213.md) supersedes the requirement for a second dataset for a narrow R2-F simulation measurement study. P01.5-R independent external replication remains NO-GO; full R1/R2b/P03 blocked. Keep traffic focus, license/privacy policy and no-human constraints.
-2. Execute [P03-F](docs/research/P03_F_FIXED_CORPUS_PROTOCOL_20261213.md): implement, synthetic-test and mechanically freeze, then one eligible ISO-only confirmation per preflight. No testData, HOLD/REJECT access, exploratory tuning or unsupported independent claims. No additional human gate.
-3. Parallel bounded R3 reference feasibility using [handoff](docs/research/P02_11_COWORK_HANDOFF_20261213.md) and original contact smoke. No full simulator campaign or training; don't delay P03-F. Stop if no physical reference basis.
-4. Report actual outcomes and decide limited manuscript viability; no repeated dataset searches or generic scaffolding. If both routes insufficient, close scope explicitly. No paid/local work.
+# Scope closure • 2026-12-13
+
+[P03-F and R3 results](docs/research/P03_F_RESULTS.md) close the authorized work. R2-F remains descriptive. The prospective check found zero reversals in three evaluable files, with 22 excluded. R3 passed numerical checks but lacks physical validation. Neither route supports submission or full P03/R2b training.
+
+Preserve the frozen evaluator and results. Do not rerun or tune on the 25 observed ISO files, shorten the window after seeing outcomes, open testData, generate a training corpus or restart historical dataset searches. The original traffic collision detection objective remains unresolved.

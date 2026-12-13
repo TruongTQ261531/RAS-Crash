@@ -1,0 +1,42 @@
+{
+  "commit": "6766403bad03c5058e75b47cc38034df1a72a7f4",
+  "config": "d0c91e33b3a489305cbfed21bfc9c8abe94e64467fe94ca6ee82fdd6e423bc74",
+  "started": "2026-12-13T13:21:55.157237+00:00",
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0",
+    "2.2.3"
+  ],
+  "resumes": 0,
+  "results": {
+    "all": {
+      "n": 3,
+      "before": 0,
+      "after": 3,
+      "both": 0,
+      "median": 0.1716259893006617,
+      "maximum": 0.17737873126147796
+    },
+    "no_shared_iso": {
+      "n": 0,
+      "before": 0,
+      "after": 0,
+      "both": 0,
+      "median": null,
+      "maximum": null
+    },
+    "no_shared_either": {
+      "n": 0,
+      "before": 0,
+      "after": 0,
+      "both": 0,
+      "median": null,
+      "maximum": null
+    }
+  },
+  "elapsed": 42.03822827100004,
+  "cpu": 4.72001,
+  "rss_kib": 169124,
+  "finished": "2026-12-13T13:22:33.863009+00:00"
+}
