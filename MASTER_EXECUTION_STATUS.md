@@ -26,4 +26,5 @@
 | P03-F limited within-release confirmation | Closed, inconclusive. 0/3 reversals, 22/25 excluded | [Results and frozen receipt](docs/research/P03_F_RESULTS.md). ISO consumed once, testData sealed. |
 | R3 physical feasibility | Numerical pass, physical NO-GO | [Reference assessment](docs/research/P03_F_RESULTS.md). No validated long trajectories, SSL or manuscript submission. |
 | Academic Q3-first reset (2026-12-14) | Active simplified scope; prior workstreams historical | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |
-| S1 VZCrash | Access verified; CPU pilot implemented, results pending | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
+| S1 VZCrash | Complete; exploratory fusion benefit | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
+| S2 VZCrash | Full official train/validation experiment implemented; results pending | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test remains untouched. |
