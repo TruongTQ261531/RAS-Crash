@@ -25,3 +25,4 @@
 | P02.11 Scope reset | Complete. R2-F GO for bounded protocol implementation/freeze; R3 numerical feasibility smoke executed (81 integrations); physical validity unresolved | [Scope and evidence](docs/research/P02_11_SCOPE_RESET_20261213.md). External replication/R1/R2b NO-GO unchanged. No ISO access in this round. |
 | P03-F limited within-release confirmation | Closed, inconclusive. 0/3 reversals, 22/25 excluded | [Results and frozen receipt](docs/research/P03_F_RESULTS.md). ISO consumed once, testData sealed. |
 | R3 physical feasibility | Numerical pass, physical NO-GO | [Reference assessment](docs/research/P03_F_RESULTS.md). No validated long trajectories, SSL or manuscript submission. |
+| Academic Q3-first reset (2026-12-14) | Active simplified scope; prior workstreams historical | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |

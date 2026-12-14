@@ -1,12 +1,8 @@
-# RAS-Crash repository instructions
+# RAS-Crash repository instructions — academic Q3-first reset, 2026-12-14
 
-- Execute in authorized hosted workspaces and standard free GitHub Actions runners. Prefer CPU-compatible methods.
-- Use only data releases listed as ELIGIBLE in the [dataset license register](docs/research/DATASET_LICENSE_REGISTER.md). Apply the [open-data policy](docs/research/OPEN_DATA_POLICY.md) before downloading, processing or publishing any data.
-- Verify official provenance, ungated public access, a data-specific grant permitting commercial reuse, modification and redistribution, and applicable privacy and third-party rights. Record HOLD for unverified evidence and REJECT for confirmed exclusion.
-- Exclude VZCrash and SimRa from all empirical work and derived fixtures. Their published papers are permitted as related work.
-- Work without surveys, interviews, recruitment, manual annotation or adjudication, physical device testing, new human-data collection, internal human approval gates, dataset access requests or emails to dataset owners.
-- Keep datasets, private records, credentials and large checkpoints out of Git. Review staged changes before publishing.
-- Keep synthetic fixtures original and explicitly scoped to software testing. Ground empirical and scientific claims in verified evidence.
-- Keep dataset schema, scientific protocol and architecture choices open pending the dataset and novelty workstreams. Use the current status and record verified results as work progresses.
-
-Run `python -m unittest discover -s tests -v` and the synthetic smoke command in the README after modifying the pipeline.
+- Current goal: a feasible traffic-crash research paper targeting Q3. Q2 only if the same completed evidence supports it without materially increasing complexity. Prefer simple methods, public datasets, CPU and authorized free hosted compute.
+- Use the short [current plan](docs/research/ACADEMIC_Q3_PLAN.md), not historical workstream gates as current instructions. Previous results and limitations remain valid historical evidence.
+- Use data lawfully for the actual research purpose per [data policy](docs/research/OPEN_DATA_POLICY.md). Commercial reuse and redistribution rights are not mandatory for noncommercial academic research. Research-only and gated datasets may be used when their terms permit the intended research and access has actually been granted. Do not bypass access controls or accept terms/share personal information on someone's behalf without authorization. Protect privacy and follow applicable ethics and third-party restrictions.
+- Prefer existing labels and downloadable files; avoid surveys, manual annotation, physical experiments, expensive simulators, paid compute, and extra internal approvals. Do not require external validation, SSL, multiple modalities, a new neural architecture or a fixed deadline unless the actual research claim needs them.
+- Use the published train/validation/test split where available; avoid leakage, keep final test separate from tuning, state unresolved lineage and limitations. Report actual results, including unfavorable results. No fabricated data or unsupported real-world/mobile claims. Preserve P03-F historical results and do not present subsequent analyses of its observed ISO data as blind confirmation.
+- Keep private data, raw restricted datasets, credentials and large artifacts out of Git. Cite data and code licenses; release only permitted artifacts. Run the relevant tests after code changes. Keep work proportionate: one small pilot, a focused comparison, then manuscript if supported. Do not restart broad audits or add arbitrary process gates.

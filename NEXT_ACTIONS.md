@@ -1,5 +1,7 @@
-# Scope closure • 2026-12-13
+# Current actions — 2026-12-14
 
-[P03-F and R3 results](docs/research/P03_F_RESULTS.md) close the authorized work. R2-F remains descriptive. The prospective check found zero reversals in three evaluable files, with 22 excluded. R3 passed numerical checks but lacks physical validation. Neither route supports submission or full P03/R2b training.
+Follow [Academic Q3-first plan](docs/research/ACADEMIC_Q3_PLAN.md), [short data policy](docs/research/OPEN_DATA_POLICY.md) and AGENTS. Old P03-F/R3 conclusions remain historical, not gates for a new research question.
 
-Preserve the frozen evaluator and results. Do not rerun or tune on the 25 observed ISO files, shorten the window after seeing outcomes, open testData, generate a training corpus or restart historical dataset searches. The original traffic collision detection objective remains unresolved.
+1. If legitimate VZCrash access is available, run the small supervised feature-based train/validation pilot. Otherwise use the immediate DaRUS development-only fallback without waiting or starting another audit.
+2. Compare simple baselines, choose the useful result, then evaluate on the official reserved test split once and write a bounded manuscript if supported. No compulsory external dataset, SSL, simulator, device test or 12ms deadline.
+3. Target Q3; consider Q2 only using the same completed work. Do not fabricate novelty or hide negative results. Keep data and credentials outside Git.

@@ -1,21 +1,7 @@
-# Open-data policy
+# Academic research data policy — 2026-12-14
 
-RAS-Crash accepts specific, versioned data releases with a verified right to reuse and redistribute commercially, including modified copies. Data that other projects may lawfully reuse are required for the empirical workstream.
+This replaces the commercial/open-redistribution-only rule for the academic Q3-first scope. Preserve historical records. A dataset may be used if the actual research purpose, access and processing are permitted, attribution and applicable privacy/ethics/third-party requirements are satisfied. CC BY-NC and research-only terms can be acceptable for genuine noncommercial research; they do not authorize commercial use. A paper, code, model or derived artifact may be shared only if its own publication complies with the applicable terms. Do not assume commercial cloud processing is permitted if the terms prohibit it.
 
-| Required evidence | What to record |
-| --- | --- |
-| Provenance | Official publisher, release or files, source URL or DOI, version and verification date |
-| Access | Public access without individual approval, login, access requests or agreements beyond the published open license |
-| License scope | Data-specific license or documented public-domain basis, the files covered, and conditions for redistribution and modification |
-| Rights | Evidence that commercial reuse is permitted and that third-party components and privacy risks have been screened |
-| Obligations | Attribution, license notice, change indication and any separately licensed or excluded material |
+Record source/version, license or terms, authorized access, essential restrictions and attribution in a short entry. Prefer publicly available existing labels and minimum necessary fields. Ordinary registration and published data-access agreements are allowed; do not bypass gates or use someone else's credentials. Obtain any required consent or approval through the legitimate process; no claim of access until granted. Avoid downloading unnecessary GPS coordinates, identifying records or media; do not publish personal data.
 
-Prefer CC0, verified public-domain data or CC BY 4.0. Evaluate MIT and Apache 2.0 only when their application to the data itself is explicit. Check the payload rights even when a landing page, documentation site or source-code repository publishes a license.
-
-- **ELIGIBLE** requires affirmative evidence for every condition. Record the precise authorized subset if rights differ across files.
-- **HOLD** applies when provenance, exact payload rights, access or the privacy and third-party screen remains unresolved. Restrict activity to official public documentation.
-- **REJECT** applies to confirmed incompatible terms or access. Gated, non-commercial, research-only and permission-dependent releases are excluded. VZCrash and SimRa are explicitly excluded from download, training, redistribution and derivation. Their papers may be cited.
-
-Track eligibility and scientific fit separately. Controlled crash tests, near misses, driver state and general driving anomalies each represent a distinct source or outcome. Evaluate real-world crash evidence only with data and label provenance that support that interpretation.
-
-Provision approved inputs separately in authorized cloud storage. Keep raw data, generated outputs, credentials, identifiable records and checkpoints outside Git. Use the dataset license register for evidence-based decisions.
+Separate data rights from scientific fit. Do not automatically clear a previously HOLD/REJECT release; reassess only a source actually selected under the new scope. DaRUS measurement files retain their verified license. VZCrash is now an academic candidate, pending actual legitimate access and terms check. No need for a commercial license, raw-data redistribution, a second dataset, or a separate lengthy internal audit when the actual use is clearly permitted. Retain prior data-use and experimental histories. Keep raw restricted data outside Git.
