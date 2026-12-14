@@ -28,3 +28,5 @@
 | Academic Q3-first reset (2026-12-14) | Active simplified scope; prior workstreams historical | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |
 | S1 VZCrash | Complete; exploratory fusion benefit | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
 | S2 VZCrash | Full official train/validation experiment implemented; results pending | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test remains untouched. |
+
+S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test pending. No SOTA claim.

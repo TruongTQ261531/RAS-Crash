@@ -1,0 +1,76 @@
+{
+  "source_commit": "df16f765ac9e6b9623d383e4deb26fe39fe4c829",
+  "validation_run": 49311827598,
+  "revision": "42e1482d005c0e545379d6cfa4939486c9fe4249",
+  "primary": "hist_tree fusion augmented (best mean stress AP)",
+  "secondary": "hist_tree fusion clean (best clean AP)",
+  "models": [
+    {
+      "model": "physical_peak_xy",
+      "view": null,
+      "augmentation": null,
+      "threshold": 3.6636448035704694
+    },
+    {
+      "model": "logistic",
+      "view": "acc",
+      "augmentation": false,
+      "threshold": 0.7846425175666809
+    },
+    {
+      "model": "logistic",
+      "view": "acc",
+      "augmentation": true,
+      "threshold": 0.8533397316932678
+    },
+    {
+      "model": "logistic",
+      "view": "fusion",
+      "augmentation": false,
+      "threshold": 0.745819091796875
+    },
+    {
+      "model": "logistic",
+      "view": "fusion",
+      "augmentation": true,
+      "threshold": 0.8206859230995178
+    },
+    {
+      "model": "hist_tree",
+      "view": "acc",
+      "augmentation": false,
+      "threshold": 0.7670675223649922
+    },
+    {
+      "model": "hist_tree",
+      "view": "acc",
+      "augmentation": true,
+      "threshold": 0.7768360553844
+    },
+    {
+      "model": "hist_tree",
+      "view": "fusion",
+      "augmentation": false,
+      "threshold": 0.7316964144624635
+    },
+    {
+      "model": "hist_tree",
+      "view": "fusion",
+      "augmentation": true,
+      "threshold": 0.7498118892343616
+    },
+    {
+      "model": "hist_tree",
+      "view": "acc_gyro",
+      "augmentation": false,
+      "threshold": 0.7653893466223152
+    },
+    {
+      "model": "hist_tree",
+      "view": "acc_speed",
+      "augmentation": false,
+      "threshold": 0.7434471929462143
+    }
+  ],
+  "rule": "All previously evaluated configurations retained as fixed comparators; no test-based selection; thresholds frozen from clean validation; same five conditions; train only fit."
+}

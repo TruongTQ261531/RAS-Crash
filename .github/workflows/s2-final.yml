@@ -1,0 +1,44 @@
+name: S2-F frozen official test
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/s2-final.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vzcrash-research
+  cancel-in-progress: false
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install matched CPU dependencies
+        run: python -m pip install numpy==2.5.5 pyarrow==24.0.0 scikit-learn==1.10.0 'huggingface_hub>=0.34,<2'
+      - name: Synthetic feature equivalence
+        run: python scripts/s2_vzcrash.py --selftest
+      - name: Frozen official test once
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+          HF_HOME: ${{ runner.temp }}/hf-s2
+        run: python scripts/s2_final.py
+      - name: Upload aggregate evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-aggregate
+          path: final-aggregate.json
+          retention-days: 7
+          if-no-files-found: error
