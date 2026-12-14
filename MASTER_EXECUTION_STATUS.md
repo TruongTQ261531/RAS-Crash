@@ -27,6 +27,8 @@
 | R3 physical feasibility | Numerical pass, physical NO-GO | [Reference assessment](docs/research/P03_F_RESULTS.md). No validated long trajectories, SSL or manuscript submission. |
 | Academic Q3-first reset (2026-12-14) | Active simplified scope; prior workstreams historical | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |
 | S1 VZCrash | Complete; exploratory fusion benefit | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
-| S2 VZCrash | Full official train/validation experiment implemented; results pending | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test remains untouched. |
+| S2 VZCrash | Complete; full official train/validation | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test subsequently evaluated once under frozen protocol. |
 
-S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test pending. No SOTA claim.
+S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test complete. No SOTA claim.
+
+| S2-F | Complete; experiments closed | [Final results](docs/research/S2_FINAL_RESULTS.md) |
