@@ -1,7 +1,7 @@
-# Current actions — 2026-12-14
+# Current actions — academic Q3-first
 
-Follow [Academic Q3-first plan](docs/research/ACADEMIC_Q3_PLAN.md), [short data policy](docs/research/OPEN_DATA_POLICY.md) and AGENTS. Old P03-F/R3 conclusions remain historical, not gates for a new research question.
+The user configured HF_TOKEN as a GitHub Actions repository secret (screenshot, not yet validated). Follow the [current plan](docs/research/ACADEMIC_Q3_PLAN.md).
 
-1. If legitimate VZCrash access is available, run the small supervised feature-based train/validation pilot. Otherwise use the immediate DaRUS development-only fallback without waiting or starting another audit.
-2. Compare simple baselines, choose the useful result, then evaluate on the official reserved test split once and write a bounded manuscript if supported. No compulsory external dataset, SSL, simulator, device test or 12ms deadline.
-3. Target Q3; consider Q2 only using the same completed work. Do not fabricate novelty or hide negative results. Keep data and credentials outside Git.
+1. S1 started: [.github/workflows/s1-vzcrash.yml](.github/workflows/s1-vzcrash.yml) verifies authenticated reads of one train and one validation Parquet footer only. It prints schema/counts, no secrets or records. Trigger on relevant main push or manually. Do not access test. Access success is not yet recorded.
+2. On successful access, confirm current documented label mapping and sensor units, implement and run the small CPU peak/feature-classifier train/validation pilot. No raw artifacts, no test tuning, no unnecessary research gates.
+3. If access genuinely unavailable, use the DaRUS fallback in the current plan. Keep Q3 first; Q2 only if same evidence suffices.

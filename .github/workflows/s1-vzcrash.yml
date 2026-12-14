@@ -1,0 +1,30 @@
+name: S1 VZCrash access and schema
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/s1-vzcrash.yml'
+      - 'scripts/s1_vzcrash_access.py'
+permissions:
+  contents: read
+concurrency:
+  group: s1-vzcrash-access
+  cancel-in-progress: false
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install lightweight readers
+        run: python -m pip install 'huggingface_hub>=0.34,<2' 'pyarrow>=18,<25'
+      - name: Verify authorized read and schema
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        run: python scripts/s1_vzcrash_access.py
