@@ -32,3 +32,5 @@
 S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test complete. No SOTA claim.
 
 | S2-F | Complete; experiments closed | [Final results](docs/research/S2_FINAL_RESULTS.md) |
+
+S3: working manuscript drafted from frozen S2-F evidence, aggregate checks passed; venue and targeted novelty review recorded. [Draft](docs/research/S3_MANUSCRIPT_DRAFT.md) | [Review](docs/research/S3_SCIENTIFIC_REVIEW.md). No new test access.
