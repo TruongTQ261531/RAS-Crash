@@ -34,3 +34,5 @@ S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented
 | S2-F | Complete; experiments closed | [Final results](docs/research/S2_FINAL_RESULTS.md) |
 
 S3: working manuscript drafted from frozen S2-F evidence, aggregate checks passed; venue and targeted novelty review recorded. [Draft](docs/research/S3_MANUSCRIPT_DRAFT.md) | [Review](docs/research/S3_SCIENTIFIC_REVIEW.md). No new test access.
+
+S3 consolidated scientific review and manuscript revision complete. [Revised manuscript](docs/research/S3_MANUSCRIPT_DRAFT.md) | [S3 final review](docs/research/S3_FINAL_REVIEW.md) | [all final metrics](docs/research/S3_final_metrics.csv). IJASTECH removed as default due to explicit AI drafting prohibition; IJVD Q3 preferred candidate, subject to author review. S4 only; no further experiments.
