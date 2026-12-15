@@ -1,0 +1,289 @@
+{
+  "audit": {
+    "archive_index": {
+      "end_ids": 6531,
+      "json_ids": 6530,
+      "intersection": 6530,
+      "keyframe_names": {
+        "End.jpg": 6531,
+        "Impact.jpg": 6530,
+        "Prior.jpg": 6530,
+        "Reaction.jpg": 5693,
+        "Start.jpg": 6530
+      }
+    },
+    "selected_audit": {
+      "selected": 256,
+      "label_matches": 256,
+      "Near-Crash": 215,
+      "Near-Crash_impact_time_numeric": 215,
+      "Near-Crash_impact_jpg_listed": 215,
+      "start_zero": 256,
+      "exact_end": 256,
+      "full_trace_100ms_grid": 255,
+      "median_dt_100ms": 255,
+      "repeated_timestamps": 763,
+      "reverse_steps": 0,
+      "gaps_over_100ms": 0,
+      "crc_checked_pairs": 256,
+      "regular_window_rows": 12750,
+      "partial_speed_interpolated": 0,
+      "Crash": 41,
+      "Crash_impact_time_numeric": 41,
+      "Crash_impact_jpg_listed": 41
+    },
+    "exclusions": {
+      "invalid_window_clock": 1,
+      "missing_required_channels": 1
+    },
+    "regular_window_missing": {
+      "Lon_Acc": 50,
+      "Lat_Acc": 50,
+      "Ver_Acc": 50,
+      "Speed": 50
+    },
+    "usable": {
+      "Near-Crash": 213,
+      "Crash": 41
+    },
+    "image_sizes": {
+      "(1920, 1080)": 254
+    },
+    "duplicate_pairs": {
+      "sensor_exact": 0,
+      "jpeg_exact": 0,
+      "dhash_distance_le_4": 0,
+      "cross_block_candidates": 0
+    },
+    "visual_decode_preprocess_onnx_ms_p50_p95": [
+      49.59791800001767,
+      59.75759009999706
+    ],
+    "diagnostic_jpeg_bytes_auc_larger_is_crash": 0.4603229130882858
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n": 64,
+      "positive": 10,
+      "thresholds": {
+        "sensor": 0.16065873015873014,
+        "vision": 0.0927323992499739,
+        "late": 0.13620084286352904,
+        "selective": 0.13620084286352904,
+        "calibrated_sensor": 0.11363488656616987,
+        "calibrated_late": 0.12662114005363143
+      },
+      "radius": 0.13060317460317458,
+      "invoked": 30,
+      "late_vs_sensor": {
+        "n": 64,
+        "crashes": 10,
+        "corrected": 0,
+        "introduced": 8,
+        "delta_Brier": 0.026740375478848437,
+        "delta_AP": 0.01085470085470086,
+        "delta_TP": 0,
+        "delta_FP": 8
+      }
+    },
+    {
+      "fold": 1,
+      "n": 64,
+      "positive": 3,
+      "thresholds": {
+        "sensor": 0.15205555555555558,
+        "vision": 0.13351424800990844,
+        "late": 0.16071293637506598,
+        "selective": 0.16071293637506598,
+        "calibrated_sensor": 0.08856931509222744,
+        "calibrated_late": 0.13389436859948162
+      },
+      "radius": 0.1290277777777778,
+      "invoked": 20,
+      "late_vs_sensor": {
+        "n": 64,
+        "crashes": 3,
+        "corrected": 0,
+        "introduced": 2,
+        "delta_Brier": 0.008842281654012601,
+        "delta_AP": -0.09920634920634924,
+        "delta_TP": 0,
+        "delta_FP": 2
+      }
+    },
+    {
+      "fold": 2,
+      "n": 62,
+      "positive": 12,
+      "thresholds": {
+        "sensor": 0.1323333333333333,
+        "vision": 0.07521090353664703,
+        "late": 0.12092429189149649,
+        "selective": 0.12092429189149649,
+        "calibrated_sensor": 0.14729319245951902,
+        "calibrated_late": 0.15257872380582743
+      },
+      "radius": 0.09679761904761902,
+      "invoked": 17,
+      "late_vs_sensor": {
+        "n": 62,
+        "crashes": 12,
+        "corrected": 2,
+        "introduced": 4,
+        "delta_Brier": 0.024472096604306874,
+        "delta_AP": 0.06944444444444442,
+        "delta_TP": 0,
+        "delta_FP": 2
+      }
+    },
+    {
+      "fold": 3,
+      "n": 64,
+      "positive": 16,
+      "thresholds": {
+        "sensor": 0.13477777777777772,
+        "vision": 0.07448064923935195,
+        "late": 0.10747047916642884,
+        "selective": 0.10747047916642884,
+        "calibrated_sensor": 0.06828261831456502,
+        "calibrated_late": 0.09539855205052863
+      },
+      "radius": 0.1218055555555555,
+      "invoked": 37,
+      "late_vs_sensor": {
+        "n": 64,
+        "crashes": 16,
+        "corrected": 0,
+        "introduced": 5,
+        "delta_Brier": 0.028689261685464446,
+        "delta_AP": 0.01936406626207865,
+        "delta_TP": 0,
+        "delta_FP": 5
+      }
+    }
+  ],
+  "pooled": {
+    "sensor": {
+      "AP": 0.8141246422449345,
+      "AUROC": 0.9529371350051529,
+      "Brier": 0.06331243746038441,
+      "TP": 38,
+      "FP": 42,
+      "recall": 0.926829268292683,
+      "near_crash_FPR": 0.19718309859154928
+    },
+    "vision": {
+      "AP": 0.2545422961134067,
+      "AUROC": 0.6145654414290622,
+      "Brier": 0.1327084332868632,
+      "TP": 37,
+      "FP": 169,
+      "recall": 0.9024390243902439,
+      "near_crash_FPR": 0.7934272300469484
+    },
+    "late": {
+      "AP": 0.8152113632886924,
+      "AUROC": 0.9348448414061605,
+      "Brier": 0.08548044058573818,
+      "TP": 38,
+      "FP": 59,
+      "recall": 0.926829268292683,
+      "near_crash_FPR": 0.27699530516431925
+    },
+    "selective": {
+      "AP": 0.8078673405789207,
+      "AUROC": 0.9456086110156876,
+      "Brier": 0.06447292378951085,
+      "TP": 38,
+      "FP": 54,
+      "recall": 0.926829268292683,
+      "near_crash_FPR": 0.2535211267605634,
+      "invoked": 104,
+      "invocation_rate": 0.4094488188976378
+    },
+    "calibrated_sensor": {
+      "AP": 0.741841052001967,
+      "AUROC": 0.940455742585595,
+      "Brier": 0.06490812118598974,
+      "TP": 38,
+      "FP": 42,
+      "recall": 0.926829268292683,
+      "near_crash_FPR": 0.19718309859154928
+    },
+    "calibrated_late": {
+      "AP": 0.7313282201439593,
+      "AUROC": 0.9127447612504294,
+      "Brier": 0.08001962806556431,
+      "TP": 38,
+      "FP": 60,
+      "recall": 0.926829268292683,
+      "near_crash_FPR": 0.28169014084507044
+    }
+  },
+  "utility": {
+    "late_vs_sensor": {
+      "n": 254,
+      "crashes": 41,
+      "corrected": 2,
+      "introduced": 19,
+      "delta_Brier": 0.02216800312535377,
+      "delta_AP": 0.0010867210437578434,
+      "delta_TP": 0,
+      "delta_FP": 17
+    },
+    "selective_vs_sensor": {
+      "n": 254,
+      "crashes": 41,
+      "corrected": 2,
+      "introduced": 14,
+      "delta_Brier": 0.0011604863291264326,
+      "delta_AP": -0.0062573016660137926,
+      "delta_TP": 0,
+      "delta_FP": 12
+    },
+    "late_vs_sensor_routed": {
+      "n": 104,
+      "crashes": 6,
+      "corrected": 2,
+      "introduced": 14,
+      "delta_Brier": 0.0028342646884434025,
+      "delta_AP": 0.012013820261179614,
+      "delta_TP": 0,
+      "delta_FP": 12
+    },
+    "late_vs_sensor_unrouted": {
+      "n": 150,
+      "crashes": 35,
+      "corrected": 0,
+      "introduced": 5,
+      "delta_Brier": 0.03557272844161162,
+      "delta_AP": 0.01787626675763776,
+      "delta_TP": 0,
+      "delta_FP": 5
+    },
+    "calibrated_late_vs_calibrated_sensor": {
+      "n": 254,
+      "crashes": 41,
+      "corrected": 2,
+      "introduced": 20,
+      "delta_Brier": 0.015111506879574578,
+      "delta_AP": -0.010512831858007776,
+      "delta_TP": 0,
+      "delta_FP": 18
+    }
+  },
+  "sensitivity": {
+    "paired_block_draws": 2000,
+    "AP_delta_percentiles_2_5_97_5": {
+      "late": [
+        -0.022001879810635935,
+        0.0595711140479146
+      ],
+      "selective": [
+        -0.01856949704668315,
+        -0.0016263658745623976
+      ]
+    }
+  }
+}
