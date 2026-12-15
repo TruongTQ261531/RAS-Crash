@@ -25,7 +25,7 @@ The VZCrash paper (Bianconcini et al., 2026, v1, Sections II–III) documents ev
 Kubin et al. (2022; online 2021) already combine acceleration, angular rate and GPS-derived speed, with multimodal contrastive self-supervision and augmentation. Consequently, the present work cannot claim that this sensor combination or augmentation is original. Its distinction is a compact supervised feature representation, a public benchmark with a fixed official partition, and explicit stress and operating-point comparisons. No claim is made that these design choices outperform Kubin's system. Work on unsafe manoeuvre recognition using dashcam and kinematic streams (Simoncini et al., 2022) further illustrates that diverse sensor evidence is established in transport safety, though unsafe manoeuvres are not identical to labelled crash events.
 
 ### 2.2 Observation constraints and event selection
-Rodegast et al. (2024) consider collision detection for motorcycle protection systems under a much shorter time requirement than the present record-level study. Their simulation setting and observation assumptions differ from VZCrash. Incomplete multimodal learning is also an established research area, as documented by the survey *A systematic literature review on incomplete multimodal learning: techniques and challenges* (2025). Here complete modality removal is a deliberately restricted experimental condition; it is neither a new general missing-modality algorithm nor a claim about field failure rates.
+Rodegast et al. (2024) consider collision detection for motorcycle protection systems under a much shorter time requirement than the present record-level study. Their simulation setting and observation assumptions differ from VZCrash. Incomplete multimodal learning is also an established research area, as reviewed by Zhan et al. (2025). Here complete modality removal is a deliberately restricted experimental condition; it is neither a new general missing-modality algorithm nor a claim about field failure rates.
 
 A recent preprint by Lee, Badescu and Lin (2026) addresses trip-level collision identification without requiring a recorded trigger. Their task uses routine vehicle telemetry and subsequent activity and is distinct from the classification of already triggered records. It highlights why a high score for a downstream event classifier does not establish whole-trip or fleet-wide crash sensitivity. Our study retains the narrower task, using no post-trip insurance or vehicle activity features.
 
@@ -139,15 +139,14 @@ Kubin, L., Bianconcini, T., de Andrade, D.C., Simoncini, M., Taccari, L. and Sam
 
 Lee, J., Badescu, A.L. and Lin, X.S. (2026) ‘Trigger-Blind Collision Identification from Routine Vehicle Telematics Using Kinematic and Post-Trip Evidence’, arXiv:2612.10073, preprint available at https://arxiv.org/abs/2612.10073 (accessed 15 December 2026).
 
-Pedregosa, F. et al. (2011) ‘Scikit-learn: Machine Learning in Python’, Journal of Machine Learning Research, Vol. 12, pp. 2825–2830, https://www.jmlr.org/papers/v12/pedregosa11a.html.
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M. and Duchesnay, É. (2011) ‘Scikit-learn: Machine Learning in Python’, Journal of Machine Learning Research, Vol. 12, pp. 2825–2830, https://www.jmlr.org/papers/v12/pedregosa11a.html.
 
-Rodegast et al. (2024) ‘On using machine learning algorithms for motorcycle collision detection’, Discover Applied Sciences, doi:10.1007/s42452-024-06014-w.
+Rodegast, P., Maier, S., Kneifl, J. and Fehr, J. (2024) ‘On using machine learning algorithms for motorcycle collision detection’, Discover Applied Sciences, Vol. 6, article 326, doi:10.1007/s42452-024-06014-w.
 
 Saito, T. and Rehmsmeier, M. (2015) ‘The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets’, PLoS ONE, Vol. 10, No. 3, e0118432, doi:10.1371/journal.pone.0118432.
 
 Simoncini, M., de Andrade, D.C., Taccari, L., Salti, S., Kubin, L., Schoen, F. and Sambo, F. (2022) ‘Unsafe Maneuver Classification From Dashcam Video and GPS/IMU Sensors Using Spatio-Temporal Attention Selector’, IEEE Transactions on Intelligent Transportation Systems, Vol. 23, No. 9, pp. 15605–15615, doi:10.1109/TITS.2022.3142672.
 
-‘A systematic literature review on incomplete multimodal learning: techniques and challenges’ (2025), doi:10.1080/21642583.2025.2467083 (indexed publisher abstract; complete author metadata to verify during reference formatting).
-
 VZC Research Chapter (2026) VZCrash dataset, https://huggingface.co/datasets/vzc-research-chapter/VZCrash (accessed 15 December 2026; revision specified above).
 
+Zhan, Y., Yang, R., You, J., Huang, M., Liu, W. and Liu, X. (2025) ‘A systematic literature review on incomplete multimodal learning: techniques and challenges’, Systems Science & Control Engineering, Vol. 13, No. 1, article 2467083, doi:10.1080/21642583.2025.2467083.
