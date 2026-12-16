@@ -1,5 +1,3 @@
-# V3 checkpoint 2 • 2026-12-16
+# V3 checkpoint 3 • 2026-12-16
 
-Acquisition and duplicate screen at db6c7fb3aab990c0ee9e6c37c3d38aa58d632016. Initial recovery COMPLETED / FAIL. See docs/research/recovery_v3/results96.json. Corrected FPs cost recall. CNN stronger in pooled outer predictions than unstable inner selector. Mmean above prevalence but pairing benefit unresolved. Keep holdouts sealed.
-
-From private run directory with intermediate scores run `python offline_run.py adapt.py`. Three seeds for CNN, temporal MobileNet and DINO heads. Compare seed average CNN, equal RF/dynamic/CNN pool, RF ending at peak on available prefix as sensitivity, each with Mmean, temporal heads and additive/asymmetric corrections. Check a more conservative training recall target of .95 alongside .90 to diagnose recall shortfall. No selection on final test. Run real development-only engineering replay separately.
+Recovery completed through temporal and spatial corrections. Against CNN ensemble 94 TP / 73 FP, temporal DINO additive yielded 94 / 72 and spatial additive 94 / 79. Scientific FAIL, no router or downstream stage. From private run with cached dev arrays and score files, run `python offline_run.py diagnostics.py`. Finish sensor recalibration controls, compare deployment timing logs with deadlines, run aggregate CI and consolidate acceptance. No reserved data.
