@@ -1,5 +1,5 @@
-# Next actions • 2026-12-16
+# V4 handoff
 
-1. Independently verify [development evidence](docs/research/recovery_v3/README.md) with the [checkpoint command](CONTINUATION_CHECKPOINT.md) and [reproduction script](docs/research/recovery_v3/reproduce.sh). Retain failed controls and denominators.
-2. Stop model escalation on the present evidence. Reopen only with materially new provenance or genuinely additional paired evidence addressing synthetic outcomes, event alignment and grouping. Do not infer driver identity, request gated access, create new labels or search historical datasets again.
-3. If such evidence becomes available, reconcile group overlap and quarantine any conflict with reserved rows before fitting. Register a training-only comparison against the three-seed CNN and matched sensor recalibration. Require the original V3 recall, FPR, AP or supported material effect and pairing gates before proceeding. Do not select a router, touch confirmation or unseal final test now.
+1. Verify the evidence using [the checkpoint](CONTINUATION_CHECKPOINT.md). The current work is suitable for reviewing a negative decision only.
+2. Resume data recovery if DeepAccident publishes dataset-specific usage terms and usable contact windows, CarlAnomaly provides a lawful compact train inventory with actual ego collisions and matched braking negatives, or another genuine paired cohort becomes available. Verify timing, split membership, true contact labels and scenario independence before training.
+3. Preserve sensor and computer vision confirmation, the 90% recall floor, no recall loss, ≥10% relative FPR reduction and AP gain ≥.02 or statistically supported material FPR effect. No tuning to create baseline errors. Do not use test data, request access, add human labels or promote the simulator to road evidence. No final architecture or paper.

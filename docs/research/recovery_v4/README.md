@@ -1,0 +1,44 @@
+# RAS-Crash 2.0 • Continuous Recovery V4 • 2026-12-16
+
+**NO-GO for scientific promotion.** Real CPU training and replay succeeded on an original simulation experiment. The selected clean sensor achieved 375/405 contacts and 0/495 false positives. The motion correction recovered 11 contacts, lost seven and created three false positives. A 10% relative reduction from zero is undefined. AP fell by .0646. No accepted algorithm, confirmation run or final test.
+
+[Data decision](DATA.md) · [Design and corrections](design.md) · [Novelty and reviewer assessment](REVIEW.md) · [Model and commands](MODEL.md) · [V3 evidence](../recovery_v3/README.md). Implementation starts at c70a752, independent review 5c313c0. Reused the existing threshold, permutation, paired-ID, fallback probability and test contracts. No V3 refitting or reserved observation access.
+
+## Experimental ledger
+
+1. **Eligibility.** DeepAccident, CarlAnomaly and the two bounded alternatives did not provide a verified external cohort. We chose an original MuJoCo development experiment within the authorized simulation scope. This does not establish eligibility of a published replacement dataset.
+2. **Rejected pilot.** [Pilot](pilot.json), 900 episodes. The yaw channel was exactly static except during contact. A nonzero test classified all outcomes. Only three negatives in the lead-braking family. Preserve this failure, exclude from training. Changed steering and spacing with fresh seeds. The first revision hit an invalid initial clearance guard, corrected globally before training. See [design](design.md).
+3. **Revised cohort.** [Manifest](manifest.json), [audit](cohort.json). 300 base encounters with three clearance variants each, 277 triples containing both outcomes. All 900 have distinct image streams, 18,900/18,900 JPEGs decoded, no byte-identical frame across base groups. Similar backgrounds remain. 405 contacts, 495 non-contact trials, all 495 with >2 m/s reduction in forward velocity. These are simulated braking negatives, without a clinical or near-crash label. The minimum contact time was 155 ms and maximum 1,995 ms. Some impacts have very little subsequent motion. No contact timestamp, file length, family or scenario parameter used for inference.
+4. **Protocol.** 200 Hz solver. 21 camera and simulated body-state ticks at 100 ms spacing over two seconds. One prediction per pre-specified encounter, including no-contact trials. This is confirmation on prepared windows. No continuous event discovery or anticipation claim. Each fold holds one complete family out and uses the next family cyclically to select models by AP and set each threshold to the highest value achieving ≥90% validation recall. Three remaining families train the model. No threshold optimization on held predictions. Five development folds with shared training sets. Pooled scores can reflect between-fold calibration differences.
+5. **Training.** [Base models](base.json) include acceleration and jerk proxies, 160-tree RF and temporal dilated convolutions with three seeds 1567–1569. Camera input includes Lucas–Kanade tracks, median and local motion, expansion, frame changes and low-resolution intensities. [Fusion](fusion.json) uses out-of-family RF training probabilities to fit regularized logistic heads. Compare sensor recalibration, additive logit fusion, tracking reliability interactions and a further motion agreement correction based on the central and maximum lag correlation over ±2 ticks, peak gap and product. No metric acceleration inferred from images. [Adapted staged models](staged.json) train each conv branch, freeze its features and train a temporal combining head with and without elementwise products. This tests the staged fusion idea in DuST with smaller encoders and different data. Full trained-parameter replay is provided for the fold-0 motion model. Other models are retrainable from scripts.
+6. **Validation.** [Noise-matched baselines](noise_base.json), [corrections](noise_fusion.json), [staged models](noise_staged.json), [fixed perturbations](robustness.json) and [multi-condition training](recovery.json) retain the original gate. No test-based selection or unreported dropped events.
+
+| Clean development method | AP | TP | FP |
+|---|---:|---:|---:|
+| Peak velocity change per interval | .9909 | 337 | 2 |
+| Jerk proxy | .9957 | 345 | 0 |
+| Sensor RF, selected in all folds | .9749 | 375 | 0 |
+| Sensor temporal CNN, three-seed mean | .9985 | 343 | 0 |
+| Selected camera only | .8869 | 334 | 81 |
+| Sensor recalibration | .9253 | 375 | 0 |
+| Learned additive | .9112 | 371 | 0 |
+| Reliability interactions | .8974 | 371 | 0 |
+| Motion agreement | .9103 | 379 | 3 |
+| Early temporal fusion | .9981 | 365 | 0 |
+| Staged fusion | .9724 | 367 | 5 |
+| Staged plus product | .9745 | 368 | 10 |
+
+The early fusion AP gain against RF is .0233 but it loses ten detections, fails to improve FPR and falls slightly below the temporal sensor AP. Sensor threshold transfer is imperfect despite high rank discrimination. The quantized speed-only ablation produced 327/0 versus staged scalar fusion 345/56. Reduced sensor information did not establish the required operating point.
+
+## Pairing, uncertainty and generalization
+
+* Within held family and label, whole visual streams were deranged offline at seeds 1567–1569. All 900 trials had alternatives. Correct motion pairs improved AP by .0102, .0152 and .0074 over those controls. The first descriptive family-bootstrap range was −.0036 to +.0365. Log loss improved but FPR worsened on all three. With noisy retraining the AP differences were −.0005, +.0010 and −.0019. A circular ±300 ms shift of derived visual features changes only the agreement terms, with a wrap artifact. Opposite shifts gave inconsistent FPR and log-loss changes. None of these controls was used as genuine training data.
+* Against clean RF, 500 family resamples gave Δrecall −.0201 to +.0389, ΔFPR 0 to +.0157 and ΔAP −.1515 to approximately zero. Five shared-template families cannot support inferential significance. [Paired accounting](fusion.json) verifies labels and trial IDs. The strongest reference is retained even when another model gives an easier comparison.
+* Held-family motion TP/positive counts were 85/90 longitudinal, 87/91 lead braking, 77/88 merging, 47/49 avoidance and 83/87 oblique. Worst recall 87.5%. All three clean FP occurred in avoidance. With noisy training motion reached 368/15 versus the selected sensor 350/0. Thirteen of those alarms arose in avoidance. Clean vision alone is informative, but its incremental value at fixed recall is insufficient.
+* [Robustness](robustness.json) uses fixed clean training on 900/900 events per condition. Counts below are TP/FP. Brightness 373/1, blur 379/5, JPEG 374/1, occlusion 372/0, alternating frame hold 387/15. Noise 398/293, body-frame rotation 378/3, smoothed half-rate 244/3, longitudinal clipping 163/3 and noise plus blur 394/342. The half-rate operation is a simple smoothing and resampling stress. These are imposed perturbations, without a hardware noise model. No missing-input accuracy by exclusion. [Seven full rejection sweeps](missing.json) give 375 provisional TP and 0 provisional FP on each invalid-camera condition. Zero confirmed TP and 405 missed confirmations in every unsupported condition. Missing sensor and invalid clocks give 900 unresolved. Confirmed recall and provisional retention are distinct.
+* **Corrective training.** Clean-trained RF collapsed under noise (404/424) and clipping (101/0). Joint training on four grouped views restored noisy RF to 377/5 and clipped RF to 379/4. Motion reached 375/7 and 378/29. At half-rate, additive fusion showed an exploratory point win of 382/30 against 379/37 for the selection rule. AP dropped from .8739 to .7709 and the temporal sensor achieved 377/20. This cannot clear the scientific gate. Repeated views provide no new independent events.
+* A repeat from an empty run directory on this host regenerated the cohort, features, baseline training, fusion fitting and compressed replay model. Bytewise comparisons passed for cohort.json, base.json, fusion.json and fold0.b64. [Checksums](repeat.sha256) document those references. This is same-host repeatability, not an independent replication. Secondary experiments ran once. No named scientific success claim beyond the observed development results.
+
+## Decision
+
+Do not optimize a router or escalate backbone size. Even the scalar sensor had no FP to remove under clean training. The best observed ranking already approaches saturation, while clipping and sample-rate failures reflect missing signal and simplified dynamics. Tuning a simulator to make the baseline weaker would invalidate the intended comparison. Reopen on genuinely new matched exposure and group evidence. Preserve the original task, prototype and all reserves.

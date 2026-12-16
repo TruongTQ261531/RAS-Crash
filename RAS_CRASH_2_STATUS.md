@@ -1,17 +1,13 @@
-# RAS-Crash 2.0 • 2026-12-16
+# RAS-Crash 2.0 • V4 decision • 2026-12-16
 
-**NO-GO for downstream work.** The implementation branch preserves the original crash-confirmation task. [Recovery decision, evidence and prior-art assessment](docs/research/recovery_v3/README.md) · [Runbook](docs/research/recovery_v3/RUN.md) · [Next actions](RAS_CRASH_2_NEXT_ACTIONS.md).
+**NO-GO.** [Evidence and experiment ledger](docs/research/recovery_v4/README.md) · [Prior V3](docs/research/recovery_v3/README.md) · [Review](docs/research/recovery_v4/REVIEW.md).
 
-| Stage | Execution | Acceptance | Evidence | Next action |
-|---|---|---|---|---|
-| CODEX-01 | COMPLETED | FAIL | [254-event pilot](docs/research/CODEX_01_SENSOR_VISION_20261216/README.md) | Historical development only |
-| 01.1 | COMPLETED | HOLD | [Split](docs/research/recovery_v3/split.json), [audit](docs/research/recovery_v3/audit.json) | Resolve group provenance |
-| 01.2–01.4 | COMPLETED | FAIL | [Primary](docs/research/recovery_v3/results96.json), [three-seed challenge](docs/research/recovery_v3/challenge.json), [sensitivity](docs/research/recovery_v3/diagnostics.json) | Stop escalation. CNN 94 TP and 73 FP, adding temporal DINO 94 and 72, required ≤65 FP |
-| 02 novelty | NOT_STARTED | BLOCKED | Reused CHAT-02–05, no accepted method | Do not claim novelty ≥6.5 |
-| 03 generalization | NOT_STARTED | HOLD | Proxy groups and oracle endpoint | Do not claim ≥7 |
-| 04 confirmation | NOT_STARTED | BLOCKED | No frozen final model | Keep holdouts sealed |
-| 05 independent prototype | COMPLETED | HOLD | [Measured CPU reference](docs/research/recovery_v3/ENGINEERING.md), [CI](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49701784611/job/153100639055) | Preserve timing evidence. No final engineering ≥8 claim |
-| 05 final integration | NOT_STARTED | BLOCKED | No scientific pass | No deployment |
-| 06 evidence review | COMPLETED | FAIL | Internal review in decision | Independent CHAT-06 pending |
+| Scope | Execution | Scientific | Generalization | Engineering | Evidence completeness |
+|---|---|---|---|---|---|
+| R4-01 targeted sources | COMPLETED | HOLD | BLOCKED | NOT_EVALUATED | Published-source metadata only. Controlled MuJoCo fallback executed |
+| R4-02–05 development | COMPLETED | FAIL | FAIL | NOT_EVALUATED | 900 revised simulated trials, baseline, ablations, stress, uncertainty. No external validation |
+| R4-06 development replay | COMPLETED | NOT_EVALUATED | NOT_EVALUATED | HOLD | Trained artifact, parity, CLI, fallback and measured CPU replay |
+| R4-07–08 correction and review | COMPLETED | FAIL | FAIL | HOLD | Internal evidence only. No independent acceptance |
+| Final confirmation and integration | NOT_STARTED | BLOCKED | BLOCKED | BLOCKED | No accepted candidate. No final test |
 
-Frozen 1.x and main unchanged. No final test, manuscript or journal evaluation. No work scheduled after this checkpoint.
+Current blocker is absent matched-recall benefit over a zero-FP reference, unstable transfer and missing independent paired data. Internal evidence scores 4.25/6.0 target for novelty, 4.70/7.0 for generalization and 7.40/8.0 for engineering, each on a ten-point scale. No pass by self-rating. Next executable action is the [checkpoint verification](CONTINUATION_CHECKPOINT.md). Frozen 1.x, main and reserved SynSHRP2 evaluations remain untouched.
