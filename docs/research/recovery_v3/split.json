@@ -1,0 +1,18 @@
+{
+  "events": 6531,
+  "missing_group_ids": 0,
+  "independence_verified": false,
+  "roles": {
+    "train": 4576,
+    "validation": 976,
+    "test": 979
+  },
+  "membership_sha256": "c6bd71f60ab79d2de41c49f222ef2d60eecd6fa2769219e3508540ccd5740412",
+  "original_receipt_sha256": "7305448aa36768656d893179cd1c5a620d51b9a302c56384561a5e52edc0b1df",
+  "exposed_sha256": "d9b787877ab333dfddabd2b92f181570d4e444a7f51bfa6da4d5db3422f30d43",
+  "development": {
+    "256": "d9b787877ab333dfddabd2b92f181570d4e444a7f51bfa6da4d5db3422f30d43",
+    "512": "b6a861705a0b010e9434c76235314714a06612142bd6d86d6f49d904cec88bab",
+    "768": "cf2dac1b71e4fc72fc8b845682f38e4180ba02fdf1649c50de544ec45e8956e3"
+  }
+}

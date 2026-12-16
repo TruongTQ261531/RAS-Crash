@@ -1,0 +1,68 @@
+{
+  "selected": 768,
+  "grid": 767,
+  "regular_trace": 767,
+  "counts": [
+    {
+      "label": 0,
+      "selected": 668,
+      "valid": 664,
+      "reaction": 662,
+      "sensor_endpoint": 664
+    },
+    {
+      "label": 1,
+      "selected": 100,
+      "valid": 100,
+      "reaction": 56,
+      "sensor_endpoint": 100
+    }
+  ],
+  "missing_regular": [
+    100,
+    100,
+    100,
+    150
+  ],
+  "frames": 3790,
+  "ties": {
+    "near_frame": 24
+  },
+  "components": 750,
+  "cross_block_pairs": 16,
+  "valid_digest": "e00c93fc62af1d257f23ec7e9021d0384dc0dd743896197c231e088cb9a34e9a",
+  "blocks": [
+    [
+      83,
+      13
+    ],
+    [
+      84,
+      12
+    ],
+    [
+      86,
+      6
+    ],
+    [
+      63,
+      33
+    ],
+    [
+      96,
+      0
+    ],
+    [
+      95,
+      1
+    ],
+    [
+      81,
+      15
+    ],
+    [
+      76,
+      20
+    ]
+  ]
+}
