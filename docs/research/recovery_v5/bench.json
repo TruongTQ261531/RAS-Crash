@@ -1,0 +1,305 @@
+{
+  "model_sha256": "4bfe3e76c4b930ce3dd2468e015f333d4658188572b90bcb949abb0a86c77be6",
+  "model_file_bytes": 148051,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.16",
+  "opencv": "4.13.0",
+  "imports_ms": 264.25247299994226,
+  "setup_ms": 20.98732199999631,
+  "cold_ms": 56.93440400000327,
+  "cold_reason": "fusion",
+  "checks": [
+    "missing_sensor",
+    "units",
+    "nonfinite",
+    "boolean",
+    "short_shape",
+    "jitter_2ms",
+    "missing_100ms",
+    "50Hz",
+    "bad_id",
+    "malformed_json",
+    "blank_frame_sequence",
+    "missing_vision",
+    "missing_frame",
+    "shift_100ms",
+    "damaged",
+    "too_large",
+    "geometry",
+    "base64_jsonl_roundtrip",
+    "injected_quality_rejection",
+    "injected_negative_preserves_alert",
+    "deadline",
+    "busy",
+    "recovery",
+    "integrity"
+  ],
+  "parse_example": {
+    "n": 100,
+    "mean_ms": 0.4845007000062651,
+    "per_second": 2063.9805060902263,
+    "p50_ms": 0.4556550000529569,
+    "p95_ms": 0.6929523999474438,
+    "p99_ms": 0.7740618200091423
+  },
+  "policy": {
+    "max_error": {
+      "sensor": 9.71445146547012e-17,
+      "fused": 2.220446049250313e-16
+    },
+    "counts": {
+      "n": 960,
+      "positive": 684,
+      "scored": 960,
+      "tp": 544,
+      "fp": 0,
+      "provisional_positive": 622
+    },
+    "states": {
+      "confirmed": 544,
+      "unresolved": 78,
+      "negative": 338
+    },
+    "decision_disagreements": 0,
+    "ms": {
+      "n": 960,
+      "mean_ms": 25.247103610417675,
+      "per_second": 39.60850382803402,
+      "p50_ms": 23.196855500032143,
+      "p95_ms": 36.825592050035986,
+      "p99_ms": 52.49136609990725
+    }
+  },
+  "strict_sweep": {
+    "jitter_2ms": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 0,
+      "provisional_fp": 0,
+      "scored": 0,
+      "unresolved": 960
+    },
+    "missing_100ms": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 0,
+      "provisional_fp": 0,
+      "scored": 0,
+      "unresolved": 960
+    },
+    "50Hz": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 0,
+      "provisional_fp": 0,
+      "scored": 0,
+      "unresolved": 960
+    },
+    "sensor_absent": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 0,
+      "provisional_fp": 0,
+      "scored": 0,
+      "unresolved": 960
+    },
+    "vision_absent": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 622,
+      "provisional_fp": 0,
+      "scored": 0,
+      "provisional": 622,
+      "unresolved": 338
+    },
+    "frame_absent": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 622,
+      "provisional_fp": 0,
+      "scored": 0,
+      "provisional": 622,
+      "unresolved": 338
+    },
+    "shift_100ms": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 622,
+      "provisional_fp": 0,
+      "scored": 0,
+      "provisional": 622,
+      "unresolved": 338
+    },
+    "damaged": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 622,
+      "provisional_fp": 0,
+      "scored": 0,
+      "provisional": 622,
+      "unresolved": 338
+    },
+    "untrackable": {
+      "n": 960,
+      "positive": 684,
+      "confirmed_tp": 0,
+      "confirmed_fp": 0,
+      "provisional_tp": 622,
+      "provisional_fp": 0,
+      "scored": 0,
+      "provisional": 622,
+      "unresolved": 338
+    }
+  },
+  "timings": {
+    "paired": {
+      "n": 1000,
+      "mean_ms": 28.990286689999834,
+      "per_second": 34.494312205092776,
+      "p50_ms": 27.43686600001638,
+      "p95_ms": 41.59059259997661,
+      "p99_ms": 50.789776720018835
+    },
+    "mixed": {
+      "n": 1100,
+      "mean_ms": 26.452191099999503,
+      "per_second": 37.80405170292372,
+      "p50_ms": 26.823302999957832,
+      "p95_ms": 41.16554540007087,
+      "p99_ms": 50.274272430002604
+    },
+    "paired_validate": {
+      "n": 1000,
+      "mean_ms": 0.4424740030015073,
+      "per_second": 2260.0197824426614,
+      "p50_ms": 0.3567804999420332,
+      "p95_ms": 0.952984350050201,
+      "p99_ms": 2.152940320017932
+    },
+    "paired_sensor": {
+      "n": 1000,
+      "mean_ms": 0.8178858009971464,
+      "per_second": 1222.6645807774441,
+      "p50_ms": 0.6660605000092801,
+      "p95_ms": 1.5381005499079947,
+      "p99_ms": 3.3598145300663864
+    },
+    "paired_alignment": {
+      "n": 1000,
+      "mean_ms": 0.019174196001586097,
+      "per_second": 52153.42535964896,
+      "p50_ms": 0.012625500062313222,
+      "p95_ms": 0.041930599951456295,
+      "p99_ms": 0.15298871006280024
+    },
+    "paired_jpeg": {
+      "n": 1000,
+      "mean_ms": 2.1959342439980674,
+      "per_second": 455.38704209071943,
+      "p50_ms": 1.9523415000435307,
+      "p95_ms": 3.5626578999710996,
+      "p99_ms": 5.316909619991747
+    },
+    "paired_vision": {
+      "n": 1000,
+      "mean_ms": 24.365395891001068,
+      "per_second": 41.04181210408046,
+      "p50_ms": 23.04404149998618,
+      "p95_ms": 35.839024499966854,
+      "p99_ms": 43.626416039962805
+    },
+    "paired_guarded_fusion": {
+      "n": 1000,
+      "mean_ms": 0.7179027130010809,
+      "per_second": 1392.9464005222312,
+      "p50_ms": 0.6076644999666314,
+      "p95_ms": 1.257161900076653,
+      "p99_ms": 2.110140379974153
+    },
+    "paired_serialization": {
+      "n": 1000,
+      "mean_ms": 0.03291805400203884,
+      "per_second": 30378.46647733378,
+      "p50_ms": 0.02378950000547775,
+      "p95_ms": 0.08102105001626111,
+      "p99_ms": 0.22404338995556822
+    },
+    "missing_image": {
+      "n": 25,
+      "mean_ms": 1.3932238399956987,
+      "per_second": 717.759753524665,
+      "p50_ms": 1.138832999913575,
+      "p95_ms": 2.307138400010443,
+      "p99_ms": 4.993731639988248
+    },
+    "damaged": {
+      "n": 25,
+      "mean_ms": 1.5151171599836744,
+      "per_second": 660.0149654504443,
+      "p50_ms": 1.402181000003111,
+      "p95_ms": 2.477051799928629,
+      "p99_ms": 3.041205519916729
+    },
+    "shift": {
+      "n": 25,
+      "mean_ms": 1.2567762800063065,
+      "per_second": 795.6865640358697,
+      "p50_ms": 0.9835790000352063,
+      "p95_ms": 2.051333199983673,
+      "p99_ms": 4.060229759920725
+    },
+    "missing_sensor": {
+      "n": 25,
+      "mean_ms": 0.11982351999904495,
+      "per_second": 8345.60693933854,
+      "p50_ms": 0.0593649999700574,
+      "p95_ms": 0.36926540001331837,
+      "p99_ms": 0.9550020799588296
+    },
+    "sensor": {
+      "n": 1000,
+      "mean_ms": 0.9576055680021227,
+      "per_second": 1044.2712881111645,
+      "p50_ms": 0.7856104999746094,
+      "p95_ms": 1.8121193499268877,
+      "p99_ms": 3.0648215500707456
+    }
+  },
+  "calls_mixed": 1025,
+  "calls_paired": 1000,
+  "unexpected_paired": 0,
+  "reasons": {
+    "fusion": 1000,
+    "missing_vision": 25,
+    "vision_error": 25,
+    "unaligned": 25,
+    "invalid_sensor": 25
+  },
+  "states": {
+    "confirmed": 572,
+    "negative": 347,
+    "provisional": 63,
+    "unresolved": 118
+  },
+  "unhandled": 0,
+  "paired_over_200ms": 0,
+  "sensor_over_50ms": 0,
+  "rss_change_mib": 0.23828125,
+  "peak_rss_mib": 206.5078125
+}
