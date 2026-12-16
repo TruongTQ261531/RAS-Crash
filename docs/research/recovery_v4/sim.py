@@ -54,7 +54,7 @@ def setup(f,seed):
     if f==3:y=side*r.uniform(.5,1.5)
     if f==4:y,lat=side*r.uniform(3.3,5.3),-side*r.uniform(2.4,3.6)
     t=2.0
-    gap=max(2.,closing*t-force*(duration-.12)*(t-lag-duration/2)+brake*1.2+r.uniform(-1.55,1.55))
+    gap=max(3.,closing*t-force*(duration-.12)*(t-lag-duration/2)+brake*1.2+r.uniform(-1.55,1.55))
     return (speed,closing,force,lag,duration,brake,y,lat,gap,side,r.uniform(.12,.88,3),r.uniform(49,65))
 
 def episode(m,d,cam,f,seed,offset):
