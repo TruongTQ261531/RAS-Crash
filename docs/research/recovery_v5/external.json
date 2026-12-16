@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-16",
+  "scope": "D1-D5. Public documentation, schemas, repository metadata and published aggregates only. No dataset archives, recordings, event-level observations or access requests.",
+  "previous_receipts": ["../recovery_v3/README.md", "../recovery_v4/DATA.md", "../recovery_v4/sources.json"],
+  "external_cohorts_accepted": 0,
+  "sources": [
+    {
+      "path": "D1",
+      "source": "SynSHRP2",
+      "access": "Prior development results only",
+      "decision": "No new exposure. Synthetic endpoint-conditioned keyframes and unverified groups.",
+      "development_counts_from_v3": {"crash":100,"near_crash":664}
+    },
+    {
+      "path": "D2",
+      "source": "DeepAccident",
+      "urls": [
+        "https://api.github.com/repos/tianqi-wang1996/DeepAccident/issues/37",
+        "https://api.github.com/repos/tianqi-wang1996/DeepAccident/commits?per_page=1",
+        "https://api.github.com/repos/DeepAccident/DeepAccident.github.io/commits?path=download.html&per_page=1",
+        "https://deepaccident.github.io/download.html",
+        "https://arxiv.org/html/2304.01168v5"
+      ],
+      "license_issue": {"state":"open","comments":0,"updated_at":"2026-11-20T07:33:18Z"},
+      "code_sha": "728e36600467cef2b9e13fee9bafef3921e57821",
+      "download_page_last_change_sha": "ffe1c6d15b0ed63000076b6ef8d7cefd7d9c7355",
+      "mini_advertised": {"drive_id":"1NXC_-zTWFdHj-30g3zSUfNFMp4Mk_7Hh","GB":9,"scenarios":20},
+      "mini_verified_event_inventory": null,
+      "decision": "HOLD. Dataset grant unresolved. No attempt to access payload. Scenario termination can expose collision."
+    },
+    {
+      "path": "D3",
+      "source": "CarlAnomaly",
+      "urls": [
+        "https://www.carlanomaly.de/format/",
+        "https://www.carlanomaly.de/dataset/",
+        "https://www.carlanomaly.de/download/",
+        "https://api.github.com/repos/carlanomaly/devkit/releases?per_page=3",
+        "https://api.github.com/repos/carlanomaly/devkit/issues?per_page=8",
+        "https://github.com/carlanomaly/devkit/tree/e028a047fee17556e92c148ce197338f6f28985e"
+      ],
+      "terms_on_format_page": "CC BY 4.0 dataset",
+      "devkit_sha":"e028a047fee17556e92c148ce197338f6f28985e",
+      "release_results": 0,
+      "open_issue_results": 0,
+      "train_scenarios":101,
+      "train_base_advertised_GB":137,
+      "train_ego_contact_episodes":null,
+      "train_matched_hard_negatives":null,
+      "decision":"HOLD. No verified compact training contact inventory found. Archive and range access excluded."
+    },
+    {
+      "path":"D5",
+      "source":"xlu11/carla_collision",
+      "urls":["https://huggingface.co/datasets/xlu11/carla_collision","https://huggingface.co/api/datasets/xlu11/carla_collision"],
+      "sha":"683fc6b8ad0be5e535f12f23d43ee70a1699ab19",
+      "declared_terms":"CC BY 4.0",
+      "gated":"auto",
+      "card_train_windows":{"first_collision":2073,"pre_collision":1550},
+      "decision":"Excluded. Requires identity sharing. All source encounters are collision-conditioned."
+    },
+    {
+      "path":"D5",
+      "source":"immanuelpeter/carla-autopilot-multimodal-dataset",
+      "urls":["https://huggingface.co/datasets/immanuelpeter/carla-autopilot-multimodal-dataset","https://huggingface.co/api/datasets/immanuelpeter/carla-autopilot-multimodal-dataset"],
+      "doi":"10.57967/hf/7122",
+      "sha":"e3ec78df1c561370c25364fa1b1daed03af754aa",
+      "declared_terms":"MIT",
+      "gated":false,
+      "card_train_rows":67000,
+      "declared_features":34,
+      "listed_files":735,
+      "decision":"No public contact field found in declared features despite mention in prose. Positive and control inventory unknown."
+    },
+    {
+      "path":"D5",
+      "source":"Zixia3/CaScenes",
+      "urls":["https://huggingface.co/datasets/Zixia3/CaScenes"],
+      "declared_terms":"CC BY 4.0",
+      "train_segments":66,
+      "train_frames":38768,
+      "decision":"One town. No verified ego-contact field or noncontact controls in card."
+    },
+    {
+      "path":"D5",
+      "source":"ys-qu/safer_dataset",
+      "urls":["https://huggingface.co/datasets/ys-qu/safer_dataset","https://huggingface.co/datasets/ys-qu/safer_dataset/raw/main/README.md"],
+      "sha":"64751518d0d7b52fd42fe959e3ec722423a67cce",
+      "declared_terms":"CC BY-NC 4.0",
+      "gated":false,
+      "decision":"Collision flag combines contact and projected overlap. No separate verified contact target or frontal camera sequence established."
+    }
+  ],
+  "D4_published_anchors": [
+    {"url":"https://pubmed.ncbi.nlm.nih.gov/21243109/","quantity":"longitudinal braking trigger","g":-0.45,"sample":"42 novice teenage drivers"},
+    {"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5610634/","quantity":"lateral maneuver trigger magnitude","g":0.5},
+    {"url":"https://highways.dot.gov/safety/speed-management/traffic-calming-eprimer/module-3-part-2","quantity":"typical speed hump geometry, section 3.10","height_in":3,"length_ft":12},
+    {"url":"https://arxiv.org/abs/2606.06074","quantity":"reported VZCrash cadence in abstract","imu_Hz":100,"GPS_Hz":1},
+    {"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11679031/","publisher_url":"https://www.mdpi.com/1424-8220/24/24/8112","quantity":"road anomaly vertical-axis accelerometer acquisition","sample_Hz":50,"range_plus_minus_g":2}
+  ],
+  "interpretation":"Documentation values only. Null counts are unknown. No study establishes real-world transfer or the population frequency of the diagnostic stresses."
+}

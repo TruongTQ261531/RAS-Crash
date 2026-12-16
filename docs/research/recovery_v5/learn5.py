@@ -17,6 +17,9 @@ seeds=[1567,1568,1569]
 def data():
     d=[dict(np.load(n+'.npz')) for n in names]
     a={k:np.concatenate([w[k] for w in d]) for k in ['x','g','f','t','j','hump']}
+    if os.environ.get('MOUNT')=='tray':
+        from slider import mounted
+        a['x']=mounted(a['x'])[0]
     a['y']=(a['t']>0).astype(int)
     a['v']=np.concatenate([np.load(n+'.npy') for n in names])
     a['d']=np.repeat(np.arange(4),[len(w['g']) for w in d])

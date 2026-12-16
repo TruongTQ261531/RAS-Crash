@@ -1,0 +1,30 @@
+{
+ "TRAINA": {
+  "n": 960,
+  "stops": 960,
+  "noncontact_stops": 284,
+  "min_positive": 46.477579449937785,
+  "max_negative": 91.84752891863694
+ },
+ "CALA": {
+  "n": 320,
+  "stops": 320,
+  "noncontact_stops": 89,
+  "min_positive": 55.76206151546776,
+  "max_negative": 90.95732399361663
+ },
+ "DEVELOPMENTA": {
+  "n": 480,
+  "stops": 480,
+  "noncontact_stops": 135,
+  "min_positive": 45.982053335059916,
+  "max_negative": 90.35562572829711
+ },
+ "DEVELOPMENTB": {
+  "n": 480,
+  "stops": 480,
+  "noncontact_stops": 141,
+  "min_positive": 53.79046603337634,
+  "max_negative": 90.9084661303445
+ }
+}
