@@ -1,0 +1,10 @@
+{
+  "mode": "reload",
+  "deadline_ms": 200,
+  "first_ms": 211.1456290000433,
+  "first_reason": "timeout",
+  "parity_screen_n": 192,
+  "reasons": {"fusion": 139, "vision_or_fusion_error:TimeoutError": 52, "timeout": 1},
+  "status": "FAIL",
+  "notes": "Original reload baseline aborted by parity guard. Busy worker can cause immediate fallback. Benchmark complete service time separately without clipping at 200 ms and count every overrun."
+}

@@ -1,3 +1,9 @@
-# V3 checkpoint 3 • 2026-12-16
+# Recovery checkpoint • 2026-12-16
 
-Recovery completed through temporal and spatial corrections. Against CNN ensemble 94 TP / 73 FP, temporal DINO additive yielded 94 / 72 and spatial additive 94 / 79. Scientific FAIL, no router or downstream stage. From private run with cached dev arrays and score files, run `python offline_run.py diagnostics.py`. Finish sensor recalibration controls, compare deployment timing logs with deadlines, run aggregate CI and consolidate acceptance. No reserved data.
+CODEX-01.1–01.4 COMPLETED / FAIL. Engineering replay COMPLETED / HOLD for final integration. No outstanding background jobs required. Do not run CODEX-02–04, tune on reserved events or deploy. Start from the implementation branch tip, read [decision](docs/research/recovery_v3/README.md), then run the following evidence check from the repository root.
+
+```sh
+python -m unittest discover -s tests -p test_v3_recovery.py -v
+```
+
+For independent CPU reproduction see [runbook](docs/research/recovery_v3/RUN.md). Checkpoint IDs for the acquisition, initial comparison and follow-up models are db6c7fb, 711bfce and 1cedb8b. The private caches can be rebuilt from public ranges. No data or credential transfer required. Resume scientific work only on new evidence addressing pairing utility and group provenance. No claim of independent review.

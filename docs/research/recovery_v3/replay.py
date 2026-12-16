@@ -71,6 +71,7 @@ class Replay:
         try:
             ts=request['timestamps_ms'];v=request['sensor'];name=request['event_id']
             if not isinstance(name,str) or not name or len(name)>128 or not name.isprintable():raise ValueError()
+            if not isinstance(ts,list) or not isinstance(v,list) or not all(isinstance(row,list) for row in v):raise ValueError()
             if request['units']!=UNITS or len(ts)!=50 or len(v)!=50:raise ValueError()
             if not all(number(t) for t in ts) or any(b-a!=100 for a,b in zip(ts,ts[1:])):raise ValueError()
             if any(len(r)!=4 or not all(number(u) for u in r) or r[3]<0 for r in v):raise ValueError()
@@ -94,5 +95,5 @@ if __name__=='__main__':
                     try:r['image']=base64.b64decode(r.pop('image_b64'),validate=True)
                     except (ValueError,TypeError):r['image']=b''
                 print(engine.run(r),flush=True)
-            except ValueError:print(json.dumps({'status':'unresolved','reason':'invalid_json'}),flush=True)
+            except (ValueError,RecursionError):print(json.dumps({'status':'unresolved','reason':'invalid_json'}),flush=True)
     finally:engine.close()
