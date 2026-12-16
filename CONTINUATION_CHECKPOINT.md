@@ -1,3 +1,3 @@
-# V4 checkpoint 2
+# V4 checkpoint 3 • 2026-12-16
 
-Cohort and training COMPLETED, scientific FAIL. Very high sensor discrimination leaves no room for a relative reduction from 0 FP. In the private v4 run directory, execute `python perturb.py` for stress diagnostics and proceed with a fold-0 research replay. No tuning on reserves. Do not use the rejected pilot for training.
+Development simulation, training, correction, robustness and CPU replay COMPLETED. Scientific FAIL. Prototype engineering HOLD. Run `python docs/research/recovery_v4/check.py` from inside the evidence folder as `python check.py`. See the branch-local decision for interpretation. No open test or reserved generation. Never stage generated NPZ, predictions or raw frames.

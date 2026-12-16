@@ -1,0 +1,70 @@
+{
+ "absent": {
+  "n": 900,
+  "positive": 405,
+  "provisional": 375,
+  "provisional_tp": 375,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0,
+  "unresolved": 525
+ },
+ "gap": {
+  "n": 900,
+  "positive": 405,
+  "provisional": 375,
+  "provisional_tp": 375,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0,
+  "unresolved": 525
+ },
+ "offset": {
+  "n": 900,
+  "positive": 405,
+  "provisional": 375,
+  "provisional_tp": 375,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0,
+  "unresolved": 525
+ },
+ "no_sensor": {
+  "n": 900,
+  "positive": 405,
+  "unresolved": 900,
+  "provisional_tp": 0,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0
+ },
+ "corrupt": {
+  "n": 900,
+  "positive": 405,
+  "provisional": 375,
+  "provisional_tp": 375,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0,
+  "unresolved": 525
+ },
+ "nonuniform": {
+  "n": 900,
+  "positive": 405,
+  "unresolved": 900,
+  "provisional_tp": 0,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0
+ },
+ "untrackable": {
+  "n": 900,
+  "positive": 405,
+  "provisional": 375,
+  "provisional_tp": 375,
+  "provisional_fp": 0,
+  "confirmed_tp": 0,
+  "confirmed_fp": 0,
+  "unresolved": 525
+ }
+}
