@@ -52,7 +52,7 @@ def challenge():
         i=np.where(np.isfinite(a[:,0]))[0]
         u=met(y[i],*out[name][i].T);v=met(y[i],*a[i].T)
         info=dict(n=len(i),pos=u['crash'],real_minus_shuffled=[u[k]-v[k] for k in ['ap','loss','fpr','recall']])
-        if seed==1567 and (name=='C_mean_add' or report['effects'][name]['point_gate']):
+        if seed==1567 and (name in ['C_mean_add','C_D_add','C_D_quality'] or report['effects'][name]['point_gate']):
             info['sensitivity']=bands(y[i],d['b'][i],a[i],out[name][i])
         report['controls'][name+'_'+str(by)+'_'+str(seed)]=info
     open('challenge.json','w').write(json.dumps(report,allow_nan=False,indent=1)+'\n')
