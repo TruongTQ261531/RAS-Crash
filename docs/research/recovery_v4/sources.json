@@ -1,0 +1,63 @@
+{
+  "deepaccident.github.io_data.html": {
+    "source": "https://deepaccident.github.io/data.html",
+    "bytes": 16636,
+    "sha256": "cfc3a26eaf9c3273ed47230d00c06884da49b238a34472f63062c80ad9d85910"
+  },
+  "deepaccident.github.io_download.html": {
+    "source": "https://deepaccident.github.io/download.html",
+    "bytes": 119423,
+    "sha256": "101ba28d6ca830a81de315bc39a8e800fcad478636c25ad150b7485415202391"
+  },
+  "deepaccident.github.io_index.html": {
+    "source": "https://deepaccident.github.io/index.html",
+    "bytes": 33145,
+    "sha256": "29026395086434a0c59b83def843e73d7b8c46c54aee1f0ab8b0123a51c923c3"
+  },
+  "www.carlanomaly.de_format_": {
+    "source": "https://www.carlanomaly.de/format/",
+    "bytes": 28350,
+    "sha256": "6d55a47222ede81ba1cb8f469d19ff245a1c6c2b4b82dc8db1011ecbb1eb809e"
+  },
+  "www.carlanomaly.de_download_": {
+    "source": "https://www.carlanomaly.de/download/",
+    "bytes": 11956,
+    "sha256": "968a94898d418e064c86e00f79a447050b2774feb7eba67cd890a7f2d7a38d96"
+  },
+  "www.carlanomaly.de_dataset_": {
+    "source": "https://www.carlanomaly.de/dataset/",
+    "bytes": 84521,
+    "sha256": "2d140173f3956e4fbda2c4fd23c18eaeed611c6f0420afe2d584bd5e4ab69513"
+  },
+  "catalog.html": {
+    "source": "https://data.carlanomaly.de/v1/",
+    "bytes": 1858,
+    "sha256": "2f4e587bbe7eedeb710605f47bdee24d973bfc56e75ac80594990e8ab05e878d"
+  },
+  "casum.txt": {
+    "source": "https://data.carlanomaly.de/v1/SHA256SUMS.txt",
+    "bytes": 1198,
+    "sha256": "3e2de6daf7f1f3912d415b14f72e58cc32ae94bb438d1969e5a31a710c26e87b"
+  },
+  "catalog.jsonl": {
+    "source": "https://huggingface.co/datasets/nadayusc/carla-rerun-scenarios/raw/main/catalog.jsonl",
+    "bytes": 4888,
+    "sha256": "c6116e508c1c11f8d36cb21b2fa00df9688e49cf532f4fc9ebb1b25c825b0513",
+    "collision_records": {
+      "town10-black-ice": 0,
+      "town10-blackout": 0,
+      "town10-bus-collision": 1,
+      "town10-crowded-sidewalks": 0,
+      "town10-heavy-rain": 0,
+      "town10-high-traffic": 0,
+      "town10-jaywalker-swarm": 4,
+      "town10-low-sun": 0,
+      "town10-red-light-runners": 1
+    }
+  },
+  "FORMAT.md": {
+    "source": "https://huggingface.co/datasets/nadayusc/carla-rerun-scenarios/raw/main/FORMAT.md",
+    "bytes": 6730,
+    "sha256": "9c8a6fc3182e74e5a088678ad1b6192c4ea1e6c3e3c9dc426f9e0e9f75cb6469"
+  }
+}
