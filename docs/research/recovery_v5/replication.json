@@ -1,0 +1,17 @@
+{
+ "reference": "4ec9fad0732f3f552c83cab7c58ddd5b7d354907",
+ "python": "3.12.16",
+ "model": "4bfe3e76c4b930ce3dd2468e015f333d4658188572b90bcb949abb0a86c77be6",
+ "dev": "1db251a505de7a57d2e2e6cfa38e128feb901d8af21e26f64f3502d0da96a53d",
+ "provenance": "fe96ac44202e58b1d2e9af9782489520839185905264839b04686c954f0841d8",
+ "rows": 1080,
+ "max_delta": {
+  "tp": 0.0,
+  "fp": 0.0,
+  "ap": 0.00015229044834352834,
+  "auc": 0.0011160714285715079,
+  "brier": 0.00024860619711386533,
+  "ece": 0.0002716971794143319
+ },
+ "changed_counts": []
+}
