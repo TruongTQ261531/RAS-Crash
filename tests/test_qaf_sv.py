@@ -1,0 +1,99 @@
+"""Contract checks only. No training, private data or network."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+
+from qaf_sv.data import check_splits, load_pack
+from qaf_sv.eval import calibrate, shuffle
+from qaf_sv.fusion import fuse, trigger, triggered
+from qaf_sv.vision_models import aggregate, quality_scorer
+
+
+class QAFTests(unittest.TestCase):
+    def test_leakage(self):
+        check_splits(["1"], ["2"], ["3"])
+        for groups in [([1], ["1"], [3]), ([1], [2], [1]), ([1], [2], [2]),
+                       ([1], [2], [3], [3]), ([1, 1], [2], [3])]:
+            with self.assertRaisesRegex(ValueError, "leakage"):
+                check_splits(*groups)
+
+    def test_no_features(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "data_features"
+            for exists in (False, True):
+                if exists:
+                    root.mkdir()
+                with self.assertRaisesRegex(FileNotFoundError, "data_features"):
+                    load_pack(root)
+
+    def test_fallback(self):
+        p = np.linspace(0, 1, 101)
+        np.testing.assert_array_equal(fuse(p, 1-p, 0), p)
+        np.testing.assert_array_equal(fuse(p, np.nan, 0), p)
+        self.assertAlmostEqual(fuse(.2, .8, .5, (.6, 0, 0, 0)), .29)
+
+    def test_trigger(self):
+        p = np.arange(100) / 100
+        threshold = trigger(np.ones(100), p)
+        self.assertEqual(sum(p >= threshold), 99)
+
+        def predict(idx):
+            np.testing.assert_array_equal(idx, np.arange(1, 100))
+            return np.ones(99), np.zeros(99)
+
+        np.testing.assert_array_equal(triggered(p, threshold, predict, (.7, 0, 1, 1)), p)
+
+    def test_temporal_and_quality(self):
+        frames = np.array([[[3], [6], [0]]])
+        np.testing.assert_array_equal(aggregate(frames), [[3, 6, -3]])
+        score = quality_scorer(np.array([[[0]*3], [[1]*3]]))
+        self.assertAlmostEqual(score(np.full((1, 3, 3), .5))[0], .5)
+        self.assertEqual(score(frames, dropout=True)[0], 0)
+
+    def test_calibration(self):
+        self.assertEqual(calibrate([0]*99 + [1], np.arange(100) / 100)[.01], .98)
+        self.assertTrue(np.isinf(calibrate([0], [.3])[.05]))
+
+    def test_shuffle(self):
+        y = np.repeat([0, 1], 10)
+        for seed in (42, 43, 44):
+            for within in (False, True):
+                idx = shuffle(y, within, seed)
+                self.assertFalse(np.any(idx == np.arange(len(y))))
+                np.testing.assert_array_equal(np.sort(idx), np.arange(len(y)))
+                if within:
+                    np.testing.assert_array_equal(y[idx], y)
+
+    def test_notebook_frame_policy(self):
+        # Execute just the pure Gate 0 function without importing Colab or fetching data.
+        import ast
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import MagicMock, patch
+
+        path = Path(__file__).resolve().parents[1] / "notebooks/01_colab_extract_features.ipynb"
+        cells = json.loads(path.read_text())["cells"]
+        tree = next(ast.parse("".join(c["source"])) for c in cells
+                    if "".join(c["source"]).startswith("def gate("))
+        tree.body = tree.body[:1]
+        scope = dict(DOI="fixture", SEED=42, pd=MagicMock())
+        exec(compile(tree, str(path), "exec"), scope)
+        groups = {"Crash": list(range(20)), "Near-Crash": list(range(20, 40))}
+        labels = SimpleNamespace(index=list(map(str, range(40))))
+        labels.groupby = lambda _: [(key, SimpleNamespace(index=list(map(str, ids))))
+                                    for key, ids in groups.items()]
+        with TemporaryDirectory() as tmp, patch("builtins.print"):
+            root = Path(tmp)
+            for eid in labels.index:
+                (root / eid).mkdir()
+                (root / eid / "Reaction.jpg").touch()
+                if int(eid) < 38:
+                    (root / eid / "Impact.jpg").touch()
+            before = scope["gate"](labels, root)
+            self.assertNotIn("Impact.jpg", before["frames"])
+            (root / "38" / "Impact.jpg").touch()
+            after = scope["gate"](labels, root)
+            self.assertEqual(after["rates"]["Impact.jpg"]["Near-Crash"], .95)
+            self.assertEqual(after["frames"], ["Prior.jpg", "Start.jpg", "Impact.jpg", "End.jpg"])

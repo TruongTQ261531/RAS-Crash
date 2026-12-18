@@ -12,5 +12,8 @@ dependencies = ["numpy==2.3.5"]
 license = "MIT"
 license-files = ["LICENSE"]
 
+[project.optional-dependencies]
+qaf = ["scipy", "pandas", "scikit-learn", "pyarrow", "matplotlib", "torch"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
