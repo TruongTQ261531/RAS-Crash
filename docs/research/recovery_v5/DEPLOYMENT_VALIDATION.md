@@ -42,3 +42,7 @@ The 24 regression checks also cover malformed JSON, wrong units, invalid shapes,
 | Replay implementation | `bd0ef8280a8d4aa2b933e3f8a7f2e69641dc1bd27632e992df48781f1306cfe8` |
 
 See [provenance](DATA_PROVENANCE.json) for simulator inputs. Re-run the complete suite on a scientifically selected replacement before accepting deployment. The smoke test is CI-compatible. A local pass is separate from hosted CI evidence.
+
+## 18 December independent environment replay
+
+[AMD EPYC 9V74](bench_amd.json) on a second cloud CPU after the workspace reset. [Timing breakdown](LATENCY_AMD.csv) covers 1,000 prepared sensor requests, 1,000 paired requests and mixed degradation. Sensor p95 0.587 ms and paired 20.394 ms, peak RSS 201.76 MiB and +0.242 MiB change, zero unhandled exceptions. The 24 smoke checks and 960 policy parity checks passed. The complete generated data manifest, exported weights and dev archive matched the original digests. [Replication](replication.json) compares 1,080 aggregate table rows across two mounts. No TP or FP counts changed. Maximum AP change was .000153 rounded upward. Floating scores and neural thresholds varied, so the entire training stack is not bitwise deterministic across CPUs. The M1 checks do not benchmark M4–6. This rerun is internal and does not establish independent scientific acceptance.

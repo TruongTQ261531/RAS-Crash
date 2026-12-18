@@ -1,0 +1,25 @@
+{
+ "as_of":"2026-12-18",
+ "execution":"BLOCKED",
+ "acceptance":"FAIL",
+ "independent_certification":false,
+ "scope":"development only, simulated ego contact in fixed two-second windows",
+ "rubric":{
+  "novelty":{"weights":[0.2,0.25,0.2,0.15,0.2],"scores":[6,4,4.5,4,4.5],"floors":[6,5.5,6,6,6],"weighted":4.6,"target":6},
+  "generalization":{"weights":[0.25,0.2,0.15,0.15,0.15,0.1],"scores":[6,6,6,5,4,6],"floors":[7,5,5,5,5,5],"weighted":5.55,"target":7},
+  "engineering":{"weights":[0.25,0.25,0.2,0.15,0.15],"scores":[7,9,8,7,8],"floors":[7,7,7,7,7],"weighted":7.85,"target":8}
+ },
+ "scientific":"FAIL",
+ "generalization":"FAIL",
+ "engineering":"HOLD",
+ "gates":{
+  "paired_simulation":"PASS","externally_validated_cohort":"BLOCKED","strong_sensor_retained":"PASS",
+  "incremental_benefit":"FAIL","A":"FAIL","B":"PROTOCOL_APPROVAL_PENDING","B_development":"FAIL",
+  "paired_controls":"FAIL","prior_art_distinction":"HOLD","fair_development_comparisons":"PASS",
+  "development_ablations":"PASS","development_group_holdout":"PASS","confirmed_independent_transfer":"NOT_EVALUATED",
+  "end_to_end_M1":"PASS","cpu_p95_M1":"PASS","stability_M1":"PASS","artifact_rebuild":"PASS",
+  "final_integration":"BLOCKED","final_latency":"NOT_EVALUATED","rubric_minima":"FAIL","no_open_P0":"FAIL"
+ },
+ "final_model":null,"protocol_frozen":false,"confirmation_access":false,"final_access":false,
+ "next":"Verify a materially new authorized paired inventory and power before training. See CONTINUATION_CHECKPOINT.md."
+}

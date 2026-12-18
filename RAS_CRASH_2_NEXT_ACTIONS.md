@@ -1,5 +1,7 @@
-# V4 handoff
+# V5 next action
 
-1. Verify the evidence using [the checkpoint](CONTINUATION_CHECKPOINT.md). The current work is suitable for reviewing a negative decision only.
-2. Resume data recovery if DeepAccident publishes dataset-specific usage terms and usable contact windows, CarlAnomaly provides a lawful compact train inventory with actual ego collisions and matched braking negatives, or another genuine paired cohort becomes available. Verify timing, split membership, true contact labels and scenario independence before training.
-3. Preserve sensor and computer vision confirmation, the 90% recall floor, no recall loss, ≥10% relative FPR reduction and AP gain ≥.02 or statistically supported material FPR effect. No tuning to create baseline errors. Do not use test data, request access, add human labels or promote the simulator to road evidence. No final architecture or paper.
+Verify the [checkpoint](CONTINUATION_CHECKPOINT.md) at the branch head. Keep confirmation and final seeds uninstantiated. No routine rerun, acquisition request or architecture search is queued.
+
+Reopen only on materially different evidence. A viable release must provide documented authorized access, exact training inventory with ego contacts and independent hard negatives, synchronized observable camera and sensor clocks, common horizons, genuine scenario groups and a credible source of sensor ambiguity. A new physically independent generator would need independently grounded contact and noncontact shock distributions. Verify counts, group ownership and available error opportunities before any model fit. Do not turn the current 50 Hz sliding panel into a new benchmark by selecting that condition after inspection.
+
+If supported, register the new hypothesis and closest prior art before examining new outcomes. Keep the strongest sensor and all matched controls. Recalculate group power and multiplicity before freezing. Gate B cannot authorize confirmation on its own. A newly approved protocol would not fix this cohort's ceiling or missing paired benefit.

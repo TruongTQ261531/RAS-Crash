@@ -1,13 +1,9 @@
-# RAS-Crash 2.0 • V4 decision • 2026-12-16
+# RAS-Crash 2.0 · 18 December 2026
 
-**NO-GO.** [Evidence and experiment ledger](docs/research/recovery_v4/README.md) · [Prior V3](docs/research/recovery_v3/README.md) · [Review](docs/research/recovery_v4/REVIEW.md).
+[V5 evidence](docs/research/recovery_v5/README.md) · [Decision](docs/research/recovery_v5/FINAL_REVIEW.md) · [Checkpoint](CONTINUATION_CHECKPOINT.md)
 
-| Scope | Execution | Scientific | Generalization | Engineering | Evidence completeness |
-|---|---|---|---|---|---|
-| R4-01 targeted sources | COMPLETED | HOLD | BLOCKED | NOT_EVALUATED | Published-source metadata only. Controlled MuJoCo fallback executed |
-| R4-02–05 development | COMPLETED | FAIL | FAIL | NOT_EVALUATED | 900 revised simulated trials, baseline, ablations, stress, uncertainty. No external validation |
-| R4-06 development replay | COMPLETED | NOT_EVALUATED | NOT_EVALUATED | HOLD | Trained artifact, parity, CLI, fallback and measured CPU replay |
-| R4-07–08 correction and review | COMPLETED | FAIL | FAIL | HOLD | Internal evidence only. No independent acceptance |
-| Final confirmation and integration | NOT_STARTED | BLOCKED | BLOCKED | BLOCKED | No accepted candidate. No final test |
+**Execution BLOCKED. Scientific FAIL. Generalization FAIL. Engineering HOLD.** Internal scores 4.60 / 5.55 / 7.85 respectively for novelty, generalization and engineering. No architecture freeze, confirmation or final evaluation. Gate A failed. Gate B remains PROTOCOL_APPROVAL_PENDING and its development screen failed.
 
-Current blocker is absent matched-recall benefit over a zero-FP reference, unstable transfer and missing independent paired data. Internal evidence scores 4.25/6.0 target for novelty, 4.70/7.0 for generalization and 7.40/8.0 for engineering, each on a ten-point scale. No pass by self-rating. Next executable action is the [checkpoint verification](CONTINUATION_CHECKPOINT.md). Frozen 1.x, main and reserved SynSHRP2 evaluations remain untouched.
+On 240 disjoint simulated development encounters (960 variants), sensor ensemble 676/684 vs retained alarms plus local camera 677/684. Both yield 0/276 false alerts. Matched swaps yield 680, 678 and 679. A 50 Hz tray diagnostic narrowed to 14 additional detections vs the condition-matched sensor, below 21 required for three percentage points. Two CPUs passed the timing and stability checks for the failed M1 pilot only.
+
+The [V4 decision](docs/research/recovery_v4/REVIEW.md) and [V3 evidence](docs/research/recovery_v3/README.md) stand. No alteration of main or 1.x. All V5 experiments are developmental.
