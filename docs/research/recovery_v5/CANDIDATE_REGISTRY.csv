@@ -11,3 +11,4 @@ M3,Matched hard negatives teach closing geometry,D6,CPU,DuST / unimodal bias,geo
 D7,Support loss from recorder movement,D6 tray,CPU,WreckWatch,recorder dynamics,N1.md,credible sensitivity,pending,pending,pending,pending,OPEN,see recovery,run follow-up
 M4,Local incremental rescue,D6 + D7,CPU,US20210256257A1,same alarm guarantee vs sensor union,recovery.md,A and P1–7,pending,pending,pending,pending,OPEN,see recovery,run follow-up
 M5,Local rescue persists under sensor adaptation,D6 mixed stress,CPU,Grace-BEV,same synchronized rescue vs augmented sensor,recovery.md,A on clean and equal stress,pending,pending,pending,pending,OPEN,see recovery,run follow-up
+M6,Local contribution survives matched training,D6 and D7 seven stresses,CPU,DuST / US20210256257A1,paired rescue beyond sensor specialists,recovery.md M6,A and paired transfer,pending,pending,pending,pending,OPEN,matched re-fit,run matched.py

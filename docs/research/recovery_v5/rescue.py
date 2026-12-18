@@ -25,7 +25,7 @@ def original():
     assert np.allclose(prob(m,x),a['local'][:,0])
     ss=union(*[a[k] for k in ['sensor','peak','jerk','tcn']])
     report('M4','clean','union','sensor',a['sensor'],ss)
-    for label,anchor in [('sensor',a['sensor']),('union',ss)]:
+    for label,anchor in [('sensor',a['sensor']),('union',ss),('learned',union(a['sensor'],a['tcn']))]:
         z=union(anchor,a['local'])
         report('M4','clean',label+'+local',label,anchor,z)
         if label=='sensor':report('M4','clean','RF+local','strongUnion',ss,z)
@@ -67,8 +67,13 @@ def augmented():
         a=ss[idx];f=mm[idx];base=union(a,*competitors);res=union(base,f)
         for name,ref,u,v in [('augmented','sensor',competitors[0],a),('local','augmented',a,f),('local','late',add[idx],f),('local','union',base,f),('rescue','union',base,res),('rescue','union+late',union(base,add[idx]),res)]:
             report('M5',condition,name,ref,u,v)
+        learned=union(a,competitors[0],competitors[3])
+        with_local=union(learned,f)
+        report('M5',condition,'learned+local','learned',learned,with_local)
+        report('M5',condition,'learned+local','learned+late',union(learned,add[idx]),with_local)
         for seed in seeds:
             ctrl=control(m,p[idx],A[idx],f,mt,seed)
+            report('M5',condition,'learned+local','control'+str(seed),union(learned,ctrl),with_local)
             report('M5',condition,'local','control'+str(seed),ctrl,f)
             report('M5',condition,'rescue','control'+str(seed),union(base,ctrl),res)
         full[condition]=np.stack([base[jj],res[jj],a[jj],f[jj]])
