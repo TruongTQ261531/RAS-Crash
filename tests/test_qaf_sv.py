@@ -97,3 +97,33 @@ class QAFTests(unittest.TestCase):
             after = scope["gate"](labels, root)
             self.assertEqual(after["rates"]["Impact.jpg"]["Near-Crash"], .95)
             self.assertEqual(after["frames"], ["Prior.jpg", "Start.jpg", "Impact.jpg", "End.jpg"])
+
+    def test_dataverse_download_terms(self):
+        """Exercise the actual Colab download gate without contacting VTTI."""
+        import ast
+        import json
+        from unittest.mock import Mock
+
+        root = Path(__file__).resolve().parents[1]
+        receipt = root / "docs/research/CODEX_01_SENSOR_VISION_20261216/receipt.json"
+        release = json.loads(receipt.read_text())
+        notebook = root / "notebooks/01_colab_extract_features.ipynb"
+        cells = json.loads(notebook.read_text())["cells"]
+        tree = next(ast.parse("".join(c["source"])) for c in cells
+                    if "def download():" in "".join(c["source"]))
+        tree.body = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "download"]
+        response = Mock(status_code=200)
+        scope = dict(metadata_get=Mock(return_value=response), API="", DOI=release["doi"],
+                     json=json, PARTS=[f"Generated_Keyframes.zip.{i:03}" for i in range(1, 8)])
+        exec(compile(tree, str(notebook), "exec"), scope)
+        # A restricted first file is a sentinel immediately downstream of the license check.
+        version = dict(versionNumber=3, versionMinorNumber=0,
+                       files=[dict(dataFile=release["release_manifest"][0], restricted=True)])
+        response.json.return_value = {"data": version}
+        for terms, message in [(release["terms"], "restricted file"),
+                               ("CC BY 4.0", "restricted file"),
+                               ("CC BY-NC 4.0", "Review dataset terms"),
+                               ("", "Review dataset terms")]:
+            with self.subTest(terms=terms), self.assertRaisesRegex(ValueError, message):
+                version["termsOfUse"] = terms
+                scope["download"]()
