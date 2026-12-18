@@ -127,3 +127,37 @@ class QAFTests(unittest.TestCase):
             with self.subTest(terms=terms), self.assertRaisesRegex(ValueError, message):
                 version["termsOfUse"] = terms
                 scope["download"]()
+
+    def test_colab_imu_window(self):
+        import json
+        from importlib.util import find_spec
+        from qaf_sv.data import CHANNELS
+
+        if not all(find_spec(m) for m in ("pandas", "pyarrow")):
+            self.skipTest("Install the qaf extra for the Colab parquet test")
+        import pandas as pd
+
+        path = Path(__file__).resolve().parents[1] / "notebooks/01_colab_extract_features.ipynb"
+        cell = next("".join(c["source"]) for c in json.loads(path.read_text())["cells"]
+                    if "".join(c["source"]).startswith("grid = np.arange"))
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            row = dict.fromkeys(CHANNELS, 1.)
+            row["TimeStamp"] = 0
+            (out / "a.json").write_text(json.dumps([dict(row, Speed=None),
+                                                    dict(row, TimeStamp=6000)]))
+            (out / "b.json").write_text(json.dumps([row, dict(row, TimeStamp=100, Speed=None)]))
+            scope = dict(np=np, pd=pd, json=json, CHANNELS=CHANNELS, signals=out, OUT=out,
+                         meta=pd.DataFrame(index=["a", "b"]), report={},
+                         report_path=out / "schema_report.json")
+            exec(compile(cell, str(path), "exec"), scope)
+            table = pd.read_parquet(out / "synshrp2_imu_series.parquet")
+            np.testing.assert_array_equal(table.Speed, np.repeat([0, 1], 80))
+            np.testing.assert_array_equal(table.Event_ID, np.repeat(["a", "b"], 80))
+            self.assertEqual(scope["x"].shape, (2, 80, 8))
+            report = json.loads(scope["report_path"].read_text())
+            self.assertEqual(report["imu_zero_filled_events_by_channel"]["Speed"], 1)
+            with self.assertRaisesRegex(ValueError, "Event_ID=c.*Speed"):
+                scope["window"]([dict(row, Speed=np.inf)], "c", {})
+            with self.assertRaisesRegex(ValueError, "Event_ID=d.*no IMU"):
+                scope["window"]([{"TimeStamp": 0}], "d", {})
