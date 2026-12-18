@@ -144,11 +144,15 @@ class QAFTests(unittest.TestCase):
             out = Path(tmp)
             row = dict.fromkeys(CHANNELS, 1.)
             row["TimeStamp"] = 0
-            (out / "a.json").write_text(json.dumps([dict(row, Speed=None),
+            (out / "a.json").write_text(json.dumps([dict(row, Speed=None), dict(row, Speed=None, Ped_BS=0),
                                                     dict(row, TimeStamp=6000)]))
             (out / "b.json").write_text(json.dumps([row, dict(row, TimeStamp=100, Speed=None)]))
+            (out / "empty.json").write_text("[]")
+            (out / "late.json").write_text(json.dumps([dict(row, TimeStamp=6000)]))
+            candidates = pd.DataFrame({"Event_type": ["Crash", "Near-Crash", "Crash", "Near-Crash"]},
+                                      index=["a", "b", "empty", "late"])
             scope = dict(np=np, pd=pd, json=json, CHANNELS=CHANNELS, signals=out, OUT=out,
-                         meta=pd.DataFrame(index=["a", "b"]), report={},
+                         meta=candidates, report={},
                          report_path=out / "schema_report.json")
             exec(compile(cell, str(path), "exec"), scope)
             table = pd.read_parquet(out / "synshrp2_imu_series.parquet")
@@ -157,6 +161,10 @@ class QAFTests(unittest.TestCase):
             self.assertEqual(scope["x"].shape, (2, 80, 8))
             report = json.loads(scope["report_path"].read_text())
             self.assertEqual(report["imu_zero_filled_events_by_channel"]["Speed"], 1)
+            self.assertEqual(report["imu_duplicate_rows_merged"], {"a": 1})
+            self.assertEqual(set(report["imu_excluded"]), {"empty", "late"})
+            self.assertEqual(list(scope["meta"].index), ["a", "b"])
+            np.testing.assert_array_equal(table.Ped_BS, np.repeat([0, 1], 80))
             with self.assertRaisesRegex(ValueError, "Event_ID=c.*Speed"):
                 scope["window"]([dict(row, Speed=np.inf)], "c", {})
             with self.assertRaisesRegex(ValueError, "Event_ID=d.*no IMU"):
