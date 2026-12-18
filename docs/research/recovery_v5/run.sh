@@ -27,10 +27,13 @@ for panel in . tray; do
     python "$root/rescue.py"
     python "$root/robustfit.py"
     python "$root/rescue.py" --robust
+    python "$root/matched.py"
   )
 done
 cp tray/m4.csv tray_m4.csv
 cp tray/m5.csv tray_m5.csv
+cp tray/matched_metrics.csv tray_matched_metrics.csv
+cp tray/matched_pairs.csv tray_matched_pairs.csv
 cmp model.b64 reference.b64
 python validity.py
 python transfer.py
