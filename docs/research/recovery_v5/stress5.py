@@ -3,9 +3,9 @@ from learn5 import *
 from infer import Engine
 from scipy.signal import resample_poly
 import csv
-def perturb(name):
-    r=np.random.default_rng(731);m=Engine()
-    d=dict(np.load('dev.npz'));x=d['x'];y=d['y']
+def distort(x,name,seed=731):
+    r=np.random.default_rng(seed)
+    x=x.copy()
     s=np.arange(201.)
     if name=='50Hz':
         sub=resample_poly(x,1,2,axis=1,padtype='line')
@@ -21,6 +21,11 @@ def perturb(name):
             times=s[j].copy()
             if name=='jitter':times[1:-1]+=r.uniform(-.2,.2,len(times)-2)
             for a in u.T:a[:]=np.interp(s,times,a[j])
+    return x
+def perturb(name):
+    m=Engine()
+    d=dict(np.load('dev.npz'));x=d['x'];y=d['y']
+    x=distort(x,name)
     cached=np.concatenate([np.load(q+'.npy') for q in names[2:]])
     out=[]
     for u,b,v in zip(x,d['jpg'],cached):
