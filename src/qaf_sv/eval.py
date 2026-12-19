@@ -13,10 +13,7 @@ def scenario(name, x, vision, scorer, seed=42):
     key = name if name in VARIANTS else "clean"
     frames = vision[key]
     if name == "imu_degraded":
-        rng = np.random.default_rng(seed)
-        scale = np.sqrt(np.mean(x ** 2, axis=1, keepdims=True) / 10)
-        x = x + rng.normal(size=x.shape) * scale
-        x[:, :, :3] = x[:, :, :3].clip(-2, 2)
+        x = degrade_imu(x, seed)
     if name == "cam_dropout":
         frames = np.zeros_like(frames)
     return x, frames, scorer(vision[key + "_quality"], dropout=name == "cam_dropout")
@@ -99,3 +96,36 @@ def bootstrap_metrics(y, p, thresholds, counts):
         samples[f"Recall@{a:.0%}"] = counts[:, (p > t) & (y == 1)].sum(axis=1) / n1
         samples[f"FPR@{a:.0%}"] = counts[:, (p > t) & (y == 0)].sum(axis=1) / n0
     return samples
+
+
+ALPHAS = (.01, .02, .05)
+
+
+def budget(n0, alpha):
+    return max(0, n0 - ceil((n0 + 1) * (1 - alpha)))
+
+
+def routed_threshold(y, p, state, tau_i, alpha):
+    neg = y == 0
+    fixed = np.count_nonzero(neg & (state != 2) & (p > tau_i))
+    rem = budget(neg.sum(), alpha) - fixed
+    if rem < 0:
+        raise ValueError("IMU branch exceeds calibration budget")
+    scores = np.sort(p[neg & (state == 2)])
+    if rem == 0 or not scores.size:
+        return np.inf
+    if rem >= scores.size:
+        return -np.inf
+    return scores[scores.size - rem - 1]
+
+
+def alarms(p, state, tau_i, tau):
+    return p > (tau if state is None else np.where(state == 2, tau, tau_i))
+
+
+def degrade_imu(x, seed):
+    rng = np.random.default_rng(seed)
+    scale = np.sqrt(np.mean(x ** 2, axis=1, keepdims=True) / 10)
+    x = x + rng.normal(size=x.shape) * scale
+    x[:, :, :3] = x[:, :, :3].clip(-2, 2)
+    return x

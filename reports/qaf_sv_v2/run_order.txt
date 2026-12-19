@@ -1,0 +1,48 @@
+test_discrete_budget (test_qaf_sv.GateA.test_discrete_budget) ... ok
+test_exposure_not_sharpness (test_qaf_sv.GateA.test_exposure_not_sharpness) ... ok
+test_imu_equivalence_nonempty (test_qaf_sv.GateA.test_imu_equivalence_nonempty) ... ok
+test_nonnegative_coefficients (test_qaf_sv.GateA.test_nonnegative_coefficients) ... ok
+test_prior_start_indices (test_qaf_sv.GateA.test_prior_start_indices) ... ok
+test_scene_partitions (test_qaf_sv.GateA.test_scene_partitions) ... src/qaf_sv/preflight.py:25: UserWarning: Gate 1 size failed. Exploratory run only.
+ok
+test_strict_alarm (test_qaf_sv.GateA.test_strict_alarm) ... ok
+test_bootstrap_matches_resampled_sklearn_with_ties (test_qaf_sv.QAFTests.test_bootstrap_matches_resampled_sklearn_with_ties) ... ok
+test_calibration (test_qaf_sv.QAFTests.test_calibration) ... ok
+test_colab_imu_window (test_qaf_sv.QAFTests.test_colab_imu_window) ... ok
+test_dataverse_download_terms (test_qaf_sv.QAFTests.test_dataverse_download_terms)
+Exercise the actual Colab download gate without contacting VTTI. ... ok
+test_fallback (test_qaf_sv.QAFTests.test_fallback) ... ok
+test_leakage (test_qaf_sv.QAFTests.test_leakage) ... ok
+test_no_features (test_qaf_sv.QAFTests.test_no_features) ... ok
+test_notebook_frame_policy (test_qaf_sv.QAFTests.test_notebook_frame_policy) ... ok
+test_oversize_requires_exact_file_digest (test_qaf_sv.QAFTests.test_oversize_requires_exact_file_digest) ... ok
+test_shuffle (test_qaf_sv.QAFTests.test_shuffle) ... ok
+test_temporal_and_quality (test_qaf_sv.QAFTests.test_temporal_and_quality) ... ok
+test_trigger (test_qaf_sv.QAFTests.test_trigger) ... ok
+Ran 19 tests in 2.044s
+OK
+Locked post_event_verification 0
+Locked post_event_verification 1
+Locked post_event_verification 2
+Locked post_event_verification 3
+Locked post_event_verification 4
+Locked prior_start_ablation 0
+Locked prior_start_ablation 1
+Locked prior_start_ablation 2
+Locked prior_start_ablation 3
+Locked prior_start_ablation 4
+Verified all real calibration budgets and IMU decisions
+Identical parameters, thresholds and calibration checks
+Timing vs batch trigger differences post_event_verification 5
+Timing vs batch trigger differences prior_start_ablation 5
+Microbenchmark complete
+Test locked predictions saved post_event_verification 0
+Test locked predictions saved post_event_verification 1
+Test locked predictions saved post_event_verification 2
+Test locked predictions saved post_event_verification 3
+Test locked predictions saved post_event_verification 4
+Test locked predictions saved prior_start_ablation 0
+Test locked predictions saved prior_start_ablation 1
+Test locked predictions saved prior_start_ablation 2
+Test locked predictions saved prior_start_ablation 3
+Test locked predictions saved prior_start_ablation 4

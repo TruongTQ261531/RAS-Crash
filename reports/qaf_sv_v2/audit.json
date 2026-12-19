@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "input": {
+    "sha256": "10a2904000f4348a665a6ede1aa05caf1bedfb9594b311f86846104261ecb929",
+    "gate1_size_exception": true,
+    "bytes": 115437356,
+    "verified": true,
+    "imu": [
+      6528,
+      80,
+      8
+    ],
+    "frames": [
+      6528,
+      4,
+      576
+    ],
+    "quality": [
+      6528,
+      4,
+      3
+    ],
+    "manifest_members_verified": 4
+  },
+  "deps": {
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "offline_constructor": true,
+    "cv2": "5.1.0",
+    "jpeg": "cv2.imdecode verified",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.8.0",
+    "opencv-python-headless": "5.1.0.95",
+    "python": "3.12.14"
+  },
+  "clusters": {
+    "0.85": {
+      "total": 2128,
+      "largest": 4361,
+      "pct_events_multi": 67.93811274509804,
+      "containing_crash": 665,
+      "containing_near_crash": 1474
+    },
+    "0.92": {
+      "total": 6477,
+      "largest": 12,
+      "pct_events_multi": 1.2714460784313726,
+      "containing_crash": 1338,
+      "containing_near_crash": 5150
+    },
+    "0.90": {
+      "total": 5837,
+      "largest": 574,
+      "pct_events_multi": 11.780024509803921,
+      "containing_crash": 1273,
+      "containing_near_crash": 4587
+    }
+  },
+  "locked": "Prior.jpg cosine >= 0.90 connected components",
+  "folds": [
+    {
+      "train": [
+        3112,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1038,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3111,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1039,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    }
+  ],
+  "class_order": [
+    "Near-Crash",
+    "Crash"
+  ],
+  "split_sha256": "965bd8248d7c823ac0df1097acc91039352d3a09c5d8e2f0f149550f16648967",
+  "base_commit": "f2b0f6e54e15da950012f56f1904331639a38a13",
+  "status_scope": "Step 0 preflight. The input size exception remains active.",
+  "split_checks": {
+    "overlaps": 0,
+    "both_classes_all_parts": true,
+    "test_occurrences_per_event": 1
+  },
+  "real_cal": {
+    "models_including_ablations": 12,
+    "rows": 720,
+    "over_budget": 0,
+    "unequal_decision_checks": 0,
+    "stress_unequal_checks": 0
+  },
+  "microbenchmark": {
+    "cpu": [
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "threads": 1,
+    "omp": 1,
+    "mkl": 1,
+    "runs": 1200,
+    "workload": "server-CPU microbenchmark with synthetic JPEG buffers (excluding raw-file I/O and event-completion wait time for End.jpg)",
+    "torchvision": "mobilenet_v3_small(weights=None)",
+    "decoder": "cv2.imdecode"
+  }
+}

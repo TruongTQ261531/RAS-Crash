@@ -198,3 +198,77 @@ class QAFTests(unittest.TestCase):
                 expected = metrics(y[idx], scores[idx], thresholds)
                 for metric, value in expected.items():
                     self.assertAlmostEqual(estimates[metric][j], value)
+
+
+from importlib.util import find_spec
+
+
+@unittest.skipUnless(find_spec("scipy"), "Requires qaf extra")
+class GateA(unittest.TestCase):
+    def test_scene_partitions(self):
+        if not Path("data_features/v22/split.npz").exists():
+            self.skipTest("Private input required. Run preflight first.")
+        from qaf_sv.preflight import CACHE, NAMES, load, verify
+        y, _, _ = load()
+        with np.load(CACHE/"split.npz") as split:
+            for f in range(5):
+                verify([split[f"{f}_{k}"] for k in NAMES], y, split["groups"])
+
+    def test_exposure_not_sharpness(self):
+        from qaf_sv.fusion import is_fallback, fallback_thresholds
+        cuts = fallback_thresholds(np.ones((8, 2, 3)))
+        quality = np.array([[[0, 1, 1]], [[100, .1, .1]], [[0, .1, 1]], [[0, 1, .1]]])
+        np.testing.assert_array_equal(is_fallback(quality, cuts), [False, True, False, False])
+        quality[:, :, 0] = 1000
+        np.testing.assert_array_equal(is_fallback(quality, cuts), [False, True, False, False])
+
+    def test_nonnegative_coefficients(self):
+        from qaf_sv.fusion import gate_bounds, mix_logits
+        self.assertEqual(gate_bounds("M5_QAF_SV_v2"), [(-10, 10), (0, 20), (0, 20)])
+        self.assertEqual(gate_bounds("M5_no_qI")[2], (0, 0))
+        self.assertEqual(gate_bounds("M5_no_qV")[1], (0, 0))
+        for beta in [(0, -1, 1), (0, 1, -1)]:
+            with self.assertRaises(ValueError):
+                mix_logits(1, 1, 1, 1, beta)
+
+    def test_strict_alarm(self):
+        from qaf_sv.eval import alarms
+        self.assertFalse(alarms(np.full(3, .6), np.arange(3), .6, .6).any())
+        self.assertFalse(alarms(np.array([.6]), None, .6, .6).any())
+
+    def test_imu_equivalence_nonempty(self):
+        from qaf_sv.fusion import route
+        from qaf_sv.eval import alarms
+        pi = np.array([.2, .4, .5, .8])
+        for fallback, expected in [([1, 1, 1, 1], [0, 1, 1, 1]), ([0, 1, 0, 1], [0, 1, 2, 1])]:
+            p, s = route(pi, 1-pi, pi, pi, np.array(fallback, bool), .4, (0, 1, 1))
+            np.testing.assert_array_equal(s, expected)
+            self.assertGreater((s == 1).sum(), 0)
+            mask = s != 2
+            m1, m5 = pi > .4, alarms(p, s, .4, .1)
+            self.assertTrue(np.array_equal(m5[mask], m1[mask]))
+            _, disabled = route(pi, 1-pi, pi, pi*0, np.array(fallback, bool), .4, (0, 1, 1), True)
+            np.testing.assert_array_equal(disabled, [0, 2, 2, 2])
+
+    def test_discrete_budget(self):
+        from qaf_sv.eval import alarms, budget, calibrate, routed_threshold
+        y = np.zeros(389)
+        pi = np.arange(389)/389
+        self.assertEqual(budget(389, .02), 6)
+        for a, tau in calibrate(y, pi).items():
+            for state in (np.arange(389)%3, np.ones(389), np.full(389, 2)):
+                p = np.where(state == 2, 1-pi, pi)
+                t = routed_threshold(y, p, state, tau, a)
+                count = alarms(p, state, tau, t).sum()
+                self.assertLessEqual(count, budget(389, a))
+                if a == .02:
+                    self.assertEqual(count, 6)
+        state = np.ones(389)
+        state[-1] = 2
+        self.assertEqual(routed_threshold(y, pi, state, calibrate(y, pi)[.02], .02), -np.inf)
+
+    def test_prior_start_indices(self):
+        from qaf_sv.data import select_frames
+        a = np.arange(24).reshape(2, 4, 3)
+        np.testing.assert_array_equal(select_frames(a, "prior_start_ablation"), a[:, [0, 1]])
+        np.testing.assert_array_equal(select_frames(a, "post_event_verification"), a)

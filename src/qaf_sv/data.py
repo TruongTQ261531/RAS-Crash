@@ -90,3 +90,11 @@ def split(meta, seed=42):
     for column in ("Event_ID", "phash"):
         check_splits(*(meta[column].iloc[i] for i in parts))
     return parts
+
+
+MODES = {"post_event_verification": 4, "prior_start_ablation": 2}
+
+
+def select_frames(a, mode):
+    """Both modes retain the full IMU window."""
+    return a[:, :MODES[mode]]
