@@ -67,3 +67,35 @@ def paired_ci(y, matched, control, seed=42, repeats=1000):
         idx = np.concatenate([rng.choice(g, len(g)) for g in groups])
         diffs.append(ap(y[idx], matched[idx]) - ap(y[idx], control[idx]))
     return np.percentile(diffs, [2.5, 97.5])
+
+
+def bootstrap_counts(y, seed, repeats=1000):
+    """One stratified draw matrix shared by all predictors on a test split."""
+    rng = np.random.default_rng(seed)
+    counts = np.zeros((repeats, len(y)), dtype=np.int32)
+    for label in (0, 1):
+        ids = np.flatnonzero(y == label)
+        if not len(ids):
+            raise ValueError("Bootstrap requires both classes")
+        counts[:, ids] = rng.multinomial(len(ids), np.full(len(ids), 1 / len(ids)), repeats)
+    return counts
+
+
+def bootstrap_metrics(y, p, thresholds, counts):
+    """Group tied scores before computing AP and trapezoidal ROC area."""
+    order = np.argsort(-p)
+    starts = np.r_[0, 1 + np.flatnonzero(np.diff(p[order]))]
+    w = counts[:, order]
+    positives = np.add.reduceat(w * y[order], starts, axis=1)
+    negatives = np.add.reduceat(w * (1 - y[order]), starts, axis=1)
+    tp = positives.cumsum(axis=1)
+    fp = negatives.cumsum(axis=1)
+    n1, n0 = tp[:, -1], fp[:, -1]
+    samples = {
+        "AP": (positives * tp / np.maximum(tp + fp, 1)).sum(axis=1) / n1,
+        "ROC": ((tp - positives / 2) * negatives).sum(axis=1) / (n1 * n0),
+    }
+    for a, t in thresholds.items():
+        samples[f"Recall@{a:.0%}"] = counts[:, (p > t) & (y == 1)].sum(axis=1) / n1
+        samples[f"FPR@{a:.0%}"] = counts[:, (p > t) & (y == 0)].sum(axis=1) / n0
+    return samples

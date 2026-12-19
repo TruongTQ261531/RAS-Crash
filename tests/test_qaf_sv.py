@@ -169,3 +169,32 @@ class QAFTests(unittest.TestCase):
                 scope["window"]([dict(row, Speed=np.inf)], "c", {})
             with self.assertRaisesRegex(ValueError, "Event_ID=d.*no IMU"):
                 scope["window"]([{"TimeStamp": 0}], "d", {})
+
+    def test_oversize_requires_exact_file_digest(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "synshrp2_features_pack.zip"
+            with path.open("wb") as f:
+                f.truncate(100_000_000)
+            with self.assertRaisesRegex(ValueError, "100 MB"):
+                load_pack(tmp)
+            with self.assertRaisesRegex(ValueError, "SHA256"):
+                load_pack(tmp, oversize_sha256="0" * 64)
+
+    def test_bootstrap_matches_resampled_sklearn_with_ties(self):
+        from importlib.util import find_spec
+        from qaf_sv.eval import bootstrap_counts, bootstrap_metrics, metrics
+
+        if not find_spec("sklearn"):
+            self.skipTest("Requires qaf extra")
+        y = np.array([0, 0, 0, 1, 1])
+        p = np.array([.2, .2, .6, .6, .9])
+        thresholds = {.01: .6, .02: .2}
+        counts = bootstrap_counts(y, seed=42, repeats=20)
+        for scores in (p, np.ones_like(p)):
+            estimates = bootstrap_metrics(y, scores, thresholds, counts)
+            for j, row in enumerate(counts):
+                idx = np.repeat(np.arange(len(y)), row)
+                self.assertEqual(y[idx].sum(), 2)
+                expected = metrics(y[idx], scores[idx], thresholds)
+                for metric, value in expected.items():
+                    self.assertAlmostEqual(estimates[metric][j], value)

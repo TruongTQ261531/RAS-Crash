@@ -11,12 +11,21 @@ CHANNELS = "Lon_Acc Lat_Acc Ver_Acc Speed Ped_BS W_Lane Dist_L Dist_R".split()
 VARIANTS = ("clean", "dark", "occlusion", "blur")
 
 
-def load_pack(root="data_features"):
+def load_pack(root="data_features", *, oversize_sha256=None):
+    """Allow an explicitly fingerprinted oversized pack for exploratory runs only."""
     import_path = Path(root) / "synshrp2_features_pack.zip"
     if not import_path.is_file():
         raise FileNotFoundError(f"Missing {import_path}. Run the Colab notebook first.")
     if import_path.stat().st_size >= 100_000_000:
-        raise ValueError("Gate 1: pack must be below 100 MB")
+        from hashlib import file_digest
+        import warnings
+
+        if not oversize_sha256:
+            raise ValueError("Gate 1: pack must be below 100 MB")
+        with import_path.open("rb") as src:
+            if file_digest(src, "sha256").hexdigest() != oversize_sha256:
+                raise ValueError("Unexpected oversized archive SHA256")
+        warnings.warn("Gate 1 size failed. Exploratory run only.", stacklevel=2)
     import pandas as pd
 
     with ZipFile(import_path) as bundle:

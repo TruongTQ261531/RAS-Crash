@@ -1,0 +1,58 @@
+{
+  "sha256": "10a2904000f4348a665a6ede1aa05caf1bedfb9594b311f86846104261ecb929",
+  "size": 115437356,
+  "size_pass": false,
+  "labels": {
+    "Near-Crash": 5188,
+    "Crash": 1340
+  },
+  "frames": [
+    "Prior.jpg",
+    "Start.jpg",
+    "Impact.jpg",
+    "End.jpg"
+  ],
+  "rates": {
+    "End.jpg": {
+      "Crash": 1.0,
+      "Near-Crash": 1.0
+    },
+    "Impact.jpg": {
+      "Crash": 1.0,
+      "Near-Crash": 0.9998073588903872
+    },
+    "Prior.jpg": {
+      "Crash": 1.0,
+      "Near-Crash": 0.9998073588903872
+    },
+    "Reaction.jpg": {
+      "Crash": 0.4097014925373134,
+      "Near-Crash": 0.9909458678481988
+    },
+    "Start.jpg": {
+      "Crash": 1.0,
+      "Near-Crash": 0.9998073588903872
+    }
+  },
+  "doi": "doi:10.15787/VTT1/FOZRSM",
+  "version": "3.0",
+  "duplicate_timestamp_events": 21,
+  "zero_fills": {
+    "Lon_Acc": 9,
+    "Lat_Acc": 9,
+    "Ver_Acc": 9,
+    "Speed": 22,
+    "Ped_BS": 517,
+    "W_Lane": 399,
+    "Dist_L": 399,
+    "Dist_R": 399
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "torch": "2.16.0+cpu",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.17.0",
+    "pyarrow": "26.0.1"
+  }
+}
