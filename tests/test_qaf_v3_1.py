@@ -1,10 +1,17 @@
-"""Eight Gate A protocol checks. Toy inputs only exercise analytical boundaries."""
+"""Gate A checks on public fixtures and, separately, the locked private inputs."""
 import json
 import unittest
 
 import numpy as np
 
 from qaf_sv import data, eval as ev, preflight_v3_1 as pf, v3_1 as v
+
+
+def private_inputs():
+    if not pf.ZIP.exists() and not pf.SPLIT.exists():
+        raise unittest.SkipTest("Private SynSHRP2 pack and v3.1 split are absent")
+    # Incomplete or corrupt local inputs must still fail the integration checks.
+    return pf.load()
 
 
 class PhaseOne(unittest.TestCase):
@@ -26,8 +33,34 @@ class PhaseOne(unittest.TestCase):
         q = pf.quality(x, (0., 0.))
         self.assertTrue(np.isfinite(q).all() and 0 < q[0] < q[1] == 1.)
 
+    def test_public_augmentation_and_routes(self):
+        # Distinct event and variant values make wrong slices visible on public CI.
+        ids = np.arange(20)
+        train, tune = ids[::2], ids[1::2]
+        x = np.zeros((len(ids), 80, 8), dtype=np.float32)
+        pack = {}
+        for i, key in enumerate(data.VARIANTS):
+            pack[key] = np.broadcast_to((100*i + ids)[:, None, None], (len(ids), 4, 576))
+            pack[key + "_quality"] = np.full((len(ids), 4, 3), float(key != "dark"))
+        pi = np.linspace(.1, 1., len(tune))
+        for mode in data.MODES:
+            plan, batches = v.augment(x, pack, train, mode, 0)
+            np.testing.assert_array_equal(np.sort(np.r_[plan["blur"], plan["occlusion"]]), train)
+            for (name, selected), batch in zip(plan.items(), batches, strict=True):
+                self.assertFalse(np.intersect1d(selected, tune).size)
+                key = "clean" if name == "imu_degraded" else name
+                np.testing.assert_array_equal(batch.frames, data.select_frames(pack[key][selected], mode))
+            router = v.Router(.3, (.1, .1), .2)
+            for scenario in ev.SCENARIOS:
+                batch = v.v22.batch(x, pack, tune, mode, scenario, 1000)
+                states = router.states(pi, 1.-pi, batch.quality, batch.dropout)
+                np.testing.assert_array_equal(states[v.M6], states[v.NO_QI])
+                np.testing.assert_array_equal(states[v.M6], states[v.NO_AUG])
+                if scenario in ("dark", "cam_dropout"):
+                    self.assertTrue((states[v.M6][pi >= .3] == 1).all())
+
     def test_train_only_real_augmentation(self):
-        _, x, pack = pf.load()
+        _, x, pack = private_inputs()
         with np.load(pf.SPLIT) as split:
             for fold in range(5):
                 tr = split[f"{fold}_train"]
@@ -52,7 +85,7 @@ class PhaseOne(unittest.TestCase):
         self.assertFalse(ev.alarms(pi, s, .2, .4).any())
 
     def test_common_router_six_scenarios(self):
-        _, x, pack = pf.load()
+        _, x, pack = private_inputs()
         with np.load(pf.SPLIT) as split:
             ids = split["0_tune"]
         pi = np.linspace(.01, .99, len(ids))

@@ -16,10 +16,14 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - name: Install package
-        run: python -m pip install --disable-pip-version-check .
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --disable-pip-version-check '.[qaf,test]'
       - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest -v -rs
+      - name: Verify locked publication aggregates
+        run: python scripts/verify_paa_bundle.py --aggregates-only
       - name: Check synthetic pipeline reproducibility
         run: |
           python scripts/run_synthetic_smoke.py > "$RUNNER_TEMP/ras-crash-smoke-1.json"
