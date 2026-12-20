@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering\small
+\caption{Visual conditions, Mode B, clean calibration at nominal 2\%.}
+\label{tab:paa-corruptions}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Condition & Model & Recall & FPR & AP & Outage errors \\
+\midrule
+Clean & M1 & 77.985 & 1.831 & 92.648 & -- \\
+Clean & B1 & 76.045 & 1.542 & 92.826 & -- \\
+Clean & No qI & 76.269 & 1.947 & 92.643 & -- \\
+Clean & M6 & 76.418 & 1.773 & 92.693 & -- \\
+Clean & No OOD & 76.716 & 1.850 & 92.614 & -- \\
+Blur & M1 & 77.985 & 1.831 & 92.648 & -- \\
+Blur & B1 & 77.164 & 1.773 & 92.554 & -- \\
+Blur & No qI & 76.791 & 2.043 & 92.477 & -- \\
+Blur & M6 & 76.567 & 1.889 & 92.670 & -- \\
+Blur & No OOD & 77.164 & 1.966 & 92.749 & -- \\
+Dark & M1 & 77.985 & 1.831 & 92.648 & -- \\
+Dark & B1 & 78.582 & 2.082 & 92.016 & -- \\
+Dark & No qI & 78.209 & 1.908 & 92.533 & -- \\
+Dark & M6 & 77.910 & 1.850 & 92.543 & -- \\
+Dark & No OOD & 77.985 & 1.850 & 92.541 & -- \\
+Occlusion & M1 & 77.985 & 1.831 & 92.648 & -- \\
+Occlusion & B1 & 78.657 & 2.410 & 91.132 & -- \\
+Occlusion & No qI & 76.716 & 2.159 & 92.130 & -- \\
+Occlusion & M6 & 77.090 & 1.966 & 92.107 & -- \\
+Occlusion & No OOD & 77.239 & 2.005 & 92.149 & -- \\
+Outage & M1 & 77.985 & 1.831 & 92.648 & N/A \\
+Outage & B1 & 75.075 & 1.600 & 91.972 & N/A \\
+Outage & No qI & 77.985 & 1.831 & 92.648 & 0 \\
+Outage & M6 & 77.985 & 1.831 & 92.648 & 0 \\
+Outage & No OOD & 77.985 & 1.831 & 92.648 & 0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Metrics are percentages. Outage errors count decisions differing from M1. N/A denotes a baseline without a recorded mismatch count. A dash indicates a condition with the camera available.\end{minipage}
+\end{table*}

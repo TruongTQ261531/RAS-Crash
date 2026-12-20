@@ -1,0 +1,131 @@
+Step 0: verified read-only v22 split and byte-identical private copy.
+Step 0: archive, coverage, cluster separation and all five replay checks passed.
+Step 1: fixed M6 definitions, tuning grid, routing, inputs and Phase 2 decision rules.
+test_discrete_budget (test_qaf_sv.GateA.test_discrete_budget) ... ok
+test_exposure_not_sharpness (test_qaf_sv.GateA.test_exposure_not_sharpness) ... ok
+test_imu_equivalence_nonempty (test_qaf_sv.GateA.test_imu_equivalence_nonempty) ... ok
+test_nonnegative_coefficients (test_qaf_sv.GateA.test_nonnegative_coefficients) ... ok
+test_prior_start_indices (test_qaf_sv.GateA.test_prior_start_indices) ... ok
+test_scene_partitions (test_qaf_sv.GateA.test_scene_partitions) ... ok
+test_strict_alarm (test_qaf_sv.GateA.test_strict_alarm) ... ok
+test_bootstrap_matches_resampled_sklearn_with_ties (test_qaf_sv.QAFTests.test_bootstrap_matches_resampled_sklearn_with_ties) ... ok
+test_calibration (test_qaf_sv.QAFTests.test_calibration) ... ok
+test_colab_imu_window (test_qaf_sv.QAFTests.test_colab_imu_window) ... ok
+test_dataverse_download_terms (test_qaf_sv.QAFTests.test_dataverse_download_terms)
+Exercise the actual Colab download gate without contacting VTTI. ... ok
+test_fallback (test_qaf_sv.QAFTests.test_fallback) ... ok
+test_leakage (test_qaf_sv.QAFTests.test_leakage) ... ok
+test_no_features (test_qaf_sv.QAFTests.test_no_features) ... ok
+test_notebook_frame_policy (test_qaf_sv.QAFTests.test_notebook_frame_policy) ... ok
+test_oversize_requires_exact_file_digest (test_qaf_sv.QAFTests.test_oversize_requires_exact_file_digest) ... ok
+test_shuffle (test_qaf_sv.QAFTests.test_shuffle) ... ok
+test_temporal_and_quality (test_qaf_sv.QAFTests.test_temporal_and_quality) ... ok
+test_trigger (test_qaf_sv.QAFTests.test_trigger) ... ok
+test_boundary (test_qaf_v3_1.PhaseOne.test_boundary) ... ok
+test_budget_edges (test_qaf_v3_1.PhaseOne.test_budget_edges) ... FAIL
+
+======================================================================
+FAIL: test_budget_edges (test_qaf_v3_1.PhaseOne.test_budget_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/RAS-Crash/tests/test_qaf_v3_1.py", line 105, in test_budget_edges
+    self.assertEqual(t, .8)
+AssertionError: inf != 0.8
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.723s
+
+FAILED (failures=1)
+Stopped: Gate A tests
+The tie fixture first consumed the full 1% budget. Retained the zero remainder case and added positive remainder ties. No protocol changes.
+Step 1: fixed M6 definitions, tuning grid, routing, inputs and Phase 2 decision rules.
+test_discrete_budget (test_qaf_sv.GateA.test_discrete_budget) ... ok
+test_exposure_not_sharpness (test_qaf_sv.GateA.test_exposure_not_sharpness) ... ok
+test_imu_equivalence_nonempty (test_qaf_sv.GateA.test_imu_equivalence_nonempty) ... ok
+test_nonnegative_coefficients (test_qaf_sv.GateA.test_nonnegative_coefficients) ... ok
+test_prior_start_indices (test_qaf_sv.GateA.test_prior_start_indices) ... ok
+test_scene_partitions (test_qaf_sv.GateA.test_scene_partitions) ... ok
+test_strict_alarm (test_qaf_sv.GateA.test_strict_alarm) ... ok
+test_bootstrap_matches_resampled_sklearn_with_ties (test_qaf_sv.QAFTests.test_bootstrap_matches_resampled_sklearn_with_ties) ... ok
+test_calibration (test_qaf_sv.QAFTests.test_calibration) ... ok
+test_colab_imu_window (test_qaf_sv.QAFTests.test_colab_imu_window) ... ok
+test_dataverse_download_terms (test_qaf_sv.QAFTests.test_dataverse_download_terms)
+Exercise the actual Colab download gate without contacting VTTI. ... ok
+test_fallback (test_qaf_sv.QAFTests.test_fallback) ... ok
+test_leakage (test_qaf_sv.QAFTests.test_leakage) ... ok
+test_no_features (test_qaf_sv.QAFTests.test_no_features) ... ok
+test_notebook_frame_policy (test_qaf_sv.QAFTests.test_notebook_frame_policy) ... ok
+test_oversize_requires_exact_file_digest (test_qaf_sv.QAFTests.test_oversize_requires_exact_file_digest) ... ok
+test_shuffle (test_qaf_sv.QAFTests.test_shuffle) ... ok
+test_temporal_and_quality (test_qaf_sv.QAFTests.test_temporal_and_quality) ... ok
+test_trigger (test_qaf_sv.QAFTests.test_trigger) ... ok
+test_boundary (test_qaf_v3_1.PhaseOne.test_boundary) ... ok
+test_budget_edges (test_qaf_v3_1.PhaseOne.test_budget_edges) ... FAIL
+
+======================================================================
+FAIL: test_budget_edges (test_qaf_v3_1.PhaseOne.test_budget_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/RAS-Crash/tests/test_qaf_v3_1.py", line 113, in test_budget_edges
+    self.assertFalse(alarm[mixed == 2].any())
+AssertionError: np.True_ is not false
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.781s
+
+FAILED (failures=1)
+Stopped: Gate A tests
+Separated each mask and its corresponding alarm vector before changing the fixture. No model fit before test suite pass.
+Step 1: fixed M6 definitions, tuning grid, routing, inputs and Phase 2 decision rules.
+test_discrete_budget (test_qaf_sv.GateA.test_discrete_budget) ... ok
+test_exposure_not_sharpness (test_qaf_sv.GateA.test_exposure_not_sharpness) ... ok
+test_imu_equivalence_nonempty (test_qaf_sv.GateA.test_imu_equivalence_nonempty) ... ok
+test_nonnegative_coefficients (test_qaf_sv.GateA.test_nonnegative_coefficients) ... ok
+test_prior_start_indices (test_qaf_sv.GateA.test_prior_start_indices) ... ok
+test_scene_partitions (test_qaf_sv.GateA.test_scene_partitions) ... ok
+test_strict_alarm (test_qaf_sv.GateA.test_strict_alarm) ... ok
+test_bootstrap_matches_resampled_sklearn_with_ties (test_qaf_sv.QAFTests.test_bootstrap_matches_resampled_sklearn_with_ties) ... ok
+test_calibration (test_qaf_sv.QAFTests.test_calibration) ... ok
+test_colab_imu_window (test_qaf_sv.QAFTests.test_colab_imu_window) ... ok
+test_dataverse_download_terms (test_qaf_sv.QAFTests.test_dataverse_download_terms)
+Exercise the actual Colab download gate without contacting VTTI. ... ok
+test_fallback (test_qaf_sv.QAFTests.test_fallback) ... ok
+test_leakage (test_qaf_sv.QAFTests.test_leakage) ... ok
+test_no_features (test_qaf_sv.QAFTests.test_no_features) ... ok
+test_notebook_frame_policy (test_qaf_sv.QAFTests.test_notebook_frame_policy) ... ok
+test_oversize_requires_exact_file_digest (test_qaf_sv.QAFTests.test_oversize_requires_exact_file_digest) ... ok
+test_shuffle (test_qaf_sv.QAFTests.test_shuffle) ... ok
+test_temporal_and_quality (test_qaf_sv.QAFTests.test_temporal_and_quality) ... ok
+test_trigger (test_qaf_sv.QAFTests.test_trigger) ... ok
+test_boundary (test_qaf_v3_1.PhaseOne.test_boundary) ... ok
+test_budget_edges (test_qaf_v3_1.PhaseOne.test_budget_edges) ... ok
+test_common_router_six_scenarios (test_qaf_v3_1.PhaseOne.test_common_router_six_scenarios) ... ok
+test_exact_restoration (test_qaf_v3_1.PhaseOne.test_exact_restoration) ... ok
+test_jitter_window (test_qaf_v3_1.PhaseOne.test_jitter_window) ... ok
+test_quantile_guard (test_qaf_v3_1.PhaseOne.test_quantile_guard) ... ok
+test_recursive_snapshot (test_qaf_v3_1.PhaseOne.test_recursive_snapshot) ... ok
+test_train_only_real_augmentation (test_qaf_v3_1.PhaseOne.test_train_only_real_augmentation) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 8.825s
+
+OK
+Step 2: Gate A unit tests passed. Starting fresh train/tune/cal fits.
+Verified restored lock: post_event_verification fold 0, 60 rows
+Verified restored lock: post_event_verification fold 1, 60 rows
+Verified restored lock: post_event_verification fold 2, 60 rows
+Verified restored lock: post_event_verification fold 3, 60 rows
+Verified restored lock: post_event_verification fold 4, 60 rows
+Verified restored lock: prior_start_ablation fold 0, 60 rows
+Verified restored lock: prior_start_ablation fold 1, 60 rows
+Verified restored lock: prior_start_ablation fold 2, 60 rows
+Verified restored lock: prior_start_ablation fold 3, 60 rows
+Verified restored lock: prior_start_ablation fold 4, 60 rows
+Step 2: recorded calibration, tuning diagnostics and verified private SHA-256 manifest.
+Offline verification passed. Gate A PASS. HOLD — Awaiting GO_TEST. Test not opened.
+
+Phase 2 · GO_TEST authorized. Verified immutable manifests and snapshots.
+Loaded ten locked fold/mode bundles. Exclusive marker created before inference.
+One pass saved 60 matched prediction files with embedded shuffle controls.
+Paired cluster bootstrap and prespecified Gate B decisions computed from cache.
+Protected records compared. No refit, retuning or recalibration. M1 default. PDF v1 HOLD.

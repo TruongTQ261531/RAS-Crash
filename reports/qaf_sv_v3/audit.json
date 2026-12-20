@@ -1,0 +1,333 @@
+{
+  "status": "BLOCKED_QI_CONFOUNDING",
+  "stage": "preflight",
+  "before": {
+    "reports/qaf_sv_lite/AP.png": "824ff595376ba9684ce4abe2caeb3b1fcbada2d1a624f2a03a0b8f96875abed2",
+    "reports/qaf_sv_lite/README.md": "2e63da6ab61ebd5b3eb1a97a040e94293d60f7defe2b2a7636d8055399ec4795",
+    "reports/qaf_sv_lite/ROC.png": "fb516cadb6821c8038aa3c03ee48644e2ad0e873dc1b16a387291b5bff6993e4",
+    "reports/qaf_sv_lite/audit.json": "c2fba22223f4d1fa62a873cdbd36b03dba3fa644bc279e5d0b96d7419379e56a",
+    "reports/qaf_sv_lite/calibration.csv": "d82585888a27e0172e0726038bbf7d28ffb4b54dc461b406549c7709fd022dcc",
+    "reports/qaf_sv_lite/evidence.sha256": "2eebb264c0909df4cf1a7a6459cd63f2b4a3dd537086cf2eb3785718a6fc1496",
+    "reports/qaf_sv_lite/fit.csv": "b16d5c55e0b6b80e08525a597ef286c734ae34228459254e52a1bfc4c160ad88",
+    "reports/qaf_sv_lite/fpr_2pct.png": "69206e959d8ab61f3086e9e1621e6a694324c38e9c4947bc02b0952b9585a027",
+    "reports/qaf_sv_lite/intervals.csv": "0788c0a35d88c80d4f5de42bde20a540c3c9927656942eceff8d4a1d738a64c8",
+    "reports/qaf_sv_lite/latency.csv": "b9a796f151e398bbacad8be526664e760f8c6e1f721cbdcce51794b2b0ea0a43",
+    "reports/qaf_sv_lite/means.csv": "1b25a7518065c193a2bc62c0caaa818ca716130406df33de48dd1524693108fd",
+    "reports/qaf_sv_lite/metrics.csv": "49a129dfd57b62ce0f90c7fc3e703cb3dcbc5f8adb728798a1a2af3e72a82cc1",
+    "reports/qaf_sv_lite/paired.csv": "9e5d17a0aff4899f3c6e476dbf7384cc252de23e8df962337932e299146e558a",
+    "reports/qaf_sv_lite/recall_2pct.png": "ada933eb21365cd7b92c38366f573f554c4705d7841a52ae34eae13c0da10e98",
+    "reports/qaf_sv_lite/routing.csv": "a358747ad58319abee4bf029ed457b7caf0b88841ecc4c166fa0d6f4f401e757",
+    "reports/qaf_sv_lite/shuffle.csv": "b1f51dc785ad4acef8fb21903359e5133a90ebf601b9569e080706983f1136a6",
+    "reports/qaf_sv_v2/README.md": "f5f855d44797c3c6c81117530668800e5c5138eecc54eccbf31b69daa1bdaf9e",
+    "reports/qaf_sv_v2/audit.json": "f1ec9cc6192bce574f3620f143829a3123506b7d0207ed1afc405f4768681098",
+    "reports/qaf_sv_v2/benchmark.csv": "fe3f7513968af986b215e3954a21a5e28fa63c26b1bb29207b4313b6ce55789d",
+    "reports/qaf_sv_v2/benchmark_runs.csv": "48073bf9ce857f3bfd26b6480b18fb2e6a3e5ef95e93f5eae36014cbe939b3af",
+    "reports/qaf_sv_v2/cal_dropout_check.csv": "e7e1bc611a197c8f95e2932c45a69be56b943f61b3bfef9cff744fd017fa0877",
+    "reports/qaf_sv_v2/calibration.csv": "4016353b038780903e9849e35641a7527dcf1a0638b122e046dbfa99c5e69948",
+    "reports/qaf_sv_v2/evidence.sha256": "6ee4d1731693ae631288a03942f51c83b51f7ea98778bae826a401a1989eb1dc",
+    "reports/qaf_sv_v2/manuscript_patch_notes.md": "0ba7e3d8cae959c9f099bcdfbd5b150109d7049d79eb84e62347a5072430e865",
+    "reports/qaf_sv_v2/means.csv": "3b2ab68b976f806b74a31a68ecac1693a2898e753fd7d86bed7330d180462720",
+    "reports/qaf_sv_v2/metrics.csv": "2112e8a6a9d1977431418e5e080c63ac9c65d1d88e39d2164aa883bcba66c564",
+    "reports/qaf_sv_v2/paired.csv": "e99e927493aea37b03f00d4238639ec5d8f510bb83fa86162c4b948d803c376a",
+    "reports/qaf_sv_v2/parameters.csv": "898281825ece96f442d59ecef105a9841bbf20c6f7bec3bb4af3bdd593bc4531",
+    "reports/qaf_sv_v2/protocol.md": "966ec4b21065f5eb967f1dfb826c2fc0ea4172413217f45459d031dcb33b0f56",
+    "reports/qaf_sv_v2/routing.csv": "c86e2816b25fe36f13ed16487e9b456148095c930fae73ae95e94ef25a93d1c7",
+    "reports/qaf_sv_v2/run_order.txt": "15aa79069f522dbbd66b91a1ed7e95bc089623bb47588a7bd84e88954a7a8230",
+    "reports/qaf_sv_v2/shuffle.csv": "330464d4f6f42a5f5cdbbfaa41f9512bf5f298659bbd02bd4388d788057447ac"
+  },
+  "scope": "Internal exploratory analysis of the same 6528 SynSHRP2 events.",
+  "proxy": "Retrospective 0:16. Bidirectional interpolation and full-window degradation RMS.",
+  "test_inference": false,
+  "size": 115437356,
+  "zip_sha256": "10a2904000f4348a665a6ede1aa05caf1bedfb9594b311f86846104261ecb929",
+  "manifest_verified": [
+    "synshrp2_metadata.csv",
+    "synshrp2_imu_series.parquet",
+    "synshrp2_vision_feats.npz",
+    "schema_report.json"
+  ],
+  "split_sha256": "965bd8248d7c823ac0df1097acc91039352d3a09c5d8e2f0f149550f16648967",
+  "class_order": [
+    "Near-Crash",
+    "Crash"
+  ],
+  "class_counts": [
+    {
+      "train": [
+        3112,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1038,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3111,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1039,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    }
+  ],
+  "cluster_overlap": 0,
+  "limits": {
+    "max_gap": 0.05,
+    "min_sep": 0.15
+  },
+  "component_order": [
+    "jitter",
+    "flatline",
+    "kin_res"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "sign": 1,
+      "median_errors": {
+        "1": 0.04834678457014263,
+        "-1": 0.04834678457014263
+      },
+      "train_quantiles": [
+        [
+          0.0009467258735743366,
+          0.2833333333333333,
+          0.08045903347562301
+        ],
+        [
+          0.006559299618497463,
+          0.43333333333333335,
+          0.3227092037701989
+        ]
+      ],
+      "tune_seed": 1000,
+      "clean_crash": 0.7617106112367262,
+      "clean_near": 0.8478402435293049,
+      "clean": 0.8301658626300623,
+      "degraded": 0.0019228124129934633,
+      "gap": 0.08612963229257864,
+      "sep": 0.8282430502170689,
+      "passed": false
+    },
+    {
+      "fold": 1,
+      "sign": 1,
+      "median_errors": {
+        "1": 0.049033250730652365,
+        "-1": 0.049033250730652365
+      },
+      "train_quantiles": [
+        [
+          0.000966549036998924,
+          0.2833333333333333,
+          0.08170574298245296
+        ],
+        [
+          0.006728120824865948,
+          0.43666666666666365,
+          0.3288473930230907
+        ]
+      ],
+      "tune_seed": 1001,
+      "clean_crash": 0.8073391814802268,
+      "clean_near": 0.8744132516922867,
+      "clean": 0.8606492005308533,
+      "degraded": 0.002122829593958883,
+      "gap": 0.06707407021205991,
+      "sep": 0.8585263709368943,
+      "passed": false
+    },
+    {
+      "fold": 2,
+      "sign": 1,
+      "median_errors": {
+        "1": 0.04834678457014263,
+        "-1": 0.04834678457014263
+      },
+      "train_quantiles": [
+        [
+          0.0009765615038534086,
+          0.2833333333333333,
+          0.08124804884309017
+        ],
+        [
+          0.006656074612296538,
+          0.45,
+          0.32559873047452237
+        ]
+      ],
+      "tune_seed": 1002,
+      "clean_crash": 0.8114104068584718,
+      "clean_near": 0.8747612959113675,
+      "clean": 0.8617612666110797,
+      "degraded": 0.0025633720467301254,
+      "gap": 0.06335088905289576,
+      "sep": 0.8591978945643496,
+      "passed": false
+    },
+    {
+      "fold": 3,
+      "sign": 1,
+      "median_errors": {
+        "1": 0.05047635972427638,
+        "-1": 0.051190713718961924
+      },
+      "train_quantiles": [
+        [
+          0.0009523329691134775,
+          0.2833333333333333,
+          0.0817116811028956
+        ],
+        [
+          0.006458718820053874,
+          0.45,
+          0.32048550104797624
+        ]
+      ],
+      "tune_seed": 1003,
+      "clean_crash": 0.7936754281287448,
+      "clean_near": 0.8725485864050498,
+      "clean": 0.8563632828690243,
+      "degraded": 0.003937808487647487,
+      "gap": 0.07887315827630503,
+      "sep": 0.8524254743813768,
+      "passed": false
+    },
+    {
+      "fold": 4,
+      "sign": 1,
+      "median_errors": {
+        "1": 0.04834678457014263,
+        "-1": 0.04834678457014263
+      },
+      "train_quantiles": [
+        [
+          0.0009905781252465306,
+          0.2833333333333333,
+          0.08048131866813411
+        ],
+        [
+          0.006416988494487375,
+          0.45,
+          0.321547113261937
+        ]
+      ],
+      "tune_seed": 1004,
+      "clean_crash": 0.7969439786696285,
+      "clean_near": 0.8717431346540556,
+      "clean": 0.8563938438394872,
+      "degraded": 0.002453632224432149,
+      "gap": 0.0747991559844271,
+      "sep": 0.8539402116150551,
+      "passed": false
+    }
+  ],
+  "after": {
+    "reports/qaf_sv_lite/AP.png": "824ff595376ba9684ce4abe2caeb3b1fcbada2d1a624f2a03a0b8f96875abed2",
+    "reports/qaf_sv_lite/README.md": "2e63da6ab61ebd5b3eb1a97a040e94293d60f7defe2b2a7636d8055399ec4795",
+    "reports/qaf_sv_lite/ROC.png": "fb516cadb6821c8038aa3c03ee48644e2ad0e873dc1b16a387291b5bff6993e4",
+    "reports/qaf_sv_lite/audit.json": "c2fba22223f4d1fa62a873cdbd36b03dba3fa644bc279e5d0b96d7419379e56a",
+    "reports/qaf_sv_lite/calibration.csv": "d82585888a27e0172e0726038bbf7d28ffb4b54dc461b406549c7709fd022dcc",
+    "reports/qaf_sv_lite/evidence.sha256": "2eebb264c0909df4cf1a7a6459cd63f2b4a3dd537086cf2eb3785718a6fc1496",
+    "reports/qaf_sv_lite/fit.csv": "b16d5c55e0b6b80e08525a597ef286c734ae34228459254e52a1bfc4c160ad88",
+    "reports/qaf_sv_lite/fpr_2pct.png": "69206e959d8ab61f3086e9e1621e6a694324c38e9c4947bc02b0952b9585a027",
+    "reports/qaf_sv_lite/intervals.csv": "0788c0a35d88c80d4f5de42bde20a540c3c9927656942eceff8d4a1d738a64c8",
+    "reports/qaf_sv_lite/latency.csv": "b9a796f151e398bbacad8be526664e760f8c6e1f721cbdcce51794b2b0ea0a43",
+    "reports/qaf_sv_lite/means.csv": "1b25a7518065c193a2bc62c0caaa818ca716130406df33de48dd1524693108fd",
+    "reports/qaf_sv_lite/metrics.csv": "49a129dfd57b62ce0f90c7fc3e703cb3dcbc5f8adb728798a1a2af3e72a82cc1",
+    "reports/qaf_sv_lite/paired.csv": "9e5d17a0aff4899f3c6e476dbf7384cc252de23e8df962337932e299146e558a",
+    "reports/qaf_sv_lite/recall_2pct.png": "ada933eb21365cd7b92c38366f573f554c4705d7841a52ae34eae13c0da10e98",
+    "reports/qaf_sv_lite/routing.csv": "a358747ad58319abee4bf029ed457b7caf0b88841ecc4c166fa0d6f4f401e757",
+    "reports/qaf_sv_lite/shuffle.csv": "b1f51dc785ad4acef8fb21903359e5133a90ebf601b9569e080706983f1136a6",
+    "reports/qaf_sv_v2/README.md": "f5f855d44797c3c6c81117530668800e5c5138eecc54eccbf31b69daa1bdaf9e",
+    "reports/qaf_sv_v2/audit.json": "f1ec9cc6192bce574f3620f143829a3123506b7d0207ed1afc405f4768681098",
+    "reports/qaf_sv_v2/benchmark.csv": "fe3f7513968af986b215e3954a21a5e28fa63c26b1bb29207b4313b6ce55789d",
+    "reports/qaf_sv_v2/benchmark_runs.csv": "48073bf9ce857f3bfd26b6480b18fb2e6a3e5ef95e93f5eae36014cbe939b3af",
+    "reports/qaf_sv_v2/cal_dropout_check.csv": "e7e1bc611a197c8f95e2932c45a69be56b943f61b3bfef9cff744fd017fa0877",
+    "reports/qaf_sv_v2/calibration.csv": "4016353b038780903e9849e35641a7527dcf1a0638b122e046dbfa99c5e69948",
+    "reports/qaf_sv_v2/evidence.sha256": "6ee4d1731693ae631288a03942f51c83b51f7ea98778bae826a401a1989eb1dc",
+    "reports/qaf_sv_v2/manuscript_patch_notes.md": "0ba7e3d8cae959c9f099bcdfbd5b150109d7049d79eb84e62347a5072430e865",
+    "reports/qaf_sv_v2/means.csv": "3b2ab68b976f806b74a31a68ecac1693a2898e753fd7d86bed7330d180462720",
+    "reports/qaf_sv_v2/metrics.csv": "2112e8a6a9d1977431418e5e080c63ac9c65d1d88e39d2164aa883bcba66c564",
+    "reports/qaf_sv_v2/paired.csv": "e99e927493aea37b03f00d4238639ec5d8f510bb83fa86162c4b948d803c376a",
+    "reports/qaf_sv_v2/parameters.csv": "898281825ece96f442d59ecef105a9841bbf20c6f7bec3bb4af3bdd593bc4531",
+    "reports/qaf_sv_v2/protocol.md": "966ec4b21065f5eb967f1dfb826c2fc0ea4172413217f45459d031dcb33b0f56",
+    "reports/qaf_sv_v2/routing.csv": "c86e2816b25fe36f13ed16487e9b456148095c930fae73ae95e94ef25a93d1c7",
+    "reports/qaf_sv_v2/run_order.txt": "15aa79069f522dbbd66b91a1ed7e95bc089623bb47588a7bd84e88954a7a8230",
+    "reports/qaf_sv_v2/shuffle.csv": "330464d4f6f42a5f5cdbbfaa41f9512bf5f298659bbd02bd4388d788057447ac"
+  },
+  "unchanged": true
+}

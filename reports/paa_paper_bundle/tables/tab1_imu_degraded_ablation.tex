@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\caption{Degraded IMU, Mode B, shifted calibration at nominal 2\%.}
+\label{tab:paa-noise}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Recall & FPR & AP & $\Delta R$ vs M1 [95\% CI] & $\Delta R$ vs No qI [95\% CI] \\
+\midrule
+M1 & 53.955 & 1.657 & 78.862 & N/A & N/A \\
+M4 & 52.761 & 1.716 & 79.898 & N/A & N/A \\
+B1 & 59.179 & 1.658 & 82.553 & N/A & N/A \\
+B2 & 53.284 & 1.330 & 82.665 & N/A & N/A \\
+B4 & 51.940 & 1.503 & 81.995 & N/A & N/A \\
+No aug. & 55.448 & 1.696 & 80.543 & N/A & N/A \\
+No OOD & 73.134 & 1.465 & 91.557 & N/A & N/A \\
+No qI & 71.269 & 1.735 & 91.225 & N/A & N/A \\
+M6 & 71.119 & 1.581 & 91.200 & +17.164 [14.693, 19.614] & -0.149 [-1.132, 0.910] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Points are percentages. Recall differences use percentage points and paired scene-cluster intervals. N/A denotes an unrecorded pair or self comparison. Only M6 contrasts were archived. M6 is QREF jitter. No qI omits jitter, No OOD disables the extra fallback and No aug. uses clean training only. M6 versus M1, $\Delta$FPR -0.077 [-0.515, 0.326], $\Delta$AP +12.338 [10.997, 13.692]. M6 versus No qI, $\Delta$FPR -0.154 [-0.345, 0.019], $\Delta$AP -0.025 [-0.384, 0.331].\end{minipage}
+\end{table*}

@@ -17,3 +17,6 @@ qaf = ["scipy", "pandas", "scikit-learn", "pyarrow", "matplotlib", "torch"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

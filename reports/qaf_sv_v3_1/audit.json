@@ -1,0 +1,500 @@
+{
+  "status": "HOLD \u2014 Awaiting GO_TEST",
+  "before": {
+    "reports/qaf_sv_lite/AP.png": "824ff595376ba9684ce4abe2caeb3b1fcbada2d1a624f2a03a0b8f96875abed2",
+    "reports/qaf_sv_lite/README.md": "2e63da6ab61ebd5b3eb1a97a040e94293d60f7defe2b2a7636d8055399ec4795",
+    "reports/qaf_sv_lite/ROC.png": "fb516cadb6821c8038aa3c03ee48644e2ad0e873dc1b16a387291b5bff6993e4",
+    "reports/qaf_sv_lite/audit.json": "c2fba22223f4d1fa62a873cdbd36b03dba3fa644bc279e5d0b96d7419379e56a",
+    "reports/qaf_sv_lite/calibration.csv": "d82585888a27e0172e0726038bbf7d28ffb4b54dc461b406549c7709fd022dcc",
+    "reports/qaf_sv_lite/evidence.sha256": "2eebb264c0909df4cf1a7a6459cd63f2b4a3dd537086cf2eb3785718a6fc1496",
+    "reports/qaf_sv_lite/fit.csv": "b16d5c55e0b6b80e08525a597ef286c734ae34228459254e52a1bfc4c160ad88",
+    "reports/qaf_sv_lite/fpr_2pct.png": "69206e959d8ab61f3086e9e1621e6a694324c38e9c4947bc02b0952b9585a027",
+    "reports/qaf_sv_lite/intervals.csv": "0788c0a35d88c80d4f5de42bde20a540c3c9927656942eceff8d4a1d738a64c8",
+    "reports/qaf_sv_lite/latency.csv": "b9a796f151e398bbacad8be526664e760f8c6e1f721cbdcce51794b2b0ea0a43",
+    "reports/qaf_sv_lite/means.csv": "1b25a7518065c193a2bc62c0caaa818ca716130406df33de48dd1524693108fd",
+    "reports/qaf_sv_lite/metrics.csv": "49a129dfd57b62ce0f90c7fc3e703cb3dcbc5f8adb728798a1a2af3e72a82cc1",
+    "reports/qaf_sv_lite/paired.csv": "9e5d17a0aff4899f3c6e476dbf7384cc252de23e8df962337932e299146e558a",
+    "reports/qaf_sv_lite/recall_2pct.png": "ada933eb21365cd7b92c38366f573f554c4705d7841a52ae34eae13c0da10e98",
+    "reports/qaf_sv_lite/routing.csv": "a358747ad58319abee4bf029ed457b7caf0b88841ecc4c166fa0d6f4f401e757",
+    "reports/qaf_sv_lite/shuffle.csv": "b1f51dc785ad4acef8fb21903359e5133a90ebf601b9569e080706983f1136a6",
+    "reports/qaf_sv_v2/README.md": "f5f855d44797c3c6c81117530668800e5c5138eecc54eccbf31b69daa1bdaf9e",
+    "reports/qaf_sv_v2/audit.json": "f1ec9cc6192bce574f3620f143829a3123506b7d0207ed1afc405f4768681098",
+    "reports/qaf_sv_v2/benchmark.csv": "fe3f7513968af986b215e3954a21a5e28fa63c26b1bb29207b4313b6ce55789d",
+    "reports/qaf_sv_v2/benchmark_runs.csv": "48073bf9ce857f3bfd26b6480b18fb2e6a3e5ef95e93f5eae36014cbe939b3af",
+    "reports/qaf_sv_v2/cal_dropout_check.csv": "e7e1bc611a197c8f95e2932c45a69be56b943f61b3bfef9cff744fd017fa0877",
+    "reports/qaf_sv_v2/calibration.csv": "4016353b038780903e9849e35641a7527dcf1a0638b122e046dbfa99c5e69948",
+    "reports/qaf_sv_v2/evidence.sha256": "6ee4d1731693ae631288a03942f51c83b51f7ea98778bae826a401a1989eb1dc",
+    "reports/qaf_sv_v2/manuscript_patch_notes.md": "0ba7e3d8cae959c9f099bcdfbd5b150109d7049d79eb84e62347a5072430e865",
+    "reports/qaf_sv_v2/means.csv": "3b2ab68b976f806b74a31a68ecac1693a2898e753fd7d86bed7330d180462720",
+    "reports/qaf_sv_v2/metrics.csv": "2112e8a6a9d1977431418e5e080c63ac9c65d1d88e39d2164aa883bcba66c564",
+    "reports/qaf_sv_v2/paired.csv": "e99e927493aea37b03f00d4238639ec5d8f510bb83fa86162c4b948d803c376a",
+    "reports/qaf_sv_v2/parameters.csv": "898281825ece96f442d59ecef105a9841bbf20c6f7bec3bb4af3bdd593bc4531",
+    "reports/qaf_sv_v2/protocol.md": "966ec4b21065f5eb967f1dfb826c2fc0ea4172413217f45459d031dcb33b0f56",
+    "reports/qaf_sv_v2/routing.csv": "c86e2816b25fe36f13ed16487e9b456148095c930fae73ae95e94ef25a93d1c7",
+    "reports/qaf_sv_v2/run_order.txt": "15aa79069f522dbbd66b91a1ed7e95bc089623bb47588a7bd84e88954a7a8230",
+    "reports/qaf_sv_v2/shuffle.csv": "330464d4f6f42a5f5cdbbfaa41f9512bf5f298659bbd02bd4388d788057447ac",
+    "reports/qaf_sv_v3/audit.json": "5e8099815abb5e167e7223450516fd330c01ecd3dcb7394aba0930e409e148d6",
+    "reports/qaf_sv_v3/diagnostics/evidence.sha256": "fc15f3ec7de0b1abf29731bf03ed543acbb4ec4224928e061214f222a970b568",
+    "reports/qaf_sv_v3/diagnostics/qi_component_diagnostics.json": "a6a0c63b28e8a0de59552e6b239afe7d8fbe7079562bc83afde83882e422f8ea",
+    "reports/qaf_sv_v3/diagnostics/qi_component_summary.csv": "700c519994dfd3f52803203ec48a60e075377b44fc6c877f69e5dbe60cdbcf52",
+    "reports/qaf_sv_v3/diagnostics/qi_diagnostics_README.md": "195940e212c449a147785559f9d072f0cec4d5b4be871d7ec1769028906f90e7"
+  },
+  "replay": [
+    {
+      "fold": 0,
+      "seed": 1000,
+      "order_verified": true,
+      "quantiles": [
+        0.0009467258735743366,
+        0.006559299618497463
+      ],
+      "gap": 0.014147111028297688,
+      "sep": 0.8524240362297635,
+      "gap_error": 0.0,
+      "sep_error": 0.0
+    },
+    {
+      "fold": 1,
+      "seed": 1001,
+      "order_verified": true,
+      "quantiles": [
+        0.000966549036998924,
+        0.006728120824865948
+      ],
+      "gap": 0.011915614238617311,
+      "sep": 0.8897701522988736,
+      "gap_error": 0.0,
+      "sep_error": 0.0
+    },
+    {
+      "fold": 2,
+      "seed": 1002,
+      "order_verified": true,
+      "quantiles": [
+        0.0009765615038534086,
+        0.006656074612296538
+      ],
+      "gap": 0.012715515945822986,
+      "sep": 0.889460601425543,
+      "gap_error": 0.0,
+      "sep_error": 0.0
+    },
+    {
+      "fold": 3,
+      "seed": 1003,
+      "order_verified": true,
+      "quantiles": [
+        0.0009523329691134775,
+        0.006458718820053874
+      ],
+      "gap": 0.008890019970620222,
+      "sep": 0.8813421309081944,
+      "gap_error": 0.0,
+      "sep_error": 0.0
+    },
+    {
+      "fold": 4,
+      "seed": 1004,
+      "order_verified": true,
+      "quantiles": [
+        0.0009905781252465306,
+        0.006416988494487375
+      ],
+      "gap": 0.012463741610110657,
+      "sep": 0.8858799672973066,
+      "gap_error": 0.0,
+      "sep_error": 0.0
+    }
+  ],
+  "phase": 1,
+  "design": "Exploratory v3.1 on the same 6528 SynSHRP2 events. M1 default. PDF v1 HOLD.",
+  "split_sha256": "965bd8248d7c823ac0df1097acc91039352d3a09c5d8e2f0f149550f16648967",
+  "archive": {
+    "bytes": 115437356,
+    "sha256": "10a2904000f4348a665a6ede1aa05caf1bedfb9594b311f86846104261ecb929",
+    "verified_members": 4,
+    "oversize_exception": true
+  },
+  "class_counts_near_crash_then_crash": [
+    {
+      "train": [
+        3112,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1038,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    },
+    {
+      "train": [
+        3111,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1039,
+        268
+      ]
+    },
+    {
+      "train": [
+        3113,
+        804
+      ],
+      "tune": [
+        519,
+        134
+      ],
+      "cal": [
+        519,
+        134
+      ],
+      "test": [
+        1037,
+        268
+      ]
+    }
+  ],
+  "cluster_overlap": 0,
+  "after": {
+    "reports/qaf_sv_lite/AP.png": "824ff595376ba9684ce4abe2caeb3b1fcbada2d1a624f2a03a0b8f96875abed2",
+    "reports/qaf_sv_lite/README.md": "2e63da6ab61ebd5b3eb1a97a040e94293d60f7defe2b2a7636d8055399ec4795",
+    "reports/qaf_sv_lite/ROC.png": "fb516cadb6821c8038aa3c03ee48644e2ad0e873dc1b16a387291b5bff6993e4",
+    "reports/qaf_sv_lite/audit.json": "c2fba22223f4d1fa62a873cdbd36b03dba3fa644bc279e5d0b96d7419379e56a",
+    "reports/qaf_sv_lite/calibration.csv": "d82585888a27e0172e0726038bbf7d28ffb4b54dc461b406549c7709fd022dcc",
+    "reports/qaf_sv_lite/evidence.sha256": "2eebb264c0909df4cf1a7a6459cd63f2b4a3dd537086cf2eb3785718a6fc1496",
+    "reports/qaf_sv_lite/fit.csv": "b16d5c55e0b6b80e08525a597ef286c734ae34228459254e52a1bfc4c160ad88",
+    "reports/qaf_sv_lite/fpr_2pct.png": "69206e959d8ab61f3086e9e1621e6a694324c38e9c4947bc02b0952b9585a027",
+    "reports/qaf_sv_lite/intervals.csv": "0788c0a35d88c80d4f5de42bde20a540c3c9927656942eceff8d4a1d738a64c8",
+    "reports/qaf_sv_lite/latency.csv": "b9a796f151e398bbacad8be526664e760f8c6e1f721cbdcce51794b2b0ea0a43",
+    "reports/qaf_sv_lite/means.csv": "1b25a7518065c193a2bc62c0caaa818ca716130406df33de48dd1524693108fd",
+    "reports/qaf_sv_lite/metrics.csv": "49a129dfd57b62ce0f90c7fc3e703cb3dcbc5f8adb728798a1a2af3e72a82cc1",
+    "reports/qaf_sv_lite/paired.csv": "9e5d17a0aff4899f3c6e476dbf7384cc252de23e8df962337932e299146e558a",
+    "reports/qaf_sv_lite/recall_2pct.png": "ada933eb21365cd7b92c38366f573f554c4705d7841a52ae34eae13c0da10e98",
+    "reports/qaf_sv_lite/routing.csv": "a358747ad58319abee4bf029ed457b7caf0b88841ecc4c166fa0d6f4f401e757",
+    "reports/qaf_sv_lite/shuffle.csv": "b1f51dc785ad4acef8fb21903359e5133a90ebf601b9569e080706983f1136a6",
+    "reports/qaf_sv_v2/README.md": "f5f855d44797c3c6c81117530668800e5c5138eecc54eccbf31b69daa1bdaf9e",
+    "reports/qaf_sv_v2/audit.json": "f1ec9cc6192bce574f3620f143829a3123506b7d0207ed1afc405f4768681098",
+    "reports/qaf_sv_v2/benchmark.csv": "fe3f7513968af986b215e3954a21a5e28fa63c26b1bb29207b4313b6ce55789d",
+    "reports/qaf_sv_v2/benchmark_runs.csv": "48073bf9ce857f3bfd26b6480b18fb2e6a3e5ef95e93f5eae36014cbe939b3af",
+    "reports/qaf_sv_v2/cal_dropout_check.csv": "e7e1bc611a197c8f95e2932c45a69be56b943f61b3bfef9cff744fd017fa0877",
+    "reports/qaf_sv_v2/calibration.csv": "4016353b038780903e9849e35641a7527dcf1a0638b122e046dbfa99c5e69948",
+    "reports/qaf_sv_v2/evidence.sha256": "6ee4d1731693ae631288a03942f51c83b51f7ea98778bae826a401a1989eb1dc",
+    "reports/qaf_sv_v2/manuscript_patch_notes.md": "0ba7e3d8cae959c9f099bcdfbd5b150109d7049d79eb84e62347a5072430e865",
+    "reports/qaf_sv_v2/means.csv": "3b2ab68b976f806b74a31a68ecac1693a2898e753fd7d86bed7330d180462720",
+    "reports/qaf_sv_v2/metrics.csv": "2112e8a6a9d1977431418e5e080c63ac9c65d1d88e39d2164aa883bcba66c564",
+    "reports/qaf_sv_v2/paired.csv": "e99e927493aea37b03f00d4238639ec5d8f510bb83fa86162c4b948d803c376a",
+    "reports/qaf_sv_v2/parameters.csv": "898281825ece96f442d59ecef105a9841bbf20c6f7bec3bb4af3bdd593bc4531",
+    "reports/qaf_sv_v2/protocol.md": "966ec4b21065f5eb967f1dfb826c2fc0ea4172413217f45459d031dcb33b0f56",
+    "reports/qaf_sv_v2/routing.csv": "c86e2816b25fe36f13ed16487e9b456148095c930fae73ae95e94ef25a93d1c7",
+    "reports/qaf_sv_v2/run_order.txt": "15aa79069f522dbbd66b91a1ed7e95bc089623bb47588a7bd84e88954a7a8230",
+    "reports/qaf_sv_v2/shuffle.csv": "330464d4f6f42a5f5cdbbfaa41f9512bf5f298659bbd02bd4388d788057447ac",
+    "reports/qaf_sv_v3/audit.json": "5e8099815abb5e167e7223450516fd330c01ecd3dcb7394aba0930e409e148d6",
+    "reports/qaf_sv_v3/diagnostics/evidence.sha256": "fc15f3ec7de0b1abf29731bf03ed543acbb4ec4224928e061214f222a970b568",
+    "reports/qaf_sv_v3/diagnostics/qi_component_diagnostics.json": "a6a0c63b28e8a0de59552e6b239afe7d8fbe7079562bc83afde83882e422f8ea",
+    "reports/qaf_sv_v3/diagnostics/qi_component_summary.csv": "700c519994dfd3f52803203ec48a60e075377b44fc6c877f69e5dbe60cdbcf52",
+    "reports/qaf_sv_v3/diagnostics/qi_diagnostics_README.md": "195940e212c449a147785559f9d072f0cec4d5b4be871d7ec1769028906f90e7"
+  },
+  "unchanged": true,
+  "test_opened": false,
+  "gate_b_preregistered": {
+    "scope": "Internal exploratory SynSHRP2 only. M1 remains default. PDF v1 HOLD.",
+    "mode": "post_event_verification",
+    "supplement": "prior_start_ablation",
+    "alpha": 0.02,
+    "scenarios": [
+      "clean",
+      "dark",
+      "occlusion",
+      "blur",
+      "cam_dropout",
+      "imu_degraded"
+    ],
+    "estimand": "equal fold means of realized recall, FPR and AP",
+    "bootstrap": {
+      "level": 0.95,
+      "repeats": 1000,
+      "seed": "4000+fold",
+      "unit": "scene_cluster_id",
+      "method": "percentile, paired identical cluster draws with replacement within each fold across all models, thresholds fixed, mean fold deltas"
+    },
+    "contrast": "M6_QREF_jitter minus comparator",
+    "degraded": {
+      "scenario": "imu_degraded",
+      "protocol": "cal_shifted",
+      "primary_marginal_value_vs": "M6_no_qI",
+      "co_primary_1_vs": [
+        "M1_IMU_HistGB",
+        "M4_NaiveAvg"
+      ],
+      "rule_per_comparator": "recall delta CI lower > 0 AND realized FPR delta <= 0.0025 AND realized M6 FPR <= 0.025. System claim requires both M1 and M4.",
+      "context_only": "Include B1_EarlyConcat in same table with paired Recall, FPR, AP differences. Report actual Recall and FPR. Keep calibration protocols separate."
+    },
+    "co_primary_2": {
+      "protocol": "cal_clean",
+      "requires_both": true,
+      "cam_dropout": "zero element-wise decision mismatches vs M1 for M6 and M6_no_qI",
+      "occlusion": "vs B1_EarlyConcat: realized FPR delta < 0 AND recall delta >= -0.02 AND AP delta >= 0"
+    },
+    "non_inferiority": {
+      "protocol": "cal_clean",
+      "scenarios": [
+        "clean",
+        "blur"
+      ],
+      "rule": "each vs M1: AP and recall CI lower bounds both >= -0.005 AND realized FPR delta <= 0.0025"
+    },
+    "shuffle": {
+      "descriptive_only": true,
+      "models": [
+        "M6_QREF_jitter",
+        "M6_no_qI",
+        "B1_EarlyConcat"
+      ],
+      "scenarios": [
+        "clean",
+        "imu_degraded"
+      ],
+      "derangement": [
+        "global",
+        "within_class"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "report": "point estimates and paired cluster 95% CIs"
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.17.0",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1"
+  },
+  "prior_test_attempt": {
+    "result": {
+      "run": 21,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reason": "Gate A tests",
+    "correction": "The tie fixture first consumed the full 1% budget. Retained the zero remainder case and added positive remainder ties. No protocol changes."
+  },
+  "second_test_attempt": {
+    "result": {
+      "run": 21,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reason": "Gate A tests",
+    "correction": "Separated each mask and its corresponding alarm vector before changing the fixture. No model fit before test suite pass."
+  },
+  "tests": {
+    "run": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "private_manifest_sha256": "0e4bb429158cd3be14a1e2b7df1a255c0b17c42c5412fa55ec3618c2f4141a3d",
+  "routers": [
+    {
+      "mode": "post_event_verification",
+      "fold": 0,
+      "tau_trigger": 0.013540821769595273,
+      "tau_ood_shared": 0.2847774872588241,
+      "exposure_cut": 0.1333799511194229,
+      "contrast_cut": 9.297807693481445,
+      "fallback_count": 10,
+      "triggered_denominator": 511,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.019569471624266144,
+      "full_rate_fallback": 0.015313935681470138
+    },
+    {
+      "mode": "post_event_verification",
+      "fold": 1,
+      "tau_trigger": 0.011642283272737393,
+      "tau_ood_shared": 0.3498240697992801,
+      "exposure_cut": 0.13123752176761627,
+      "contrast_cut": 9.347967147827148,
+      "fallback_count": 7,
+      "triggered_denominator": 386,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.018134715025906734,
+      "full_rate_fallback": 0.010719754977029096
+    },
+    {
+      "mode": "post_event_verification",
+      "fold": 2,
+      "tau_trigger": 0.018431668371742475,
+      "tau_ood_shared": 0.2569914056830888,
+      "exposure_cut": 0.13696198165416718,
+      "contrast_cut": 10.10168170928955,
+      "fallback_count": 5,
+      "triggered_denominator": 293,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.017064846416382253,
+      "full_rate_fallback": 0.007656967840735069
+    },
+    {
+      "mode": "post_event_verification",
+      "fold": 3,
+      "tau_trigger": 0.024786989184379972,
+      "tau_ood_shared": 0.23961073881816541,
+      "exposure_cut": 0.13634704053401947,
+      "contrast_cut": 9.846593856811523,
+      "fallback_count": 7,
+      "triggered_denominator": 355,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.01971830985915493,
+      "full_rate_fallback": 0.010719754977029096
+    },
+    {
+      "mode": "post_event_verification",
+      "fold": 4,
+      "tau_trigger": 0.011825337805422173,
+      "tau_ood_shared": 0.3851150689841477,
+      "exposure_cut": 0.1352010816335678,
+      "contrast_cut": 9.676030158996582,
+      "fallback_count": 7,
+      "triggered_denominator": 361,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.019390581717451522,
+      "full_rate_fallback": 0.010719754977029096
+    },
+    {
+      "mode": "prior_start_ablation",
+      "fold": 0,
+      "tau_trigger": 0.013540821769595273,
+      "tau_ood_shared": 0.2978527831321227,
+      "exposure_cut": 0.1311572641134262,
+      "contrast_cut": 8.906058311462402,
+      "fallback_count": 10,
+      "triggered_denominator": 511,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.019569471624266144,
+      "full_rate_fallback": 0.015313935681470138
+    },
+    {
+      "mode": "prior_start_ablation",
+      "fold": 1,
+      "tau_trigger": 0.011642283272737393,
+      "tau_ood_shared": 0.39047569340618865,
+      "exposure_cut": 0.1323719173669815,
+      "contrast_cut": 8.93015193939209,
+      "fallback_count": 7,
+      "triggered_denominator": 386,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.018134715025906734,
+      "full_rate_fallback": 0.010719754977029096
+    },
+    {
+      "mode": "prior_start_ablation",
+      "fold": 2,
+      "tau_trigger": 0.018431668371742475,
+      "tau_ood_shared": 0.3116511842284945,
+      "exposure_cut": 0.13283750414848328,
+      "contrast_cut": 9.278361320495605,
+      "fallback_count": 5,
+      "triggered_denominator": 293,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.017064846416382253,
+      "full_rate_fallback": 0.007656967840735069
+    },
+    {
+      "mode": "prior_start_ablation",
+      "fold": 3,
+      "tau_trigger": 0.024786989184379972,
+      "tau_ood_shared": 0.28893530902042114,
+      "exposure_cut": 0.13398197293281555,
+      "contrast_cut": 9.205207824707031,
+      "fallback_count": 7,
+      "triggered_denominator": 355,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.01971830985915493,
+      "full_rate_fallback": 0.010719754977029096
+    },
+    {
+      "mode": "prior_start_ablation",
+      "fold": 4,
+      "tau_trigger": 0.011825337805422173,
+      "tau_ood_shared": 0.4412150769868807,
+      "exposure_cut": 0.13364124298095703,
+      "contrast_cut": 9.006195068359375,
+      "fallback_count": 7,
+      "triggered_denominator": 361,
+      "full_tune_denominator": 653,
+      "triggered_rate_fallback": 0.019390581717451522,
+      "full_rate_fallback": 0.010719754977029096
+    }
+  ],
+  "calibration": {
+    "expected": 600,
+    "actual": 600,
+    "over_budget": 0,
+    "unequal_decision_checks": 0,
+    "outage_checks": 240,
+    "min_forced_fallback": 271
+  },
+  "gate_a": "PASS",
+  "gate_b_evaluated": false,
+  "default_model": "M1_IMU_HistGB",
+  "pdf_v1": "HOLD"
+}

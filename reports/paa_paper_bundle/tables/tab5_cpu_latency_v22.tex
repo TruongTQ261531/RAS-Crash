@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\caption{Historical v2.2 server CPU microbenchmark by branch (ms per event).}
+\label{tab:paa-timing}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Mode & Branch & Runs & p50 & p95 & p99 \\
+\midrule
+B & not triggered & 200 & 1.244 & 1.533 & 1.769 \\
+B & triggered fallback & 200 & 9.273 & 11.296 & 13.083 \\
+B & triggered fused & 200 & 41.104 & 54.866 & 71.514 \\
+A & not triggered & 200 & 1.222 & 1.466 & 1.621 \\
+A & triggered fallback & 200 & 5.034 & 5.648 & 6.074 \\
+A & triggered fused & 200 & 23.064 & 25.225 & 31.293 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Synthetic $640\times480$ JPEGs and \texttt{MobileNetV3-Small(weights=None)}. Q5 real-JPEG camera-branch timing is pending. These data describe only the v2.2 workload.\end{minipage}
+\end{table*}
