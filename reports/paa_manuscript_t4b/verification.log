@@ -1,0 +1,26 @@
+$ python3 scripts/verify_paa_bundle.py --aggregates-only
+Verified 49 protected files, 15 bundle files, 340 table cells, 3 vector PDFs and 3 PNGs. atol=1e-12, rtol=0.
+Q5 AWAITING_REAL_JPEGS | Q4 HOLD_LICENSE | PDF v1 HOLD | M1 default
+
+exit code: 0
+$ python3 reports/paa_manuscript_t4b/reconcile.py
+Calibration rows 600 FP budget violations 0 replay audit {'verified_fp_counts': 420, 'atol': 1e-12, 'rtol': 0, 'exact': 403, 'max_abs_error': 1.1102230246251565e-16, 'discrepancies_by_model': {'M1_IMU_HistGB': 0, 'B1_EarlyConcat': 0, 'M4_NaiveAvg': 17, 'M6_no_aug': 0, 'M6_no_ood_fallback': 0, 'M6_no_qI': 0, 'M6_QREF_jitter': 0}, 'boundary_changes_if_stored_threshold_used': 8, 'action': 'Recomputed by calibrate or routed_threshold on cal. Strict > without tolerance.'}
+Rejected single-class draws by fold [0, 0, 9, 2, 1]
+SHA-256 T1 members 7 protected 65 per-file paths and hashes unchanged
+CSV rows {'t1_means_tune': 648, 't1_sensitivity_5050_tune': 72, 't1_paired_ci_tune': 864, 't1_video_shuffle_tune': 768, 't1_calibration_check': 600} audit comparisons 34
+Stored FP counts matched 420 T1 branch A archived unit-test record MISSING
+Primary pairs matched the audit, both paired recall intervals contain zero.
+Historical test evidence and current unit verification are separate.
+Archived class totals, negatives then positives [5188, 1340]
+Locked endpoints {'primary': False, 'vs_M1': True, 'vs_M4': True, 'co_primary_1': True, 'dropout_M6_QREF_jitter': True, 'dropout_M6_no_qI': True, 'occlusion': True, 'co_primary_2': True, 'clean': False, 'blur': False, 'non_inferiority': False}
+Occlusion FPR contrast (pp) [-0.03853564547206187, -0.11597476164199036, 0.026539729881692786]
+Direct references to locked files 5 tables 3 figures
+Abstract word count 204 PASS
+
+exit code: 0
+Final draft after insertion (the earlier word count was for the input draft).
+Abstract word count 201 PASS
+Table 6 source matches regenerated table. Primary recall differences verified in abstract, section 5.7 and Table 6.
+Reading proof: article, pdflatex x2 exit code 0. No undefined references or overfull boxes.
+PDF pages 14. Table 6 on page 12.
+Final protected files and T1 SHA-256 match both snapshots. Table 6 = UNBLOCKED.
