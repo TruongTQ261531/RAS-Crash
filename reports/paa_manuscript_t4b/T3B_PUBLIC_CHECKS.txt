@@ -1,0 +1,522 @@
+===== Final public suite after local package installation =====
+git archive tree 4b92e325ea32fc88af19669363067529fdf974ce
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Local src imports, isolated dependencies, no workspace import path.
+
+$ python3 -B -m pytest -v -rs
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /tmp/t3b.oZULQDtU/env/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/t3b.oZULQDtU/check
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collecting ... collected 100 items
+
+tests/test_bench_real_jpeg_q5.py::test_control_paths_no_image_work[2] PASSED [  1%]
+tests/test_bench_real_jpeg_q5.py::test_control_paths_no_image_work[4] PASSED [  2%]
+tests/test_bench_real_jpeg_q5.py::test_camera_work[2] PASSED             [  3%]
+tests/test_bench_real_jpeg_q5.py::test_camera_work[4] PASSED             [  4%]
+tests/test_bench_real_jpeg_q5.py::test_warmup_exclusion_and_missing_branches[2] PASSED [  5%]
+tests/test_bench_real_jpeg_q5.py::test_warmup_exclusion_and_missing_branches[4] PASSED [  6%]
+tests/test_bench_real_jpeg_q5.py::test_wait PASSED                       [  7%]
+tests/test_calibration.py::CalibrationTests::test_calibration_rejects_invalid_scores_groups_and_quantiles PASSED [  8%]
+tests/test_calibration.py::CalibrationTests::test_fitted_normal_thresholds_and_unknown_groups PASSED [  9%]
+tests/test_calibration.py::CalibrationTests::test_pooled_support_and_explicit_mask PASSED [ 10%]
+tests/test_degradations.py::DegradationTests::test_axis_clipping_resolves_names_before_order PASSED [ 11%]
+tests/test_degradations.py::DegradationTests::test_block_missing_and_modality_dropout_preserve_shape_and_clock PASSED [ 12%]
+tests/test_degradations.py::DegradationTests::test_gaussian_noise_matches_generator_and_keeps_zero_scale PASSED [ 13%]
+tests/test_degradations.py::DegradationTests::test_operator_parameters_are_validated
+tests/test_degradations.py::DegradationTests::test_operator_parameters_are_validated PASSED [ 14%]
+tests/test_degradations.py::DegradationTests::test_quantization_grid_and_ties_to_even PASSED [ 15%]
+tests/test_degradations.py::DegradationTests::test_random_missing_is_deterministic_and_preserves_existing_mask PASSED [ 16%]
+tests/test_development.py::DevelopmentEvidenceTests::test_clipping_exposure_and_peak_alarm_loss_are_distinct PASSED [ 17%]
+tests/test_development.py::DevelopmentEvidenceTests::test_cross_split_findings_are_aggregated PASSED [ 18%]
+tests/test_development.py::DevelopmentEvidenceTests::test_event_weighted_exposure_and_denominators PASSED [ 19%]
+tests/test_development.py::DevelopmentEvidenceTests::test_invalid_development_input_is_rejected
+tests/test_development.py::DevelopmentEvidenceTests::test_invalid_development_input_is_rejected PASSED [ 20%]
+tests/test_development.py::DevelopmentEvidenceTests::test_missing_support_and_unset_rails_are_distinct PASSED [ 21%]
+tests/test_evaluation.py::EvaluationTests::test_confusion_counts_masking_support_and_threshold_ties PASSED [ 22%]
+tests/test_evaluation.py::EvaluationTests::test_empty_evaluation_has_zero_coverage_and_undefined_ratios PASSED [ 23%]
+tests/test_evaluation.py::EvaluationTests::test_invalid_evaluation_inputs_fail PASSED [ 24%]
+tests/test_evaluation.py::EvaluationTests::test_invalid_split_metadata_fails PASSED [ 25%]
+tests/test_evaluation.py::EvaluationTests::test_split_audit_detects_group_duplicate_content_and_temporal_overlap PASSED [ 26%]
+tests/test_evaluation.py::EvaluationTests::test_touching_boundaries_separate_timelines_and_same_split_are_allowed PASSED [ 27%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_abstention_and_no_class_support PASSED [ 28%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_unconditional_metrics_account_for_abstentions PASSED [ 29%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_worst_group_checks_support_and_preserves_coverage PASSED [ 30%]
+tests/test_evaluation.py::BootstrapTests::test_bootstrap_draws_whole_groups_and_keeps_pairs_aligned PASSED [ 31%]
+tests/test_evaluation.py::BootstrapTests::test_bootstrap_requires_independent_groups_and_valid_statistics PASSED [ 32%]
+tests/test_evaluation.py::BootstrapTests::test_undefined_resamples_are_reported PASSED [ 33%]
+tests/test_p03f.py::FrozenTests::test_duplicates PASSED                  [ 34%]
+tests/test_p03f.py::FrozenTests::test_fir_and_alignment PASSED           [ 35%]
+tests/test_p03f.py::FrozenTests::test_integrity_schema_and_transition PASSED [ 36%]
+tests/test_p03f.py::FrozenTests::test_latch PASSED                       [ 37%]
+tests/test_p03f.py::FrozenTests::test_primary PASSED                     [ 38%]
+tests/test_p03f.py::FrozenTests::test_scope PASSED                       [ 39%]
+tests/test_p03f_receipt.py::ReceiptTests::test_alarm_partitions PASSED   [ 40%]
+tests/test_p03f_receipt.py::ReceiptTests::test_dispositions PASSED       [ 41%]
+tests/test_pipeline.py::PipelineTests::test_config_fails_on_unknown_duplicate_or_absent_stream PASSED [ 42%]
+tests/test_pipeline.py::PipelineTests::test_config_order_and_seed_are_effective PASSED [ 43%]
+tests/test_pipeline.py::PipelineTests::test_fingerprints_ignore_mapping_order_but_encode_mask PASSED [ 44%]
+tests/test_pipeline.py::PipelineTests::test_technical_fixture_pipeline_and_manifest_are_repeatable PASSED [ 45%]
+tests/test_qaf_sv.py::QAFTests::test_bootstrap_matches_resampled_sklearn_with_ties PASSED [ 46%]
+tests/test_qaf_sv.py::QAFTests::test_calibration PASSED                  [ 47%]
+tests/test_qaf_sv.py::QAFTests::test_colab_imu_window PASSED             [ 48%]
+tests/test_qaf_sv.py::QAFTests::test_dataverse_download_terms
+tests/test_qaf_sv.py::QAFTests::test_dataverse_download_terms PASSED     [ 49%]
+tests/test_qaf_sv.py::QAFTests::test_fallback PASSED                     [ 50%]
+tests/test_qaf_sv.py::QAFTests::test_leakage PASSED                      [ 51%]
+tests/test_qaf_sv.py::QAFTests::test_no_features PASSED                  [ 52%]
+tests/test_qaf_sv.py::QAFTests::test_notebook_frame_policy PASSED        [ 53%]
+tests/test_qaf_sv.py::QAFTests::test_oversize_requires_exact_file_digest PASSED [ 54%]
+tests/test_qaf_sv.py::QAFTests::test_shuffle PASSED                      [ 55%]
+tests/test_qaf_sv.py::QAFTests::test_temporal_and_quality PASSED         [ 56%]
+tests/test_qaf_sv.py::QAFTests::test_trigger PASSED                      [ 57%]
+tests/test_qaf_sv.py::GateA::test_discrete_budget PASSED                 [ 58%]
+tests/test_qaf_sv.py::GateA::test_exposure_not_sharpness PASSED          [ 59%]
+tests/test_qaf_sv.py::GateA::test_imu_equivalence_nonempty PASSED        [ 60%]
+tests/test_qaf_sv.py::GateA::test_nonnegative_coefficients PASSED        [ 61%]
+tests/test_qaf_sv.py::GateA::test_prior_start_indices PASSED             [ 62%]
+tests/test_qaf_sv.py::GateA::test_scene_partitions SKIPPED (Private ...) [ 63%]
+tests/test_qaf_sv.py::GateA::test_strict_alarm PASSED                    [ 64%]
+tests/test_qaf_v3_1.py::PhaseOne::test_boundary PASSED                   [ 65%]
+tests/test_qaf_v3_1.py::PhaseOne::test_budget_edges PASSED               [ 66%]
+tests/test_qaf_v3_1.py::PhaseOne::test_common_router_six_scenarios SKIPPED [ 67%]
+tests/test_qaf_v3_1.py::PhaseOne::test_exact_restoration PASSED          [ 68%]
+tests/test_qaf_v3_1.py::PhaseOne::test_jitter_window PASSED              [ 69%]
+tests/test_qaf_v3_1.py::PhaseOne::test_public_augmentation_and_routes PASSED [ 70%]
+tests/test_qaf_v3_1.py::PhaseOne::test_quantile_guard PASSED             [ 71%]
+tests/test_qaf_v3_1.py::PhaseOne::test_recursive_snapshot PASSED         [ 72%]
+tests/test_qaf_v3_1.py::PhaseOne::test_train_only_real_augmentation SKIPPED [ 73%]
+tests/test_quality.py::QualityTests::test_diagnostics_operate_on_random_and_contiguous_masks PASSED [ 74%]
+tests/test_quality.py::QualityTests::test_dropout_and_absent_stream_have_unavailable_flags PASSED [ 75%]
+tests/test_quality.py::QualityTests::test_invalid_metadata_and_unresolvable_grid PASSED [ 76%]
+tests/test_quality.py::QualityTests::test_observed_rails_grid_and_missing_runs PASSED [ 77%]
+tests/test_r2a_evidence.py::EvidenceTests::test_availability_and_discordance PASSED [ 78%]
+tests/test_r2a_evidence.py::EvidenceTests::test_post_filter_clipping_identity PASSED [ 79%]
+tests/test_recovery_v4.py::RecoveryV4::test_public_evidence PASSED       [ 80%]
+tests/test_recovery_v5.py::V5::test_group_ownership_and_release PASSED   [ 81%]
+tests/test_recovery_v5.py::V5::test_integrity PASSED                     [ 82%]
+tests/test_recovery_v5.py::V5::test_matched_and_decision PASSED          [ 83%]
+tests/test_recovery_v5.py::V5::test_paired_controls PASSED               [ 84%]
+tests/test_recovery_v5.py::V5::test_portable_weights_and_replay PASSED   [ 85%]
+tests/test_sensors.py::SensorTests::test_asynchronous_gps_and_custom_context PASSED [ 86%]
+tests/test_sensors.py::SensorTests::test_implicit_nan_and_invalid_inputs
+tests/test_sensors.py::SensorTests::test_implicit_nan_and_invalid_inputs PASSED [ 87%]
+tests/test_sensors.py::SensorTests::test_imu_units_and_axis_order PASSED [ 88%]
+tests/test_sensors.py::SensorTests::test_invalid_timestamps
+tests/test_sensors.py::SensorTests::test_invalid_timestamps PASSED       [ 89%]
+tests/test_sensors.py::SensorTests::test_mask_canonicalizes_missing_values_and_copies_inputs PASSED [ 90%]
+tests/test_sensors.py::SensorTests::test_sampling_keeps_integer_precision_and_reports_jitter PASSED [ 91%]
+tests/test_t1_aug_controls.py::test_denied_keys_never_reach_archive PASSED [ 92%]
+tests/test_t1_aug_controls.py::test_hash_barrier_precedes_unpickle PASSED [ 93%]
+tests/test_t1_aug_controls.py::test_exact_control_inputs_and_clean_temperature PASSED [ 94%]
+tests/test_t1_aug_controls.py::test_calibration_grid_and_over_budget_rejection PASSED [ 95%]
+tests/test_t1_aug_controls.py::test_identical_cluster_draws_and_ties PASSED [ 96%]
+tests/test_t1_aug_controls.py::test_branch_uses_only_primary_candidate_and_correct_protocol PASSED [ 97%]
+tests/test_t1_aug_controls.py::test_roundoff_guard_never_changes_strict_exceedance PASSED [ 98%]
+tests/test_t1_aug_controls.py::test_degenerate_draws_continue_same_stream_for_both_classes PASSED [ 99%]
+tests/test_v3_recovery.py::RecoveryEvidenceTest::test_v3_evidence PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_qaf_sv.py:208: Private input required. Run preflight first.
+SKIPPED [1] tests/test_qaf_v3_1.py:87: Private SynSHRP2 pack and v3.1 split are absent
+SKIPPED [1] tests/test_qaf_v3_1.py:62: Private SynSHRP2 pack and v3.1 split are absent
+============== 97 passed, 3 skipped, 27 subtests passed in 6.99s ===============
+exit code: 0
+
+$ python3 scripts/verify_paa_bundle.py --aggregates-only
+Verified 49 protected files, 15 bundle files, 340 table cells, 3 vector PDFs and 3 PNGs. atol=1e-12, rtol=0.
+Q5 AWAITING_REAL_JPEGS | Q4 HOLD_LICENSE | PDF v1 HOLD | M1 default
+exit code: 0
+
+$ python3 reports/paa_manuscript_t4b/reconcile.py
+Calibration rows 600 FP budget violations 0 replay audit {'verified_fp_counts': 420, 'atol': 1e-12, 'rtol': 0, 'exact': 403, 'max_abs_error': 1.1102230246251565e-16, 'discrepancies_by_model': {'M1_IMU_HistGB': 0, 'B1_EarlyConcat': 0, 'M4_NaiveAvg': 17, 'M6_no_aug': 0, 'M6_no_ood_fallback': 0, 'M6_no_qI': 0, 'M6_QREF_jitter': 0}, 'boundary_changes_if_stored_threshold_used': 8, 'action': 'Recomputed by calibrate or routed_threshold on cal. Strict > without tolerance.'}
+Rejected single-class draws by fold [0, 0, 9, 2, 1]
+SHA-256 T1 members 7 protected 65 per-file paths and hashes unchanged
+CSV rows {'t1_means_tune': 648, 't1_sensitivity_5050_tune': 72, 't1_paired_ci_tune': 864, 't1_video_shuffle_tune': 768, 't1_calibration_check': 600} audit comparisons 34
+Stored FP counts matched 420 T1 branch A archived unit-test record MISSING
+Primary pairs matched the audit, both paired recall intervals contain zero.
+Historical test evidence and current unit verification are separate.
+Aggregate cluster bounds verified. Excess outside largest: 118 Largest cluster share in tune folds 1-4: 87.9%, absent in fold 0.
+Archived class totals, negatives then positives [5188, 1340]
+Locked endpoints {'primary': False, 'vs_M1': True, 'vs_M4': True, 'co_primary_1': True, 'dropout_M6_QREF_jitter': True, 'dropout_M6_no_qI': True, 'occlusion': True, 'co_primary_2': True, 'clean': False, 'blur': False, 'non_inferiority': False}
+Occlusion FPR contrast (pp) [-0.03853564547206187, -0.11597476164199036, 0.026539729881692786]
+Direct references to locked files 5 tables 3 figures
+Abstract word count 201 PASS
+exit code: 0
+
+$ python3 reports/paa_manuscript_t4b/render_table6.py --check
+table6_t1_tune.tex matches all 2546 bytes. No file written.
+exit code: 0
+Table 6 size and modification timestamp unchanged.
+
+$ python3 scripts/run_synthetic_smoke.py
+{
+  "config": {
+    "operations": [
+      {
+        "name": "axis_clip",
+        "operator": "clip",
+        "parameters": {
+          "lower": {
+            "x": -8,
+            "y": -3,
+            "z": 0
+          },
+          "upper": {
+            "x": 8,
+            "y": 3,
+            "z": 15
+          }
+        },
+        "stream": "accelerometer"
+      },
+      {
+        "name": "round_samples",
+        "operator": "quantize",
+        "parameters": {
+          "step": 0.125
+        },
+        "stream": "accelerometer"
+      },
+      {
+        "name": "angular_noise",
+        "operator": "gaussian_noise",
+        "parameters": {
+          "std": {
+            "x": 0.03,
+            "y": 0.04,
+            "z": 0.02
+          }
+        },
+        "stream": "gyroscope"
+      },
+      {
+        "name": "sparse_gaps",
+        "operator": "random_missing",
+        "parameters": {
+          "probability": 0.1
+        },
+        "stream": "accelerometer"
+      },
+      {
+        "name": "contiguous_gap",
+        "operator": "block_missing",
+        "parameters": {
+          "length": 8
+        },
+        "stream": "gyroscope"
+      },
+      {
+        "name": "gps_unavailable",
+        "operator": "modality_dropout",
+        "parameters": {},
+        "stream": "gps"
+      }
+    ],
+    "seed": 20261208
+  },
+  "config_sha256": "b63630f6761e46f2d1effde2d137f370abc536fbe2be9c878461793066ab7557",
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "ras_crash": "0.1.0",
+    "system": "Linux"
+  },
+  "evidence_scope": "synthetic_software_test_only",
+  "input_id": "ras-crash-original-synthetic-v1",
+  "input_sha256": "39611af9ac30af07c8b991d96d164cd69d8d3f7adb935b5dbb4379fdfecbd76c",
+  "output_sha256": "2fffa33007fc0ac9c9b5fab46e63b087aebd87ab6a2ee288eff4366e42247e2c",
+  "rng": "NumPy PCG64 with SHA-256 operation namespaces",
+  "schema": "ras-crash-reproducibility/1",
+  "source": {
+    "revision": null,
+    "worktree_dirty": null
+  }
+}
+exit code: 0
+Public archive 73/73 unchanged.
+
+===== Additional check on an isolated table with one extra newline =====
+table6_t1_tune.tex differs from the stored T1 evidence
+Mismatch exit 1
+reports/paa_manuscript_t4b/table6_t1_tune.tex: OK
+
+===== Initial environment diagnostic before local package installation =====
+git archive tree 4b92e325ea32fc88af19669363067529fdf974ce
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+Local src imports, isolated dependencies, no workspace import path.
+
+$ python3 -B -m pytest -v -rs
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /tmp/t3b.oZULQDtU/env/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/t3b.oZULQDtU/check
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0
+collecting ... collected 100 items
+
+tests/test_bench_real_jpeg_q5.py::test_control_paths_no_image_work[2] PASSED [  1%]
+tests/test_bench_real_jpeg_q5.py::test_control_paths_no_image_work[4] PASSED [  2%]
+tests/test_bench_real_jpeg_q5.py::test_camera_work[2] PASSED             [  3%]
+tests/test_bench_real_jpeg_q5.py::test_camera_work[4] PASSED             [  4%]
+tests/test_bench_real_jpeg_q5.py::test_warmup_exclusion_and_missing_branches[2] PASSED [  5%]
+tests/test_bench_real_jpeg_q5.py::test_warmup_exclusion_and_missing_branches[4] PASSED [  6%]
+tests/test_bench_real_jpeg_q5.py::test_wait PASSED                       [  7%]
+tests/test_calibration.py::CalibrationTests::test_calibration_rejects_invalid_scores_groups_and_quantiles PASSED [  8%]
+tests/test_calibration.py::CalibrationTests::test_fitted_normal_thresholds_and_unknown_groups PASSED [  9%]
+tests/test_calibration.py::CalibrationTests::test_pooled_support_and_explicit_mask PASSED [ 10%]
+tests/test_degradations.py::DegradationTests::test_axis_clipping_resolves_names_before_order PASSED [ 11%]
+tests/test_degradations.py::DegradationTests::test_block_missing_and_modality_dropout_preserve_shape_and_clock PASSED [ 12%]
+tests/test_degradations.py::DegradationTests::test_gaussian_noise_matches_generator_and_keeps_zero_scale PASSED [ 13%]
+tests/test_degradations.py::DegradationTests::test_operator_parameters_are_validated
+tests/test_degradations.py::DegradationTests::test_operator_parameters_are_validated PASSED [ 14%]
+tests/test_degradations.py::DegradationTests::test_quantization_grid_and_ties_to_even PASSED [ 15%]
+tests/test_degradations.py::DegradationTests::test_random_missing_is_deterministic_and_preserves_existing_mask PASSED [ 16%]
+tests/test_development.py::DevelopmentEvidenceTests::test_clipping_exposure_and_peak_alarm_loss_are_distinct PASSED [ 17%]
+tests/test_development.py::DevelopmentEvidenceTests::test_cross_split_findings_are_aggregated PASSED [ 18%]
+tests/test_development.py::DevelopmentEvidenceTests::test_event_weighted_exposure_and_denominators PASSED [ 19%]
+tests/test_development.py::DevelopmentEvidenceTests::test_invalid_development_input_is_rejected
+tests/test_development.py::DevelopmentEvidenceTests::test_invalid_development_input_is_rejected PASSED [ 20%]
+tests/test_development.py::DevelopmentEvidenceTests::test_missing_support_and_unset_rails_are_distinct PASSED [ 21%]
+tests/test_evaluation.py::EvaluationTests::test_confusion_counts_masking_support_and_threshold_ties PASSED [ 22%]
+tests/test_evaluation.py::EvaluationTests::test_empty_evaluation_has_zero_coverage_and_undefined_ratios PASSED [ 23%]
+tests/test_evaluation.py::EvaluationTests::test_invalid_evaluation_inputs_fail PASSED [ 24%]
+tests/test_evaluation.py::EvaluationTests::test_invalid_split_metadata_fails PASSED [ 25%]
+tests/test_evaluation.py::EvaluationTests::test_split_audit_detects_group_duplicate_content_and_temporal_overlap PASSED [ 26%]
+tests/test_evaluation.py::EvaluationTests::test_touching_boundaries_separate_timelines_and_same_split_are_allowed PASSED [ 27%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_abstention_and_no_class_support PASSED [ 28%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_unconditional_metrics_account_for_abstentions PASSED [ 29%]
+tests/test_evaluation.py::SelectiveEvaluationTests::test_worst_group_checks_support_and_preserves_coverage PASSED [ 30%]
+tests/test_evaluation.py::BootstrapTests::test_bootstrap_draws_whole_groups_and_keeps_pairs_aligned PASSED [ 31%]
+tests/test_evaluation.py::BootstrapTests::test_bootstrap_requires_independent_groups_and_valid_statistics PASSED [ 32%]
+tests/test_evaluation.py::BootstrapTests::test_undefined_resamples_are_reported PASSED [ 33%]
+tests/test_p03f.py::FrozenTests::test_duplicates PASSED                  [ 34%]
+tests/test_p03f.py::FrozenTests::test_fir_and_alignment PASSED           [ 35%]
+tests/test_p03f.py::FrozenTests::test_integrity_schema_and_transition PASSED [ 36%]
+tests/test_p03f.py::FrozenTests::test_latch PASSED                       [ 37%]
+tests/test_p03f.py::FrozenTests::test_primary PASSED                     [ 38%]
+tests/test_p03f.py::FrozenTests::test_scope PASSED                       [ 39%]
+tests/test_p03f_receipt.py::ReceiptTests::test_alarm_partitions PASSED   [ 40%]
+tests/test_p03f_receipt.py::ReceiptTests::test_dispositions PASSED       [ 41%]
+tests/test_pipeline.py::PipelineTests::test_config_fails_on_unknown_duplicate_or_absent_stream PASSED [ 42%]
+tests/test_pipeline.py::PipelineTests::test_config_order_and_seed_are_effective PASSED [ 43%]
+tests/test_pipeline.py::PipelineTests::test_fingerprints_ignore_mapping_order_but_encode_mask PASSED [ 44%]
+tests/test_pipeline.py::PipelineTests::test_technical_fixture_pipeline_and_manifest_are_repeatable FAILED [ 45%]
+tests/test_qaf_sv.py::QAFTests::test_bootstrap_matches_resampled_sklearn_with_ties PASSED [ 46%]
+tests/test_qaf_sv.py::QAFTests::test_calibration PASSED                  [ 47%]
+tests/test_qaf_sv.py::QAFTests::test_colab_imu_window PASSED             [ 48%]
+tests/test_qaf_sv.py::QAFTests::test_dataverse_download_terms
+tests/test_qaf_sv.py::QAFTests::test_dataverse_download_terms PASSED     [ 49%]
+tests/test_qaf_sv.py::QAFTests::test_fallback PASSED                     [ 50%]
+tests/test_qaf_sv.py::QAFTests::test_leakage PASSED                      [ 51%]
+tests/test_qaf_sv.py::QAFTests::test_no_features PASSED                  [ 52%]
+tests/test_qaf_sv.py::QAFTests::test_notebook_frame_policy PASSED        [ 53%]
+tests/test_qaf_sv.py::QAFTests::test_oversize_requires_exact_file_digest PASSED [ 54%]
+tests/test_qaf_sv.py::QAFTests::test_shuffle PASSED                      [ 55%]
+tests/test_qaf_sv.py::QAFTests::test_temporal_and_quality PASSED         [ 56%]
+tests/test_qaf_sv.py::QAFTests::test_trigger PASSED                      [ 57%]
+tests/test_qaf_sv.py::GateA::test_discrete_budget PASSED                 [ 58%]
+tests/test_qaf_sv.py::GateA::test_exposure_not_sharpness PASSED          [ 59%]
+tests/test_qaf_sv.py::GateA::test_imu_equivalence_nonempty PASSED        [ 60%]
+tests/test_qaf_sv.py::GateA::test_nonnegative_coefficients PASSED        [ 61%]
+tests/test_qaf_sv.py::GateA::test_prior_start_indices PASSED             [ 62%]
+tests/test_qaf_sv.py::GateA::test_scene_partitions SKIPPED (Private ...) [ 63%]
+tests/test_qaf_sv.py::GateA::test_strict_alarm PASSED                    [ 64%]
+tests/test_qaf_v3_1.py::PhaseOne::test_boundary PASSED                   [ 65%]
+tests/test_qaf_v3_1.py::PhaseOne::test_budget_edges PASSED               [ 66%]
+tests/test_qaf_v3_1.py::PhaseOne::test_common_router_six_scenarios SKIPPED [ 67%]
+tests/test_qaf_v3_1.py::PhaseOne::test_exact_restoration PASSED          [ 68%]
+tests/test_qaf_v3_1.py::PhaseOne::test_jitter_window PASSED              [ 69%]
+tests/test_qaf_v3_1.py::PhaseOne::test_public_augmentation_and_routes PASSED [ 70%]
+tests/test_qaf_v3_1.py::PhaseOne::test_quantile_guard PASSED             [ 71%]
+tests/test_qaf_v3_1.py::PhaseOne::test_recursive_snapshot PASSED         [ 72%]
+tests/test_qaf_v3_1.py::PhaseOne::test_train_only_real_augmentation SKIPPED [ 73%]
+tests/test_quality.py::QualityTests::test_diagnostics_operate_on_random_and_contiguous_masks PASSED [ 74%]
+tests/test_quality.py::QualityTests::test_dropout_and_absent_stream_have_unavailable_flags PASSED [ 75%]
+tests/test_quality.py::QualityTests::test_invalid_metadata_and_unresolvable_grid PASSED [ 76%]
+tests/test_quality.py::QualityTests::test_observed_rails_grid_and_missing_runs PASSED [ 77%]
+tests/test_r2a_evidence.py::EvidenceTests::test_availability_and_discordance PASSED [ 78%]
+tests/test_r2a_evidence.py::EvidenceTests::test_post_filter_clipping_identity PASSED [ 79%]
+tests/test_recovery_v4.py::RecoveryV4::test_public_evidence PASSED       [ 80%]
+tests/test_recovery_v5.py::V5::test_group_ownership_and_release PASSED   [ 81%]
+tests/test_recovery_v5.py::V5::test_integrity PASSED                     [ 82%]
+tests/test_recovery_v5.py::V5::test_matched_and_decision PASSED          [ 83%]
+tests/test_recovery_v5.py::V5::test_paired_controls PASSED               [ 84%]
+tests/test_recovery_v5.py::V5::test_portable_weights_and_replay PASSED   [ 85%]
+tests/test_sensors.py::SensorTests::test_asynchronous_gps_and_custom_context PASSED [ 86%]
+tests/test_sensors.py::SensorTests::test_implicit_nan_and_invalid_inputs
+tests/test_sensors.py::SensorTests::test_implicit_nan_and_invalid_inputs PASSED [ 87%]
+tests/test_sensors.py::SensorTests::test_imu_units_and_axis_order PASSED [ 88%]
+tests/test_sensors.py::SensorTests::test_invalid_timestamps
+tests/test_sensors.py::SensorTests::test_invalid_timestamps PASSED       [ 89%]
+tests/test_sensors.py::SensorTests::test_mask_canonicalizes_missing_values_and_copies_inputs PASSED [ 90%]
+tests/test_sensors.py::SensorTests::test_sampling_keeps_integer_precision_and_reports_jitter PASSED [ 91%]
+tests/test_t1_aug_controls.py::test_denied_keys_never_reach_archive PASSED [ 92%]
+tests/test_t1_aug_controls.py::test_hash_barrier_precedes_unpickle PASSED [ 93%]
+tests/test_t1_aug_controls.py::test_exact_control_inputs_and_clean_temperature PASSED [ 94%]
+tests/test_t1_aug_controls.py::test_calibration_grid_and_over_budget_rejection PASSED [ 95%]
+tests/test_t1_aug_controls.py::test_identical_cluster_draws_and_ties PASSED [ 96%]
+tests/test_t1_aug_controls.py::test_branch_uses_only_primary_candidate_and_correct_protocol PASSED [ 97%]
+tests/test_t1_aug_controls.py::test_roundoff_guard_never_changes_strict_exceedance PASSED [ 98%]
+tests/test_t1_aug_controls.py::test_degenerate_draws_continue_same_stream_for_both_classes PASSED [ 99%]
+tests/test_v3_recovery.py::RecoveryEvidenceTest::test_v3_evidence PASSED [100%]
+
+=================================== FAILURES ===================================
+__ PipelineTests.test_technical_fixture_pipeline_and_manifest_are_repeatable ___
+
+cls = <class 'importlib.metadata.Distribution'>, name = 'ras-crash'
+
+    @classmethod
+    def from_name(cls, name: str):
+        """Return the Distribution for the given package name.
+
+        :param name: The name of the distribution package to search for.
+        :return: The Distribution instance (or subclass thereof) for the named
+            package, if found.
+        :raises PackageNotFoundError: When the named package's distribution
+            metadata cannot be found.
+        :raises ValueError: When an invalid value is supplied for name.
+        """
+        if not name:
+            raise ValueError("A distribution name is required.")
+        try:
+>           return next(cls.discover(name=name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py:397: StopIteration
+
+During handling of the above exception, another exception occurred:
+
+self = <test_pipeline.PipelineTests testMethod=test_technical_fixture_pipeline_and_manifest_are_repeatable>
+
+    def test_technical_fixture_pipeline_and_manifest_are_repeatable(self):
+        config = load_config(ROOT / "configs" / "synthetic_smoke.toml")
+        original = synthetic_recording()
+
+        def run():
+            output = apply_config(original, config)
+            manifest = reproduction_manifest(
+                config, input_recording=original, output_recording=output,
+                input_id=FIXTURE_ID, evidence_scope=EVIDENCE_SCOPE, revision="example",
+            )
+            return output, manifest
+
+>       output, manifest = run()
+                           ^^^^^
+
+tests/test_pipeline.py:30:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/test_pipeline.py:24: in run
+    manifest = reproduction_manifest(
+src/ras_crash/experiment.py:161: in reproduction_manifest
+    "ras_crash": version("ras-crash"), "system": platform.system(),
+                 ^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py:889: in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py:862: in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'importlib.metadata.Distribution'>, name = 'ras-crash'
+
+    @classmethod
+    def from_name(cls, name: str):
+        """Return the Distribution for the given package name.
+
+        :param name: The name of the distribution package to search for.
+        :return: The Distribution instance (or subclass thereof) for the named
+            package, if found.
+        :raises PackageNotFoundError: When the named package's distribution
+            metadata cannot be found.
+        :raises ValueError: When an invalid value is supplied for name.
+        """
+        if not name:
+            raise ValueError("A distribution name is required.")
+        try:
+            return next(cls.discover(name=name))
+        except StopIteration:
+>           raise PackageNotFoundError(name)
+E           importlib.metadata.PackageNotFoundError: No package metadata was found for ras-crash
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py:399: PackageNotFoundError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_qaf_sv.py:208: Private input required. Run preflight first.
+SKIPPED [1] tests/test_qaf_v3_1.py:87: Private SynSHRP2 pack and v3.1 split are absent
+SKIPPED [1] tests/test_qaf_v3_1.py:62: Private SynSHRP2 pack and v3.1 split are absent
+========= 1 failed, 96 passed, 3 skipped, 27 subtests passed in 7.30s ==========
+exit code: 1
+
+$ python3 scripts/verify_paa_bundle.py --aggregates-only
+Verified 49 protected files, 15 bundle files, 340 table cells, 3 vector PDFs and 3 PNGs. atol=1e-12, rtol=0.
+Q5 AWAITING_REAL_JPEGS | Q4 HOLD_LICENSE | PDF v1 HOLD | M1 default
+exit code: 0
+
+$ python3 reports/paa_manuscript_t4b/reconcile.py
+Calibration rows 600 FP budget violations 0 replay audit {'verified_fp_counts': 420, 'atol': 1e-12, 'rtol': 0, 'exact': 403, 'max_abs_error': 1.1102230246251565e-16, 'discrepancies_by_model': {'M1_IMU_HistGB': 0, 'B1_EarlyConcat': 0, 'M4_NaiveAvg': 17, 'M6_no_aug': 0, 'M6_no_ood_fallback': 0, 'M6_no_qI': 0, 'M6_QREF_jitter': 0}, 'boundary_changes_if_stored_threshold_used': 8, 'action': 'Recomputed by calibrate or routed_threshold on cal. Strict > without tolerance.'}
+Rejected single-class draws by fold [0, 0, 9, 2, 1]
+SHA-256 T1 members 7 protected 65 per-file paths and hashes unchanged
+CSV rows {'t1_means_tune': 648, 't1_sensitivity_5050_tune': 72, 't1_paired_ci_tune': 864, 't1_video_shuffle_tune': 768, 't1_calibration_check': 600} audit comparisons 34
+Stored FP counts matched 420 T1 branch A archived unit-test record MISSING
+Primary pairs matched the audit, both paired recall intervals contain zero.
+Historical test evidence and current unit verification are separate.
+Aggregate cluster bounds verified. Excess outside largest: 118 Largest cluster share in tune folds 1-4: 87.9%, absent in fold 0.
+Archived class totals, negatives then positives [5188, 1340]
+Locked endpoints {'primary': False, 'vs_M1': True, 'vs_M4': True, 'co_primary_1': True, 'dropout_M6_QREF_jitter': True, 'dropout_M6_no_qI': True, 'occlusion': True, 'co_primary_2': True, 'clean': False, 'blur': False, 'non_inferiority': False}
+Occlusion FPR contrast (pp) [-0.03853564547206187, -0.11597476164199036, 0.026539729881692786]
+Direct references to locked files 5 tables 3 figures
+Abstract word count 201 PASS
+exit code: 0
+
+$ python3 reports/paa_manuscript_t4b/render_table6.py --check
+table6_t1_tune.tex matches all 2546 bytes. No file written.
+exit code: 0
+Table 6 size and modification timestamp unchanged.
+
+$ python3 scripts/run_synthetic_smoke.py
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py", line 397, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/t3b.oZULQDtU/check/scripts/run_synthetic_smoke.py", line 41, in <module>
+    main()
+  File "/tmp/t3b.oZULQDtU/check/scripts/run_synthetic_smoke.py", line 32, in main
+    manifest = reproduction_manifest(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/t3b.oZULQDtU/check/src/ras_crash/experiment.py", line 161, in reproduction_manifest
+    "ras_crash": version("ras-crash"), "system": platform.system(),
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py", line 889, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py", line 862, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/metadata/__init__.py", line 399, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for ras-crash
+exit code: 1
+Public archive 73/73 unchanged.
+
+===== Local installation from a fresh archive with dependencies already provisioned =====
+Processing /tmp/t3b.oZULQDtU/check
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: ras-crash
+  Building wheel for ras-crash (pyproject.toml): started
+  Building wheel for ras-crash (pyproject.toml): finished with status 'done'
+  Created wheel for ras-crash: filename=ras_crash-0.1.0-py3-none-any.whl size=61861 sha256=7d36216561fcfecaaabb2dda597bfbc3263e3989f5ecee67561e220f642ce536
+  Stored in directory: /tmp/pip-ephem-wheel-cache-bhfddp3l/wheels/7c/5c/ea/63d3a3130d00bc1903a2de988b04ec6f7c3677c62b4f43c464
+Successfully built ras-crash
+Installing collected packages: ras-crash
+Successfully installed ras-crash-0.1.0

@@ -67,7 +67,7 @@ The analysis pairs model differences by scene cluster, separates score ranking f
 Kubin et al.~\cite{kubin} studied multimodal self-supervision for crash detection from vehicular sensors. Simoncini et al.~\cite{simoncini} combined dashcam video and GPS/IMU signals for unsafe manoeuvre classification. These studies motivate complementary sensing. The endpoints, input streams and event selection procedures differ, so their scores cannot serve as numerical baselines for the binary task here.
 
 \textbf{Synthetic visual context.}
-SynSHRP2~\cite{syn} links driving-event records to synthetic views. It allows an event's motion record to remain fixed while its visual input is changed. This property supports controlled comparisons, although a synthetic keyframe can preserve class cues that do not depend on the identity of its paired record. A within-class shuffle specifically probes that possibility. We restrict quantitative comparisons to models evaluated on the same partition, observation mode, corruption and calibration protocol.
+SynSHRP2~\cite{syn} links driving-event records to synthetic views. It allows an event's motion record to remain fixed while its visual input is changed. This property supports controlled comparisons, although a synthetic keyframe can preserve class cues that do not depend on the identity of its paired record. A within-class shuffle specifically probes that possibility. We restrict quantitative comparisons to models evaluated on the same partition, observation mode, corruption and calibration protocol. We lack a comparison with recent multimodal systems trained and evaluated under this same protocol. The two augmentation controls probe training exposure and cannot establish a state-of-the-art ranking.
 
 \textbf{Ranking and operational decisions.}
 Precision--recall analysis is informative when class frequencies differ~\cite{saito}. Average precision (AP) summarizes ranking over thresholds, whereas review workload depends on alarms at a particular operating point. A change in AP alone cannot establish a recall improvement at a fixed nominal false-positive rate (FPR). We report both, alongside realized FPR.
@@ -120,7 +120,7 @@ For $N$ training events, the M6 training schedule combines $N$ clean rows, $N$ I
 
 For each distinct routed head, selection maximizes AP among mixed selection events assigned to state 2. The candidate tuples (maximum leaves, minimum samples per leaf, $\ell_2$ penalty) are $(15,40,1)$, $(31,20,0.1)$, $(15,20,0)$ and $(31,40,1)$. Early stopping is disabled. Each selected head has its own temperature fitted by log-loss minimization.
 
-T1 retains M1, B1, M4 and the four routed configurations. M1 aug.\ and B1 aug.\ use the same $3N$ training schedule as M6 while preserving the corresponding baseline feature transformations and default classifiers. M1 aug.\ fits temperature on clean \tune, whereas the archived M1 temperature used mixed \tune. B1 aug.\ uses direct probabilities. A separate sensitivity analysis balances the clean and degraded IMU blocks, since visual corruption leaves the underlying IMU unchanged. All comparisons with these controls use common development events and calibration thresholds fitted outside \tune.
+T1 retains M1, B1, M4 and the four routed configurations. M1 aug.\ and B1 aug.\ use the same $3N$ training schedule as M6 while preserving the corresponding baseline feature transformations and default classifiers. M1 aug.\ fits temperature on clean \tune, whereas the archived M1 temperature used mixed \tune. For a fixed standalone M1, applying the same positive temperature to calibration and evaluation logits preserves their ranks and the decisions at a recalculated order-statistic threshold, provided clipping and rounding introduce no new ties. This argument does not extend to changing the fitted classifier or combining scores. B1 aug.\ uses direct probabilities. A separate sensitivity analysis balances the clean and degraded IMU blocks, since visual corruption leaves the underlying IMU unchanged. All comparisons with these controls use common development events and calibration thresholds fitted outside \tune.
 
 \subsection{Alarm calibration}
 Let $n_0$ denote the number of Near-Crash calibration examples, $k=\lceil(n_0+1)(1-\alpha)\rceil$ and $m=\max(0,n_0-k)$. An unrouted classifier uses its $k$th smallest negative score as the threshold, or $+\infty$ if $k>n_0$. Every alarm requires strict exceedance.
@@ -217,12 +217,12 @@ On clean and blurred inputs, the recall lower limits against M1 aug.\ fell below
 \proofbreak
 \input{table6_t1_tune.tex}
 
-\textbf{Numerical checks.} The development audit recorded small differences at 17 M4 calibration thresholds (maximum absolute difference $1.11\times10^{-16}$). Recomputing the thresholds during the original diagnostic with strict exceedance preserved all 420 of 420 archived false-positive counts. Twelve single-class bootstrap draws were replaced by continuing the same seeded random stream until each fold had 1,000 valid draws.
+\textbf{Numerical checks.} The development audit recorded small differences at 17 M4 calibration thresholds (maximum absolute difference $1.11\times10^{-16}$). Recomputing the thresholds during the original diagnostic with strict exceedance preserved all 420 of 420 archived false-positive counts. Each fold contributed 1,000 valid bootstrap draws.
 
 \FloatBarrier
 \section{Discussion and limitations}
 \subsection{What the comparisons can establish}
-The degraded-IMU comparison with M1 evaluates complete pipelines. M6 had seen corrupted training inputs and M1 had seen clean inputs only. A change in training exposure accompanies the change in modalities. Even within M6, omitting augmentation reduced recall under simulated IMU degradation by 15.672 pp. This contrast makes training exposure relevant to interpretation, but it cannot apportion the system difference between training and visual evidence.
+Under IMU degradation, M6 improved recall over the clean-trained M1 and M4 baselines. During complete camera loss it reproduced every M1 decision. These results describe specific operating conditions. The clean and blur results preclude a claim of overall superiority. The M1 comparison changes both training exposure and modalities. Even within M6, omitting augmentation reduced recall under simulated IMU degradation by 15.672 pp. This contrast makes training exposure relevant to interpretation, but it cannot apportion the system difference between training and visual evidence.
 
 The development controls match the row schedule while leaving model selection asymmetric. M6 variants used \tune\ for hyperparameter selection, temperature scaling and router fitting. The augmented comparators used default classifier settings. Matching the evaluation events cannot undo this reuse. The magnitude and direction of selection bias cannot be quantified on the selection data themselves. A same-split diagnostic cannot establish an independent advantage over an augmentation-matched baseline.
 
@@ -231,11 +231,17 @@ The label skew in Table~\ref{tab:paa-diagnostics} does not identify event severi
 
 The two fallback mechanisms also answer different questions. A known outage allows deterministic restoration of the IMU decision. Atypical image embeddings are harder to interpret. Under occlusion, the FPR difference between M6 and No OOD was $-0.039$ pp $[-0.116,+0.027]$. Under IMU degradation, M6 recall was 2.015 pp lower than No OOD recall. The variants used separately calibrated fusion thresholds. The observations give no clear evidence of an isolated FPR benefit from the additional fallback.
 
+\subsection{Dependence across development folds}
+Of 6,528 events in 5,837 scene clusters, 574 belong to the largest cluster. Outside it, only $(6{,}528-574)-(5{,}837-1)=118$ events remain beyond one per cluster. In each of folds 1--4, \tune\ contains 653 events in just 77--79 clusters. Even with 79 clusters, the excess is $653-79=574$, which exceeds 118. Because the split assigns whole clusters, the same large cluster must appear in all four development sets, accounting for 87.9\% of each. Fold 0 has 653 events in 640 clusters. Its excess of 13 cannot accommodate the 573 extra events from that cluster.
+
+This concentration makes estimates sensitive to one scene cluster and creates dependence across folds. It does not imply leakage between partitions within a fold. In folds 1--4, only five or six clusters per \tune\ set contain Near-Crash events. Resampling those clusters can strongly affect FPR uncertainty. Recall uses Crash events, so the small number of clusters containing Near-Crash events alone cannot explain the two primary recall intervals. Twelve draws lacked negatives (0, 0, 9, 2 and 1 across folds 0--4). Sampling continued in each fold's original seeded stream to replace them. All T1 intervals are exploratory diagnostics.
+
 \subsection{Transfer and statistical limits}
 Synthetic degradation cannot represent all sensor faults, mounting vibrations or lens contamination. The retrospective quality window uses interpolated measurements. Scaling simulated noise with full-window power further limits any causal interpretation. Synthetic frames do not reproduce the acquisition process of a dashcam. Neither observation mode evaluates a streaming warning system.
 
 The clustered intervals condition on the fitted pipelines and fixed thresholds. Similarity-based grouping may miss shared sources across scenes. Prior development used the same cohort, so the locked comparison remains internal. Any comparison on a new cohort would also need a common training and selection protocol for all competing systems.
 
+\proofbreak
 \section{Conclusion}
 Under simulated inertial degradation, routed fusion improved recall over the clean-trained inertial and averaging baselines within the specified FPR limits. It restored inertial decisions during camera loss. The paired comparison did not establish an added benefit from jitter, and the clean and blur recall criteria failed. With matched augmentation on \tune, M6 showed no clear recall advantage over M1 aug.\ or B1 aug. Both paired 95\% confidence intervals for the recall differences included zero. These comparisons on model-selection data cannot establish equivalence or isolate causal effects of augmentation or camera input. A confirmatory study would need licensed, synchronized real camera and inertial records and a cluster-disjoint evaluation set unused for model selection. M1 remains the protocol default. That decision makes no claim about comparative safety in deployed vehicles.
 
@@ -244,7 +250,6 @@ Under simulated inertial degradation, routed fusion improved recall over the cle
 
 \textbf{Code availability.} The MIT-licensed project and verification scripts for the locked v3.1 aggregates are available at \url{https://github.com/TruongTQ261531/RAS-Crash}. No archival release is claimed for this draft.
 
-\proofbreak
 \textbf{AI use declaration.} As detailed in Section~\ref{sec:ai}, Codex assisted with implementing and testing diagnostic and verification code. Separately, generative AI (OpenAI Codex) drafted and restructured manuscript prose, including the abstract, synthesis of the results and conclusion, using the supplied English draft and archived evidence. Final independent author review of the text, numerical claims, references, software and AI disclosure is pending. Confirmation of review and the complete list of tools used in earlier drafting are \pending.
 
 \textbf{Funding.} \pending.
@@ -253,6 +258,7 @@ Under simulated inertial degradation, routed fusion improved recall over the cle
 
 \textbf{Author contributions (CRediT).} \pending.
 
+\proofbreak
 \begin{thebibliography}{9}
 \bibitem{kubin} Kubin L, Bianconcini T, de Andrade DC, Simoncini M, Taccari L, Sambo F (2022)
 Deep crash detection from vehicular sensor data with multimodal self-supervision.

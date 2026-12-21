@@ -1,5 +1,30 @@
 # Master execution status
 
+## SynSHRP2 / QAF-SV / PAA
+
+The [v3.1 evaluation](reports/qaf_sv_v3_1/README.md) is locked on `test`. [T1](reports/qaf_sv_t1_aug_diag/T1_DIAGNOSTIC_SUMMARY.md) is complete on `tune` (Branch A). Both paired recall intervals against augmentation-matched controls include zero. Reuse of M6 selection data limits T1 to exploratory diagnosis.
+
+[T4b](reports/paa_manuscript_t4b/T4B_RECONCILIATION_AUDIT.md) unblocked Table 6 after re-verifying the current unit suite (8/8). The original T1 run lacks a historical test log. M1_IMU_HistGB remains the default. Q5 = AWAITING_REAL_JPEGS. T5 = HOLD.
+
+T3b covers public evidence checks and manuscript preparation. Submission and new experiments remain outside scope.
+
+## VZCrash / IJVD
+
+| Workstream | Status | Evidence or dependency |
+| --- | --- | --- |
+| S1 VZCrash | Complete; exploratory fusion benefit | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
+| S2 VZCrash | Complete; full official train/validation | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test subsequently evaluated once under frozen protocol. |
+| S2-F | Complete, experiments closed | [Final results](docs/research/S2_FINAL_RESULTS.md) |
+
+S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test complete. No SOTA claim.
+
+
+S3: working manuscript drafted from frozen S2-F evidence, aggregate checks passed; venue and targeted novelty review recorded. [Draft](docs/research/S3_MANUSCRIPT_DRAFT.md) | [Review](docs/research/S3_SCIENTIFIC_REVIEW.md). No new test access.
+
+S3 consolidated scientific review and manuscript revision complete. [Revised manuscript](docs/research/S3_MANUSCRIPT_DRAFT.md) | [S3 final review](docs/research/S3_FINAL_REVIEW.md) | [all final metrics](docs/research/S3_final_metrics.csv). IJASTECH removed as default due to explicit AI drafting prohibition; IJVD Q3 preferred candidate, subject to author review. S4 only; no further experiments.
+
+## Historical feasibility and earlier protocols
+
 | Workstream | Status | Evidence or dependency |
 | --- | --- | --- |
 | P00.5 Cloud feasibility | Complete for CPU engineering | [Cloud capability](docs/research/P00_5_CLOUD_CAPABILITY.md) |
@@ -25,14 +50,4 @@
 | P02.11 Scope reset | Complete. R2-F GO for bounded protocol implementation/freeze; R3 numerical feasibility smoke executed (81 integrations); physical validity unresolved | [Scope and evidence](docs/research/P02_11_SCOPE_RESET_20261213.md). External replication/R1/R2b NO-GO unchanged. No ISO access in this round. |
 | P03-F limited within-release confirmation | Closed, inconclusive. 0/3 reversals, 22/25 excluded | [Results and frozen receipt](docs/research/P03_F_RESULTS.md). ISO consumed once, testData sealed. |
 | R3 physical feasibility | Numerical pass, physical NO-GO | [Reference assessment](docs/research/P03_F_RESULTS.md). No validated long trajectories, SSL or manuscript submission. |
-| Academic Q3-first reset (2026-12-14) | Active simplified scope; prior workstreams historical | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |
-| S1 VZCrash | Complete; exploratory fusion benefit | [S1 specification](docs/research/S1_VZCRASH_PILOT.md), [authorized read](https://github.com/TruongTQ261531/RAS-Crash/actions/runs/49303737500). No test access. |
-| S2 VZCrash | Complete; full official train/validation | [S1 results and S2 decision](docs/research/S1_VZCRASH_RESULTS.md). Test subsequently evaluated once under frozen protocol. |
-
-S2 complete: 137954 train, 27175 validation; clean fusion AP 0.973176, augmented fusion mean stress AP 0.968517. [Aggregate](docs/research/s2_vzcrash_aggregate.json). [Frozen final protocol](docs/research/s2_final_freeze.json). Final test complete. No SOTA claim.
-
-| S2-F | Complete; experiments closed | [Final results](docs/research/S2_FINAL_RESULTS.md) |
-
-S3: working manuscript drafted from frozen S2-F evidence, aggregate checks passed; venue and targeted novelty review recorded. [Draft](docs/research/S3_MANUSCRIPT_DRAFT.md) | [Review](docs/research/S3_SCIENTIFIC_REVIEW.md). No new test access.
-
-S3 consolidated scientific review and manuscript revision complete. [Revised manuscript](docs/research/S3_MANUSCRIPT_DRAFT.md) | [S3 final review](docs/research/S3_FINAL_REVIEW.md) | [all final metrics](docs/research/S3_final_metrics.csv). IJASTECH removed as default due to explicit AI drafting prohibition; IJVD Q3 preferred candidate, subject to author review. S4 only; no further experiments.
+| Academic Q3-first reset (2026-12-14) | Historical planning decision | [Current plan](docs/research/ACADEMIC_Q3_PLAN.md). VZCrash candidate, DaRUS immediate fallback. No new data or model results. |

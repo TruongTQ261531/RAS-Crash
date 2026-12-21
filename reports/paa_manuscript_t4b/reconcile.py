@@ -15,6 +15,35 @@ def same(x,y):
     assert math.isclose(float(x),float(y),abs_tol=1e-12,rel_tol=0),(x,y)
 def key(r):
     return (r['mode'],r['scenario'],r['protocol'],float(r['alpha']))
+
+def validate_clusters(t1, v31):
+    """Bound cluster membership from archived counts without loading a split."""
+    v2 = json.loads((R / 'qaf_sv_v2/audit.json').read_text())
+    assert v2['split_sha256'] == v31['split_sha256'] == t1['split_sha256']
+    grouping = v2['clusters']['0.90']
+    n, groups, largest = v2['input']['imu'][0], grouping['total'], grouping['largest']
+    assert (n, groups, largest) == (6528, 5837, 574)
+    outside = (n - largest) - (groups - 1)
+    assert outside == 118
+    draws = t1['draws']
+    assert [d['fold'] for d in draws] == list(range(5))
+    assert [d['clusters'] for d in draws] == [640, 79, 77, 79, 79]
+    assert [d['class_cluster_counts'][0] for d in draws] == [508, 6, 5, 6, 6]
+    assert [d['rejected_no_negatives'] for d in draws] == [0, 0, 9, 2, 1]
+    assert all(d['rejected_no_positives'] == 0 for d in draws)
+    for d, fold in zip(draws, v2['folds']):
+        assert d['n_tune'] == sum(fold['tune']) == 653
+        excess = d['n_tune'] - d['clusters']
+        # Within a fold each cluster is assigned whole.
+        if d['fold'] == 0:
+            assert excess < largest - 1
+        else:
+            assert excess > outside
+            assert round(100 * largest / d['n_tune'], 1) == 87.9
+    print('Aggregate cluster bounds verified. Excess outside largest:', outside,
+          'Largest cluster share in tune folds 1-4: 87.9%, absent in fold 0.')
+
+
 def validate():
     members={n:h for h,n in (s.split('  ',1) for s in (D/'evidence.sha256').read_text().splitlines())}
     assert members=={p.name:sha(p) for p in D.iterdir() if p.is_file() and p.name!='evidence.sha256'}
@@ -105,6 +134,7 @@ def validate():
     print('Primary pairs matched the audit, both paired recall intervals contain zero.')
     print('Historical test evidence and current unit verification are separate.')
     ph=json.loads((V/'audit.json').read_text())
+    validate_clusters(a, ph)
     counts=ph['class_counts_near_crash_then_crash']
     print('Archived class totals, negatives then positives',[sum(f['test'][j] for f in counts) for j in range(2)])
     q=json.loads((V/'phase2_audit.json').read_text())

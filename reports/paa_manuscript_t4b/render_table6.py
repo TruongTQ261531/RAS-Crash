@@ -1,4 +1,5 @@
 """Render the checked development contrasts only. No model or experimental imports."""
+import argparse
 from pathlib import Path
 import json
 import re
@@ -92,4 +93,15 @@ Rates are five-fold means in percent. Differences are percentage points computed
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
-    (OUT/"table6_t1_tune.tex").write_text(render())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="Compare UTF-8 bytes in memory without writing the table.")
+    args = parser.parse_args()
+    table = OUT / "table6_t1_tune.tex"
+    expected = render().encode("utf-8")
+    if args.check:
+        if table.read_bytes() != expected:
+            raise SystemExit(f"{table.name} differs from the stored T1 evidence")
+        print(f"{table.name} matches all {len(expected)} bytes. No file written.")
+    else:
+        table.write_bytes(expected)
