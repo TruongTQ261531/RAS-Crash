@@ -1,0 +1,26 @@
+{
+  "snapshot": "2834010a634927215c91c7e79248ecea2032dade",
+  "method": "K-MRDS v1.2 / KMRDS_Cand_AB",
+  "decision": "READY_WITH_EXPLICIT_LIMITATIONS",
+  "promotion": "FAIL",
+  "hypotheses": {"H1":"PARTIAL","H2":"PARTIAL","H3":"PARTIAL","H4":"PARTIAL"},
+  "H2_non_regression": "FAIL",
+  "strict_causality": "FAIL",
+  "500ms_per_sample": "FAIL",
+  "independent_absolute_5A1_acceleration": "FAIL",
+  "gates": {
+    "1_scope_and_significance": "PASS",
+    "2_gap_and_closest_prior_art": "PARTIAL",
+    "3_mathematical_correctness_and_scope": "PASS",
+    "4_algorithm_and_failure_boundaries": "PARTIAL",
+    "5_offline_baseline_fairness": "PASS",
+    "6_reference_integrity_and_leakage": "PARTIAL",
+    "7_statistics_and_inference": "PASS",
+    "8_external_validity_and_prospective_evidence": "PARTIAL",
+    "9_reproducibility_and_manuscript_consistency": "PARTIAL",
+    "10_author_and_live_venue": "BLOCKED"
+  },
+  "new_prospective_evaluation": false,
+  "raw_replay": false,
+  "submission": "BLOCKED"
+}

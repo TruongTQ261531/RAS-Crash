@@ -1,0 +1,8 @@
+,v1,comparator,ns
+BEST_MATCHED,5,6,5
+BEST_ORIG,5,5,6
+FIXED:B4_Matched_VibLP_QGap,11,1,4
+FIXED:B5_Huber_MR_DualRTS,8,3,5
+FIXED:B6_StudentT_MR_DualRTS,5,5,6
+FIXED:B7_Matched_VibLP,12,2,2
+FIXED:MMCC_DualRTS_NoParity,5,1,10

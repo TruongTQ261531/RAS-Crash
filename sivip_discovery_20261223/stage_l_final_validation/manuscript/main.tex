@@ -1,0 +1,230 @@
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\definecolor{navy}{HTML}{164D70}
+\definecolor{rust}{HTML}{AB441D}
+\makeatletter\let\readtable\@@input\makeatother
+\raggedbottom
+\begin{document}
+\title[Offline restoration of vehicle inertial signals]{When does a second IMU help? Offline restoration of asynchronous vehicle motion signals under sustained faults and clipping}
+\author{\fnm{Author details} \sur{pending}}
+\abstract{Two inertial measurement units can disagree because of motion at different mounting points, unequal precision or sensor failure. With only two streams, disagreement alone cannot identify which one to trust. We study an offline estimator that combines relative bias estimation, temporal evidence of faults and duration-dependent clipping constraints. We distinguish naturally missing observations from controlled corruption on two vehicle platforms. For 92 acquisition gaps on 15 Boreas Road Trip traversals, a preprocessing-matched Gaussian smoother was usually sufficient. For injected primary yaw-rate steps on a NavINST recording, the proposed smoother reduced mean window error by over 97\% relative to three rail-masking controls in one configuration. A simpler secondary reconstruction was more accurate during yaw freezes. Relative to an earlier implementation, revised rail handling reduced compound yaw error by 96.7\% in that configuration but increased lateral clipping error by 11.1\%, exceeding a frozen 5\% limit. A separate three-instrument comparison supports yaw reconstruction, with qualifications on timing and acceleration references. These results support selective use in offline signal repair. The full criteria for promoting the revision were not met.}
+\keywords{Inertial signals, Robust smoothing, Correntropy, Multi-rate estimation, Clipping}
+\maketitle
+
+\section{Restoration problem}
+A vehicle log may contain a gap with reliable observations on either side, a step that looks like sustained motion, or a spike flattened at a clipping threshold. The first problem can often be solved by interpolation or Gaussian fusion. The latter two require a decision about how strongly to use a recorded value. A precise primary instrument can be particularly misleading when it fails. The practical question is whether the cost and assumptions of robust two-stream reconstruction are justified for a particular recording.
+
+We examine K-MRDS (kinematic-coupled maximum-correntropy multi-rate dual-IMU smoothing). We distinguish its original version (v1) from a revision with a narrow rail band and a duration gate (v1.2, abbreviated AB). The output is a sampled motion waveform at the primary sensor position. The intended use is retrospective reconstruction of vehicle logs. No vehicle safety or crash classification endpoint is evaluated.
+
+\subsection{Relationship to prior work}
+Asymmetric precision in fault detection and isolation and asymmetric dual-redundant sensor diagnosis are established research problems \cite{xiao2021rcae,xiao2024jsen}. Multiple inertial units have also been studied for navigation and fault isolation \cite{mounier2025multiimu}. The question here concerns the waveform within a suspect interval, including observations arriving between primary grid points. Switching is a relevant alternative \cite{faizullin2022bac}.
+
+Correntropy \cite{liu2007correntropy}, half-quadratic optimization \cite{nikolova2005hq}, robust Student smoothing \cite{huang2016robust}, correntropy smoothing \cite{wang2021mcrtss} and mixture variants \cite{lu2021mmcc} motivate the estimator and controls. A clipped value can encode an inequality, a familiar idea in declipping \cite{zaviska2021declipping}. A spike followed by clipping can nevertheless satisfy exactly the same equality at the rail as legitimate motion. We investigate a temporal rule to distinguish them.
+
+We claim a tested combination of asynchronous waveform and bias reconstruction, precision asymmetry, temporal isolation and selective rail handling. Local scalar analysis separates first-step downweighting from sustained recovery. The closest five inertial diagnosis and smoothing papers were available to this audit only through partial records. Detailed overlap remains possible. The controls implement related alternatives. We have not replicated each published system.
+
+\section{Estimator}
+\subsection{Geometry and signal model}
+After clock and frame calibration, write $r$ for the vector from the primary to the secondary, expressed in the common body frame. Rigid rotation gives the correction
+\begin{equation}
+ d=\dot\omega\times r+\omega\times(\omega\times r).
+\end{equation}
+The pipeline interpolates secondary angular rates onto the grid, applies forward--backward fourth-order Butterworth smoothing at 10 Hz and differentiates numerically. It interpolates $d$ back and subtracts it from secondary specific force. Gravity cancels in the difference for identical orientations in a locally uniform field. Timing, angular noise, flexure and mounting errors can invalidate this approximation. The processing uses the entire window.
+
+Consider one axis with grid step 5 ms. Let $x$ denote the target waveform and $b$ the secondary relative bias on that grid. The observation predictions are
+\begin{equation}
+ p_1=H_1 x,\qquad p_2=H_2(x+b).
+\end{equation}
+Each row uses weights $1-\lambda,\lambda$ on the bracketing grid points, with fractional position $\lambda$ and endpoint clamping. This is exact for the piecewise linear representation. It cannot recover arbitrary variation between samples.
+
+At each iteration, solve the sparse weighted least-squares problem with the following terms:
+\begin{align}
+ &\sum_{m=1}^2\|W_m^{1/2}(z_m-p_m)\|^2
+ +\|Q^{1/2}D_2 x\|^2 \nonumber\\
+ &\quad+q_b\|D_1 b\|^2+10^{-4}\|b-b_0{\bf 1}\|^2
+ +R, \label{eq:solve}\\
+ &R=10^{-9}\|x\|^2+10^{-8}\|b\|^2.\nonumber
+\end{align}
+Here $D_j$ are unscaled forward differences of order $j$, $q_b=2\,10^5$, and $Q$ is diagonal. The anchor $b_0$ is a median secondary-minus-primary difference over shared coverage, updated after excluding flagged intervals when enough points remain. Absolute common bias is unidentifiable.
+
+\subsection{Weighting and temporal initialization}
+For ordinary samples, $z_m=y_m$ and weights are
+\begin{equation}\begin{aligned}
+ W_{mi}=\beta_m\exp[-u_{mi}^2/(2c^2)],\\
+ u_{mi}=(y_{mi}-p_{mi})/s_{mi},
+\end{aligned}\end{equation}
+where $c=2.5$, $\beta_1=1$ and $\beta_2=\alpha=(\sigma_1/\sigma_{2e})^2$. For angular rate the nominal scales are 0.002 and 0.0035 rad/s. For acceleration they are 0.06 and 0.35 m/s$^2$. With sufficient secondary acceleration samples (at least 25), a Hampel-protected 12 Hz low-pass step sets $\sigma_{2e}=0.1925$ m/s$^2$. Otherwise the secondary nominal scale applies. These are algorithm settings, not measured uncertainties for each sensor pair. In particular, the nominal primary advantage is an assumption even when the hardware pairing changes.
+
+For each stream, estimate roughness by $1.4826$ times the median absolute second difference divided by $\sqrt{6}$ on non-rail values with more than ten samples. Use the larger of the nominal effective scale and roughness multiplied by 3 (primary) or 2.5 (secondary). At flagged samples cap this residual scale at the root-sum-square nominal effective scale. This changes $s_{mi}$ independently of $\beta_m$.
+
+The initialization compares nine-point median traces after bias alignment and 6 Hz low-pass filtering. Let $s_d$ be the larger of the nominal root-sum-square scale and the scaled median absolute deviation of the low-pass difference over common coverage. Center the difference at its median. Inspect runs of at least 15 grid samples with magnitude exceeding $\max(4s_d,6\sigma_1)$. The freeze test requires one interior standard deviation below 0.08 times the larger of the other deviation and $s_d$, with the other above $1.5s_d$. Otherwise compare maximum edge changes over spans extending 12 samples each way near the boundaries. A change exceeding both $3s_d$ and 1.6 times its counterpart implicates that sensor. Pad implicated runs by five samples per side within the window.
+
+Initialize from the primary with large deviations replaced by its median trace, substituting the bias-adjusted secondary median where the primary is missing or implicated. Reduce flagged ordinary observation weights by $10^{-5}$ for the first four solves. The second-difference penalty increases from 0.8 to 20 for rate and from 0.05 to 3 for acceleration at missing or implicated primary locations. Stop after at most 15 solves or from the sixth solve when relative waveform change is below $10^{-6}$. The final flag for each observation uses its last weight below $0.15\beta_m$ or an accepted rail. Flags are diagnostic and can differ from initialization labels.
+
+\subsection{Rail rule}
+The earlier consistent-threshold implementation could assign an inequality to an unclipped excursion and retain its raw magnitude on the right-hand side. AB first requires $|y-s\tau|\leq10^{-5}\tau$ for sign $s\in\{-1,1\}$. Split same-sign runs at spacings greater than $\max(3h,25\ \mathrm{ms})$, with $h$ the median observation spacing. Accept when last minus first time plus $h$ reaches 15 ms. Rejected observations receive ordinary robust treatment. For accepted primary observations use $z=s\tau$ and weight zero when $sp\geq\tau$. Otherwise apply the correntropy weight to violation $\tau-sp$ scaled by the larger of $0.2\tau$ and three times the primary robust scale. These are soft constraints.
+
+Two consecutive clipped samples at 100 Hz can qualify even if impulsive. At 200 Hz a nominal three-sample run lies exactly on the threshold. In a diagnostic using 100 translated 20-sample grids at 200 Hz, all 100 initial three-sample runs qualified near time zero and 88 qualified near epoch $1.7\,10^9$ s under floating-point arithmetic. This is a numerical sensitivity, not an empirical rate of misclassification. We leave the frozen comparison unchanged.
+
+\section{What a local weight can establish}
+\subsection{Proposition 1. Fractional pull}
+For one normalized primary reading $u$ with a healthy secondary at zero, start at zero. Use positive even weights with maximum one at zero. With relative precision $\alpha_e>0$ and $0<\gamma<1$, the fractional primary pull is at most $\gamma$ precisely if
+\begin{equation}
+ \frac{w_1(u)}{w_1(u)+\alpha_e}\leq\gamma
+ \ \Longleftrightarrow\ w_1(u)\leq\tilde\alpha
+ =\alpha_e\gamma/(1-\gamma).
+\end{equation}
+For $\tilde\alpha\geq1$ every residual qualifies. For $0<\tilde\alpha<1$ invert the Huber, normalized Student and Welsch weights respectively. The minimum magnitudes are
+\begin{equation}
+ \frac{k}{\tilde\alpha},\quad
+ \sqrt{\nu(1/\tilde\alpha-1)},\quad
+ c\sqrt{2\log(1/\tilde\alpha)} .
+\end{equation}
+Indeed the weights are $\min(1,k/|u|)$ (one at zero), $\nu/(\nu+u^2)$ and $\exp(-u^2/(2c^2))$. Dividing the raw Student weight $(\nu+1)/(\nu+u^2)$ by its zero value cancels the same factor on both sensors in this fraction. In the sparse solve that factor also affects the relative strength of regularization.
+
+For $\gamma=0.1$, $k=1.345$, $\nu=c=2.5$ and $\alpha_e=(0.06/0.1925)^2$, the magnitudes are 124.60, 15.14 and 7.52 in primary residual scales. Setting $\alpha_e=\alpha/2$ illustrates half the secondary observation density only if observations locally sample approximately the same constant state. This substitution is not a formula for the asynchronous normal equations.
+
+\subsection{Proposition 2. Retention near the healthy reading}
+In primary-scale units take $u>0$ and secondary scale $1/\sqrt{\alpha}$ with fixed $\alpha>0$. Put
+\begin{align}
+ A(x)&=w_1(u-x),\quad B(x)=\alpha w_2(\sqrt{\alpha}x),\\
+ T(x)&=uA(x)/(A(x)+B(x)).
+\end{align}
+Suppose the weights are continuous, positive, even and nonincreasing in magnitude. On $[0,r]$ with $0<r<u$, $A$ is nondecreasing and $B$ nonincreasing. Hence $0\leq T(x)\leq T(r)$ and invariance is equivalent to
+\begin{equation}
+ A(r)(u/r-1)\leq B(r).
+\end{equation}
+A monotone continuous self-map here has a fixed point and its iterates from the interval converge monotonically after the first step, by boundedness. The limit can depend on initialization. A uniform Lipschitz bound below one suffices for contraction and uniqueness on the interval. A derivative of magnitude below one at an interior fixed point establishes local attraction only.
+
+For fixed $x$, as $u\to\infty$, Huber gives $u A(x)\to k$ and
+\begin{equation}
+ T(x)\to k/[\alpha w_2(\sqrt{\alpha}x)].
+\end{equation}
+This equals $k/\alpha$ in the unit secondary core. It does not imply failure at every amplitude. For $\alpha=0.25$, $k=1.345$, $r=0.95$ and $u=1$, both weights are one throughout the interval and $T=0.8$. For Student weights $uA(x)=O(1/u)$ uniformly on a fixed bounded interval. For Welsch the decay is faster. Since $B$ is bounded below there, both eventually retain the interval. For Student with $\nu=2.5$, $\alpha=0.25$, $r=1$, $u=100$, $T(1)\simeq0.112$. This counterexample rules out exclusive retention by correntropy. None of these scalar results guarantees global convergence or fault attribution in Eq.~\ref{eq:solve}.
+
+\section{Study design and reference construction}
+\subsection{Evidence chronology}
+The present audit (Stage L) reuses existing scores. The historical locked study (G) tested v1 on Boreas Road Trip \cite{lisus2026boreasrt}. Stage J added matched controls on accessed data and four outdoor traversals. Stage K used development and calibration evidence to select AB. It evaluated a previously unused Regional traversal and a recording from a distinct NavINST platform \cite{araujo2025navinst}. We preserve its hypotheses including failed components. This is a repository protocol freeze, with a subsequent frame amendment. It is not an externally time-certified registration. Stage K reruns on G and J cohorts are diagnostic. Stage L contains no new prospective data.
+
+\subsection{Boreas Road Trip}
+The DMU41 primary at about 200 Hz and Aeva secondary near 100 Hz are rotated into a common frame using supplied extrinsics, with the secondary clock shifted by $-11$ ms from development calibration. Natural primary acquisition gaps are scored against postprocessed Applanix signals inside each gap. We use the raw DMU stream rather than the provided infilled stream. Acceleration includes a local median shift toward the observed primary outside the missing interval. This target depends on alignment choices and vehicle attitude. It is not a noise-free measurement at the DMU location.
+
+The natural observations consist of 33 gaps from ten Tunnel runs, 47 from four further runs (Skyway, Industrial, Regional and Suburbs) and 12 from the additional Regional run (5B1). These are repeated drives on one platform. A planned Freeway run had no usable secondary samples. Controlled tests on the additional Regional drive (5B2) use eight dynamic five-second windows separated by at least ten seconds in start time. The target there is the pre-injection primary interpolated onto the reconstruction grid.
+
+\subsection{NavINST configurations}
+The two NavINST tracks use the same Urban02 Day recording in Kingston. The input range spans bag chunks 100--299. Track 5A1 uses Xsens MTi-670G (100 Hz) and Livox IMU (median approximately 201 Hz) with a separate KVH1750 (200 Hz) as reference. Track 5A2 uses KVH as primary and Xsens as secondary. Its target is the pre-injection KVH signal. These are two configurations on one vehicle, with possible time overlap. The NavINST platform page (navinst.github.io/platform) identifies Livox HAP and prescribes scaling acceleration by 9.8. The published topic name differs from the evaluator mapping. The HAP versus Mid-360 identification for this recording remains unresolved.
+
+The bag reader uses ROS header timestamps. The original evaluator was reported stopped before output following a frame discrepancy. A revised evaluator, hashed with the protocol, candidate and reader, maps Xsens and Livox forward-left-up components into the KVH right-forward-up frame by $(x,y,z)\mapsto(-y,x,z)$. This calibration used the physical reference. It did not reoptimize the smoother. Cross-correlation of initial yaw samples (roughly 60 s) gave time shifts of $-18.5$ ms for Xsens relative to KVH and $+33$ ms for Livox relative to Xsens. A separate three-axis correlation check used seconds 10--70. The recorded yaw correlations were 0.994 for Xsens versus KVH and 0.950 for Livox versus Xsens. Correlation cannot establish exact extrinsics.
+
+The evaluation slice begins at 70 s with additional edge guards. The evaluator selects twelve non-overlapping five-second windows per configuration at least 20 s apart by start. It favors large primary yaw and forward acceleration peaks. The lateral channel named ay in the files corresponds to component zero in this frame. The motion-conditioned sample is not representative of all driving.
+
+For 5A1 the reference clock is shifted back onto the Xsens time base. The assumed Xsens and Livox displacements from KVH in metres are $(-.001,.092,.029)$ and $(0,.333,.092)$. The evaluator compensates secondary acceleration relative to the primary. For scoring, it uses the interpolated KVH acceleration plus the median of clean Xsens minus time-matched KVH acceleration across the window. It does not transport the KVH target to the Xsens point. The missing dynamic component cannot in general be removed by a constant offset. We retain those acceleration numbers only to reconcile the historical test. They do not validate absolute acceleration. KVH yaw is a physically separate reference under the common rigid-body assumption. The 5A1 solver does not receive its evaluation waveform.
+
+\subsection{Faults and controls}
+All severe faults here are imposed on real recordings. F1 removes 0.5 s of primary data. F2 and F3 add independently selected signed spikes to primary or secondary at probabilities 0.02 and 0.03. F4 clips the primary. F5 and F6 add a primary or secondary step during seconds 2--3.5 (0.15 rad/s or 2.5 m/s$^2$). F7 clips, adds primary spikes with probability 0.015, clips again and removes seconds 1.2--1.5. F8 holds the primary at its initial fault value for 1.75 s. The spike scales are 0.35 rad/s and 4 m/s$^2$, multiplied by a uniform factor in $[0.6,1.5]$ for F2/F3 or $[0.7,1.4]$ for F7. The clipping levels $\pm0.20$ rad/s and $\pm1.8$ m/s$^2$ are synthetic. These are scalar edits after geometric preparation, not verified hardware limits or complete failure simulations. Track 5A1 includes only F1, F4, F5, F7 and F8.
+
+We compare offline reconstruction over the same windows. B0 linearly interpolates primary samples. B2 uses the secondary with median alignment and a 10 Hz low-pass filter. B7 switches using innovations and is inspired by best-axes composition. The masked Gaussian (B4), Student (B6) and mixture correntropy (MMCC) controls receive the same fixed threshold as AB but discard all rail-band samples. They share asynchronous fusion, bias tracking, vibration preprocessing and gap regularization. MMCC uses a normalized two-bandwidth mixture (2 and 5) without temporal isolation. Initialization and use of censored observations differ. The historical scenario-dependent v1 receives the clipping level only for F4 and F7. It is a diagnostic reference. A second v1 control always receives the level.
+
+\subsection{Analysis}
+We average per-window root mean squared error (RMSE) over the whole grid for injections and per-gap RMSE over missing samples for acquisition gaps. Improvement is $100(1-\bar e_{\rm AB}/\bar e_{\rm comparator})$ percent. We retain all available comparisons in the supplement. Stage K's 210 reported comparisons pair window errors within each track. Two-sided Wilcoxon tests drop zero differences, use midranks and enumerate signs. Identical vectors receive $p=1$. The reproduced Holm families cover the two axes and all scenarios separately per track and comparator (10 or 16 tests). The frozen text does not uniquely specify the partition. No joint correction across comparators or tracks is claimed. Within-drive tests are descriptive because windows can be dependent. They do not justify population inference across vehicles.
+
+For the historical Tunnel controlled study we average four windows per traversal before pairing ten traversals. We distinguish comparisons against fixed methods from a minimum chosen using observed test means. Adjustment within a 16-cell family does not correct for selecting a method on test data.
+
+\subsubsection{AI assistance.}
+OpenAI Codex assisted with the Stage L audit, analysis programs, numerical checks, statistical graphics code and manuscript drafting. Author verification of the analysis, sources and text remains pending.
+
+\section{Results}
+\subsection{Natural gaps and reference sensitivity}
+\begin{table}[t]
+\caption{Natural gap errors. Angular rate (wz) in rad/s and lateral acceleration (ay) in m/s$^2$. G and J use v1, K uses AB. The Gaussian column includes matched preprocessing.}\label{tab:nat}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Stage & Axis & Linear & Gaussian & K-MRDS\\
+\midrule
+\readtable natural.tex
+\bottomrule
+\end{tabular}
+\end{table}
+Across the 92 gaps the second stream offers a practical alternative to interpolation (Table~\ref{tab:nat}). Matched Gaussian fusion has lower mean RMSE than v1 on all six axes in each of G and J and lower than AB on five axes in K. On the last twelve gaps v1 and AB agree without rail metadata. These results give little reason to run the robust iterations solely to fill ordinary gaps.
+
+For the first 80 gaps we compare three acceleration targets: median offset, gravity projection from reference attitude, and gravity projection plus residual median adjustment. Averaging within cohort and axis preserves all six orders among B0, matched Gaussian and v1. Individual results are sensitive. Of 240 gap-axis combinations, 96 change order and 80 reverse the v1 versus Gaussian direction. The sensitivity study excludes the last 12 gaps and does not validate the NavINST reference.
+
+\begin{table}[t]
+\caption{Historical v1, Tunnel controlled study. Counts among 16 axis--scenario cells at Holm $p\leq0.05$ per row. NS denotes unresolved differences. The first two rows select by test mean.}\label{tab:old}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & v1 lower & Other lower & NS\\
+\midrule
+\readtable historical.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Historical controls}
+Table~\ref{tab:old} illustrates the dependence of any win count on the comparator rule. The original pool covers Gaussian, Huber, Student and switching methods. The expanded pool adds matched Gaussian, matched switching and MMCC. Under the expanded minimum, five cells favor v1, six favor the comparator and five remain unresolved. This selected comparison is exploratory.
+
+A historical component removal helps explain the difference between abrupt changes and isolated outliers. Disabling temporal isolation raises yaw F5 RMSE from 0.001199 to 0.081767 rad/s and F8 from 0.003069 to 0.050771. With isolation retained, changing the kernel to Student gives 0.002147 and 0.004782. For yaw F7, removing isolation leaves the v1 mean at 0.027010. A later AB diagnostic on those same Tunnel windows gives 0.003046. The latter is a reanalysis, not a new confirmation.
+
+\begin{table*}[t]
+\caption{Controlled errors on Stage K recordings, in rad/s (wz) and m/s$^2$ (ay). Lower is better. B4, B6 and MMCC use rail masking, B7 uses matched preprocessing and v1 uses scenario-dependent thresholds. Each row averages 12 (5A1, 5A2) or 8 (5B2) windows. The 5A1 acceleration rows are alignment-dependent historical results only. Full results for all scenarios and 13 methods accompany the paper.}\label{tab:fault}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrrrrrr@{}}
+\toprule
+Track & Axis & Fault & B0 & B2 & B7 & B4 & B6 & MMCC & v1 & AB\\
+\midrule
+\readtable injection.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Frozen hypotheses}
+The protocol specified several simultaneous requirements. Table~\ref{tab:fault} presents the main trade-offs. All four hypotheses have partial support only.
+
+\subsubsection{H1. Consistent thresholds.}
+AB matches scenario-dependent v1 means on the available non-clipping scenarios, within the 1\% tolerance. Compared with always supplying thresholds to v1, yaw F2 and F5 clear the 50\% reduction requirement wherever measured. For example, 5A2 F2 falls from 0.036575 to 0.000796 rad/s. However, lateral F5 reductions are 33.66\%, 37.50\% and 47.54\% on 5A1, 5A2 and 5B2 respectively. All miss 50\%.
+
+\subsubsection{H2. Compound faults and short clips.}
+Against scenario-dependent v1, yaw F7 improves by 78.19\%, 96.74\% and 91.46\%, exceeding the required 40\%. The respective Holm values are 0.00488, 0.00781 and 0.125. Masked Student has lower mean error than AB on all three. On 5A1, AB also loses to MMCC (0.005176 versus 0.003862). On 5A2 AB narrowly improves over MMCC but trails Student by 2.47\%. The protocol supplied no quantitative margin for competitiveness.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4.3cm,y=.58cm,font=\scriptsize]
+\foreach \v in {0,0.5,1,1.5}{
+ \draw[black!18] (\v,-.5)--(\v,5.5);
+ \node[below] at (\v,-.5){\v};}
+\draw[black,dashed] (1,-.5)--(1,5.5);
+\draw[black!30] (0,2.5)--(1.5,2.5);
+\node[navy] at (.40,5.8){Yaw F7};
+\node[rust] at (.30,1.4){Lateral F4};
+\input{points}
+\node at (.75,-1.45){Window RMSE ratio (AB / v1)};
+\end{tikzpicture}
+\caption{Each dot is a paired window ratio against scenario-dependent v1. Vertical offsets separate points. Left of unity favors AB. Protocol margins apply to ratios of means, not means of these ratios.}\label{fig:paired}
+\end{figure}
+
+Lateral F4 error rises by 3.69\% on 5A1 and falls by 3.59\% on 5B2. On 5A2 it increases from 0.184688 to 0.205238 m/s$^2$, a regression of 11.13\%, with zero wins in twelve windows (Holm $p=0.0078125$). This fails the frozen 5\% ceiling even though all three masked controls have higher means. Figure~\ref{fig:paired} shows why the mean and the frequency of wins need separate reporting. On 5B2 only one F4 window improves, enough to lower the mean.
+
+\subsubsection{H3. Sustained faults on 5A2.}
+AB lowers yaw F5 errors by 97.79--97.98\% against the three masked controls. Each comparison has twelve wins and Holm $p=0.0078125$. The simpler B2 comparison is much closer. Within the stored F5 fault mask alone, AB gives 0.002660 versus B2 at 0.002965 rad/s. Yaw F8 improves over masked controls by 84.12--85.40\%, yet AB wins only six windows against B4 (Holm $p=0.881$). B2 also beats AB on F8 over both the full window and fault interval alone (0.002940 versus 0.006829 within the fault). The F1 costs versus matched Gaussian are 1.20\% for yaw and 6.66\% for acceleration, below the 10\% ceiling. Only F8 is explicitly gyro-limited in H3. Lateral F5 gains of 36.65--38.62\% miss the 50\% requirement. The large yaw step gains over masking are shared with scenario-dependent v1.
+
+\subsubsection{H4. Third-instrument evaluation.}
+On 5A1, F1 decreases by 0.78\% for yaw and 27.62\% for aligned acceleration against B0. Yaw step and freeze RMSE decrease relative to Gaussian and mixture fusion. Lateral F8 is worse than Gaussian. The candidate's observation-level fault F1 score, averaged over windows, is approximately 1.00 on yaw steps but 0.406 on yaw freezes and 0.020 on lateral freezes in this configuration. Comparable isolation scores were not stored for the controls. Reconstruction improvements alone do not establish relative detection superiority.
+
+\section{Implications and limitations}
+For records dominated by clean gaps, matched Gaussian processing or switching can suffice. For isolated spikes, ordinary robust smoothing remains competitive. For example, on 5A2 yaw F2, masked Student achieves 0.000739 rad/s. With faults confined to the secondary, copying a reliable primary is favored by a clean-primary target. Neither the data nor the estimator provide an oracle for choosing the best method per fault.
+
+The strongest use case is a sustained primary yaw step with a usable second signal. AB also addresses a specific failure of v1 under compound clipping, with a cost for brief genuine excursions to the imposed rail. The rule cannot tell whether two clipped samples represent a legitimate plateau at 100 Hz. Freeze isolation needs excitation. A shared disturbance, poor alignment or a quiet secondary can defeat the temporal test. An offline 1000-point synthetic single-axis solve took a median 45.23 ms over five archived timings. That excludes acquisition and full preprocessing. We make no streaming or bounded-latency claim.
+
+Two physical platforms and a single NavINST traversal limit external validity. All severe faults were controlled edits. Natural acquisition dropouts were observed only on Boreas Road Trip. The statistical audit reconstructs comparisons from stored errors and does not independently replay raw sensor data. Access to the original calibration, timing and waveform records would be necessary for an absolute acceleration reassessment.
+
+\section{Conclusion}
+The full promotion criteria failed. We retain AB as a post-hoc engineering option for offline repair when sustained primary steps or clipped impulses are plausible. The evidence favors explicitly comparing its output with simple secondary replacement and Gaussian fusion. Its lower compound error relative to v1 does not establish general superiority over rail masking.
+
+\backmatter
+\section*{Availability and declarations}
+The reviewer package contains derived measurements, analysis code, solver checks and source files. Raw recordings are excluded. The NavINST record is identified by DOI 10.20383/103.01089. Boreas Road Trip sequence keys and source URLs are listed in the input inventory. Author identities, contributions, funding, competing interests, ethics and consent assessment, permissions, data and code availability statements and approval remain pending.
+\bibliography{references}
+\end{document}

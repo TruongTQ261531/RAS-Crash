@@ -1,0 +1,61 @@
+{
+  "sha256": "684d0ea265db2effdb90ac625027bf842fc838e11f9e0a56eeb8a4f4495ccc31",
+  "entries": 80,
+  "crc": "PASS",
+  "extracted_hashes": "PASS",
+  "isolated_venv": true,
+  "python": "3.12.14",
+  "package_pins": [
+    "numpy==2.3.5",
+    "scipy==1.18.1",
+    "pandas==3.1.2",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+  ],
+  "legacy_K_derived_tables": {
+    "status": "PASS",
+    "navinst_5a2_wz_f7_cand": 0.00129,
+    "navinst_5a1_ay_f4_cand": 0.29976,
+    "boreas_rt_5b1_natural_gaps": 12,
+    "study2_16cell_counts": {
+      "kmrds_fav_sig": 5,
+      "comp_fav_sig": 6,
+      "ns": 5
+    },
+    "phase6_n1000_mean_ms": 45.48,
+    "tunnel_diag_wz_f7_cand": 0.00305
+  },
+  "manuscript_tables": 3,
+  "figure_points": 64,
+  "result": {
+    "derived_verification": "PASS",
+    "expected_causality_failures": 2,
+    "natural_gaps": 92,
+    "order_changes": 96,
+    "pair_reversals": 80,
+    "prospective_pairs": 210,
+    "raw_replay": false,
+    "regenerated": [
+      "ACCESSED_DIAGNOSTIC.csv",
+      "CAUSALITY_TEST_RECEIPT.json",
+      "FAULT_MASK_DIAGNOSTIC.csv",
+      "FINAL_MATCHED_BASELINE_SUMMARY.csv",
+      "HISTORICAL_ABLATION.csv",
+      "HYPOTHESIS_RECONCILIATION.csv",
+      "NATURAL_RMSE.csv",
+      "PROSPECTIVE_RECHECK.csv",
+      "REFERENCE_AGGREGATES.csv",
+      "REFERENCE_ALIGNMENT_REASSESSMENT.csv",
+      "REFERENCE_AND_COHORT_CLAIM_MAP.csv",
+      "STUDY2_RECHECK.csv",
+      "THEORY_NUMERICAL_CHECK.json",
+      "UNIT_TESTS.json",
+      "historical.tex",
+      "injection.tex",
+      "natural.tex",
+      "points.tex"
+    ],
+    "study2_pairs": 112,
+    "unit_functions": 11
+  }
+}

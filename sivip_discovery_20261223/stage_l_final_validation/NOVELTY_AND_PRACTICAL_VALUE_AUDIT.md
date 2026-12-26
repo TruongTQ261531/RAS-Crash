@@ -1,0 +1,23 @@
+# Closest alternatives and technical decision
+
+## Priority challenge
+
+The five DOI and OpenAlex open-copy lookups in SOURCE_CHECKS were blocked. No authorized full texts recovered. Evidence here is limited to Stage K bibliographic and partial abstract records. The following are prior claims to accommodate, not exclusions inferred from silence.
+
+|Work|Overlap assumed|Outstanding full-text question|
+|---|---|---|
+|Xiao & Lu 2021, 10.1109/RCAE53607.2021.9638917|Asymmetric precision in inertial FDI|Does the isolation test already exploit relative changes at event boundaries?|
+|Xiao et al. 2024, 10.1109/JSEN.2024.3425589|Dual redundant inertial diagnosis, parity and consistency|What temporal consistency, timing and reconstruction steps follow detection?|
+|Wang et al. 2021, 10.1109/TAC.2020.2997315|Correntropy smoothing|Which residual scales, covariance and initialization rules carry over?|
+|Lu et al. 2021, 10.1016/j.sigpro.2021.108215|Mixture correntropy filtering and smoothing|How close is the actual mixture update to the implemented local control?|
+|Mounier et al. 2025, 10.1109/JSEN.2025.3536806|Multi-IMU navigation and fault isolation|What two-sensor limits and corrected waveform outputs were assessed?|
+
+Do not claim priority for multi-rate measurement matrices, robust kernels, rail inequalities, redundancy or asymmetric FDI. The contribution tested here combines a primary-grid waveform and relative bias, asynchronous interpolation, nominal asymmetric precision, local weight and retention analysis, temporal disagreement initialization, and duration-qualified rail inequalities. No numerical comparison to the five exact published systems. The normalized equal-mixture control uses bandwidths 2 and 5 with inverse squared bandwidth factors. Masking controls and AB have the same injection metadata and whole windows, but controls discard rail samples while AB retains inequality information. Temporal gating also changes coverage, initialization and smoothness. These are system comparisons.
+
+## Choosing an offline method
+
+* For natural gaps prefer the simpler matched Gaussian solution unless another failure mode matters. It has lower mean error than historical K on every G and J axis and lower than AB on five of six K axes. Primary interpolation is a useful fallback with no secondary stream or if only the auxiliary is corrupted (5A2 yaw F3/F6 errors near 0.000002 against clean primary). That endpoint structurally favors copying the healthy primary. In 5A2 F1 yaw the innovation switch achieves 0.000600 vs AB 0.001131. Student masking beats AB on isolated yaw spikes there (0.000739 vs 0.000796).
+* For sustained primary yaw steps with credible secondary excitation and alignment, AB has a defensible use case. On 5A2 F5, AB 0.001641 versus median-aligned low-pass replacement 0.003192, switching 0.079929 and masked Gaussian 0.074310 rad/s. Even within the stored fault mask AB gives 0.002660 vs replacement 0.002965. Historical Tunnel Study 3 removing temporal isolation raises yaw F5 from 0.001199 to 0.081767 and F8 from 0.003069 to 0.050771. With isolation retained Student gives 0.002147 and 0.004782. This suggests a role for initialization beyond kernel choice, subject to coupled changes. F7 under v1 remains 0.027010 with or without isolation.
+* For freezes inspect replacement first. On 5A2 yaw F8 replacement gives 0.003165 vs AB 0.004113, and within the fault mask 0.002940 vs 0.006829. Low-excitation ay F8 mean candidate detection F1 is only .020/.178/.038 (5A1/5A2/5B2, rounded). A near-constant healthy stream is difficult to distinguish from a stuck one. Avoid isolation claims under common-mode faults, simultaneous failure, insufficient excitation or unknown timing.
+* AB tests same-sign runs after rail-band selection. It counts span plus median spacing, splitting at gaps greater than max(3 spacings,25 ms). Two consecutive 100 Hz clipped samples can pass. A nominal three at 200 Hz lies on a floating-point boundary. In a synthetic timestamp translation probe 88/100 windows pass near epoch 1700000000 versus 100/100 near zero. This is a numerical sensitivity, not a measured real-world failure rate. Shorter clips can lose useful information. These thresholds are injected, not certified hardware limits.
+* Offline sparse iterations and two state sequences cost more work than interpolation or a single Gaussian solve. The archived median of five synthetic 1000-point single-axis solves is 45.23 ms on the original host. No new latency, energy, fleet safety, crash prediction or control result. Choosing the winner after seeing each fault label would be an oracle policy.

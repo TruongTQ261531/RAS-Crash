@@ -1,0 +1,14 @@
+{
+  "K_zip_sha256": "34e937bc1dc3370e7928d430929e706005d93944281b5a4f79d6a801f7a4230b",
+  "K_zip_entries": 65,
+  "K_crc": "PASS",
+  "recorded_cache": 1924628623,
+  "range_minus_csv": 3455861,
+  "receipt_payload_total": 1928084484,
+  "remaining_payload_ceiling": 71915516,
+  "raw_files_present": false,
+  "new_sensor_bytes": 0,
+  "successful_document_bytes": 2038830,
+  "historical_index_range": 142800,
+  "remaining_if_documentation_and_index_counted_before_unmetered_metadata": 69733886
+}
