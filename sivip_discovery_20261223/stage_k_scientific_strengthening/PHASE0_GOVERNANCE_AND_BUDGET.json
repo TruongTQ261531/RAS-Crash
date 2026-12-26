@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-26T07:02:00Z",
+  "baseline_git_commit": "e0d4ad376d1e0c72685116f3765b2fd55c2c59d4",
+  "baseline_branch": "sivip-discovery-20261223",
+  "protected_file_counts": {
+    "v1_protected": 59,
+    "stage_j_files": 35,
+    "manuscript_v1_1_files": 11,
+    "extra_files": 1,
+    "total_unique_protected": 106
+  },
+  "download_budget": {
+    "raw_cache_bytes": 1313389104,
+    "phase5_cache_bytes": 355648305,
+    "cumulative_used_bytes": 1669037409,
+    "cumulative_used_mb_decimal": 1669.04,
+    "cumulative_used_mib_binary": 1591.72,
+    "cap_bytes_decimal_2000MB": 2000000000,
+    "remaining_bytes_decimal": 330962591,
+    "remaining_mb_decimal": 330.96,
+    "cap_bytes_binary_2000MiB": 2097152000,
+    "remaining_mib_binary": 408.28,
+    "strict_working_cap_bytes": 330962591
+  },
+  "governance_rules": {
+    "no_push_merge_publish_submit": true,
+    "all_new_work_under": "sivip_discovery_20261223/stage_k_scientific_strengthening/",
+    "historical_files_immutable": true,
+    "previously_accessed_cohorts": [
+      "Dev: boreas-2024-12-03-13-13 (Regional), boreas-2024-12-04-14-31 (Suburbs), boreas-2024-12-04-12-10 (Industrial)",
+      "Cal: 4 Skyway sequences",
+      "Accessed Test (Stage G): 10 Tunnel sequences, 2 Boreas-2021 sequences, 2 KITTI Raw OXTS drives",
+      "Accessed Prospective (Stage J Phase 5): 4 outdoor Boreas-RT sequences (12-19 Glen Shields, 01-23 Industrial, 01-23 Regional, 01-23 Suburbs)"
+    ]
+  }
+}

@@ -245,9 +245,10 @@ __marimo__/
 data_raw/
 data_features/
 
-# Boreas-RT / Boreas-2021 / KITTI raw sensor caches & oversized S3 inventory dumps (excluded from Git)
+# Boreas-RT / Boreas-2021 / KITTI / NavINST raw sensor caches & oversized S3 inventory dumps (excluded from Git)
 sivip_discovery_20261223/raw_cache/
 sivip_discovery_20261223/stage_j_hardening/phase5_cache/
+sivip_discovery_20261223/stage_k_scientific_strengthening/phase5_k_cache/
 rescue/raw_sample/
 **/OBJECT_INVENTORY.csv.gz
 
@@ -260,5 +261,7 @@ rescue/raw_sample/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.spl
 manuscript*/main.log
+**/manuscript*/main.log
 

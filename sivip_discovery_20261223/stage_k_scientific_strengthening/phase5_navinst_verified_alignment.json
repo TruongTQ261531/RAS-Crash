@@ -1,0 +1,30 @@
+{
+  "lag_xsens_to_kvh_ms": -18.5,
+  "lag_livox_to_xsens_ms": 33.0,
+  "post_transform_correlations_first60s": {
+    "xsens_vs_kvh": {
+      "gyro_xyz_corr": [
+        0.99641,
+        0.99386,
+        0.99362
+      ],
+      "accel_xyz_corr": [
+        0.99488,
+        0.99627,
+        0.97645
+      ]
+    },
+    "livox_vs_xsens": {
+      "gyro_xyz_corr": [
+        0.88363,
+        0.8428,
+        0.94996
+      ],
+      "accel_xyz_corr": [
+        0.68982,
+        0.81437,
+        0.55841
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "protocol_id": "STAGE_K_PROSPECTIVE_CONFIRMATION_V1",
+  "frozen_utc": "2026-12-26T07:21:00Z",
+  "baseline_git_commit": "e0d4ad376d1e0c72685116f3765b2fd55c2c59d4",
+  "candidate_under_test": {
+    "name": "KMRDS_Cand_AB",
+    "source": "stage_k_scientific_strengthening/candidate_kmrds/solver_cand.py",
+    "delta_from_v1": [
+      "Candidate A: exact hardware-clipping rail band |y - (+/-tau)| <= 1e-5*tau and exact pseudo-observation RHS (+/-tau) instead of raw y1/y2",
+      "Candidate B: physical minimum contiguous rail duration min_sat_dur_s = 0.015 s (rate-invariant across 100 Hz and 200 Hz IMUs)"
+    ],
+    "rejected_candidates": [
+      "Candidate C (raw repeated-value freeze detector): rejected in Phase 2 due to 100% FP on 12-bit quantized stationary IMUs, 0% recall on 1%-noise near-constant freezes, and cross-triggering on flat-topped saturation",
+      "Candidate D (Student-t normalization): verified algebraically equivalent to scaling q by nu/(nu+1); v1 B6 preserved for exact reproduction"
+    ],
+    "v1_hyperparameters_retuned": false,
+    "frozen_gyro_cfg": {
+      "sig1_nom": 0.002, "sig2_nom": 0.0035, "q_d2_obs": 0.8, "q_d2_gap": 20.0,
+      "q_b": 200000.0, "c_mcc": 2.5, "nu_student": 2.5, "k_huber": 1.345,
+      "jump_lp_hz": 6.0, "jump_span_samples": 12, "jump_asymmetry_ratio": 1.6,
+      "fix_rail_rhs_and_band": true, "min_sat_dur_s": 0.015
+    },
+    "frozen_accel_cfg": {
+      "sig1_nom": 0.06, "sig2_nom": 0.35, "q_d2_obs": 0.05, "q_d2_gap": 3.0,
+      "q_b": 200000.0, "c_mcc": 2.5, "nu_student": 2.5, "k_huber": 1.345,
+      "vib_lp_hz": 12.0, "jump_lp_hz": 6.0, "jump_span_samples": 12, "jump_asymmetry_ratio": 1.6,
+      "fix_rail_rhs_and_band": true, "min_sat_dur_s": 0.015
+    }
+  },
+  "download_budget": {
+    "prior_cumulative_used_bytes": 1669037409,
+    "cumulative_cap_bytes": 2000000000,
+    "planned_stage_k_bytes": 255600000,
+    "planned_cumulative_bytes": 1924637409
+  },
+  "cohorts": {
+    "priority_a_navinst": {
+      "label": "DISTINCT_PHYSICAL_VEHICLE_PLATFORM_PROSPECTIVE",
+      "dataset": "NavINST (Queen's University, Kingston ON, Canada, CC BY 4.0, doi:10.20383/103.01089)",
+      "bag_url": "https://g-772fa5.cd4fe.0ec8.data.globus.org/1/published/publication_1084/submitted_data/Urban02/2023-11-03-11-07-11-Day/imus.bag",
+      "calib_url": "https://g-772fa5.cd4fe.0ec8.data.globus.org/1/published/publication_1084/submitted_data/CalibrationData/setup_transformations_1.txt",
+      "chunks": "100..299 (t = 249.9..749.7 s, active driving excluding initial 2-min stationary alignment)",
+      "byte_range": [82494061, 247476283],
+      "expected_bytes": 164982223,
+      "tracks": [
+        "Track 5A-1: 3-physical-IMU non-circular evaluation (Xsens MTi-670G 100 Hz + Livox HAP 202.3 Hz evaluated strictly against independent 3rd physical KVH1750 200 Hz tactical FOG reference; 12 non-overlapping 5 s windows spaced >= 20 s apart, strictly after t0 + 70 s)",
+        "Track 5A-2: Heterogeneous 200 Hz tactical FOG (KVH1750) + 100 Hz industrial MEMS (Xsens MTi-670G) across F1-F8 (12 non-overlapping 5 s windows spaced >= 20 s apart, strictly after t0 + 70 s)"
+      ]
+    },
+    "priority_b_boreas_rt": {
+      "label": "SAME_PLATFORM_UNTOUCHED_PROSPECTIVE",
+      "dataset": "Boreas-RT (UTIAS Toronto, untouched Regional sequence)",
+      "sequences": ["boreas-2024-12-10-12-56"],
+      "selection_rule": "Deterministic metadata selection: smallest untouched non-Skyway dual-IMU sequence (90.6 MB) fitting cleanly inside remaining 165.98 MB budget after Priority A",
+      "tracks": [
+        "Track 5B-1: All natural raw DMU41 driver dropouts (> 50 ms, 6 axes) vs Applanix RTK-INS",
+        "Track 5B-2: 8 non-overlapping dynamic 5 s windows across F1-F8 with 100% matched rail comparators"
+      ]
+    }
+  },
+  "predeclared_comparators": {
+    "no_rail": ["B0_DMU_Linear", "B2_Secondary_LP10", "B4_Matched_VibLP_QGap", "B5_Huber_MR_DualRTS", "B6_StudentT_MR_DualRTS", "B7_Matched_VibLP", "MMCC_DualRTS_NoParity"],
+    "matched_scenario_agnostic_rail": ["B4_Matched_SatMask", "B6_SatMask", "MMCC_SatMask", "KMRDS_v1_ConsistentTau", "KMRDS_Cand_AB"],
+    "historical_v1_diagnostic": ["KMRDS_v1_ScenarioTau"],
+    "fixed_rail_values": {"wz_rads": 0.20, "ay_ms2": 1.8}
+  },
+  "random_seeds": {
+    "navinst_prospective": 20261229,
+    "boreas_rt_prospective": 20261230
+  },
+  "primary_hypotheses_and_promotion_margins": {
+    "H1_consistent_tau_safety": "Under scenario-agnostic consistent tau1 across F1-F8, KMRDS_Cand_AB eliminates KMRDS_v1_ConsistentTau's unclipped-excursion collapse (>= 50% RMSE reduction on wz F2/F5 and ay F5) with <= 1% regression vs KMRDS_v1_ScenarioTau on all non-saturated scenarios (F1, F2, F3, F5, F6, F8).",
+    "H2_compound_clipped_spike_improvement": "On F7_Compound_Drop_Spikes_Sat wz, KMRDS_Cand_AB improves RMSE by >= 40% vs KMRDS_v1_ScenarioTau while remaining competitive with matched SatMask comparators, with <= 5% regression on F4_DMU_Saturation ay.",
+    "H3_cross_platform_sustained_fault_dominance": "On distinct-vehicle NavINST Track 5A-2 (200 Hz KVH1750 + 100 Hz Xsens, ZERO retuning), KMRDS_Cand_AB beats fixed matched baselines (B4_Matched_SatMask, B6_SatMask, MMCC_SatMask) on sustained step-jump (F5) and frozen-gyro (F8 wz) faults by >= 50% RMSE without degrading clean dropouts vs B4_Matched by > 10%.",
+    "H4_non_circular_3imu_validity": "On NavINST Track 5A-1 (Xsens + Livox vs independent 3rd physical KVH1750 FOG reference), dual-IMU KMRDS_Cand_AB reduces primary dropout RMSE vs B0_DMU_Linear and isolates primary step/freeze faults relative to B4_Matched/MMCC.",
+    "statistical_policy": "Fixed predeclared comparator pairs (NO post-hoc test-mean baseline picking); two-sided paired Wilcoxon signed-rank with Holm-Bonferroni across predeclared scenario families; non-significant p-values are NEVER interpreted as equivalence; windows from a single drive are explicitly reported as single-drive/single-vehicle descriptive clusters."
+  },
+  "software_environment": {
+    "python": "3.12",
+    "libraries": ["numpy", "scipy", "pandas"]
+  }
+}

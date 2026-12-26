@@ -1,0 +1,49 @@
+{
+  "artifact_zip": "sivip_discovery_20261223/stage_k_scientific_strengthening/artifact_v1_2/kmrds_stage_k_artifact.zip",
+  "artifact_zip_bytes": 1475792,
+  "artifact_zip_sha256": "34e937bc1dc3370e7928d430929e706005d93944281b5a4f79d6a801f7a4230b",
+  "packed_file_count": 65,
+  "zip_integrity": "PASS",
+  "cleanroom_dir": "/tmp/stage_k_cleanroom_verify",
+  "cleanroom_verification": {
+    "reproducibility_mode": "DERIVED_OUTPUT_AND_UNIT_VERIFICATION_NO_RAW_DATA",
+    "unit_tests": {
+      "status": "PASS",
+      "tests_passed": 11,
+      "detail": "8 original v1 + 3 Stage K Cand_AB tests (clean-room path-independent)"
+    },
+    "propositions": {
+      "status": "PASS",
+      "prop1_single_sample": {
+        "huber": 124.5755,
+        "student_t": 15.1345,
+        "mcc": 7.5237
+      },
+      "prop1_half_rate": {
+        "huber": 249.151,
+        "student_t": 21.4617,
+        "mcc": 8.079
+      },
+      "prop2_student_t_counterexample_u25": {
+        "x_star_over_u": 0.045,
+        "abs_T_prime": 0.1793
+      }
+    },
+    "derived_tables": {
+      "status": "PASS",
+      "navinst_5a2_wz_f7_cand": 0.00129,
+      "navinst_5a1_ay_f4_cand": 0.29976,
+      "boreas_rt_5b1_natural_gaps": 12,
+      "study2_16cell_counts": {
+        "kmrds_fav_sig": 5,
+        "comp_fav_sig": 6,
+        "ns": 5
+      },
+      "phase6_n1000_mean_ms": 45.48,
+      "tunnel_diag_wz_f7_cand": 0.00305
+    },
+    "overall_status": "PASS"
+  },
+  "raw_data_included": false,
+  "reproducibility_boundary": "Clean-room verification proves 11/11 unit tests, exact Prop. 1-2 math, and manuscript_v1_2 derived-table consistency with zero raw data. Full end-to-end replay from raw sensor streams requires 1.92 GB public Boreas-RT + NavINST downloads via included scripts."
+}

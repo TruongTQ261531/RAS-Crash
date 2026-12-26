@@ -1,0 +1,24 @@
+# Stage K — Phase 2 Conditional Algorithmic Refinement Decision (`CANDIDATE_DECISION.md`)
+
+**Development/Calibration Cohort Only (ZERO Test Leakage):** Synthetic fixtures + 6 eligible Boreas-RT Dev/Cal sequences (`3 Dev: Regional, Suburbs, Industrial` + `3 Cal: Skyway`, 24 non-overlapping 5 s windows + `991,753 × 6` raw DMU41 samples for clean false-positive screening).  
+**Supporting Receipts:** `phase2_synthetic_tests.json`, `phase2_devcal_candidate_screening.csv`, `phase2_candC_clean_fp_devcal.csv`, `candidate_kmrds/solver_cand.py`, `candidate_kmrds/test_candidate.py`.
+
+---
+
+## 1. Per-Candidate Evidence & Decision Table
+
+| Candidate | Hypothesis / Defect Addressed | Synthetic Fixture Result | Real Dev/Cal Result (24 Windows, Scenario-Agnostic `tau1`) | Decision |
+|---|---|---|---|---|
+| **Candidate A** (`fix_rail_rhs_and_band=True`) | Fixes verified out-of-rail RHS bug (`solver.py` L459 uses raw `y1` instead of `±tau1`) AND restricts rail flags strictly to clipped band `|y1 - ±tau1| <= tol1` so unclipped signals/spikes `> tau1` are never misclassified as hardware saturation. | Unclipped extreme outlier (`y1 = +10.0`, `tau1 = 0.20`): max err drops **`2.7269 -> 0.00345 rad/s`** (790×). | Enables **100% scenario-agnostic consistent `tau1`** across all F1–F8 with zero regression (`V1_ConsistentTau` blew up `wz F2` 31× `0.00092->0.02899`, `wz F5` 30× `0.00137->0.04132`, `ay F5` 2.7× `0.4217->1.1577`; Candidate A restores exact `0.00092 / 0.00137 / 0.4217`). | **ADOPT into `K-MRDS-Cand`** *(verified numerical/fairness defect fix)* |
+| **Candidate B** (`min_sat_dur_s=0.015`) | Physical duration gate (`15 ms` contiguous same-sign rail run, rate-invariant across 100 & 200 Hz) prevents isolated rail-clipped spikes from activating the one-sided saturation hinge. | 1-sample rail-clipped spike peak err drops **22×** at 200 Hz (`0.0755 -> 0.00344`) and **46×** at 100 Hz (`0.1892 -> 0.00410`); **0.00000** degradation on genuine 20 ms & 50 ms saturation pulses at both rates (`0.040 s` began degrading 20 ms pulses). | `wz F7` RMSE drops **5.3×** (`0.03223 -> 0.00608`, F1 `0.786 -> 0.998`); `ay F7` RMSE improves **-12.2%** (`0.3455 -> 0.3034`); `wz F4` unchanged (`0.00171`); honest minor trade-off on `ay F4` (`0.2074 -> 0.2113`, `+1.9%`, brief 1-sample `ay` clips ignored). | **ADOPT into `K-MRDS-Cand`** *(clean physical-time fix; zero retuning of v1 params)* |
+| **Candidate C** (`enable_raw_freeze_det`) | Raw repeated-value detector (`|diff(y1)| <= 1e-4 * sig1_nom` for $\ge 0.25\,\mathrm{s}$) for low-excitation frozen-sensor detection (`ay F8`). | **SEVERE FAILURE MODES EXPOSED:** (i) **100% false-positive rate (`1.00`)** on a healthy low-noise 12-bit quantized stationary IMU; (ii) **0% detection (`0.00`)** on a near-constant freeze with `1e-2 * sig` noise! | `0 / 991,753` FP on high-resolution Boreas-RT DMU41, improves `ay F8` F1 (`0.163 -> 0.996`) but only `-7.2%` RMSE (`0.597 -> 0.554`), AND **cross-triggers on flat-topped rail saturation** (`diff == 0` in F7). | **REJECT — STOP DEVELOPING.** Brittle to ADC quantization & non-zero freeze noise; `ay F8` low-SNR limit is a genuine physical observability boundary, not a hackable threshold. |
+| **Candidate D** (`normalize_student_t`) | Check normalized `nu/(nu+u^2)` vs unnormalized `(nu+1)/(nu+u^2)` Student-$t$ weight convention. | Verified to **`3.63e-09`** machine precision that normalized Student-$t$ with `q / 1.4` is **algebraically identical** to unnormalized Student-$t$ (`rmse = 0.001079` exact match). | Not an algorithmic improvement; rescaling `w(0)` without matching `q` merely changes regularization strength. | **KEEP v1 `B6` FOR REPRODUCTION; REPORT EQUIVALENCE IN THEORY.** |
+
+---
+
+## 2. Candidate Promotion Scope Entering Phase 4
+
+- **Frozen Candidate Definition (`K-MRDS-Cand`):** Strictly `K-MRDS v1 + Candidate A + Candidate B` (`stage_k_scientific_strengthening/candidate_kmrds/solver_cand.py`), preserving every single v1 nominal hyperparameter (`sig1_nom, sig2_nom, q_d2_obs, q_d2_gap, q_b, c_mcc, vib_lp_hz, jump_lp_hz, jump_asymmetry_ratio`) completely untouched!
+- **When `tau1 = tau2 = None`:** `K-MRDS-Cand` is **bit-for-bit identical** to `K-MRDS v1` (`max |diff| = 0.0`, Test K1).
+- **When a known rail limit `tau1` is supplied consistently across ALL scenarios (matched with rail-aware baselines `B4_Matched_SatMask`, `B6_SatMask`, `MMCC_SatMask`):** `K-MRDS-Cand` eliminates v1's unclipped-excursion explosion AND v1's 1-sample rail-clipped spike artifact while retaining the one-sided rail inequality advantage on noisy accelerometer saturation.
+- **Final Promotion Gate:** `K-MRDS-Cand` is NOT yet promoted over `K-MRDS v1`; it must pass the **Phase 4–5 prospectively SHA-256-locked confirmation protocol** on genuinely untouched data under matched rail-metadata comparators before Phase 7 renders its final verdict (`KEEP_V1_AND_CORRECT` vs `PROMOTE_VALIDATED_CANDIDATE`).

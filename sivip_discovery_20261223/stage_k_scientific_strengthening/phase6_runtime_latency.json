@@ -1,0 +1,48 @@
+{
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "benchmarks": [
+    {
+      "N_grid": 250,
+      "window_s": 1.25,
+      "offline_cand_mean_ms": 38.43,
+      "offline_cand_median_ms": 38.04,
+      "offline_cand_p95_ms": 40.62,
+      "batch_throughput_x_realtime": 32.5
+    },
+    {
+      "N_grid": 500,
+      "window_s": 2.5,
+      "offline_cand_mean_ms": 41.89,
+      "offline_cand_median_ms": 41.57,
+      "offline_cand_p95_ms": 43.31,
+      "batch_throughput_x_realtime": 59.7
+    },
+    {
+      "N_grid": 1000,
+      "window_s": 5.0,
+      "offline_cand_mean_ms": 45.48,
+      "offline_cand_median_ms": 45.23,
+      "offline_cand_p95_ms": 46.99,
+      "batch_throughput_x_realtime": 109.9,
+      "strictly_causal_kf_mean_ms_5s": 49.96,
+      "strictly_causal_per_sample_us": 50.0
+    },
+    {
+      "N_grid": 2000,
+      "window_s": 10.0,
+      "offline_cand_mean_ms": 72.23,
+      "offline_cand_median_ms": 72.04,
+      "offline_cand_p95_ms": 74.11,
+      "batch_throughput_x_realtime": 138.4
+    },
+    {
+      "N_grid": 4000,
+      "window_s": 20.0,
+      "offline_cand_mean_ms": 98.33,
+      "offline_cand_median_ms": 98.26,
+      "offline_cand_p95_ms": 100.89,
+      "batch_throughput_x_realtime": 203.4
+    }
+  ]
+}

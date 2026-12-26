@@ -1,0 +1,104 @@
+{
+  "/novatel/imu": {
+    "n_samples": 99969,
+    "duration_s": 499.83,
+    "median_hz": 200.0,
+    "max_dt_ms": 5.0,
+    "n_gaps_gt50ms": 0,
+    "a_mean": [
+      -0.152,
+      0.106,
+      9.716
+    ],
+    "w_std": [
+      0.0265,
+      0.0199,
+      0.0766
+    ]
+  },
+  "/xsens/imu": {
+    "n_samples": 49985,
+    "duration_s": 499.83,
+    "median_hz": 100.0,
+    "max_dt_ms": 10.0,
+    "n_gaps_gt50ms": 0,
+    "a_mean": [
+      0.098,
+      0.115,
+      9.805
+    ],
+    "w_std": [
+      0.0201,
+      0.0269,
+      0.0768
+    ]
+  },
+  "/livox/imu": {
+    "n_samples": 101110,
+    "duration_s": 499.83,
+    "median_hz": 200.68,
+    "max_dt_ms": 6.78,
+    "n_gaps_gt50ms": 0,
+    "a_mean": [
+      0.007,
+      0.021,
+      0.994
+    ],
+    "w_std": [
+      0.02,
+      0.0267,
+      0.0767
+    ]
+  },
+  "/zedx_right/imu": {
+    "n_samples": 49678,
+    "duration_s": 499.81,
+    "median_hz": 100.02,
+    "max_dt_ms": 25.57,
+    "n_gaps_gt50ms": 0,
+    "a_mean": [
+      -0.011,
+      0.193,
+      9.776
+    ],
+    "w_std": [
+      0.0204,
+      0.0273,
+      0.0772
+    ]
+  },
+  "extrinsic_alignment": {
+    "xsens": {
+      "rotation_used": "R_cad",
+      "axis_corrs_w": [
+        -0.0718,
+        0.03656,
+        0.73033
+      ]
+    },
+    "livox": {
+      "rotation_used": "R_cad",
+      "axis_corrs_w": [
+        0.60581,
+        0.39122,
+        0.65885
+      ]
+    },
+    "zedx_right": {
+      "rotation_used": "R_cad",
+      "axis_corrs_w": [
+        0.71918,
+        0.48909,
+        0.72739
+      ]
+    }
+  },
+  "sync_lags_first60s": {
+    "xsens_to_kvh_ms": -18.5,
+    "corr_xsens_kvh_wz": 0.998935,
+    "livox_to_kvh_ms": 13.5,
+    "corr_livox_kvh_wz": 0.974283,
+    "livox_to_xsens_ms": 33.0,
+    "corr_livox_xsens_wz": 0.974756
+  }
+}

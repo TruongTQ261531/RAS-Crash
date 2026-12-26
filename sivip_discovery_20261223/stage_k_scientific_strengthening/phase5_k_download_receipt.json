@@ -1,0 +1,25 @@
+{
+  "prior_cumulative_used_bytes": 1669037409,
+  "cumulative_cap_bytes": 2000000000,
+  "priority_a_navinst": {
+    "url": "https://g-772fa5.cd4fe.0ec8.data.globus.org/1/published/publication_1084/submitted_data/Urban02/2023-11-03-11-07-11-Day/imus.bag",
+    "path": "/home/antigravity/TruongTQ261531/RAS-Crash/sivip_discovery_20261223/stage_k_scientific_strengthening/phase5_k_cache/navinst/urban02_chunks_100_299.bin",
+    "range": [
+      82494061,
+      247476283
+    ],
+    "bytes": 164982223,
+    "sha256": "5aab4fad630de6e4597b8c101ceb3c73f4076cbc36cd4ed9b95774b7fed1172f",
+    "cached": false
+  },
+  "priority_b_boreas_rt": {
+    "sequences": [
+      "boreas-2024-12-10-12-56"
+    ],
+    "total_bytes": 90608991,
+    "new_downloaded_bytes": 90608991
+  },
+  "stage_k_total_bytes": 255591214,
+  "cumulative_total_bytes": 1924628623,
+  "cumulative_total_mb_decimal": 1924.63
+}

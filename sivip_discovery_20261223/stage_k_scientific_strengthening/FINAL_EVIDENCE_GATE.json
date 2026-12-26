@@ -1,0 +1,66 @@
+{
+  "schema_version": "stage_k_final_evidence_gate_v1.2",
+  "generated_utc": "2026-12-26T07:38:00Z",
+  "baseline_reference_commit": "e0d4ad3",
+  "promoted_algorithm": "K-MRDS v1.2 (KMRDS_Cand_AB: Candidate A exact rail-band & +/-tau1 RHS + Candidate B 15 ms physical rail duration gate)",
+  "rejected_candidates": [
+    "Candidate C (low-excitation frozen-sensor detector: 100% FP on 12-bit quantized stationary IMU, 0% recall on 1%-noise near-constant freeze)",
+    "Candidate D (Student-t unit normalization: algebraically equivalent to q/1.4 to 3.63e-9)"
+  ],
+  "scientific_decision": "PROMOTE_VALIDATED_CANDIDATE",
+  "gates": {
+    "phase0_governance_immutability": "PASS",
+    "phase1a_closest_prior_art_audit": "PASS_WITH_PAYWALL_DISCLOSURE",
+    "phase1b_saturation_metadata_fairness": "PASS",
+    "phase1c_reference_integrity": "PASS",
+    "phase1d_16cell_statistical_reconciliation": "PASS",
+    "phase2_conditional_refinement_and_unit_tests": "PASS",
+    "phase3_theory_and_confound_free_alpha_sweep": "PASS",
+    "phase4_dev_sensitivity_and_prospective_freeze": "PASS",
+    "phase5a_navinst_distinct_vehicle_confirmation": "PASS_WITH_SHORT_CLIP_BOUNDARY",
+    "phase5b_boreas_rt_untouched_confirmation": "PASS",
+    "phase6_causal_fixedlag_kinematic_runtime": "PASS",
+    "phase7_diagnostic_regression_accessed_cohorts": "PASS",
+    "phase8_manuscript_v1_2_and_cleanroom_artifact": "PASS"
+  },
+  "readiness_separation": {
+    "technical_and_scientific_readiness": "PASS_BOUNDED",
+    "author_approval_and_metadata": "PENDING_AUTHOR",
+    "live_springer_portal_verification": "PENDING_HTTP_503_RETRY",
+    "journal_submission_readiness": "HOLD_PENDING_AUTHOR_AND_PORTAL_CHECK",
+    "acceptance_guarantee": "NONE_CLAIMED"
+  },
+  "resource_audit": {
+    "prior_cumulative_bytes": 1669037409,
+    "stage_k_navinst_bytes": 164982223,
+    "stage_k_boreas_rt_bytes": 90608991,
+    "stage_k_total_bytes": 255591214,
+    "cumulative_total_bytes": 1924628623,
+    "authorized_cap_bytes": 2000000000,
+    "remaining_headroom_bytes": 75371377,
+    "within_budget": true
+  },
+  "indexing_metadata_separated": {
+    "scopus_sjr": {
+      "quartile": "Q2",
+      "sjr_score": 0.561,
+      "year": 2025,
+      "category": "Signal Processing / Computer Vision and Pattern Recognition (SCImago)",
+      "note": "Verify current live SCImago/Scopus page prior to submission if reporting externally"
+    },
+    "clarivate_jcr": {
+      "quartile": "Q3",
+      "impact_factor": 2.7,
+      "year": 2025,
+      "category": "Engineering, Electrical & Electronic (Clarivate JCR)",
+      "note": "Distinguished strictly from Scopus/SJR Q2"
+    },
+    "springer_live_guideline_check": "HTTP_503_BACKEND_UNHEALTHY_DURING_STAGE_K"
+  },
+  "protected_files_count": 106,
+  "no_push_no_merge_no_submit_respected": true,
+  "artifact_zip_sha256": "34e937bc1dc3370e7928d430929e706005d93944281b5a4f79d6a801f7a4230b",
+  "artifact_zip_bytes": 1475792,
+  "manuscript_v1_2_pdf_pages": 10,
+  "manuscript_v1_2_page10_references_only": true
+}

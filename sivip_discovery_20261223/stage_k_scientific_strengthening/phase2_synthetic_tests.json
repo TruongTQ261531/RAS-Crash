@@ -1,0 +1,281 @@
+{
+  "test_A_unclipped_extreme_spike": {
+    "v1_max_err": 2.7269,
+    "candA_max_err": 0.00345
+  },
+  "test_B_sat_duration_gating": [
+    {
+      "fs1": 200.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 5,
+      "min_dur_s": 0.0,
+      "rmse": 0.006406,
+      "peak_err": 0.07767
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 5,
+      "min_dur_s": 0.015,
+      "rmse": 0.006406,
+      "peak_err": 0.07767
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 5,
+      "min_dur_s": 0.025,
+      "rmse": 0.006406,
+      "peak_err": 0.07767
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 5,
+      "min_dur_s": 0.04,
+      "rmse": 0.010124,
+      "peak_err": 0.1142
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 13,
+      "min_dur_s": 0.0,
+      "rmse": 0.003825,
+      "peak_err": 0.03244
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 13,
+      "min_dur_s": 0.015,
+      "rmse": 0.003825,
+      "peak_err": 0.03244
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 13,
+      "min_dur_s": 0.025,
+      "rmse": 0.003825,
+      "peak_err": 0.03244
+    },
+    {
+      "fs1": 200.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 13,
+      "min_dur_s": 0.04,
+      "rmse": 0.003825,
+      "peak_err": 0.03244
+    },
+    {
+      "fs1": 200.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.0,
+      "rmse": 0.00586,
+      "peak_err": 0.07553
+    },
+    {
+      "fs1": 200.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.015,
+      "rmse": 0.000989,
+      "peak_err": 0.00344
+    },
+    {
+      "fs1": 200.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.025,
+      "rmse": 0.000989,
+      "peak_err": 0.00344
+    },
+    {
+      "fs1": 200.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.04,
+      "rmse": 0.000989,
+      "peak_err": 0.00344
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 3,
+      "min_dur_s": 0.0,
+      "rmse": 0.010159,
+      "peak_err": 0.10994
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 3,
+      "min_dur_s": 0.015,
+      "rmse": 0.010159,
+      "peak_err": 0.10994
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 3,
+      "min_dur_s": 0.025,
+      "rmse": 0.010159,
+      "peak_err": 0.10994
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_20ms",
+      "n_clipped": 3,
+      "min_dur_s": 0.04,
+      "rmse": 0.010179,
+      "peak_err": 0.11179
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 7,
+      "min_dur_s": 0.0,
+      "rmse": 0.009994,
+      "peak_err": 0.08067
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 7,
+      "min_dur_s": 0.015,
+      "rmse": 0.009994,
+      "peak_err": 0.08067
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 7,
+      "min_dur_s": 0.025,
+      "rmse": 0.009994,
+      "peak_err": 0.08067
+    },
+    {
+      "fs1": 100.0,
+      "case": "short_sat_50ms",
+      "n_clipped": 7,
+      "min_dur_s": 0.04,
+      "rmse": 0.009994,
+      "peak_err": 0.08067
+    },
+    {
+      "fs1": 100.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.0,
+      "rmse": 0.021382,
+      "peak_err": 0.18917
+    },
+    {
+      "fs1": 100.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.015,
+      "rmse": 0.001198,
+      "peak_err": 0.0041
+    },
+    {
+      "fs1": 100.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.025,
+      "rmse": 0.001198,
+      "peak_err": 0.0041
+    },
+    {
+      "fs1": 100.0,
+      "case": "1sample_clipped_spike",
+      "n_clipped": 1,
+      "min_dur_s": 0.04,
+      "rmse": 0.001198,
+      "peak_err": 0.0041
+    }
+  ],
+  "test_C_synthetic_freeze_and_quantization": [
+    {
+      "case": "exact_freeze_1.75s",
+      "is_true_freeze": true,
+      "eps_rel": 0.0001,
+      "flagged_frac": 0.35
+    },
+    {
+      "case": "exact_freeze_1.75s",
+      "is_true_freeze": true,
+      "eps_rel": 0.01,
+      "flagged_frac": 0.35
+    },
+    {
+      "case": "near_const_1e-5_sig",
+      "is_true_freeze": true,
+      "eps_rel": 0.0001,
+      "flagged_frac": 0.35
+    },
+    {
+      "case": "near_const_1e-5_sig",
+      "is_true_freeze": true,
+      "eps_rel": 0.01,
+      "flagged_frac": 0.35
+    },
+    {
+      "case": "near_const_1e-2_sig",
+      "is_true_freeze": true,
+      "eps_rel": 0.0001,
+      "flagged_frac": 0.0
+    },
+    {
+      "case": "near_const_1e-2_sig",
+      "is_true_freeze": true,
+      "eps_rel": 0.01,
+      "flagged_frac": 0.0
+    },
+    {
+      "case": "healthy_stationary_16bit_lsb",
+      "is_true_freeze": false,
+      "eps_rel": 0.0001,
+      "flagged_frac": 0.0
+    },
+    {
+      "case": "healthy_stationary_16bit_lsb",
+      "is_true_freeze": false,
+      "eps_rel": 0.01,
+      "flagged_frac": 0.0
+    },
+    {
+      "case": "healthy_low_noise_12bit_lsb",
+      "is_true_freeze": false,
+      "eps_rel": 0.0001,
+      "flagged_frac": 1.0
+    },
+    {
+      "case": "healthy_low_noise_12bit_lsb",
+      "is_true_freeze": false,
+      "eps_rel": 0.01,
+      "flagged_frac": 1.0
+    },
+    {
+      "case": "healthy_coarse_quant_0.05",
+      "is_true_freeze": false,
+      "eps_rel": 0.0001,
+      "flagged_frac": 0.0
+    },
+    {
+      "case": "healthy_coarse_quant_0.05",
+      "is_true_freeze": false,
+      "eps_rel": 0.01,
+      "flagged_frac": 0.0
+    }
+  ],
+  "test_D_student_t_normalization": {
+    "max_diff_unnorm_vs_norm_equiv_q": 3.6343577591857468e-09,
+    "max_diff_unnorm_vs_norm_same_q": 0.0003800504268912652,
+    "rmse_unnorm": 0.001079,
+    "rmse_norm_same_q": 0.001027,
+    "rmse_norm_equiv_q": 0.001079
+  }
+}
