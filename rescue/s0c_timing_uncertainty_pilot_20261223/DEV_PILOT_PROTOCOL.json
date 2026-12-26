@@ -1,0 +1,33 @@
+{
+  "protocol_id": "S0c_GATE_N2_DEV_PILOT_LOCK_20261223",
+  "frozen_before_reconstruction_scoring": true,
+  "ground_truth_source": "Genuinely observed raw DMU41 down-axis angular rate d_A^T R_A_D omega_D (rad/s) inside artificial contiguous dropouts; dmu_imu_infilled.csv is NEVER used.",
+  "windows": ["W_REG_255", "W_REG_265", "W_SUB_40", "W_SUB_25", "W_IND_105"],
+  "dropout_durations_ms": [20, 100, 200, 400],
+  "mask_placement": "Centered at midpoint of the 6-frame (0.50 s) camera span for each window; identical masks across all methods.",
+  "context_margin_s": 0.15,
+  "frozen_parameters": {
+    "timing_envelope_ms": [-34.0, -4.5],
+    "stress_timing_envelope_ms": [-100.0, 100.0],
+    "grid_step_ms": 5.0,
+    "eta_imu_rad_s": 0.005,
+    "l_max_rad_s2": 2.0,
+    "eps_cam_rad": 0.0015,
+    "visual_inlier_gate": 100,
+    "w_max_abstention_rad_s": 0.50
+  },
+  "methods": {
+    "B0_linear": "Linear interpolation between surviving left/right raw DMU41 boundaries (point only).",
+    "B1_imu_only_smoother": "Two-sided Tikhonov second-difference smoother on surviving raw DMU41 + sensor-only feasible interval [lo_imu, hi_imu].",
+    "B2_camera_div_dt": "Camera-only b_j / dt_j at frozen envelope midpoint delta_mid = -19.25 ms, band (b_j +- eps_j)/dt_j; abstains if covering camera pair fails inlier gate.",
+    "B3_single_strip_timing_aware": "Union over delta in D of IMU feasible set + ONLY the single valid camera strip covering sample k (identical eta_imu, l_max, eps_cam, h).",
+    "B4_joint_camera_imu_smoother": "Same-information offline quadratic smoother minimizing second-difference roughness + surviving DMU41 fidelity + ALL valid visual integral residuals at delta_mid, with empirical residual interval band.",
+    "VIBR_multi_interval_timing_aware": "Multi-interval coupling over ALL valid camera strips with timing-uncertainty-aware union projection over D, Lipschitz between-grid enclosure, and empty-union / width abstention."
+  },
+  "predeclared_decision_rule": {
+    "min_median_width_reduction_vs_B3_pct": 10.0,
+    "min_containment_diff_vs_B3": -0.02,
+    "max_point_mae_ratio_vs_B4": 1.15,
+    "min_acceptance_rate": 0.60
+  }
+}

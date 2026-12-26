@@ -1,0 +1,72 @@
+[
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-05-14-25",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/imu/dmu_imu.csv",
+    "bytes": 2000000,
+    "status": 206,
+    "range": "bytes 0-1999999/30885548",
+    "etag": "0e28db9a5e77d1a99a16d1e6a0b9fd29-4",
+    "sha256": "543fdca15f175568591c6443ab97ffbd8a195688f293deea0aa1b0b1e07ce849"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/applanix/gps_post_process.csv",
+    "bytes": 4000000,
+    "status": 206,
+    "range": "bytes 0-3999999/74735997",
+    "etag": "1706d8f15a1eadda035f2d22065b8bf6-9",
+    "sha256": "ba4671c2bc9ee8fca6c37b656566d0b35e774c30c1210630b402cd8e3d5dce45"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/imu/dmu_imu.csv",
+    "bytes": 2000000,
+    "status": 206,
+    "range": "bytes 0-1999999/26182637",
+    "etag": "740761897844d3cc93dd709b7cc24d85-4",
+    "sha256": "3d7c70d6d65e9871c10eb3818d4475b32114cd1de73b9049fdfde7758266f085"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/calib/P_camera.txt",
+    "bytes": 400,
+    "status": 200,
+    "range": "",
+    "etag": "453840384de14fe97e8703e5c2352e00",
+    "sha256": "5af981a47a0e1d668db23ee349905145161c4f356984b39b5143721cbfc14772"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/calib/T_applanix_dmu.txt",
+    "bytes": 159,
+    "status": 200,
+    "range": "",
+    "etag": "1b47951dc82e8a1d90a0bdb678fc69fb",
+    "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/calib/T_applanix_lidar.txt",
+    "bytes": 147,
+    "status": 200,
+    "range": "",
+    "etag": "14bbcbf50f93248672fc0ee03f7ef3fe",
+    "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b"
+  },
+  {
+    "batch": "s0c_pilot_csv_calib",
+    "sequence": "boreas-2024-12-23-17-01",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-23-17-01/calib/T_camera_lidar.txt",
+    "bytes": 247,
+    "status": 200,
+    "range": "",
+    "etag": "7516294a137485c595ec99c4da2bd56a",
+    "sha256": "5e221ca01d6ccced73dd436449c411279a43e704057c690cb9d207152a96e514"
+  }
+]

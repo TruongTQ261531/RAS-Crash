@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/pyenv/versions/3.12.16/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/TruongTQ261531/RAS-Crash
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_1_known_nonzero_offset_and_independent_checker PASSED [ 14%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_2_true_offset_between_discrete_grid_points PASSED [ 28%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_3_variable_plausible_offsets_across_windows PASSED [ 42%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_4_containment_under_conservative_propagation_never_intersects_offsets PASSED [ 57%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_5_inter_window_coupling_vs_single_strip_with_timing_uncertainty PASSED [ 71%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_6_bad_camera_geometry_inconsistent_and_wide_abstention PASSED [ 85%]
+rescue/s0c_timing_uncertainty_pilot_20261223/test_vibr_timing_aware.py::test_7_wrong_sign_axis_and_offset_outside_assumed_envelope PASSED [100%]
+
+============================== 7 passed in 2.00s ===============================

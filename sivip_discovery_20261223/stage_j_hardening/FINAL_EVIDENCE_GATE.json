@@ -1,0 +1,61 @@
+{
+  "audit_id": "STAGE_J_INDEPENDENT_HARDENING_AUDIT_V1",
+  "completed_utc": "2026-12-25T08:55:00Z",
+  "v1_preservation_verified": true,
+  "v1_protected_files_count": 59,
+  "cumulative_download_bytes": 1669035626,
+  "cumulative_download_mb": 1669.04,
+  "download_cap_mb": 2000.0,
+  "independent_gates": {
+    "phase0_artifact_and_reproducibility": {
+      "status": "PASS",
+      "note": "ZIP SHA-256 exact match, 6/6 Stage F protocol hashes OK, 8/8 unit tests PASS, isolated clean-room reproduce.py exit 0, 376/379 claims verified (0 experimental mismatches). Boundary explicitly documented: ZIP performs derived-output verification + unit replay + figure regeneration, not raw-sensor end-to-end replay."
+    },
+    "phase1a_bibliography_integrity": {
+      "status": "FAIL",
+      "note": "9 of 22 references.bib entries contain critical errors (2 non-existent HTTP 404 DOIs: huang2020robust, nilsson2016arrays; 7 wrong author given names/order: xuan2024memsarray, dang2014saturation, wang2025herosgan, qiao2026sivip, song2025sivip, liu2025sivip, amjad2024sivip). Mandatory fix before submission."
+    },
+    "phase1b_novelty_and_prior_art": {
+      "status": "PARTIAL_V1_RESOLVED_V1_1",
+      "note": "Core heterogeneous M=2 automotive dual-IMU restoration contribution is NOT subsumed by prior art. All 3 starting URLs resolved: S016516842100253X = Lu et al. (2021, Signal Processing); IEEE 10875661 = Mounier et al. (2025, IEEE Sensors J., 10.1109/JSEN.2025.3536806 via official doi.org redirect); S0263224126012686 = Shan et al. (2026, Measurement); plus Wang et al. (2021, IEEE TAC, 10.1109/TAC.2020.2997315). All omitted citations added in manuscript_v1_1/."
+    },
+    "phase2_mathematical_soundness": {
+      "status": "PARTIAL",
+      "note": "Core formulation, KKT optimality (<=1.7e-12), SE(3) chain, lever arm (2.3e-6 m/s^2), O(N) scaling, and Proposition 1 asymptotic scaling verified. Mandatory text fixes (applied in manuscript_v1_1/): Proposition 1 prose arithmetic (alpha/10 -> exact alpha/9: 124.6/17.9/7.52 in sig1_eff units), state local assumptions + Student-t w(0)=1.4 + f2/f1=0.5 rate factor, remove unsupported 'Cramer-Rao efficiency edge' phrasing, document |y1|=tau1 rail-clip assumption."
+    },
+    "phase3_data_lineage_and_leakage": {
+      "status": "PASS_LEAKAGE_PARTIAL_TERMINOLOGY",
+      "note": "Zero test/Applanix leakage; dmu_imu_infilled.csv never downloaded/used. Terminology corrections applied in manuscript_v1_1/ per Boreas-RT arXiv:2602.16870v3: driver-induced acquisition dropouts (not hardware failures), jerk-alignment timing offsets (not NTP), Freeway exclusion reconciled with Boreas-RT Table 3, and Applanix gravity-removed acceleration + 0.15 m lever-arm reference floor documented."
+    },
+    "phase4a_baseline_fairness": {
+      "status": "PARTIAL",
+      "note": "Fairness defect found in native B4_Gauss_MR_DualRTS (vib LP and q_d2_gap disabled). Matched control B4_Matched_VibLP_QGap shows Study 1 az gain (+28.3% vs native B4) is a preprocessing effect (0.2194 vs K-MRDS 0.2239, p=0.492). On sustained faults (F4/F5/F7/F8), K-MRDS decisively beats B4_Matched, B7_Matched, and closest prior art MMCC_DualRTS_NoParity (Lu 2021 style). Reframed honestly in manuscript_v1_1/."
+    },
+    "phase4b_statistical_validity": {
+      "status": "PASS_WITH_SCOPE_RESTRICTION",
+      "note": "Sequence-level (N=10 Tunnel clusters) Holm-corrected tests confirm all 6 Study 1 axes (p_holm <= 0.0137) and 5 primary Study 2 cells (wz F4/F5/F8, ay F4/F5, p_holm=0.0313 at m=16, 10/10 seqs); wz F7 borderline (p_holm=0.0684 at m=16). Inference restricted to repeated traversals on 1 route/platform."
+    },
+    "phase5_bounded_untouched_confirmation": {
+      "status": "PASS_SAME_PLATFORM_BOUNDED",
+      "note": "Prospectively SHA-256-locked confirmation across 4 untouched outdoor GNSS-locked Boreas-RT routes (Dec 2024-Jan 2025, 355.65 MB, 47 natural gaps, 16 windows). C1 PASS (beats B0 21.7%-65.7% on all 6 axes; matches B4_Matched within 0.3%-14.3%). C2 PARTIAL_PASS (beats MMCC_NoParity by 77.8%-98.6% on wz F4/F5/F7/F8 and 20.5%-47.6% on ay F4/F5/F7; +9.5% vs B7_Matched on bumpy ay F5). Survey confirms no second public rigid-body dual-IMU + high-rate INS automotive dataset exists."
+    },
+    "phase6_v2_hardening": {
+      "status": "SKIPPED_KEEP_V1",
+      "note": "V1 contribution is validated across Tunnel + 4 untouched outdoor routes; remaining blockers were manuscript/bibliography/fairness-reporting fixes, not algorithmic defects justifying v2."
+    }
+  },
+  "readiness_separation": {
+    "algorithm_and_evidence_decision": "A_KEEP_V1_AND_FINALIZE",
+    "technical_evidence_readiness": "READY_WITHIN_EXPLICIT_BOUNDED_SCOPE",
+    "venue_eligibility": "ELIGIBLE_SIVIP_SJR_Q2_JCR_Q3_VERIFY_LIVE_GUIDELINES",
+    "verbatim_v1_manuscript_submission_readiness": "BLOCKED_ARCHIVED_UNMODIFIED",
+    "revised_v1_1_manuscript_readiness": "COMPILED_READY_PENDING_REAL_AUTHOR_METADATA_AND_LIVE_GUIDELINES_CHECK",
+    "ieee_10875661_status": "RESOLVED_MOUNIER_2025_10.1109_JSEN.2025.3536806_NO_SUBSUMING_OVERLAP"
+  },
+  "venue_indexing_verified": {
+    "journal": "Signal, Image and Video Processing (Springer Nature)",
+    "scopus_sjr": {"quartile": "Q2", "sjr": 0.561, "categories": ["Signal Processing", "Electrical and Electronic Engineering"], "year": 2025},
+    "wos_jcr": {"quartile": "Q3", "impact_factor": 2.7, "five_year_if": 2.5, "category": "Engineering, Electrical & Electronic", "year": 2025},
+    "page_limit_rule": "Max 10 pages two-column sn-jnl including figures and references; page 10 references only (author to re-verify live Springer page before upload)."
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "audit_timestamp_utc": "2026-12-25T08:26:00Z",
+  "zip_path": "sivip_discovery_20261223/artifact/research_artifact.zip",
+  "zip_bytes": 1903959,
+  "zip_sha256_actual": "31f9102fb1dac06c5175213f0ecdc1f1bb69137429162fa7050bf61fb2cf5f15",
+  "zip_sha256_receipt": "31f9102fb1dac06c5175213f0ecdc1f1bb69137429162fa7050bf61fb2cf5f15",
+  "zip_sha256_match": true,
+  "zip_crc_integrity_testzip": "OK",
+  "pdf_sha256_match": true,
+  "tex_sha256_match": true,
+  "archive_n_files": 52,
+  "archive_contains_raw_sensor_csvs": false,
+  "archive_contains_frozen_stage_g_csvs": true,
+  "archive_contains_download_and_eval_scripts": true,
+  "stage_f_lock_verification": {
+    "passed": 6,
+    "total": 6,
+    "details": [
+      {
+        "file": "sivip_discovery_20261223/kmrds/solver.py",
+        "expected": "5895d8068384aee2a1e94c505bcaefec64973fc86484efe4f99a4dbf09e51117",
+        "actual": "5895d8068384aee2a1e94c505bcaefec64973fc86484efe4f99a4dbf09e51117",
+        "match": true
+      },
+      {
+        "file": "sivip_discovery_20261223/kmrds/baselines.py",
+        "expected": "785fb6df76a10632bab505d6e486e08569a2d6f9cebc09bd568f0b8066dde958",
+        "actual": "785fb6df76a10632bab505d6e486e08569a2d6f9cebc09bd568f0b8066dde958",
+        "match": true
+      },
+      {
+        "file": "sivip_discovery_20261223/kmrds/data_io.py",
+        "expected": "8a23fcb69c84ed6386022e33a670245c2dc034ba2ecc08244db4fd5a887ed7f2",
+        "actual": "8a23fcb69c84ed6386022e33a670245c2dc034ba2ecc08244db4fd5a887ed7f2",
+        "match": true
+      },
+      {
+        "file": "sivip_discovery_20261223/kmrds/test_kmrds.py",
+        "expected": "8422e8ff607b34b0ca077881afbb8f904f3f921d98b9edc2fc3e5f9866cdaf63",
+        "actual": "8422e8ff607b34b0ca077881afbb8f904f3f921d98b9edc2fc3e5f9866cdaf63",
+        "match": true
+      },
+      {
+        "file": "sivip_discovery_20261223/stage_f/FROZEN_PROTOCOL.json",
+        "expected": "4fbde8b663cf02961cad0cb75b2702c4e19473c58dd38a009f798baf1ca5a3e7",
+        "actual": "4fbde8b663cf02961cad0cb75b2702c4e19473c58dd38a009f798baf1ca5a3e7",
+        "match": true
+      },
+      {
+        "file": "sivip_discovery_20261223/stage_f/PROTOCOL_SUMMARY.md",
+        "expected": "554e5d5dcf71601fb1a03600b8632c724979d77cfb02d80762352a12e007daa3",
+        "actual": "554e5d5dcf71601fb1a03600b8632c724979d77cfb02d80762352a12e007daa3",
+        "match": true
+      }
+    ]
+  },
+  "clean_room_reproduce_py": {
+    "returncode": 0,
+    "elapsed_s": 13.284,
+    "classification": "DERIVED_OUTPUT_VERIFICATION_PLUS_UNIT_TESTS_AND_FIGURE_REGENERATION",
+    "executes_raw_sensor_reanalysis": false,
+    "executes_unit_tests": true,
+    "executes_table_assertion_against_frozen_csvs": true,
+    "executes_figure_regeneration_from_frozen_csv_npz": true,
+    "stdout_lines": [
+      "[reproduce] Artifact root: /tmp/kmrds_phase0_cleanroom_ekz7r7rc",
+      "[1/4] Checking Stage F prospective SHA-256 locks...",
+      "      PASS (6/6 locked files verified)",
+      "[2/4] Running kmrds unit, theoretical, kinematic & dense-solver tests...",
+      "      PASS (9 PASS lines in 4.412s)",
+      "[3/4] Verifying frozen Stage G CSV/JSON metrics against manuscript/main.tex...",
+      "      PASS (Study 0-5 + runtime 220.46 ms verified)",
+      "[4/4] Regenerating all 4 publication vector PDF figures from frozen Stage G outputs...",
+      "      PASS (4 PDFs regenerated in 7.57s)",
+      "",
+      "=== VERIFICATION SUMMARY ===",
+      "{",
+      "  \"status\": \"CLEAN_ROOM_VERIFICATION_PASS\",",
+      "  \"sha256\": \"6/6\",",
+      "  \"runtime_ms\": 220.46,",
+      "  \"figures\": [",
+      "    \"fig1_proposition1.pdf\",",
+      "    \"fig2_real_tunnel_dropouts.pdf\",",
+      "    \"fig3_fault_isolation_waveforms.pdf\",",
+      "    \"fig4_ablation_and_stress.pdf\"",
+      "  ]",
+      "}"
+    ],
+    "stderr": ""
+  },
+  "clean_room_unit_tests": {
+    "returncode": 0,
+    "elapsed_s": 2.404,
+    "output_lines": [
+      "PASS [1/8]: Proposition 1 closed-form breakdown thresholds verified to 1e-12.",
+      "PASS [2/8]: Exact async multi-rate recovery (RMSE_x=1.67e-05, err_b=5.10e-06).",
+      "PASS [3/8]: 3D rigid-body lever-arm transport matches analytic truth (RMSE=1.55e-06 m/s^2).",
+      "PASS [4/8]: Drifting bias + 600 ms dropout bridged cleanly (K-MRDS=0.00077 vs Linear=0.25725).",
+      "PASS [5/8]: 2-IMU Step-Jump Symmetry Breaking (alpha=0.09): IMU1-Jump K-MRDS=0.0491 vs Gauss=1.3242/Huber=1.3544/StT=1.3612 (rec1=1.00); IMU2-Jump K-MRDS=0.0355 (rec2=1.00).",
+      "PASS [6/8]: Saturation + rail-clipped impulses (RMSE=0.00105, peak_err=0.00131, rail_spike_err=0.00747).",
+      "PASS [7/8]: Limiting cases verified (single-IMU RMSE=0.00094, frozen-IMU1 RMSE=0.00176).",
+      "PASS [8/8]: High-vib dual-scale (FP=0.000, jump_rec=1.00, RMSE=0.132) & dense solver check (diff=8.42e-14).",
+      "",
+      "ALL 8/8 INDEPENDENT UNIT & SYNTHETIC VERIFICATION TESTS PASSED!"
+    ]
+  },
+  "manuscript_pdf_checks": {
+    "pages": 10,
+    "page_10_first_150_chars": "compensated smoothing algorithm for inertial sensor based motion tracking. Sensors\n14(5), 8167\u20138188 (2014) https://doi.org/10.\n3390/s140508167\n\n[10] L",
+    "page_10_references_only": true
+  },
+  "figure_regeneration_check": {
+    "fig1_proposition1.pdf": {
+      "regenerated_exists": true,
+      "regenerated_bytes": 41452,
+      "manuscript_bytes": 41452
+    },
+    "fig2_real_tunnel_dropouts.pdf": {
+      "regenerated_exists": true,
+      "regenerated_bytes": 33572,
+      "manuscript_bytes": 33572
+    },
+    "fig3_fault_isolation_waveforms.pdf": {
+      "regenerated_exists": true,
+      "regenerated_bytes": 128798,
+      "manuscript_bytes": 128798
+    },
+    "fig4_ablation_and_stress.pdf": {
+      "regenerated_exists": true,
+      "regenerated_bytes": 28808,
+      "manuscript_bytes": 28808
+    }
+  },
+  "local_raw_cache_outside_zip": {
+    "exists_locally_outside_zip": true,
+    "total_files": 123,
+    "total_bytes": 1313389104
+  },
+  "archive_inventory": [
+    {
+      "path": "README_ARTIFACT.md",
+      "uncompressed_bytes": 3531,
+      "compressed_bytes": 1741,
+      "sha256": "eb16ce19bd98031d5f70b0a4e8abf911677015a372d23ed0a3f15e52639f712e"
+    },
+    {
+      "path": "reproduce.py",
+      "uncompressed_bytes": 10304,
+      "compressed_bytes": 3519,
+      "sha256": "48f3380822a09e7c5a782e4d53cecdf50904af5c8e2a46b351d5d5e66f8d4154"
+    },
+    {
+      "path": "sivip_discovery_20261223/CLAIM_PROVENANCE_MAP.md",
+      "uncompressed_bytes": 5271,
+      "compressed_bytes": 2525,
+      "sha256": "bf317ff022caf379a045bd67aa5b93b29d9dac81533a984b2a37bd5e43203576"
+    },
+    {
+      "path": "sivip_discovery_20261223/kmrds/__init__.py",
+      "uncompressed_bytes": 99,
+      "compressed_bytes": 89,
+      "sha256": "ed666b6819dd16a2af0ebfea5eec8e3e413a99a9186f20f6361c9c4a42c001a7"
+    },
+    {
+      "path": "sivip_discovery_20261223/kmrds/baselines.py",
+      "uncompressed_bytes": 5661,
+      "compressed_bytes": 1974,
+      "sha256": "785fb6df76a10632bab505d6e486e08569a2d6f9cebc09bd568f0b8066dde958"
+    },
+    {
+      "path": "sivip_discovery_20261223/kmrds/data_io.py",
+      "uncompressed_bytes": 7305,
+      "compressed_bytes": 2684,
+      "sha256": "8a23fcb69c84ed6386022e33a670245c2dc034ba2ecc08244db4fd5a887ed7f2"
+    },
+    {
+      "path": "sivip_discovery_20261223/kmrds/solver.py",
+      "uncompressed_bytes": 22313,
+      "compressed_bytes": 7089,
+      "sha256": "5895d8068384aee2a1e94c505bcaefec64973fc86484efe4f99a4dbf09e51117"
+    },
+    {
+      "path": "sivip_discovery_20261223/kmrds/test_kmrds.py",
+      "uncompressed_bytes": 14142,
+      "compressed_bytes": 4521,
+      "sha256": "8422e8ff607b34b0ca077881afbb8f904f3f921d98b9edc2fc3e5f9866cdaf63"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/fig1_proposition1.pdf",
+      "uncompressed_bytes": 41452,
+      "compressed_bytes": 37695,
+      "sha256": "19e50d7a3399c0e3c39b45a5d1f2dbbcbd5a82e94a09fc4636779e35843dc0a9"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/fig2_real_tunnel_dropouts.pdf",
+      "uncompressed_bytes": 33572,
+      "compressed_bytes": 31360,
+      "sha256": "67f848b61a96265e05d0edb21690c5aad8066597451df73483657f8a4bd52980"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/fig3_fault_isolation_waveforms.pdf",
+      "uncompressed_bytes": 128798,
+      "compressed_bytes": 125982,
+      "sha256": "74304108b82655525d19366681d0b8e6d533ce5b31611f4d966299637b3026dd"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/fig4_ablation_and_stress.pdf",
+      "uncompressed_bytes": 28808,
+      "compressed_bytes": 26174,
+      "sha256": "4a8b27b22b6328bbef04d7ec477d436d4771ee4cdcb740922b4c528efc7d3e05"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/main.pdf",
+      "uncompressed_bytes": 684981,
+      "compressed_bytes": 667213,
+      "sha256": "92a5dd6eb2061696800961f0932f61392ed115f1f3144b7eabf2f86900ba595d"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/main.tex",
+      "uncompressed_bytes": 36660,
+      "compressed_bytes": 13725,
+      "sha256": "97ad46c9117064ae461dbe2155f36c37b865bf5af669d4ad783acf3270636d51"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/references.bib",
+      "uncompressed_bytes": 7805,
+      "compressed_bytes": 2913,
+      "sha256": "5eb8e98f2452db336f9bb111a8ca5ed40ab81097034fb2be2962a572c82afc55"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/sn-jnl.cls",
+      "uncompressed_bytes": 55339,
+      "compressed_bytes": 14868,
+      "sha256": "f3c2cec03a7341e5edb7fb66c90163debea858e5d7d15ee991858a5461815c8a"
+    },
+    {
+      "path": "sivip_discovery_20261223/manuscript/sn-mathphys-num.bst",
+      "uncompressed_bytes": 64141,
+      "compressed_bytes": 13027,
+      "sha256": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/FROZEN_PROTOCOL.json",
+      "uncompressed_bytes": 8189,
+      "compressed_bytes": 3473,
+      "sha256": "4fbde8b663cf02961cad0cb75b2702c4e19473c58dd38a009f798baf1ca5a3e7"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/PROTOCOL_SHA256.txt",
+      "uncompressed_bytes": 675,
+      "compressed_bytes": 369,
+      "sha256": "402a6b3cb9d7a4430c005e96d408c7b65f4259ed17edcc10077be30dccab7f73"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/PROTOCOL_SUMMARY.md",
+      "uncompressed_bytes": 5391,
+      "compressed_bytes": 2885,
+      "sha256": "554e5d5dcf71601fb1a03600b8632c724979d77cfb02d80762352a12e007daa3"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/cal_skyway_download_receipt.json",
+      "uncompressed_bytes": 9075,
+      "compressed_bytes": 1214,
+      "sha256": "2f7ab259229cd3128b7b7cc620245e9c41d256b35b60d7ae22ac52c8964ea24b"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/cal_skyway_faults.csv",
+      "uncompressed_bytes": 75079,
+      "compressed_bytes": 12481,
+      "sha256": "3b5f734d177fe891cda62f8a40bd2c5c6e7fffaf4fbb127412605a25c4e1e20d"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/cal_skyway_real_dropouts.csv",
+      "uncompressed_bytes": 30267,
+      "compressed_bytes": 5421,
+      "sha256": "ee00557cb74b1bd6e7130f4abdadc29e0c66ef25faa64ad96c047ca046295f06"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/cal_skyway_sync_audit.json",
+      "uncompressed_bytes": 1140,
+      "compressed_bytes": 254,
+      "sha256": "2e0d040f59b9fc2ec87b40d4a46ca51dbd8a18072b20d85fa1c08cc99a7e1d0d"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_f/verify_calibration_skyway.py",
+      "uncompressed_bytes": 11484,
+      "compressed_bytes": 3642,
+      "sha256": "7cfa41b491c1a1f8f6200ca3804f4a225deba99fa7f6fa0d22a33c5955cfc187"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/MATHEMATICAL_FORMULATION.md",
+      "uncompressed_bytes": 14431,
+      "compressed_bytes": 5866,
+      "sha256": "647d8fa81053f0abb833564f077909acff0705c584272f443c4d03ee1b8a727b"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/download_locked_and_external.py",
+      "uncompressed_bytes": 9159,
+      "compressed_bytes": 3328,
+      "sha256": "26c5bceae58b28a6c4dd8155a26da03f9b16113f928ed1661660b19992c381eb"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/excluded_sequences.json",
+      "uncompressed_bytes": 234,
+      "compressed_bytes": 181,
+      "sha256": "84320cfbaeaa97a4a91a3cf265f0aa0db71662f4f976218b445d475aecb7c21a"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/external_download_receipt.json",
+      "uncompressed_bytes": 1848,
+      "compressed_bytes": 589,
+      "sha256": "dda70383504fefe353de1d20e107402f2e4d651f88f88059355e70fb64e778f6"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/figures/fig1_proposition1.pdf",
+      "uncompressed_bytes": 41452,
+      "compressed_bytes": 37695,
+      "sha256": "19e50d7a3399c0e3c39b45a5d1f2dbbcbd5a82e94a09fc4636779e35843dc0a9"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/figures/fig2_real_tunnel_dropouts.pdf",
+      "uncompressed_bytes": 33572,
+      "compressed_bytes": 31360,
+      "sha256": "67f848b61a96265e05d0edb21690c5aad8066597451df73483657f8a4bd52980"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/figures/fig3_fault_isolation_waveforms.pdf",
+      "uncompressed_bytes": 128798,
+      "compressed_bytes": 125982,
+      "sha256": "74304108b82655525d19366681d0b8e6d533ce5b31611f4d966299637b3026dd"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/figures/fig4_ablation_and_stress.pdf",
+      "uncompressed_bytes": 28808,
+      "compressed_bytes": 26174,
+      "sha256": "4a8b27b22b6328bbef04d7ec477d436d4771ee4cdcb740922b4c528efc7d3e05"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/generate_figures.py",
+      "uncompressed_bytes": 12993,
+      "compressed_bytes": 4338,
+      "sha256": "e21209047ea00f08ad2fb62af68229f2e1a6db51ca22171e95aebe02ef7e0afa"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/locked_test_download_receipt.json",
+      "uncompressed_bytes": 32894,
+      "compressed_bytes": 3038,
+      "sha256": "053956b349a40dcd2b39aea455c07e1d4043d7b721e32e80d7cbce77eb932959"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/run_confirmatory_eval.py",
+      "uncompressed_bytes": 46152,
+      "compressed_bytes": 12640,
+      "sha256": "f42aec1ad123bb8310ad67e2690bdc513dbf0a8e59056249a8f2319738b670cf"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/run_studies_2_to_5.py",
+      "uncompressed_bytes": 26514,
+      "compressed_bytes": 7560,
+      "sha256": "bb5605d6f92e344b83d998260b5ea6c8cdbb516ad5d253101aa9dab63044418b"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/run_study5_and_traces.py",
+      "uncompressed_bytes": 10626,
+      "compressed_bytes": 3685,
+      "sha256": "2e3da7f7f018f7bbe4355950eef976d471dcab2cc711ce6a04a1e1626d9062ec"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/stage_g_execution_receipt.json",
+      "uncompressed_bytes": 1623,
+      "compressed_bytes": 730,
+      "sha256": "02593110dd2df2b0d4c5baeffa0aacbc2d88bef265086b1af35c876b39ffafcb"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study0_blind_sync_audit.json",
+      "uncompressed_bytes": 3674,
+      "compressed_bytes": 434,
+      "sha256": "fb97a97745c2406627132c3889dfa13074c1a2d92cdcf1597b3cd5fca2deb650"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study1_paired_stats.json",
+      "uncompressed_bytes": 22091,
+      "compressed_bytes": 4887,
+      "sha256": "c77d8c176bd08744541976282440d7f25e2a5a949835cb6dff18547ea9d39efe"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study1_real_dropouts.csv",
+      "uncompressed_bytes": 319807,
+      "compressed_bytes": 79383,
+      "sha256": "fc596bd4980bffe546033a38414f4ebc43e18ca0ff78fd9f4297eab986245943"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study2_dual_imu_faults.csv",
+      "uncompressed_bytes": 1074470,
+      "compressed_bytes": 257804,
+      "sha256": "66c02886df7361d4effbb13840c9d621a4fa16303421c66cc5584313a6043493"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study2_paired_stats.json",
+      "uncompressed_bytes": 67136,
+      "compressed_bytes": 12366,
+      "sha256": "f083b28a8a6ce4bc40324c4c034fbb8922d3df77eab9c3ed06cbd6a8391cc425"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study3_ablations.csv",
+      "uncompressed_bytes": 595099,
+      "compressed_bytes": 75127,
+      "sha256": "67322b7a3b77f3596f81502dc95fde9b168a01595cbd87e3a863725a5ec070f4"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study4_sensitivity_stress.csv",
+      "uncompressed_bytes": 42834,
+      "compressed_bytes": 6913,
+      "sha256": "b54524b93ffc2b8f66921e55b1982bf49d0583acc2cd690970866fdf4526c614"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/study5_external_transfer.csv",
+      "uncompressed_bytes": 189937,
+      "compressed_bytes": 17783,
+      "sha256": "086743987c8bb00a08f195eb505282a81174b36a8febcd94330573a52e3488c3"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_g/traces_for_figures.npz",
+      "uncompressed_bytes": 180708,
+      "compressed_bytes": 177420,
+      "sha256": "9c371c456d155a80318bd07333a66a727095b9f2bb0447e9d795f82c841f7e46"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_h/CLAIM_PROVENANCE_MAP.md",
+      "uncompressed_bytes": 5271,
+      "compressed_bytes": 2525,
+      "sha256": "bf317ff022caf379a045bd67aa5b93b29d9dac81533a984b2a37bd5e43203576"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_h/FINAL_EVIDENCE_GATE.json",
+      "uncompressed_bytes": 2498,
+      "compressed_bytes": 1354,
+      "sha256": "560887b9f5c51f92234bb7e4f173678b4b7dd7985e6d6b9a2afd3ecb5acb03c2"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_h/HARD_REVIEW_REPORT.md",
+      "uncompressed_bytes": 12494,
+      "compressed_bytes": 6117,
+      "sha256": "2b0a358c4ee2f20e6f2938242a6cf5485381a333c2f9dd3623494d1fccbeae0f"
+    },
+    {
+      "path": "sivip_discovery_20261223/stage_h/THREATS_TO_VALIDITY.md",
+      "uncompressed_bytes": 3912,
+      "compressed_bytes": 2164,
+      "sha256": "4fc6d5b6ee2314b73932eabf21987b875178aebacc3920db3a0dd926a8ded222"
+    }
+  ],
+  "claim_verification_summary": {
+    "total_checks": 379,
+    "match": 376,
+    "minor_discrepancy": 3,
+    "mismatch": 0,
+    "non_match_items": [
+      {
+        "claim_id": "MATH-P1-HUB",
+        "scope": "Proposition 1 prose",
+        "claim": "At alpha~0.10, gamma=0.1: Huber threshold",
+        "manuscript_value": "139 sigma1",
+        "computed_value": "exact(alpha=0.0972,tilde=g/(1-g)*a)=124.6; alpha=0.10:121.0; using g*a(approx)=138.4",
+        "source_file": "manuscript/main.tex:L102",
+        "status": "MINOR_DISCREPANCY",
+        "notes": "Text used tilde_alpha = gamma*alpha instead of exact gamma/(1-gamma)*alpha = alpha/9; exact is 124.6 (at alpha=0.0972) or 121.1 (at alpha=0.10), not 139"
+      },
+      {
+        "claim_id": "MATH-P1-ST",
+        "scope": "Proposition 1 prose",
+        "claim": "At alpha~0.10, gamma=0.1: Student-t threshold",
+        "manuscript_value": "18.9 sigma1",
+        "computed_value": "exact(alpha=0.0972)=17.9; alpha=0.10:17.7; using g*a=18.9",
+        "source_file": "manuscript/main.tex:L102",
+        "status": "MINOR_DISCREPANCY",
+        "notes": "Exact gamma/(1-gamma)*alpha yields 17.9 (alpha=0.0972) or 17.7 (alpha=0.10), not 18.9 (which used gamma*alpha)"
+      },
+      {
+        "claim_id": "MATH-P1-MCC",
+        "scope": "Proposition 1 prose",
+        "claim": "At alpha~0.10, gamma=0.1: MCC threshold",
+        "manuscript_value": "7.6 sigma1",
+        "computed_value": "exact(alpha=0.0972)=7.52; alpha=0.10:7.50; using g*a=7.61",
+        "source_file": "manuscript/main.tex:L102",
+        "status": "MINOR_DISCREPANCY",
+        "notes": "Exact gamma/(1-gamma)*alpha yields 7.51 (alpha=0.0972) or 7.50 (alpha=0.10), vs 7.60 using gamma*alpha (0.1 sigma1 rounding)"
+      }
+    ]
+  }
+}

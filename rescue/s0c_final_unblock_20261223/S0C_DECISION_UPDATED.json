@@ -1,0 +1,41 @@
+{
+  "S0C_DECISION": "HOLD_TIMING_AMENDMENT",
+  "GO_FOR_PREFLIGHT": false,
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "TEST": "HOLD",
+  "SUBMISSION": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "predecessor_preserved_sha256": "7e63b5c3d50dec6af3ec5967a920e886bc46e386016e11bc99ec491d4b5f63bf",
+  "s3_access": "PASS",
+  "input_schema": "PASS_SCHEMA_ONLY",
+  "cumulative_downloaded_bytes": 56134495,
+  "cumulative_byte_cap": 60000000,
+  "geometry": "TIMING_UNCERTAINTY_MODE_CANDIDATE",
+  "geometry_option": "Option B",
+  "timing_audit": {
+    "time_convention": "t_physical = t_camera + delta",
+    "estimation_window": "W_EST_REG_275",
+    "estimation_delta_ms": -24.5,
+    "verification_window": "W_VER_SUB_60",
+    "verification_delta_ms": -11.0,
+    "cross_route_discrepancy_ms": 13.5,
+    "conservative_total_uncertainty_ms": 13.729530217745982,
+    "residual_timing_gate_ms": 5.0,
+    "five_ms_supported": false
+  },
+  "novelty": "CONDITIONAL_EMPIRICAL_ABLATION_REQUIRED",
+  "synthetic_verification_n1": "PASS (7/7 tests + independent vertex checker)",
+  "dev_pilot_n2": "HOLD (Option B restricts execution to synthetic verification until amended timing protocol is approved)",
+  "independent_support": "DESCRIPTIVE_ONLY",
+  "route_95_percent_conformal_claim": false,
+  "old_test_access": false,
+  "held_out_payloads": 0,
+  "pushed": false,
+  "merged": false,
+  "remaining_blockers": [
+    "Cross-route Boreas-RT camera timing discrepancy is 13.5 ms (conservative uncertainty 13.73 ms > 5.0 ms gate); Option A (PASS_CALIBRATED) not supported.",
+    "Gate N2 dev feasibility pilot held pending either (a) protocol amendment approving Timing-Uncertainty Mode or (b) expanded dev budget for multi-window timing calibration.",
+    "Three paywalled/snippet-only literature entries marked PARTIAL in NOVELTY_MATRIX_UPDATED.csv."
+  ]
+}

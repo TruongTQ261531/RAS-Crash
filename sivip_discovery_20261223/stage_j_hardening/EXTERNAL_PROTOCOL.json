@@ -1,0 +1,78 @@
+{
+  "protocol_id": "STAGE_J_PHASE5_UNTOUCHED_BOREAS_RT_BOUNDED_CONFIRMATION_V1",
+  "frozen_utc": "2026-12-25T08:48:00Z",
+  "scope_and_transparency": {
+    "validation_type": "UNTOUCHED_MULTI_ROUTE_MULTI_DATE_REAL_DUAL_IMU_SAME_PLATFORM",
+    "honest_boundary": "Evaluates 4 completely untouched Boreas-RT sequences across 4 GNSS-locked outdoor environments (Skyway, Industrial, Regional, Suburbs; spanning Dec 2024 to Jan 2025) on the same UTIAS Boreas-RT vehicle platform. Does NOT claim multi-vehicle real dual-IMU hardware generalization.",
+    "zero_retuning_rule": "Uses frozen K-MRDS v1 code (kmrds/solver.py, kmrds/data_io.py, FROZEN_AEVA_LAG_S=-0.011, FROZEN_GYRO_CFG, FROZEN_ACCEL_CFG) completely untouched."
+  },
+  "download_budget": {
+    "cumulative_cap_mb": 2000.0,
+    "prior_used_bytes": 1313389104,
+    "prior_used_mb": 1313.39,
+    "planned_additional_bytes": 355646522,
+    "planned_additional_mb": 355.65,
+    "projected_cumulative_mb": 1669.04,
+    "remaining_margin_mb": 330.96
+  },
+  "selection_rule": {
+    "criterion": "Deterministic metadata-only selection from boreas_rt_sensor_inventory.json BEFORE downloading: smallest untouched sequence with real Aeva IMU (>1000 B) from each of the 4 outdoor routes with untouched dual-IMU sequences.",
+    "selected_sequences": [
+      {"sequence": "boreas-2024-12-04-12-34", "route": "Skyway", "planned_bytes": 70921257, "untouched_before_freeze": true},
+      {"sequence": "boreas-2024-12-05-14-12", "route": "Industrial", "planned_bytes": 81004646, "untouched_before_freeze": true},
+      {"sequence": "boreas-2024-12-10-12-24", "route": "Regional", "planned_bytes": 90356961, "untouched_before_freeze": true},
+      {"sequence": "boreas-2025-01-08-12-28", "route": "Suburbs", "planned_bytes": 113365441, "untouched_before_freeze": true}
+    ],
+    "required_files_per_sequence": [
+      "imu/dmu_imu.csv",
+      "imu/aeva_imu.csv",
+      "applanix/gps_post_process.csv",
+      "calib/T_applanix_dmu.txt",
+      "calib/T_applanix_lidar.txt",
+      "calib/T_aeva_lidar.txt",
+      "calib/T_imu_aeva.txt"
+    ],
+    "prohibited_files": ["imu/dmu_imu_infilled.csv"]
+  },
+  "natural_anomaly_detection_rules": {
+    "solver_agnostic": true,
+    "dmu_acquisition_dropout_rule": "Raw imu/dmu_imu.csv timestamp interval diff(t_d) > 0.050 s with >=2.0 s valid margin on all 3 streams.",
+    "aeva_acquisition_dropout_rule": "Raw imu/aeva_imu.csv timestamp interval diff(t_a) > 0.050 s.",
+    "unexplained_raw_disagreement_rule": "Outside known dropouts, compute 6 Hz LP median-bias-removed |w_d_z - w_a_z|; flag any contiguous span >= 50 ms exceeding max(10 * MAD, 0.05 rad/s) and audit against independent Applanix w_g_z to classify root cause without consulting K-MRDS output."
+  },
+  "baselines_prospective_matched": [
+    "B0_DMU_Linear",
+    "B2_Aeva_Cal_LP10",
+    "B4_Gauss_MR_DualRTS",
+    "B4_Matched_VibLP_QGap",
+    "B5_Huber_MR_DualRTS",
+    "B6_StudentT_MR_DualRTS",
+    "B7_BAC_InnovSwitch",
+    "B7_Matched_VibLP",
+    "MMCC_DualRTS_NoParity",
+    "KMRDS_Proposed"
+  ],
+  "fault_evaluation_protocol": {
+    "random_seed": 20261229,
+    "windows_per_sequence": 4,
+    "total_windows": 16,
+    "window_duration_s": 5.0,
+    "min_spacing_s": 10.0,
+    "channels": ["wz", "ay"],
+    "scenarios": [
+      "F1_DMU_500ms_Drop",
+      "F2_DMU_Spikes_2pct",
+      "F3_Aeva_Spikes_3pct",
+      "F4_DMU_Saturation",
+      "F5_DMU_StepBiasJump",
+      "F6_Aeva_StepBiasJump",
+      "F7_Compound_Drop_Spikes_Sat",
+      "F8_DMU_Frozen"
+    ],
+    "note_on_reporting": "Report per-route and pooled descriptive statistics across the 4 outdoor sequences plus paired Wilcoxon across the 16 non-overlapping windows and all natural dropouts; never claim 4 sequences provide population-level multi-vehicle inference."
+  },
+  "predeclared_confirmation_criteria": {
+    "C1_natural_dropouts": "K-MRDS beats B0_DMU_Linear by >=20% mean gap RMSE on wz, ay, ax across all natural outdoor DMU41 driver dropouts (vs GNSS-locked Applanix RTK-INS), while matching B4_Matched_VibLP_QGap within 15% across all 6 axes.",
+    "C2_sustained_faults_vs_matched": "K-MRDS outperforms ALL matched dual-IMU baselines (including B4_Matched_VibLP_QGap, B5, B6, B7_Matched_VibLP, and MMCC_DualRTS_NoParity) by >=50% on wz F4/F5/F8 and >=25% on ay F4/F5 across the 16 outdoor windows without retuning."
+  }
+}

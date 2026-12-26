@@ -1,0 +1,4 @@
+window_id,role,sequence,route,n_intervals,best_delta_ms,best_rmse_mrad,rmse_at_0ms_mrad,rmse_wrong_sign_min_mrad,rmse_wrong_axis_min_mrad,contrast_ratio,band_1p25x_lo_ms,band_1p25x_hi_ms,band_width_ms,identifiable
+W_NEG_REG_0,negative_control,boreas-2024-12-03-13-13,Regional,2,-25.0,0.0050339651598119125,0.010235969285568233,0.0009911128383937966,0.034105260126741366,0.8029180401747392,-34.0,-23.5,10.5,True
+W_EST_REG_275,estimation_motion_excited,boreas-2024-12-03-13-13,Regional,4,-24.5,0.046292707873931124,1.2806280429493135,15.659452900982053,5.64658592970451,0.9928769648224226,-25.0,-24.0,1.0,True
+W_VER_SUB_60,verification_motion_excited_separate_route,boreas-2024-12-05-14-25,Suburbs,4,-11.0,0.39330343406220825,0.4446248428642528,8.340714358219447,3.164447668229424,0.7844241004902409,-25.0,4.5,29.5,True

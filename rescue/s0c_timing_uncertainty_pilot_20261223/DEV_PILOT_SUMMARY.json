@@ -1,0 +1,114 @@
+{
+  "envelope_ms": [
+    -34.0,
+    -4.5
+  ],
+  "n_windows": 5,
+  "n_durations": 4,
+  "n_cases": 20,
+  "method_summary": {
+    "B0_linear": {
+      "acceptance_rate": 1.0,
+      "mae": 0.0028603932835076615,
+      "rmse": 0.003412580615620618,
+      "containment": NaN,
+      "median_width": NaN,
+      "mean_width": NaN,
+      "mean_runtime_ms": 0.02206230001320364
+    },
+    "B1_imu_only_smoother": {
+      "acceptance_rate": 0.9,
+      "mae": 0.00859149708960108,
+      "rmse": 0.00970662326012749,
+      "containment": 1.0,
+      "median_width": 0.16984010696411134,
+      "mean_width": 0.1580734434815524,
+      "mean_runtime_ms": 336.5437021501293
+    },
+    "B2_camera_div_dt": {
+      "acceptance_rate": 0.77625,
+      "mae": 0.007027262403085483,
+      "rmse": 0.008271959589072071,
+      "containment": 1.0,
+      "median_width": 0.08900074392278398,
+      "mean_width": 0.08899836613859531,
+      "mean_runtime_ms": 0.08071159986684506
+    },
+    "B3_single_strip_timing_aware": {
+      "acceptance_rate": 0.97875,
+      "mae": 0.004337019396460977,
+      "rmse": 0.005384904834207434,
+      "containment": 1.0,
+      "median_width": 0.13651027788357978,
+      "mean_width": 0.12787664519408132,
+      "mean_runtime_ms": 1762.979983599962
+    },
+    "B4_joint_camera_imu_smoother": {
+      "acceptance_rate": 1.0,
+      "mae": 0.010717689180246808,
+      "rmse": 0.012190094513328701,
+      "containment": 0.9412499999999999,
+      "median_width": 0.089,
+      "mean_width": 0.089,
+      "mean_runtime_ms": 1.9117278500289103
+    },
+    "VIBR_multi_interval_timing_aware": {
+      "acceptance_rate": 0.9800000000000001,
+      "mae": 0.003902439867883119,
+      "rmse": 0.004832486907453983,
+      "containment": 1.0,
+      "median_width": 0.13651027788357978,
+      "mean_width": 0.12587214787145232,
+      "mean_runtime_ms": 2249.336293899978
+    }
+  },
+  "stress_100ms_summary": {
+    "B0_linear": {
+      "acceptance_rate": 1.0,
+      "mae": 0.0028603932835076615,
+      "containment": NaN,
+      "median_width": NaN
+    },
+    "B1_imu_only_smoother": {
+      "acceptance_rate": 0.9,
+      "mae": 0.00859149708960108,
+      "containment": 1.0,
+      "median_width": 0.16984010696411134
+    },
+    "B2_camera_div_dt": {
+      "acceptance_rate": 0.76875,
+      "mae": 0.007870655204460024,
+      "containment": 1.0,
+      "median_width": 0.430000743922784
+    },
+    "B3_single_strip_timing_aware": {
+      "acceptance_rate": 0.93625,
+      "mae": 0.007151468973970579,
+      "containment": 1.0,
+      "median_width": 0.16984010696411134
+    },
+    "B4_joint_camera_imu_smoother": {
+      "acceptance_rate": 1.0,
+      "mae": 0.10935761434899091,
+      "containment": 0.8724999999999999,
+      "median_width": 0.43000000000000005
+    },
+    "VIBR_multi_interval_timing_aware": {
+      "acceptance_rate": 0.9724999999999999,
+      "mae": 0.005509603797460904,
+      "containment": 1.0,
+      "median_width": 0.16553325273992342
+    }
+  },
+  "decision_checks": {
+    "width_reduction_vs_B3_pct": 0.0,
+    "pass_width_reduction_ge_10pct": false,
+    "containment_diff_vs_B3": 0.0,
+    "pass_containment_ge_minus_0p02": true,
+    "mae_ratio_vs_B4": 0.36411205832274873,
+    "pass_mae_ratio_le_1p15": true,
+    "vibr_acceptance_rate": 0.9800000000000001,
+    "pass_acceptance_ge_0p60": true
+  },
+  "gate_n2_decision": "FAIL_FEASIBILITY"
+}

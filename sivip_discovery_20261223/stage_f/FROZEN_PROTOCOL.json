@@ -1,0 +1,162 @@
+{
+  "protocol_id": "SIVIP_KMRDS_CONFIRMATORY_V1",
+  "frozen_utc": "2026-12-23T07:32:00Z",
+  "scope_lock": "RAS-Crash x SIViP — Vehicle motion & automotive sensor signal processing (restoration, denoising, fault isolation)",
+  "method": {
+    "name": "K-MRDS",
+    "full_name": "Kinematic-Coupled Maximum-Correntropy Multi-Rate Dual-IMU Smoother",
+    "aeva_to_dmu_lag_s": -0.011,
+    "aeva_lag_provenance": "Estimated strictly from Dev routes (Regional -10.0 ms, Suburbs -13.0 ms, Industrial -10.0 ms; mean -11.0 ms) via DMU41-vs-Aeva wz cross-correlation (zero Applanix GT use); independently verified on Cal Skyway (-12.0, -11.5, -12.0 ms; mean -11.8 ms).",
+    "gyro_config": {
+      "sig1_nom": 0.002,
+      "sig2_nom": 0.0035,
+      "q_d2_obs": 0.8,
+      "q_d2_gap": 20.0,
+      "q_b": 200000.0,
+      "c_mcc": 2.5,
+      "nu_student": 2.5,
+      "k_huber": 1.345,
+      "n_iter": 15,
+      "tol": 1e-06,
+      "is_accel": false,
+      "vib_lp_hz": 12.0,
+      "jump_lp_hz": 6.0,
+      "jump_span_samples": 12,
+      "jump_asymmetry_ratio": 1.6,
+      "kernel": "correntropy"
+    },
+    "accel_config": {
+      "sig1_nom": 0.06,
+      "sig2_nom": 0.35,
+      "q_d2_obs": 0.05,
+      "q_d2_gap": 3.0,
+      "q_b": 200000.0,
+      "c_mcc": 2.5,
+      "nu_student": 2.5,
+      "k_huber": 1.345,
+      "n_iter": 15,
+      "tol": 1e-06,
+      "is_accel": true,
+      "vib_lp_hz": 12.0,
+      "jump_lp_hz": 6.0,
+      "jump_span_samples": 12,
+      "jump_asymmetry_ratio": 1.6,
+      "kernel": "correntropy"
+    }
+  },
+  "data_splits": {
+    "split_unit": "Disjoint geographic driving routes (zero route overlap between Dev, Cal, and Locked Test)",
+    "development_exploratory": {
+      "routes": ["Regional", "Suburbs", "Industrial"],
+      "sequences_used": [
+        "boreas-2024-12-03-13-13",
+        "boreas-2024-12-05-14-25",
+        "boreas-2024-12-23-17-01"
+      ],
+      "role": "Algorithm design, lag calibration, nominal scale calibration, exploratory pilots (NEVER reported as confirmatory holdout)"
+    },
+    "calibration_verification": {
+      "routes": ["Skyway"],
+      "sequences_used": [
+        "boreas-2024-12-04-11-45",
+        "boreas-2024-12-04-11-56",
+        "boreas-2024-12-04-12-08"
+      ],
+      "role": "Cross-route lag & extrinsic invariance verification and smoothness/kernel verification prior to Stage F freeze"
+    },
+    "locked_confirmatory_test": {
+      "routes": ["Tunnel", "Freeway"],
+      "sequences": [
+        "boreas-2024-12-04-14-28",
+        "boreas-2024-12-04-14-34",
+        "boreas-2024-12-04-14-38",
+        "boreas-2024-12-04-14-44",
+        "boreas-2024-12-04-14-50",
+        "boreas-2024-12-04-14-59",
+        "boreas-2024-12-04-15-04",
+        "boreas-2024-12-04-15-10",
+        "boreas-2024-12-04-15-19",
+        "boreas-2024-12-04-15-24",
+        "boreas-2025-07-18-16-24"
+      ],
+      "total_sequences": 11,
+      "estimated_download_mb": 658.2,
+      "untouched_at_freeze": true,
+      "note": "Includes ALL 10 underground GNSS-denied Tunnel sequences (winter Dec 2024) + the 1 long highway Freeway sequence (summer Jul 2025, 7-month seasonal shift)."
+    },
+    "external_cross_platform_semi_synthetic": {
+      "transparency_label": "SEMI_SYNTHETIC_CROSS_PLATFORM_TRANSFER",
+      "description": "Real vehicle 6-axis IMU trajectories from independent public datasets (different vehicles, sensors, cities, sampling rates) augmented with physically parameterized secondary roof-mounted MEMS IMU (3D lever-arm transport, slow drifting bias, 100 Hz / 50 Hz asynchronous clock, roof vibration, and fault injection) because no second public automotive dataset provides raw asynchronous dual-IMU + 3D extrinsics + independent RTK-INS GT.",
+      "datasets": [
+        {
+          "name": "Boreas-2021 (Glen Shields, CC BY 4.0)",
+          "source": "s3://boreas",
+          "sequences": ["boreas-2021-01-26-11-22", "boreas-2021-04-29-15-55"],
+          "sensor_file": "applanix/imu_raw.csv",
+          "estimated_download_mb": 38.0
+        },
+        {
+          "name": "KITTI Raw OXTS (Karlsruhe, Germany, CC BY-NC-SA 3.0)",
+          "source": "https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/",
+          "drives": ["2011_09_26_drive_0009_extract", "2011_09_26_drive_0051_extract"],
+          "rate_hz": 100.0,
+          "estimated_download_mb": 5.0
+        }
+      ]
+    }
+  },
+  "research_hypotheses": {
+    "H1_real_hardware_dropouts": {
+      "claim": "On ALL genuine ~290 ms DMU41 driver dropouts across unseen Tunnel + Freeway sequences (scored against 100% independent 200 Hz Applanix RTK-INS), K-MRDS reduces gap RMSE by >=20% relative to B0 (DMU linear interpolation) on primary horizontal/yaw motion channels (wz, ay, ax), while matching Gaussian dual-IMU RTS (B4) within 10% on clean dropouts.",
+      "primary_metric": "Gap-interior RMSE vs Applanix RTK-INS (wz rad/s; ay, ax m/s^2) + full 6-axis reporting (wx, wy, wz, ax, ay, az) + open-loop heading/velocity integration error"
+    },
+    "H2_two_imu_fault_isolation": {
+      "claim": "Under sustained unflagged single-IMU faults on the higher-precision primary tactical IMU (F4 Saturation, F5 Step Bias Jump, F8 Frozen/Stuck) and unseen compound faults (F7 Dropout+Spikes+Saturation), K-MRDS achieves >=50% RMSE reduction on wz and >=25% RMSE reduction on ay relative to the strongest non-correntropy multi-rate dual-IMU baseline (B4 Gaussian, B5 Huber, B6 Student-t, B7 BAC-switching), without degrading healthy-DMU performance on Aeva faults (F3, F6).",
+      "primary_metric": "Full-window RMSE, Fault-region RMSE, Peak Restoration Error (for F4), and Sample-level Fault Isolation F1 / Precision / Recall"
+    },
+    "H3_proposition1_ablation": {
+      "claim": "Replacing the Correntropy/Welsch kernel with Gaussian, Huber, or Student-t (or disabling lever-arm transport, bias tracking, rail likelihood, vibration suppression, step-parity isolation, or exact asynchronous H1/H2 operators) produces measurable degradation in the specific operating regime each mechanism targets.",
+      "ablations": [
+        "A1_Kernel_Gaussian",
+        "A2_Kernel_Huber",
+        "A3_Kernel_StudentT",
+        "A4_No_LeverArm",
+        "A5_No_BiasTrack",
+        "A6_No_MemsVibLP",
+        "A7_No_SatRail",
+        "A8_No_StepParity",
+        "A9_NearestBin_vs_ExactAsync"
+      ]
+    },
+    "H4_external_transfer_and_stress": {
+      "claim": "Frozen K-MRDS transfers without hyperparameter retuning to cross-platform semi-synthetic dual-IMU trajectories (Boreas-2021 Glen Shields and KITTI Raw OXTS Karlsruhe) and exhibits graceful, documented sensitivity under lag error (0..15 ms), lever-arm error (0..0.5 m), dropout duration (100..1000 ms), and precision ratio alpha sweep.",
+      "failure_boundary_documented": "Explicitly test and report simultaneous identical dual-sensor corruption (M=2 information-theoretic unidentifiability boundary) and severe uncalibrated lag (>15 ms)."
+    }
+  },
+  "baselines": [
+    "B0_DMU_Linear",
+    "B1_DMU_StudentT_RTS",
+    "B2_Aeva_Cal_LP10",
+    "B3_Naive_PrecisionAvg",
+    "B4_Gauss_MR_DualRTS",
+    "B5_Huber_MR_DualRTS",
+    "B6_StudentT_MR_DualRTS",
+    "B7_BAC_InnovSwitch"
+  ],
+  "evaluation_rules": {
+    "random_seed_locked": 20261226,
+    "non_overlapping_window_spacing_s": 10.0,
+    "window_duration_s": 5.0,
+    "windows_per_tunnel_seq": 3,
+    "windows_per_freeway_seq": 10,
+    "total_locked_fault_windows": 40,
+    "statistical_tests": {
+      "paired_test": "Two-sided Wilcoxon signed-rank test on non-overlapping independent windows AND sequence-level mean aggregates",
+      "confidence_intervals": "10,000-resample percentile bootstrap 95% CI on paired differences and relative RMSE reduction",
+      "effect_size": "Cliff's delta and paired rank-biserial correlation",
+      "multiple_comparison": "Holm-Bonferroni adjusted p-values across primary baseline comparisons",
+      "independence_rule": "Never pool individual 200 Hz samples or overlapping windows as independent observations."
+    },
+    "confirmatory_integrity": "Run exactly ONCE on Locked Test after SHA-256 lock. Never retune parameters to Locked Test outcomes; report every favorable and unfavorable outcome verbatim."
+  }
+}

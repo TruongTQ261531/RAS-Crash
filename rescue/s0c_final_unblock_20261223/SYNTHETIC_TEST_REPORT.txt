@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/pyenv/versions/3.12.16/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/antigravity/TruongTQ261531/RAS-Crash
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_1_exact_recovery_and_independent_checker PASSED [ 14%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_2_known_feasible_solution_retained PASSED [ 28%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_3_redundant_constraints PASSED [ 42%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_4_genuine_inter_window_tightening_over_single_strip PASSED [ 57%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_5_non_identifiable_and_low_observability_abstention PASSED [ 71%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_6_contradictory_and_empty_set_abstention PASSED [ 85%]
+rescue/s0c_final_unblock_20261223/test_vibr_prototype.py::test_7_timing_and_axis_perturbation_sensitivity PASSED [100%]
+
+============================== 7 passed in 1.21s ===============================

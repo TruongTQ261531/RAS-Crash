@@ -1,0 +1,44 @@
+{
+  "S0C_DECISION": "FAIL_FEASIBILITY",
+  "GO_FOR_S1_PREFLIGHT": false,
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "HELD_OUT_TEST": "HOLD",
+  "SUBMISSION": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "ORIGINAL_5MS_TIMING_GATE": "FAILED_PRESERVED",
+  "GATE_T2": "COMPLETE_TIMING_UNCERTAINTY_MODE",
+  "GATE_U": "PASS_CONDITIONAL_MODEL",
+  "GATE_N2": "FAIL_FEASIBILITY",
+  "budget": {
+    "prior_cumulative_bytes": 56134495,
+    "additional_downloaded_bytes": 68926233,
+    "additional_cap_bytes": 80000000,
+    "total_cumulative_bytes": 125060728,
+    "total_cumulative_cap_bytes": 136134495
+  },
+  "timing_envelope_ms": [
+    -34.0,
+    -4.5
+  ],
+  "stress_envelope_ms": [
+    -100.0,
+    100.0
+  ],
+  "n2_decision_checks": {
+    "width_reduction_vs_B3_pct": 0.0,
+    "pass_width_reduction_ge_10pct": false,
+    "containment_diff_vs_B3": 0.0,
+    "pass_containment_ge_minus_0p02": true,
+    "mae_ratio_vs_B4": 0.36411205832274873,
+    "pass_mae_ratio_le_1p15": true,
+    "vibr_acceptance_rate": 0.9800000000000001,
+    "pass_acceptance_ge_0p60": true
+  },
+  "independent_support": "DESCRIPTIVE_ONLY",
+  "route_95_percent_conformal_claim": false,
+  "old_test_access": false,
+  "held_out_payloads": 0,
+  "pushed": false,
+  "merged": false
+}

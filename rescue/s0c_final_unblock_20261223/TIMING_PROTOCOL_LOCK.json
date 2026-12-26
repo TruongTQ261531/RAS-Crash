@@ -1,0 +1,73 @@
+{
+  "protocol_id": "S0c_FINAL_UNBLOCK_TIMING_LOCK_20261223",
+  "frozen_before_estimation": true,
+  "allowed_roles": [
+    "development"
+  ],
+  "allowed_routes": [
+    "Regional",
+    "Suburbs",
+    "Industrial"
+  ],
+  "cumulative_byte_cap": 60000000,
+  "prior_cached_bytes": 12370538,
+  "applanix_and_calib_bytes": 10000953,
+  "planned_new_png_bytes": 33763004,
+  "planned_cumulative_bytes": 56134495,
+  "time_convention": "t_physical = t_camera + delta",
+  "search_range_ms": [
+    -100.0,
+    100.0
+  ],
+  "coarse_step_ms": 2.0,
+  "fine_step_ms": 0.5,
+  "residual_timing_gate_ms": 5.0,
+  "independent_reference": "applanix/gps_post_process.csv (200 Hz post-processed GNSS-INS; diagnostic only, not an algorithm input; independent of DMU41)",
+  "camera_estimator": "OpenCV SIFT/ORB + Lowe ratio + USAC_MAGSAC Essential Matrix (K from P_camera.txt, undistorted frames) -> recoverPose -> SO(3) log map -> projected onto vehicle down axis via R_A_C = R_A_L @ R_C_L.T",
+  "selection_rule": "Deterministic from Applanix angvel_z on development routes only, without inspecting camera images or reconstruction scores. Top budget-fitting motion-excited 5-frame window on Regional for estimation; cached 3-frame near-static window on Regional for negative control; top motion-excited 5-frame window on separate dev route Suburbs for independent verification.",
+  "windows": [
+    {
+      "window_id": "W_NEG_REG_0",
+      "role": "negative_control",
+      "sequence": "boreas-2024-12-03-13-13",
+      "route": "Regional",
+      "source": "cached_from_SAMPLE_RECEIPT",
+      "timestamps_us": [
+        1733249617285940,
+        1733249617385940,
+        1733249617485945
+      ],
+      "bytes": 10369585
+    },
+    {
+      "window_id": "W_EST_REG_275",
+      "role": "estimation_motion_excited",
+      "sequence": "boreas-2024-12-03-13-13",
+      "route": "Regional",
+      "source": "s3_download",
+      "timestamps_us": [
+        1733249644787820,
+        1733249644887902,
+        1733249644988018,
+        1733249645088189,
+        1733249645188388
+      ],
+      "bytes": 16912762
+    },
+    {
+      "window_id": "W_VER_SUB_60",
+      "role": "verification_motion_excited_separate_route",
+      "sequence": "boreas-2024-12-05-14-25",
+      "route": "Suburbs",
+      "source": "s3_download",
+      "timestamps_us": [
+        1733426760251379,
+        1733426760351379,
+        1733426760451380,
+        1733426760551381,
+        1733426760651382
+      ],
+      "bytes": 16850242
+    }
+  ]
+}

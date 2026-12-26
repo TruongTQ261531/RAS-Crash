@@ -1,0 +1,16 @@
+# Exclude raw third-party sensor payloads and LaTeX build temporaries
+# (Keep 1.9 MB derived artifact/research_artifact.zip tracked so contributors can verify 59/59 v1 SHA-256 locks)
+raw_cache/
+stage_j_hardening/phase5_cache/
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.out
+manuscript_v1_1/*.aux
+manuscript_v1_1/*.log
+manuscript_v1_1/*.bbl
+manuscript_v1_1/*.blg
+manuscript_v1_1/*.out
+__pycache__/
+*.pyc

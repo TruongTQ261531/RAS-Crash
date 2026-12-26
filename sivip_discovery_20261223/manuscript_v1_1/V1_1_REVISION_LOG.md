@@ -1,0 +1,29 @@
+# Manuscript v1.1 Revision Log (`manuscript_v1_1/V1_1_REVISION_LOG.md`)
+
+**Date:** 2026-12-26  
+**Source Plan:** `stage_j_hardening/MANUSCRIPT_CORRECTION_PLAN.md`  
+**Preservation Guarantee:** Original `manuscript/` (v1) and all 59 protected v1 files remain 100% byte-identical (`stage_j_hardening/V1_PROTECTED_SHA256_BEFORE.txt` vs `AFTER.txt`, zero diff).
+
+---
+
+## Summary of Audit-Driven Fixes Applied in v1.1
+
+| Item | v1 Defect Identified in Stage J Audit | Exact Fix Applied in `manuscript_v1_1/` |
+|---|---|---|
+| **P1.1 Bibliography** | 9/22 entries in `manuscript/references.bib` had critical errors (2 HTTP 404 DOIs: `huang2020robust`, `nilsson2016arrays`; 7 wrong author given names/order). | Rebuilt `manuscript_v1_1/references.bib` (24 entries, all cited). Fixed every author name, venue, volume/pages, and DOI (`huang2016robust`, `nilsson2016arrays`, `xuan2024memsarray`, `dang2014saturation`, `wang2025herosgan` [AAAI 2025 `10.1609/aaai.v39i20.35435`], `qiao2026sivip`, `lv2025sivip`, `lisus2026boreasrt`); replaced peripheral entries. **Verified 24/24 DOIs resolve live on `doi.org` (0 HTTP 404s).** |
+| **P1.2 Closest Prior Art & Novelty Scope** | Omitted MC-RTS, MMCC smoothing, MC two-filter smoothing, dual-adaptive MCC GNSS/INS, and recent homogeneous multi-IMU FDI. | Added Crossref-verified citations for **Wang et al. (2021, IEEE TAC `10.1109/TAC.2020.2997315`)**, **Lu et al. (2021, Signal Process. `10.1016/j.sigpro.2021.108215`)**, **Yang et al. (2024, IEEE TSMC `10.1109/TSMC.2024.3372384`)**, **Shan et al. (2026, Measurement `10.1016/j.measurement.2026.121559`)**, and **Mounier et al. (2025, IEEE Sensors J. `10.1109/JSEN.2025.3536806` = IEEE `10875661`)**. Explicitly stated that MCC/MMCC smoothing, HQ-IRLS, and lever-arm transport are established prior art and narrowed K-MRDS novelty strictly to heterogeneous $M=2$ precision-breakdown scaling, temporal $M=2$ symmetry breaking with self-healing IRLS, and one-sided redescending rail declipping. |
+| **P1.3 `B4` Fairness & `"Cramér–Rao"`** | Native `B4` withheld 12 Hz vib LP and `q_d2_gap`, misattributing `+28.3%` vertical $a_z$ improvement to K-MRDS; prose used unsupported `"Cramér–Rao efficiency edge"`. | Added preprocessing-matched `B4_M` column to Tables 1 & 2 and closest-prior-art `MMCC_NP` (Lu et al. 2021 style) to Table 2. Explicitly retracted misattributed vertical gain (showing `B4_M` matches K-MRDS on $a_z$: `0.2194` vs `0.2239` Tunnel, $p_{\mathrm{seq}}=0.492$; `0.3127` vs `0.3228` outdoor, $p=0.879$), removed `"Cramér–Rao"`, and reported exact empirical L2 trade-offs (`0.2%–2.8%` on 5/6 Tunnel axes). |
+| **P1.4 Proposition 1 Arithmetic & Local Scope** | v1 prose plugged $\alpha/10$ (`139/18.9/7.6 \sigma_1`) instead of exact $\tilde{\alpha}=\alpha/9$ in $\sigma_{1,\mathrm{eff}}$ units; omitted local assumptions and multi-rate / unnormalized Student-$t$ caveats. | Corrected thresholds at $\alpha=0.0972, \gamma=0.1$ to **`124.6` (Huber)**, **`17.9` (Student-$t$ unit-normalized; `15.1` at $w_2(0)=1.4$)**, and **`7.52` (MCC)** in $\sigma_{1,\mathrm{eff}}$ units. Explicitly framed Proposition 1 as a **local single-sample weight-dominance condition**, noted $f_2/f_1=0.5$ rate scaling, and documented hard-clipped $|y_{1,i}|=\tau_1$ rail assumption. |
+| **P1.5 Boreas-RT Terminology & Reference Provenance** | Misstated `"Real Hardware Dropouts"` and `"DMU41 NTP clock shifts"`; omitted Boreas-RT Table 3 Freeway explanation, Applanix gravity-removed alignment, 0.15 m lever-arm reference floor, and `B7` BAC-inspired distinction. | Updated terminology per Lisus et al. 2026 (`arXiv:2602.16870v3`): `"driver-induced acquisition dropouts"`, `"inter-sequence DMU41 start/end jerk-alignment timing offsets"`, Boreas-RT Table 3 (`0/3` Freeway Aeva), Applanix gravity-removed acceleration alignment + `0.15 m` vertical lever-arm floor (`0.020–0.023 m/s²`), GNSS-denied Tunnel POSPac note, and `"BAC-inspired sliding-window innovation switching"`. |
+| **P2.1 Cluster-Aware Study 2 Stats** | v1 Study 2 reported only $N=40$ window-level Wilcoxon with per-cell Holm ($m=6$). | Replaced Table 2 $p$-values with strict **$N=10$ sequence-cluster** paired Wilcoxon + 16-cell family-wide Holm ($m=16$): all 5 primary sustained-fault cells (`wz F4/F5/F8`, `ay F4/F5`) pass ($p_{\mathrm{holm}}^{\mathrm{seq}}=0.0313$, 10/10 runs), while `wz F7` is borderline (`0.0684`, 9/10 runs); explicitly bounded inference to evaluated route/platform. |
+| **P2.2 Phase 5 Prospective Outdoor Confirmation** | Locked real dual-IMU evaluation was limited to 1 GNSS-denied Tunnel route. | Added prospectively SHA-256-locked confirmation across 4 untouched GNSS-locked outdoor routes (`Skyway`, `Industrial`, `Regional` Dec 10, `Suburbs` Jan 8, 2025; `47` natural dropouts, `16` windows) against `B4_M`, `B7_M`, and `MMCC_NP`, explicitly noting the single-vehicle-platform real-data bound and bumpy `ay F5` vs `B7_M` (`-9.5%`, $p=0.464$). |
+| **P2.3 Reproducibility Boundary** | Declarations did not distinguish derived-output replay from raw-stream replay. | Clarified that `reproduce.py` verifies unit tests, tables, and figures from frozen derived CSV/NPZ outputs while full end-to-end replay from public 1.31–1.67 GB raw sensor streams uses the included download scripts. |
+
+---
+
+## Build & Format Compliance Verification
+- **LaTeX Template:** Official Springer Nature `sn-jnl.cls` (`pdflatex,sn-mathphys-num,iicol`)
+- **Total Pages:** **10 pages** (A4, `595.276 x 841.89 pts`)
+- **Page 10 Content:** **100% References only** (body text, Conclusion, and Declarations finish on Page 9)
+- **LaTeX / BibTeX Diagnostics:** 0 errors, 0 undefined citations/references, 0 overfull hboxes > 10 pt
+- **Pending Author Pre-Upload Items:** Replace placeholder author names, affiliations, email, funding, and author contributions (`main.tex` L24–26, L302); directly re-verify live Springer SIViP submission guidelines prior to portal upload.

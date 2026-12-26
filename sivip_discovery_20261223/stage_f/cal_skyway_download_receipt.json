@@ -1,0 +1,202 @@
+{
+  "n_sequences": 3,
+  "sequences": [
+    "boreas-2024-12-04-11-45",
+    "boreas-2024-12-04-11-56",
+    "boreas-2024-12-04-12-08"
+  ],
+  "n_objects": 21,
+  "total_bytes": 224627596,
+  "new_downloaded_bytes": 0,
+  "objects": [
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/applanix/gps_post_process.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/applanix/gps_post_process.csv",
+      "bytes": 47175496,
+      "sha256": "002169a52afc980f43ecae1f9c0fdbe3a151f3739d0409d840b667e08a0ae59f",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "applanix/gps_post_process.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/calib/T_aeva_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/calib/T_aeva_lidar.txt",
+      "bytes": 155,
+      "sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "calib/T_aeva_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/calib/T_applanix_dmu.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/calib/T_applanix_dmu.txt",
+      "bytes": 159,
+      "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "calib/T_applanix_dmu.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/calib/T_applanix_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/calib/T_applanix_lidar.txt",
+      "bytes": 147,
+      "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "calib/T_applanix_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/calib/T_imu_aeva.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/calib/T_imu_aeva.txt",
+      "bytes": 147,
+      "sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "calib/T_imu_aeva.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/imu/aeva_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/imu/aeva_imu.csv",
+      "bytes": 8558573,
+      "sha256": "06e629988aef96e743a346db3e9cb3bd927668fcbabbeafb82407a39ee3c007e",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "imu/aeva_imu.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-45/imu/dmu_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-45/imu/dmu_imu.csv",
+      "bytes": 16114752,
+      "sha256": "eb3aa1660ce6b0dde119247d2bafdd7a860c96b7c816aa0b8cdde5b520ae2997",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-45",
+      "relpath": "imu/dmu_imu.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/applanix/gps_post_process.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/applanix/gps_post_process.csv",
+      "bytes": 52207069,
+      "sha256": "e5548177e7c2e21629fc54625be507439fcf755ade1952b866791817ccedfd4a",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "applanix/gps_post_process.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/calib/T_aeva_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/calib/T_aeva_lidar.txt",
+      "bytes": 155,
+      "sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "calib/T_aeva_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/calib/T_applanix_dmu.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/calib/T_applanix_dmu.txt",
+      "bytes": 159,
+      "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "calib/T_applanix_dmu.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/calib/T_applanix_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/calib/T_applanix_lidar.txt",
+      "bytes": 147,
+      "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "calib/T_applanix_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/calib/T_imu_aeva.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/calib/T_imu_aeva.txt",
+      "bytes": 147,
+      "sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "calib/T_imu_aeva.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/imu/aeva_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/imu/aeva_imu.csv",
+      "bytes": 9507928,
+      "sha256": "a70aad3d014f6869bc2b4301f2cf1ba77fdd16ffd0f4c1b2470eecfc1e296472",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "imu/aeva_imu.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-11-56/imu/dmu_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-11-56/imu/dmu_imu.csv",
+      "bytes": 17944548,
+      "sha256": "88e43bc8979be144a3323026a43d2b7ebdfe314b343e8c6875c2153be2fcbfd2",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-11-56",
+      "relpath": "imu/dmu_imu.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/applanix/gps_post_process.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/applanix/gps_post_process.csv",
+      "bytes": 48077419,
+      "sha256": "f5d06f292ae6c73a9f8c8afea6ae17379e722cbb7c8233b9f75574b4b4af49d1",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "applanix/gps_post_process.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/calib/T_aeva_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/calib/T_aeva_lidar.txt",
+      "bytes": 155,
+      "sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "calib/T_aeva_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/calib/T_applanix_dmu.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/calib/T_applanix_dmu.txt",
+      "bytes": 159,
+      "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "calib/T_applanix_dmu.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/calib/T_applanix_lidar.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/calib/T_applanix_lidar.txt",
+      "bytes": 147,
+      "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "calib/T_applanix_lidar.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/calib/T_imu_aeva.txt",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/calib/T_imu_aeva.txt",
+      "bytes": 147,
+      "sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "calib/T_imu_aeva.txt"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/imu/aeva_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/imu/aeva_imu.csv",
+      "bytes": 8730086,
+      "sha256": "a1c6d0b585a2035dd3d3c34715404c3b1e70d5c5dff2abc1b953e7f7f7af80cc",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "imu/aeva_imu.csv"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2024-12-04-12-08/imu/dmu_imu.csv",
+      "path": "sivip_discovery_20261223/raw_cache/boreas-2024-12-04-12-08/imu/dmu_imu.csv",
+      "bytes": 16309901,
+      "sha256": "53dade2be6ba26dd84313942e44fd267d48ea625a3f7596c4f4f7b12810dde22",
+      "cached": true,
+      "sequence": "boreas-2024-12-04-12-08",
+      "relpath": "imu/dmu_imu.csv"
+    }
+  ]
+}

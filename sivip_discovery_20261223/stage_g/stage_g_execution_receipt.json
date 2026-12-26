@@ -1,0 +1,59 @@
+{
+  "completed_utc": "2026-12-23T08:05:22.099698+00:00",
+  "peak_python_heap_mb": 63.8,
+  "cpu_count": 4,
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "n_locked_sequences_planned": 11,
+  "n_eligible_locked_sequences": 10,
+  "n_excluded_locked_sequences": 1,
+  "n_real_hardware_dropouts": 33,
+  "n_locked_fault_windows": 40,
+  "n_external_windows": 21,
+  "runtime_ms_per_5s_window": {
+    "B0_DMU_Linear": {
+      "mean": 0.04306438434298343,
+      "median": 0.03843199920083862,
+      "std": 0.03201045701606876
+    },
+    "B1_DMU_StudentT_RTS": {
+      "mean": 80.7897669937347,
+      "median": 78.29474299978756,
+      "std": 9.356379067334558
+    },
+    "B2_Aeva_Cal_LP10": {
+      "mean": 3.1606769187561667,
+      "median": 3.0560260001948336,
+      "std": 0.4692568335636673
+    },
+    "B3_Naive_PrecisionAvg": {
+      "mean": 16.51565548591236,
+      "median": 15.940062000481703,
+      "std": 2.1814114453942053
+    },
+    "B4_Gauss_MR_DualRTS": {
+      "mean": 24.738497392200998,
+      "median": 24.08846199978143,
+      "std": 2.5334433322927046
+    },
+    "B5_Huber_MR_DualRTS": {
+      "mean": 205.09888264531924,
+      "median": 170.5871809999735,
+      "std": 76.27267867679855
+    },
+    "B6_StudentT_MR_DualRTS": {
+      "mean": 234.69856670622275,
+      "median": 262.7471614987371,
+      "std": 71.00180576330187
+    },
+    "B7_BAC_InnovSwitch": {
+      "mean": 1.3014743953050356,
+      "median": 1.2480329996833461,
+      "std": 0.20354216920591764
+    },
+    "KMRDS_Proposed": {
+      "mean": 220.46246606562363,
+      "median": 200.91076849985257,
+      "std": 78.37829509788574
+    }
+  }
+}

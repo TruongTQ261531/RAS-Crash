@@ -1,0 +1,45 @@
+{
+  "envelope_id": "EMPIRICAL_DEV_TIMING_ENVELOPE_20261223",
+  "calibrated_on_windows": [
+    "W_REG_255",
+    "W_REG_265",
+    "W_SUB_40"
+  ],
+  "calibration_deltas_ms": [
+    -25.0,
+    -29.0,
+    -9.5
+  ],
+  "predeclared_allowance_margin_ms": 5.0,
+  "frozen_envelope_ms": [
+    -34.0,
+    -4.5
+  ],
+  "stress_envelope_ms": [
+    -100.0,
+    100.0
+  ],
+  "calibration_best_rmse_mrad": [
+    0.04221105736476026,
+    0.08176814896996994,
+    0.35826777205249616
+  ],
+  "verification_checks": [
+    {
+      "window_id": "W_SUB_25",
+      "route": "Suburbs",
+      "identifiable": false,
+      "best_delta_ms": -28.0,
+      "inside_frozen_envelope": null
+    },
+    {
+      "window_id": "W_IND_105",
+      "route": "Industrial",
+      "identifiable": false,
+      "best_delta_ms": 24.5,
+      "inside_frozen_envelope": null
+    }
+  ],
+  "all_identifiable_verification_inside_envelope": true,
+  "scientific_caveat": "Empirically calibrated on 3 dev windows across Regional and Suburbs; NOT a guaranteed universal bound for all Boreas-RT sequences."
+}

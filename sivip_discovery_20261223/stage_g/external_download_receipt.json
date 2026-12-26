@@ -1,0 +1,41 @@
+{
+  "boreas2021": [
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2021-01-26-11-22/applanix/imu_raw.csv",
+      "path": "sivip_discovery_20261223/raw_cache/external/boreas2021/boreas-2021-01-26-11-22/applanix/imu_raw.csv",
+      "bytes": 28484897,
+      "sha256": "de75386c71a91988ace8ce9dc368d489243be81e334ad9072ba8ddd7f6d49ce7",
+      "cached": true,
+      "sequence": "boreas-2021-01-26-11-22"
+    },
+    {
+      "url": "https://boreas.s3.amazonaws.com/boreas-2021-04-29-15-55/applanix/imu_raw.csv",
+      "path": "sivip_discovery_20261223/raw_cache/external/boreas2021/boreas-2021-04-29-15-55/applanix/imu_raw.csv",
+      "bytes": 21766426,
+      "sha256": "45cb93dc3c4e8d879d8e17af6a4d28b42abd91ca694ae107be41131bbaa2b8cd",
+      "cached": true,
+      "sequence": "boreas-2021-04-29-15-55"
+    }
+  ],
+  "kitti_oxts": [
+    {
+      "drive": "2011_09_26_drive_0009_extract",
+      "url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0009/2011_09_26_drive_0009_extract.zip",
+      "n_samples": 4680,
+      "http_range_bytes_fetched": 3683155,
+      "output_csv": "sivip_discovery_20261223/raw_cache/external/kitti_2011_09_26_drive_0009_extract/oxts_imu.csv",
+      "csv_bytes": 1937423,
+      "sha256": "d95143c6014d3f5895cbe4e1d1242426955d1c147a12155664d65a54e3e5b713"
+    },
+    {
+      "drive": "2011_09_26_drive_0051_extract",
+      "url": "https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0051/2011_09_26_drive_0051_extract.zip",
+      "n_samples": 4590,
+      "http_range_bytes_fetched": 3646661,
+      "output_csv": "sivip_discovery_20261223/raw_cache/external/kitti_2011_09_26_drive_0051_extract/oxts_imu.csv",
+      "csv_bytes": 1936532,
+      "sha256": "48f13d04edf3d9aee804822916cb3d8d8dd97572b62fd4395a276994f78c1d57"
+    }
+  ],
+  "external_total_bytes": 57581139
+}

@@ -1,0 +1,92 @@
+{
+  "S0C_DECISION": "BLOCKED_GEOMETRY",
+  "GO_FOR_PREFLIGHT": false,
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "TEST": "HOLD",
+  "SUBMISSION": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "predecessor_sha256": "7e63b5c3d50dec6af3ec5967a920e886bc46e386016e11bc99ec491d4b5f63bf",
+  "preserved_prior_outputs": {
+    "GROUPED_SPLIT_FEASIBILITY.md": "9634a11c1dcb964dca2849ee824dd065d1581708a8780b15387e647b14715295",
+    "NOVELTY_REVIEW.md": "524d9ec0a9d8fa5827e1276c63881b0e9499cba3c703ac41a4d2dcb7fab37064",
+    "SEQUENCE_INVENTORY.csv": "6e566836623ffb92205f60a35cbbd0a96af19cd324fbd6926b81728c19640b10",
+    "OBJECT_INVENTORY.csv.gz": "54a6a18d21e62719ab9363979b3196a348659db0c194eb8e779339371319f404",
+    "SAMPLE_RECEIPT.json": "da6e40137d3bc223e708d4818890f291c3a123f0564fa16aaf74151d7a3868e5",
+    "CALIBRATION_CONTRACT.md": "c3ccd239b6ce35d4a6954d69f8cfd70c580150cc77e1ae65eeaf54f7e4c3c327",
+    "NOVELTY_MATRIX.csv": "87d989bf5cf0f373bbb17e1f71841bc2af7615d282a90005e23995daf6e58a6c"
+  },
+  "base": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
+  "main": "dd53e86252a45860db410525d61832f8743ec4e2",
+  "license": "CC BY 4.0 verified",
+  "route_counts": {
+    "Suburbs": 10,
+    "Regional": 6,
+    "Skyway": 5,
+    "Tunnel": 10,
+    "Industrial": 5,
+    "Forest": 4,
+    "Farm": 10,
+    "Freeway": 3,
+    "Urban": 7
+  },
+  "prefixes_confirmed": 60,
+  "object_counts": {
+    "calib": 240,
+    "imu": 60,
+    "camera": 677800
+  },
+  "sample_status": "PASS_SCHEMA_ONLY",
+  "sample_bytes": 12370538,
+  "complete_gyro_rows": 14505,
+  "decoded_images": 3,
+  "timestamp_screen_windows": 14,
+  "windows_passing_timestamp_screen": 12,
+  "fully_decoded_bursts": 0,
+  "cohort_usable_bursts": null,
+  "raw_dropout_intervals": 3,
+  "geometry": "BLOCKED_CAMERA_TIMING",
+  "independent_support": "DESCRIPTIVE_ONLY",
+  "route_95_percent_conformal_claim": false,
+  "novelty": "CONDITIONAL_EMPIRICAL_ABLATION_REQUIRED",
+  "remaining_blockers": [
+    "Camera-to-Applanix residual timing on Boreas-RT remains unverified <=5% (<=5 ms): open upstream utiasASRL/pyboreas#92 reports an unfixed ~30.5-40 ms camera delay on the same FLIR Blackfly S / Applanix platform, and Boreas-RT PNGs predate the acknowledgement (LastModified 2026-08-29T18:12:53Z) with no fix through PR #94 (2026-12-19).",
+    "Novelty is literature/patent-screened but conditional on empirical ablation proving multi-interval coupling beats single-strip intersection and direct visual division at matched containment (Voges & Wagner 2018 already establish camera-IMU interval tubes and empty-intersection rejection; Jing et al. 2025 ScienceDirect full text remains paywalled).",
+    "Full original confirmatory support remains impossible on nine routes. Proposed revision is descriptive only."
+  ],
+  "old_test_access": false,
+  "held_out_payloads": 0,
+  "solver_runs": 0,
+  "model_fits": 0,
+  "benchmarks": 0,
+  "pushed": false,
+  "merged": false,
+  "sha256": {
+    "GROUPED_SPLIT_FEASIBILITY.md": "9634a11c1dcb964dca2849ee824dd065d1581708a8780b15387e647b14715295",
+    "NOVELTY_REVIEW.md": "a91ea60a9009d694fbd9dd343f054aa407157ec6ed5f563c47577f1710b8d930",
+    "SEQUENCE_INVENTORY.csv": "6e566836623ffb92205f60a35cbbd0a96af19cd324fbd6926b81728c19640b10",
+    "OBJECT_INVENTORY.csv.gz": "54a6a18d21e62719ab9363979b3196a348659db0c194eb8e779339371319f404",
+    "SAMPLE_RECEIPT.json": "da6e40137d3bc223e708d4818890f291c3a123f0564fa16aaf74151d7a3868e5",
+    "CALIBRATION_CONTRACT.md": "03af870233d7b2a321fea1aca3ec9625440524b3b4c6021ded615968fbf6ab55",
+    "NOVELTY_MATRIX.csv": "7cad646898447f6e661f1d6899d21c79e230bccf19c985d520aa9e5d5c205542"
+  },
+  "geometry_details": {
+    "dmu_clock_correction_applied": true,
+    "dmu_clock_source": "arXiv:2602.16870v3 Section 7.1 (200.2 Hz counter + start/end jerk cross-correlation)",
+    "dmu_clock_residual_ms": 0.5,
+    "dmu_raw_median_hz": 200.1973,
+    "signed_axis_verified": true,
+    "signed_axis_cam_down_vs_applanix_down_deg": 0.9183,
+    "signed_axis_cam_up_vs_dmu_gravity_deg": 0.57,
+    "signed_axis_caveat": "T_applanix_lidar fixes roll=pitch=0; provider publishes no formal boresight angular uncertainty bound.",
+    "camera_timing_issue_92_open": true,
+    "camera_timing_reported_delay_ms": "30.5-40.0",
+    "camera_timing_gate_max_ms": 5.0
+  },
+  "novelty_details": {
+    "measurement_2025_diffusion_resolved": "Jing et al., Measurement Nov 2025 (doi:10.1016/j.measurement.2025.119589): IMU-only DDPM without camera or physical bounds (per citing arXiv:2605.16391); ScienceDirect full text paywalled.",
+    "physical_and_interval_literature_resolved": "PiDR (arXiv:2601.03040v1) and Lv et al. (arXiv:2605.16391) are IMU-only; Voges & Wagner (2018/2020) establish camera-IMU interval tubes and empty-intersection outlier rejection.",
+    "patent_landscape_resolved": "US20190347808A1, US8694224B2, US8280586B2, EP1562807B1 cover visual yaw-rate point estimates and straight-driving bias updates; no multi-interval feasible-set IMU dropout projection overlap.",
+    "remaining_empirical_condition": "Must demonstrate cross-interval slope coupling materially narrows intervals over single-strip intersection and direct visual division at matched containment without losing coverage."
+  }
+}

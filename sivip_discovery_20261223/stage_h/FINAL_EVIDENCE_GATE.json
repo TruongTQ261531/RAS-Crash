@@ -1,0 +1,41 @@
+{
+  "gate_id": "STAGE_H_FINAL_EVIDENCE_GATE",
+  "evaluated_utc": "2026-12-23T08:09:00Z",
+  "verdict": "PASS_FOR_STAGE_I_MANUSCRIPT",
+  "protocol_lock_verified": true,
+  "protocol_sha256_file": "sivip_discovery_20261223/stage_f/PROTOCOL_SHA256.txt",
+  "unit_tests_passed": "8/8",
+  "dense_solver_max_diff": 8.42e-14,
+  "hypotheses_audit": {
+    "H1_real_hardware_dropouts": {
+      "status": "PASS_WITH_QUALIFICATION",
+      "evidence": "All 6 axes beat B0_DMU_Linear significantly (wx -69.6%, wy -58.9%, wz -49.8%, ax -38.4%, ay -29.9%, az -22.5%; p_seq10 <= 0.0137). Matches B4_Gauss within 10% on all gyro axes (-1.3% to -6.8%) and beats B4_Gauss by +28.3% on vertical az; trails B4_Gauss by 13.0%-17.2% on clean ax/ay due to robustness-vs-L2 efficiency trade-off (disclosed verbatim)."
+    },
+    "H2_two_imu_fault_isolation": {
+      "status": "PASS_WITH_DISCLOSED_FAILURE_CASES",
+      "evidence": "Decisive Holm-corrected wins on primary sustained faults: wz F4 (-97.9%), F5 (-98.4%), F7 (-53.5%), F8 (-93.3%); ay F4 (-25.4%), F5 (-57.8% vs BAC / -73.1% vs Gauss). Disclosed limitations: ay F8_Frozen in low-excitation Tunnel (-4.8% vs B4) and KITTI F7 low-saturation rail-clipped spikes."
+    },
+    "H3_proposition1_ablation": {
+      "status": "STRONG_PASS",
+      "evidence": "Direct empirical confirmation of Proposition 1 on locked Tunnel ay F5 (Correntropy 0.365 vs Huber 1.359 / Student-t 1.354 / Gaussian 1.356 with identical step-parity initializer) plus quantified degradation for every ablated component (A1-A9)."
+    },
+    "H4_external_transfer_and_stress": {
+      "status": "PASS_WITH_SEMI_SYNTHETIC_LABEL",
+      "evidence": "Zero-retuning transfer confirmed on Boreas-2021 (wz F4/F5/F7/F8 -81.8% to -96.7%; ay F4/F5/F7/F8 -14.9% to -56.5%) and KITTI Raw OXTS (wz F4/F5/F8 -73.7% to -98.6%; ay F5 -93.7%), with explicit S1/S3/S5 stress & common-mode failure-boundary reporting."
+    }
+  },
+  "reproducibility_checks": {
+    "total_downloads_mb": 1316.84,
+    "download_cap_mb": 2000.0,
+    "zero_test_leakage": true,
+    "zero_post_lock_retuning": true,
+    "excluded_sequences_logged": ["boreas-2025-07-18-16-24 (23-byte header-only aeva_imu.csv)"],
+    "figures_visually_verified": [
+      "stage_g/figures/fig1_proposition1.pdf",
+      "stage_g/figures/fig2_real_tunnel_dropouts.pdf",
+      "stage_g/figures/fig3_fault_isolation_waveforms.pdf",
+      "stage_g/figures/fig4_ablation_and_stress.pdf"
+    ]
+  },
+  "authorized_next_stage": "STAGE_I_MANUSCRIPT_AND_ARTIFACT"
+}

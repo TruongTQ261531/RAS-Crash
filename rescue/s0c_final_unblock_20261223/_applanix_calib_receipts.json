@@ -1,0 +1,68 @@
+[
+  {
+    "sequence": "boreas-2024-12-03-13-13",
+    "relpath": "applanix/gps_post_process.csv",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/applanix/gps_post_process.csv",
+    "bytes": 6000000,
+    "status": 206,
+    "range": "bytes 0-5999999/83406605",
+    "etag": "d1d0c7f4fff957087e55f56d3d7172b1-10",
+    "last_modified": "Tue, 06 Jan 2026 23:55:28 GMT",
+    "sha256": "2a2f230513028df09c40a3897609860dea9830e69958b0035ef15e89e8c4d7e6"
+  },
+  {
+    "sequence": "boreas-2024-12-05-14-25",
+    "relpath": "applanix/gps_post_process.csv",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/applanix/gps_post_process.csv",
+    "bytes": 4000000,
+    "status": 206,
+    "range": "bytes 0-3999999/86778327",
+    "etag": "29e1e3be3ac5c50cf39df3e911d67632-11",
+    "last_modified": "Tue, 06 Jan 2026 19:47:32 GMT",
+    "sha256": "f362605d601d26b90e12a2e840142fab4a4a2449a0edf4ef3c230e8dcd28d589"
+  },
+  {
+    "sequence": "boreas-2024-12-05-14-25",
+    "relpath": "calib/P_camera.txt",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/calib/P_camera.txt",
+    "bytes": 400,
+    "status": 200,
+    "range": null,
+    "etag": "453840384de14fe97e8703e5c2352e00",
+    "last_modified": "Sat, 29 Aug 2026 16:14:32 GMT",
+    "sha256": "5af981a47a0e1d668db23ee349905145161c4f356984b39b5143721cbfc14772"
+  },
+  {
+    "sequence": "boreas-2024-12-05-14-25",
+    "relpath": "calib/T_applanix_dmu.txt",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/calib/T_applanix_dmu.txt",
+    "bytes": 159,
+    "status": 200,
+    "range": null,
+    "etag": "1b47951dc82e8a1d90a0bdb678fc69fb",
+    "last_modified": "Sat, 29 Aug 2026 16:14:32 GMT",
+    "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6"
+  },
+  {
+    "sequence": "boreas-2024-12-05-14-25",
+    "relpath": "calib/T_applanix_lidar.txt",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/calib/T_applanix_lidar.txt",
+    "bytes": 147,
+    "status": 200,
+    "range": null,
+    "etag": "14bbcbf50f93248672fc0ee03f7ef3fe",
+    "last_modified": "Sat, 29 Aug 2026 16:14:32 GMT",
+    "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b"
+  },
+  {
+    "sequence": "boreas-2024-12-05-14-25",
+    "relpath": "calib/T_camera_lidar.txt",
+    "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-05-14-25/calib/T_camera_lidar.txt",
+    "bytes": 247,
+    "status": 200,
+    "range": null,
+    "etag": "7516294a137485c595ec99c4da2bd56a",
+    "last_modified": "Sat, 29 Aug 2026 16:14:32 GMT",
+    "sha256": "5e221ca01d6ccced73dd436449c411279a43e704057c690cb9d207152a96e514"
+  }
+]

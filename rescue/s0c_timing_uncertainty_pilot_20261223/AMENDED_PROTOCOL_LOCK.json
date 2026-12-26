@@ -1,0 +1,163 @@
+{
+  "protocol_id": "S0c_TIMING_UNCERTAINTY_AMENDMENT_20261223",
+  "frozen_before_new_png_download_and_scoring": true,
+  "historical_5ms_gate_status": "FAILED_PRESERVED",
+  "route_grouping_preserved": {
+    "development": [
+      "Regional",
+      "Suburbs",
+      "Industrial"
+    ],
+    "calibration": [
+      "Skyway",
+      "Tunnel"
+    ],
+    "held_out_sealed": [
+      "Farm",
+      "Forest",
+      "Freeway",
+      "Urban"
+    ]
+  },
+  "target_definition": "Body-vertical (down-axis) angular-rate component d_A^T R_A_D omega_D of raw DMU41 (rad/s), not Euler yaw derivative.",
+  "reconstruction_setting": "Offline two-sided gap filling using surviving raw DMU41 observations on both sides of artificial contiguous dropouts.",
+  "time_convention": "t_physical = t_camera + delta",
+  "budget": {
+    "prior_cumulative_bytes": 56134495,
+    "additional_cap_bytes": 80000000,
+    "total_cumulative_cap_bytes": 136134495,
+    "csv_calib_new_bytes": 8000953,
+    "planned_new_png_bytes": 60925280,
+    "planned_additional_bytes": 68926233,
+    "planned_cumulative_bytes": 125060728
+  },
+  "timing_audit_rules": {
+    "search_range_ms": [
+      -100.0,
+      100.0
+    ],
+    "step_ms": 0.5,
+    "identifiability_criteria": {
+      "min_inliers_per_pair": 100,
+      "min_applanix_wz_range_rad_s": 0.03,
+      "min_wrong_sign_rmse_ratio": 3.0,
+      "min_contrast_ratio": 0.25
+    },
+    "envelope_rule": "Freeze empirical admissible offset interval D = [min(delta_cal) - margin, max(delta_cal) + margin] on identifiable timing_calibration windows ONLY, with predeclared allowance margin = 5.0 ms for reference interpolation, model residual, and discretization. Stress-test broader [-100, +100] ms envelope.",
+    "scientific_limitation": "Empirical admissible envelope calibrated on development windows; NOT a guaranteed universal bound for every Boreas-RT sequence."
+  },
+  "gate_u_rules": {
+    "union_semantics": "Union over delta in D of F(delta); never intersect mutually exclusive offset hypotheses.",
+    "continuous_grid_enclosure": "Grid spacing h_ms = 5.0 ms with exact Lipschitz between-grid inflation delta_eps_grid = l_max * dt_j * (h / 2) so union over inflated grid encloses continuous union over D."
+  },
+  "gate_n2_pilot_rules": {
+    "dropout_durations_ms": [
+      20,
+      100,
+      200,
+      400
+    ],
+    "mask_placement": "Centered inside the 0.50 s (6-frame) camera span on genuinely observed raw DMU41 samples only; dmu_imu_infilled.csv never used.",
+    "baselines": [
+      "B0_linear",
+      "B1_imu_only_smoother",
+      "B2_camera_div_dt",
+      "B3_single_strip_timing_aware",
+      "B4_joint_camera_imu_smoother",
+      "VIBR_multi_interval_timing_aware"
+    ],
+    "decision_rule": {
+      "primary_width_reduction_vs_B3_pct": 10.0,
+      "containment_tolerance_vs_B3": -0.02,
+      "point_error_tolerance_vs_B4_ratio": 1.15,
+      "min_acceptance_rate": 0.6
+    }
+  },
+  "windows": [
+    {
+      "window_id": "W_REG_255",
+      "sequence": "boreas-2024-12-03-13-13",
+      "route": "Regional",
+      "role": "timing_calibration",
+      "timestamps_us": [
+        1733249644787820,
+        1733249644887902,
+        1733249644988018,
+        1733249645088189,
+        1733249645188388,
+        1733249645288594
+      ],
+      "applanix_wz_range_rad_s": 0.2449,
+      "total_png_bytes": 20128631,
+      "new_png_bytes": 3215869
+    },
+    {
+      "window_id": "W_REG_265",
+      "sequence": "boreas-2024-12-03-13-13",
+      "route": "Regional",
+      "role": "timing_calibration",
+      "timestamps_us": [
+        1733249645789181,
+        1733249645889084,
+        1733249645988957,
+        1733249646088813,
+        1733249646188657,
+        1733249646288506
+      ],
+      "applanix_wz_range_rad_s": 0.1361,
+      "total_png_bytes": 19983263,
+      "new_png_bytes": 19983263
+    },
+    {
+      "window_id": "W_SUB_40",
+      "sequence": "boreas-2024-12-05-14-25",
+      "route": "Suburbs",
+      "role": "timing_calibration",
+      "timestamps_us": [
+        1733426760251379,
+        1733426760351379,
+        1733426760451380,
+        1733426760551381,
+        1733426760651382,
+        1733426760751383
+      ],
+      "applanix_wz_range_rad_s": 0.0834,
+      "total_png_bytes": 20309065,
+      "new_png_bytes": 3458823
+    },
+    {
+      "window_id": "W_SUB_25",
+      "sequence": "boreas-2024-12-05-14-25",
+      "route": "Suburbs",
+      "role": "timing_verification",
+      "timestamps_us": [
+        1733426758751477,
+        1733426758851472,
+        1733426758951464,
+        1733426759051458,
+        1733426759151453,
+        1733426759251442
+      ],
+      "applanix_wz_range_rad_s": 0.0995,
+      "total_png_bytes": 18272282,
+      "new_png_bytes": 18272282
+    },
+    {
+      "window_id": "W_IND_105",
+      "sequence": "boreas-2024-12-23-17-01",
+      "route": "Industrial",
+      "role": "timing_verification_separate_route",
+      "timestamps_us": [
+        1734991305054442,
+        1734991305154442,
+        1734991305254444,
+        1734991305354445,
+        1734991305454446,
+        1734991305554446
+      ],
+      "applanix_wz_range_rad_s": 0.039,
+      "total_png_bytes": 15995043,
+      "new_png_bytes": 15995043
+    }
+  ]
+}

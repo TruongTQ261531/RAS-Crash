@@ -1,0 +1,290 @@
+{
+  "status": "PASS_SCHEMA_ONLY",
+  "sequence": "boreas-2024-12-03-13-13",
+  "route": "Regional",
+  "selection": "Earliest development ID outside both named pyboreas RT benchmark lists. No substitution.",
+  "license": "CC BY 4.0",
+  "objects": [
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/calib/P_camera.txt",
+      "bytes": 400,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "453840384de14fe97e8703e5c2352e00",
+      "version": "knFocpoei40XFz2li8wejacyrtPfTK_o",
+      "sha256": "5af981a47a0e1d668db23ee349905145161c4f356984b39b5143721cbfc14772"
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/calib/T_applanix_dmu.txt",
+      "bytes": 159,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "1b47951dc82e8a1d90a0bdb678fc69fb",
+      "version": "C12wnX4MwzghItIQ2e7f79PyZThbJs1N",
+      "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6"
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/calib/T_applanix_lidar.txt",
+      "bytes": 147,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "14bbcbf50f93248672fc0ee03f7ef3fe",
+      "version": ".71Dc3K8VDfR6PJVkVg9n6BuWmezY2Ru",
+      "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b"
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/calib/T_camera_lidar.txt",
+      "bytes": 247,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "7516294a137485c595ec99c4da2bd56a",
+      "version": "tK2zLOs7CeAB9E.v6Bd_Z1bS3VL.mvw0",
+      "sha256": "5e221ca01d6ccced73dd436449c411279a43e704057c690cb9d207152a96e514"
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/imu/dmu_imu.csv",
+      "bytes": 2000000,
+      "status": 206,
+      "range": "bytes 0-1999999/29339199",
+      "last_modified": "2026-01-07T00:06:55.000Z",
+      "etag": "e8f887f5575b3759f7eda0954b32c00c-4",
+      "version": "2K7WGnUYxOO49p61Z7ZVOi50inl9X8xt",
+      "sha256": "8bcaafa6740cc84ad1eead2caa30303c06e6a58af8b9a963db7526e3ab46421a"
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/camera/1733249617285940.png",
+      "bytes": 3453016,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "143a5053f707368ca5240dcbb9524099",
+      "version": "p.gnOFk5c19OU9dHiPxMAmiV_IzsD3Mx",
+      "sha256": "9a422e6a59e0b9561087517bcf10ebfa3e6c67d47ef0146b9fa22a7dc5968ab3",
+      "decoded": [
+        2448,
+        2048
+      ],
+      "mode": "RGB",
+      "timestamp_us": 1733249617285940
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/camera/1733249617385940.png",
+      "bytes": 3457774,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "7144844167a765a6586187f431fca4cb",
+      "version": "tF5nBXIXTg1SCYw5Q5LJ1qK.EUmbhvli",
+      "sha256": "f28b163bdbbe82db269aacc7c5640456459ce54815a6fa78d4f1ed4fc966dc65",
+      "decoded": [
+        2448,
+        2048
+      ],
+      "mode": "RGB",
+      "timestamp_us": 1733249617385940
+    },
+    {
+      "url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/camera/1733249617485945.png",
+      "bytes": 3458795,
+      "status": 200,
+      "range": null,
+      "last_modified": "2026-08-29T18:12:53.000Z",
+      "etag": "ce63c2eff297db8180055fbfaa9cf207",
+      "version": "usm8FWUd2rpHmaaHDlt1QoS7cQrfdFQ9",
+      "sha256": "83f0f9a4ff6553bbe8710507a85529d2f384fe650408461f3d498d5cba87324d",
+      "decoded": [
+        2448,
+        2048
+      ],
+      "mode": "RGB",
+      "timestamp_us": 1733249617485945
+    }
+  ],
+  "bytes_received": 12370538,
+  "cap": 60000000,
+  "imu": {
+    "rows": 14505,
+    "first_ns": 1733249617283226880,
+    "last_ns": 1733249690300209920,
+    "trailing_partial_bytes": 45,
+    "units": "rad/s per provider",
+    "finite": true,
+    "strictly_increasing": true,
+    "median_period_ns": 4995072,
+    "max_period_ns": 294705408,
+    "interruptions": [
+      {
+        "left_ns": 1733249622657852160,
+        "right_ns": 1733249622677832192,
+        "duration_ns": 19980032
+      },
+      {
+        "left_ns": 1733249622682827264,
+        "right_ns": 1733249622952557568,
+        "duration_ns": 269730304
+      },
+      {
+        "left_ns": 1733249677827682304,
+        "right_ns": 1733249678122387712,
+        "duration_ns": 294705408
+      }
+    ]
+  },
+  "camera": {
+    "decoded": 3,
+    "first_three_us": [
+      1733249617285940,
+      1733249617385940,
+      1733249617485945
+    ],
+    "raw_counts_per_decoded_interval": [
+      20,
+      20
+    ],
+    "timestamp_count_in_imu_span": 731,
+    "median_period_ns": 100001000,
+    "supported_timestamp_intervals": 722,
+    "geometry_verified_intervals": null,
+    "window_screen": [
+      {
+        "start_us": 1733249619285962,
+        "end_us": 1733249619785967,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249624286014,
+        "end_us": 1733249624786031,
+        "intervals": 5,
+        "supported": false
+      },
+      {
+        "start_us": 1733249629286054,
+        "end_us": 1733249629886035,
+        "intervals": 6,
+        "supported": true
+      },
+      {
+        "start_us": 1733249634286180,
+        "end_us": 1733249634786261,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249639286508,
+        "end_us": 1733249639886277,
+        "intervals": 6,
+        "supported": true
+      },
+      {
+        "start_us": 1733249644287335,
+        "end_us": 1733249644787820,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249649286606,
+        "end_us": 1733249649786860,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249654286365,
+        "end_us": 1733249654886311,
+        "intervals": 6,
+        "supported": true
+      },
+      {
+        "start_us": 1733249659286407,
+        "end_us": 1733249659886310,
+        "intervals": 6,
+        "supported": true
+      },
+      {
+        "start_us": 1733249664286212,
+        "end_us": 1733249664786214,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249669286381,
+        "end_us": 1733249669786406,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249674286405,
+        "end_us": 1733249674786422,
+        "intervals": 5,
+        "supported": true
+      },
+      {
+        "start_us": 1733249679286716,
+        "end_us": 1733249679786755,
+        "intervals": 5,
+        "supported": false
+      },
+      {
+        "start_us": 1733249684286626,
+        "end_us": 1733249684886625,
+        "intervals": 6,
+        "supported": true
+      }
+    ],
+    "nominal_candidates": 12
+  },
+  "matrix_checks": {
+    "T_camera_lidar": {
+      "max_abs_RtR_minus_I": 7.49367033009787e-16,
+      "determinant": 0.9999999999999998
+    },
+    "T_applanix_lidar": {
+      "max_abs_RtR_minus_I": 3.988919999864393e-07,
+      "determinant": 0.9999996011080001
+    },
+    "T_applanix_dmu": {
+      "max_abs_RtR_minus_I": 6.467669999988807e-07,
+      "determinant": 1.000000579117209
+    }
+  },
+  "K": [
+    [
+      1476.0790406921901,
+      0.0,
+      1216.2225496967105
+    ],
+    [
+      0.0,
+      1476.920755222405,
+      1044.901817159534
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "R_camera_dmu": [
+    [
+      0.999968086574717,
+      -0.00798858534332911,
+      -0.0003505726774905922
+    ],
+    [
+      0.0004768083712457874,
+      0.01574837229776913,
+      0.9998759097338853
+    ],
+    [
+      -0.007982712287781232,
+      -0.9998441536314475,
+      0.015751736310805838
+    ]
+  ],
+  "timing": "As released only. No estimated clock corrections. Counts based on metadata after first three frames.",
+  "data_scope": "Artificial gaps only in complete spans. No quantitative reference in genuine interruptions."
+}

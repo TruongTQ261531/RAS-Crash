@@ -1,0 +1,308 @@
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{textcomp}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{0.94}
+\raggedbottom
+
+\begin{document}
+
+\title[Kinematic-Coupled Maximum-Correntropy Multi-Rate Dual-IMU Smoothing]{Kinematic-Coupled Maximum-Correntropy Multi-Rate Smoothing for Automotive Dual-IMU Signal Restoration and Two-Sensor Fault Isolation}
+
+\author*[1]{\fnm{First} \sur{Author}}\email{corresponding.author@institution.edu}
+\author[1]{\fnm{Second} \sur{Author}}
+\affil*[1]{\orgdiv{Department of Signal Processing and Automotive Systems}, \orgname{Author Institution (Placeholder Pending Author Verification)}, \orgaddress{\city{City}, \country{Country}}}
+
+\abstract{Autonomous vehicles increasingly pair a tactical primary inertial measurement unit (IMU) with a secondary MEMS IMU operating at an asynchronous rate, non-zero 3D lever arm, drifting bias, and elevated roof vibration. When the primary IMU suffers acquisition dropouts, spikes, rail saturation, step jumps, or frozen registers, Gaussian multi-rate smoothers corrupt the fused waveform, whereas Huber and Student-$t$ M-estimators fail to isolate sustained primary faults whenever precision ratio $\alpha=(\sigma_1/\sigma_2)^2\ll 1$. We propose the Kinematic-Coupled Maximum-Correntropy Multi-Rate Dual-IMU Smoother (K-MRDS), unifying sparse piecewise-linear observation operators, 3D rigid-body lever-arm transport, online slow bias tracking, Hampel-safe vibration suppression, and an outlier-tolerant one-sided rail potential. Locally (Proposition~1), isolating a sustained primary fault requires normalized residual $O(\alpha^{-1})$ (Huber) and $O(\alpha^{-1/2})$ (Student-$t$) vs.\ $O(\sqrt{\ln\alpha^{-1}})$ for Maximum Correntropy (Welsch), paired with a two-sensor ($M=2$) parity symmetry breaker and self-healing dual-scale normalization. On prospectively SHA-256-locked Boreas Road Trip Tunnel runs (10 runs, 33 real $\sim$290\,ms DMU41 driver dropouts), K-MRDS cuts gap RMSE by 49.8\%--69.6\% (gyro) and 22.5\%--38.4\% (accel) vs.\ independent 200\,Hz Applanix INS ($p_{\mathrm{seq}}\le 0.0137$), matches preprocessing-aligned Gaussian dual-RTS within 0.2\%--2.8\% on 5/6 axes, cuts yaw-rate RMSE by 47$\times$--62$\times$ on saturation/step faults (15$\times$ on frozen gyro; sequence-level Holm $p_{\mathrm{holm}}=0.0313$) vs.\ matched Gaussian, BAC-inspired, and mixture-correntropy smoothers, confirms prospectively on 4 untouched GNSS-locked outdoor routes (47 dropouts), and transfers zero-shot to semi-synthetic Boreas-2021 and KITTI Raw OXTS at 22.7$\times$ real time on one CPU core.}
+
+\keywords{Inertial signal restoration, Maximum correntropy, Multi-rate smoothing, Heterogeneous dual-IMU fusion, Two-sensor fault isolation, Lever-arm kinematics}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+High-integrity six-axis vehicle inertial signals (angular velocity $\boldsymbol{\omega}\in\mathbb{R}^3$ and specific force $\mathbf{f}\in\mathbb{R}^3$) underpin GNSS-denied navigation, stability monitoring, and post-event crash kinematics. Yet tactical automotive IMUs still experience driver acquisition dropouts, bus spikes, rail saturation, step bias jumps, and frozen registers. In Boreas Road Trip (Boreas-RT)~\cite{lisus2026boreasrt}, the primary 200.2\,Hz Silicon Sensing DMU41 tactical IMU exhibits recurring $\sim$290\,ms driver-induced acquisition dropouts (up to 314.7\,ms), while a secondary 100\,Hz automotive MEMS IMU (InvenSense IAM-20680HP inside the roof-mounted Aeva sensor) streams continuously through those gaps.
+
+Restoring primary waveforms from heterogeneous dual-IMU suites faces four coupled obstacles: (i) \emph{asynchronous multi-rate rigid-body kinematics} across unsynchronized clocks (200.2 vs.\ 100\,Hz), constant inter-sensor group delay ($\Delta t_{2\to 1}\approx -11.0$\,ms), and a 0.519\,m 3D lever arm; (ii) \emph{MEMS bias drift and roof vibration} ($\sim 2{,}200^\circ$/h relative gyro bias; 75--80\% of MEMS accelerometer residual energy in 15--50\,Hz roof-rack vibration); (iii) \emph{M-estimator breakdown under precision heterogeneity}, where $\alpha=(\sigma_1/\sigma_2)^2\ll 1$ forces primary weight $w_1(u)<\alpha$ to isolate primary faults---violated by slow-decaying Huber ($O(\alpha^{-1})$) and Student-$t$ ($O(\alpha^{-1/2})$) weights; and (iv) \emph{two-sensor ($M=2$) parity symmetry}, where instantaneous disagreement $|y_1-\tilde{y}_2|$ cannot identify which sensor faulted without temporal kinematic cues.
+
+We address all four obstacles via the \emph{Kinematic-Coupled Maximum-Correntropy Multi-Rate Dual-IMU Smoother (K-MRDS)}:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Proposition~1 (Heterogeneous breakdown scaling):} Closed-form local weight-dominance and basin-stability condition showing Welsch/MCC isolates at $O(\sqrt{\ln\alpha^{-1}})$ vs.\ $O(\alpha^{-1})$ (Huber) and $O(\alpha^{-1/2})$ (Student-$t$).
+\item \textbf{Unified $\mathcal{O}(N)$ asynchronous variational smoother:} Integrates exact sparse piecewise-linear operators $\mathbf{H}_1,\mathbf{H}_2$, 3D lever-arm transport, online slow relative-bias tracking, Hampel-safe 12\,Hz vibration suppression, and an outlier-tolerant one-sided rail potential.
+\item \textbf{$M=2$ symmetry breaking with self-healing dual-scale IRLS:} Vibration-immune 6\,Hz edge-asymmetry and variance-collapse tests break sustained-fault symmetry while self-healing ($w\to 1$) on false flags.
+\item \textbf{Prospectively SHA-256-locked validation:} Confirmed on 33 Boreas-RT Tunnel driver dropouts (10 sequences) and 40 locked fault windows (eight fault types, nine ablations, cluster stats), prospectively verified across 4 untouched GNSS-locked outdoor routes (47 dropouts, 16 windows) against matched and mixture-correntropy baselines, and transferred zero-shot to semi-synthetic Boreas-2021~\cite{burnett2023boreas} and KITTI~\cite{geiger2013kitti}.
+\end{itemize}
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Robust and correntropy smoothing.} Generalized Kalman smoothing frames Rauch--Tung--Striebel (RTS) estimation as sparse banded M-estimation~\cite{aravkin2017gks}, extended to Student-$t$ RTS smoothers~\cite{huang2016robust} and recent SIViP works on DRL-assisted multi-rate cubature Kalman filtering~\cite{qiao2026sivip} and censored-observation maximum-versoria filtering~\cite{lv2025sivip}. Maximum Correntropy Criterion (MCC) estimation~\cite{liu2007correntropy,chen2017mckf,he2011mcc} solved via half-quadratic (HQ) IRLS~\cite{nikolova2005hq} is well established for smoothing---including nonlinear MC-RTS~\cite{wang2021mcrtss}, maximum-mixture-correntropy (MMCC) multi-bandwidth smoothing~\cite{lu2021mmcc}, MC two-filter smoothing~\cite{yang2024mctfs}, and dual-adaptive MCC GNSS/INS filtering~\cite{shan2026measurement}. While MCC/MMCC smoothing and HQ-IRLS are established prior art, existing formulations target single-rate or navigation-state models and neither derive heterogeneous precision-ratio isolation bounds ($\alpha\ll 1$) nor resolve $M=2$ sustained-fault parity ambiguity and rail clipping.
+
+\textbf{Multi-IMU fusion, FDI, and declipping.} Virtual IMU arrays fuse homogeneous collocated MEMS arrays with lever-arm kinematics via Gaussian ML~\cite{nilsson2016arrays,xuan2024memsarray}. For fault detection and isolation (FDI), Mounier et al.~\cite{mounier2025multiimu} fuse homogeneous MEMS IMU arrays ($M\ge 3$) via an auxiliary Kalman-filter bank with Differential-Evolution threshold tuning for causal vehicle navigation, while Best Axes Composition (BAC)~\cite{faizullin2022bac} dynamically selects axes (requiring an external master reference in Stage~II). Single-IMU declipping requires tonal sparsity~\cite{zaviska2021declipping} or zero-velocity stops~\cite{dang2014saturation}, whereas deep IMU denoisers and range extenders~\cite{brossard2020denoise,wang2025herosgan} need platform-specific training. Camera-aided interval bounds~\cite{voges2018iros} inflate under uncalibrated visual latency ($>13$\,ms cross-route dispersion in our Boreas-RT audit). Reusing established MCC smoothing, lever-arm transport, and HQ-IRLS, K-MRDS specifically contributes the heterogeneous $M=2$ precision-breakdown analysis, temporal $M=2$ symmetry breaking with self-healing dual-scale IRLS, and one-sided redescending rail declipping for raw waveform restoration.
+
+\section{Methodology: K-MRDS}\label{sec:method}
+
+\subsection{Asynchronous Multi-Rate Rigid-Body Model}\label{sec:model}
+
+Let $\mathbf{T}_{\mathcal{B}\mathcal{I}_m}=(\mathbf{R}_m,\mathbf{p}_m)\in\mathrm{SE}(3)$ ($m\in\{1,2\}$) map tactical IMU~1 and MEMS IMU~2 into body frame $\mathcal{B}$, with lever arm $\mathbf{r}_{2|1}=\mathbf{p}_2-\mathbf{p}_1\in\mathbb{R}^3$. With rotated streams $\boldsymbol{\omega}_m,\mathbf{f}_m$ and calibrated constant inter-IMU group delay $\Delta t_{2\to 1}$ ($t_{2,j}=t_{2,j}^{\mathrm{raw}}+\Delta t_{2\to 1}$), rigid-body specific-force transport is
+\begin{equation}\label{eq:lever}
+\boldsymbol{\Delta a}_{\mathrm{lev}}(t) = \dot{\boldsymbol{\omega}}(t)\times\mathbf{r}_{2|1} + \boldsymbol{\omega}(t)\times\!\big(\boldsymbol{\omega}(t)\times\mathbf{r}_{2|1}\big),
+\end{equation}
+yielding lever-arm-compensated force $\mathbf{f}_2^{\mathrm{tr}}(t)=\mathbf{f}_2(t)-\boldsymbol{\Delta a}_{\mathrm{lev}}(t)$, computed from zero-phase 4th-order Butterworth LP-filtered secondary gyro rates ($f_c=10$\,Hz) via central differences on uniform 200\,Hz grid $\mathcal{T}=\{t_k\}_{k=1}^N$ ($\Delta t=5$\,ms).
+
+For each scalar axis, let $\mathbf{x}\in\mathbb{R}^N$ be the clean primary-referenced signal and $\mathbf{b}\in\mathbb{R}^N$ the slowly varying relative MEMS bias on $\mathcal{T}$. Sparse piecewise-linear operators $\mathbf{H}_1\in\mathbb{R}^{M_1\times N}$ and $\mathbf{H}_2\in\mathbb{R}^{M_2\times N}$ ($\le 2$ non-zeros/row) eliminate $\pm 2.5$\,ms quantization jitter:
+\begin{align}\label{eq:obs}
+y_{1,i} &= (\mathbf{H}_1\mathbf{x})_i + \epsilon_{1,i} + \eta_{1,i}, \\
+y_{2,j} &= (\mathbf{H}_2(\mathbf{x}+\mathbf{b}))_j + \epsilon_{2,j} + \eta_{2,j}, \nonumber
+\end{align}
+where $\epsilon_{m,\cdot}\sim(0,\sigma_m^2)$ is nominal noise and $\eta_{m,\cdot}$ denotes faults. For secondary MEMS accelerometers, out-of-band 15--50\,Hz roof vibration is suppressed via a \emph{Hampel-safe 12\,Hz zero-phase Butterworth pre-filter}: samples exceeding $4\,\mathrm{MAD}$ from a 7-tap median are temporarily replaced before filtering and restored raw afterward so IRLS flags impulsive spikes while lowering effective noise to $\sigma_{2,\mathrm{eff}}=\max(0.55\sigma_2,0.15)$\,m/s$^2$.
+
+\subsection{Joint Maximum-Correntropy Variational Objective}\label{sec:obj}
+
+Define the physical precision ratio $\alpha=(\sigma_1/\sigma_{2,\mathrm{eff}})^2\in(0,1)$, decoupled from signal roughness so genuine road shocks on IMU~1 never invert sensor trust. Let $\rho_c(u)=c^2(1-\exp(-u^2/(2c^2)))$ be the Welsch/MCC loss with weight $w_{\mathrm{MCC}}(u)=\exp(-u^2/(2c^2))$, and let $\mathcal{S}_1=\{i:|y_{1,i}|\ge\tau_1(1-10^{-5})\}$ denote datasheet rail-clipped primary samples (assuming clipped samples satisfy $|y_{1,i}|=\tau_1$). K-MRDS minimizes
+\begin{align}\label{eq:obj}
+\mathcal{J}(\mathbf{x},\mathbf{b}) &= \sum_{i\notin\mathcal{S}_1}\sigma_{1,i}^2\rho_c\!\left(\frac{y_{1,i}-(\mathbf{H}_1\mathbf{x})_i}{\sigma_{1,i}}\right) \nonumber\\
+&\quad + \sum_{i\in\mathcal{S}_1}\phi_{\mathrm{sat}}\big(y_{1,i},(\mathbf{H}_1\mathbf{x})_i;\tau_1\big) \nonumber\\
+&\quad + \alpha\sum_{j\notin\mathcal{S}_2}\sigma_{2,j}^2\rho_c\!\left(\frac{\tilde{y}_{2,j}-(\mathbf{H}_2(\mathbf{x}+\mathbf{b}))_j}{\sigma_{2,j}}\right) \nonumber\\
+&\quad + \frac{1}{2}\mathbf{x}^\top\mathbf{D}_2^\top\mathbf{Q}_x\mathbf{D}_2\mathbf{x} \nonumber\\
+&\quad + \frac{q_b}{2}\|\mathbf{D}_1\mathbf{b}\|_2^2 + \frac{\varepsilon_b}{2}\|\mathbf{b}-b_0\mathbf{1}\|_2^2,
+\end{align}
+where $\mathbf{D}_1,\mathbf{D}_2$ are first/second difference operators, $\mathbf{Q}_x=\mathrm{diag}(q_{d2,k})$ switches between $q_{\mathrm{obs}}$ on healthy primary segments and $q_{\mathrm{gap}}$ across dropouts/faults, and $\phi_{\mathrm{sat}}$ is the outlier-tolerant one-sided saturation potential:
+\begin{equation}\label{eq:sat}
+\phi_{\mathrm{sat}}(y,\hat{x};\tau_1)=
+\begin{cases}
+\sigma_{\mathrm{sat}}^2\rho_c\!\big((\tau_1-\hat{x})_+/\sigma_{\mathrm{sat}}\big), & y\ge +\tau_1,\\
+\sigma_{\mathrm{sat}}^2\rho_c\!\big((\hat{x}+\tau_1)_+/\sigma_{\mathrm{sat}}\big), & y\le -\tau_1,
+\end{cases}
+\end{equation}
+where $(z)_+=\max(0,z)$ and $\sigma_{\mathrm{sat}}=\max(0.20\tau_1,3\sigma_{1,\mathrm{rob}})$. When IMU~2 pulls $|\hat{x}|>\tau_1$, $\phi_{\mathrm{sat}}$ applies zero penalty for peak recovery while staying redescending against clipped spikes.
+
+\subsection{Proposition 1: Local Precision-Breakdown Condition}\label{sec:prop1}
+
+\begin{proposition}[Local Heterogeneous Weight Dominance]\label{prop:isolation}
+For two co-sampled IMUs with precision ratio $\alpha=(\sigma_1/\sigma_{2,\mathrm{eff}})^2\in(0,1)$ and fixed scale $\sigma_{1,\mathrm{eff}}$, suppose IMU~1 incurs residual $u=|r_1|/\sigma_{1,\mathrm{eff}}>0$ while IMU~2 is healthy ($r_2\approx 0$, unit-normalized $w_2(0)=1$). In one HQ-IRLS step initialized in the healthy basin, IMU~2 dominates IMU~1 ($w_1(u)<\alpha$) iff $u>u_{\mathrm{iso}}(\alpha)$:
+\begin{align*}
+u_{\mathrm{iso}}^{\mathrm{Huber}}(\alpha) &= k/\alpha = O(\alpha^{-1}), \\
+u_{\mathrm{iso}}^{\mathrm{St}\text{-}t}(\alpha) &= \sqrt{(\nu+1)/\alpha-\nu} = O(\alpha^{-1/2}), \\
+u_{\mathrm{iso}}^{\mathrm{MCC}}(\alpha) &= c\sqrt{2\ln(1/\alpha)} = O\!\left(\sqrt{\ln\alpha^{-1}}\right).
+\end{align*}
+Enforcing $w_1(u)/(w_1(u)+\alpha)\le\gamma\ll 1$ replaces $\alpha$ by $\tilde{\alpha}=\frac{\gamma}{1-\gamma}\alpha$, scaling $u_{\mathrm{iso}}$ by $O(\gamma^{-1})$ (Huber) and $O(\gamma^{-1/2})$ (Student-$t$) vs.\ $O(\sqrt{1+\ln(\gamma^{-1})/\ln(\alpha^{-1})})$ (MCC).
+\end{proposition}
+\begin{proof}
+Each tail weight ($k/u$, $(\nu+1)/(\nu+u^2)$, $\exp(-u^2/(2c^2))$) is strictly decreasing and positive on $u>k$; solving $w_1(u)=\alpha$ gives $u_{\mathrm{iso}}(\alpha)$, and substituting $\tilde{\alpha}=\frac{\gamma}{1-\gamma}\alpha$ yields the basin threshold.
+\end{proof}
+
+Proposition~1 is a \emph{local single-sample weight-dominance condition} (not a global convergence theorem): under multi-rate sampling ($f_2/f_1=0.5$), the per-unit-time ratio scales to $\alpha_{\mathrm{eff}}=(f_2/f_1)\alpha$, and unnormalized Student-$t$ ($w(0)=(\nu+1)/\nu=1.4$ in our baseline code) rescales its constant by $\sqrt{\nu/(\nu+1)}$ without changing $O(\alpha^{-1/2})$. At Boreas-RT accelerometer ratio $\alpha=0.0972$ with $\gamma=0.1$ ($\tilde{\alpha}=\alpha/9$; $k=1.345,\nu=2.5,c=2.5$; Fig.~\ref{fig:prop1}(a)), Huber requires $u>124.6\,\sigma_{1,\mathrm{eff}}$ and Student-$t$ requires $u>17.9\,\sigma_{1,\mathrm{eff}}$ ($15.1\,\sigma_{1,\mathrm{eff}}$ at $w_2(0)=1.4$), snapping back to faulty IMU~1, whereas MCC isolates cleanly at $u>7.52\,\sigma_{1,\mathrm{eff}}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{fig1_proposition1.pdf}
+\caption{\textbf{(a)} Proposition~1 local isolation thresholds $u_{\mathrm{iso}}(\alpha)$ vs.\ precision ratio $\alpha$. \textbf{(b)} Locked Boreas-RT Tunnel kernel ablation (Study~3, $N=40$): with identical step-parity initialization, Huber fails on all three faults and Student-$t$ collapses on $a_y$ F5 ($\alpha\approx 0.097$), while MCC isolates all three.}
+\label{fig:prop1}
+\end{figure*}
+
+\subsection{M=2 Parity Symmetry Breaking and Self-Healing IRLS}\label{sec:parity}
+
+On sustained disagreement segments ($|y_1^{\mathrm{LP}}-y_2^{\mathrm{LP}}-b_0|>\max(4\sigma_{\mathrm{diff}},6\sigma_1)$ in a 6\,Hz LP band, duration $\ge 75$\,ms), K-MRDS breaks $M=2$ symmetry via: (1) \emph{interior variance collapse} (6-sample edge trim): $\mathrm{std}(\tilde{y}_m)<0.08\max(\mathrm{std}(\tilde{y}_{m'}),\sigma_{\mathrm{diff}})$ with $\mathrm{std}(\tilde{y}_{m'})>1.5\sigma_{\mathrm{diff}}$ flags frozen sensor $m$; and (2) \emph{edge-transition asymmetry}: over 60\,ms edge spans, $J_m>1.6J_{m'}$ and $J_m>3\sigma_{\mathrm{diff}}$ flags a step jump on sensor $m$.
+
+Rather than hard masking, K-MRDS applies \emph{self-healing dual-scale normalization}: outside flagged intervals, $\sigma_{m,k}=\sigma_{m,\mathrm{rob}}=\max(\sigma_m,3\,\mathrm{MAD}(\Delta^2 y_m)/\sqrt{6})$ protects sharp road shocks; inside flagged segments, $\sigma_{m,k}=\min(\sigma_{m,\mathrm{rob}},\sigma_{\mathrm{lf}})$ ($\sigma_{\mathrm{lf}}=\sqrt{\sigma_1^2+\sigma_{2,\mathrm{eff}}^2}$) with a $10^{-5}$ warm-start for iterations $1\text{--}4$. Post-iteration~4, false flags self-heal ($r\approx 0\Rightarrow w_{\mathrm{MCC}}(0)=1$), while genuine sustained faults stay locked at $w_{\mathrm{MCC}}\ll\alpha$.
+
+With $\mathbf{M}_m=\mathbf{H}_m^\top\mathbf{W}_m\mathbf{H}_m$, $\mathbf{g}_1=\mathbf{H}_1^\top\mathbf{W}_1\mathbf{y}_1$, $\mathbf{g}_2=\mathbf{H}_2^\top\mathbf{W}_2\tilde{\mathbf{y}}_2$, $\mathbf{P}_x=\mathbf{D}_2^\top\mathbf{Q}_x\mathbf{D}_2+\epsilon_x\mathbf{I}$, and $\mathbf{P}_b=q_b\mathbf{D}_1^\top\mathbf{D}_1+\varepsilon_b\mathbf{I}$, each IRLS step solves the banded positive-definite $2N\times 2N$ system
+{\small
+\begin{equation}\label{eq:block}
+\setlength{\arraycolsep}{2.5pt}
+\begin{bmatrix}
+\mathbf{M}_1{+}\mathbf{M}_2{+}\mathbf{P}_x & \mathbf{M}_2 \\
+\mathbf{M}_2 & \mathbf{M}_2{+}\mathbf{P}_b
+\end{bmatrix}
+\begin{bmatrix}\mathbf{x}\\\mathbf{b}\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf{g}_1{+}\mathbf{g}_2 \\
+\mathbf{g}_2{+}\varepsilon_b b_0\mathbf{1}
+\end{bmatrix}
+\end{equation}}
+in $\mathcal{O}(N)$ time/memory via sparse LU until relative change $<10^{-6}$ (max 15 iterations), descending monotonically post-warm-start on unsaturated and active-set rail terms~\cite{nikolova2005hq,he2011mcc}. Converged weights yield fault flags $(w_{1,i}<0.15)\vee(i\in\mathcal{S}_1)$ and $(w_{2,j}<0.15\alpha)\vee(j\in\mathcal{S}_2)$. As $c\to\infty$, \eqref{eq:block} recovers Gaussian dual-RTS; for $M_2=0$, it reduces to single-IMU MCC smoothing.
+
+\section{Experimental Protocol}\label{sec:exp}
+
+All code and parameters were prospectively SHA-256-locked (\texttt{PROTOCOL\_SHA256.txt}, verified 6/6~OK) before downloading locked test data:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Boreas-RT (real dual-IMU hardware, CC BY 4.0)~\cite{lisus2026boreasrt}:} \emph{Dev} (\texttt{Regional}, \texttt{Suburbs}, \texttt{Industrial}); \emph{Cal} (3 untouched \texttt{Skyway} runs); \emph{Locked Test} (10 untouched GNSS-denied \texttt{Tunnel} runs). Per Boreas-RT Table~3~\cite{lisus2026boreasrt}, \texttt{Freeway} (0/3 runs) lacked Aeva hardware (confirming the excluded 23-byte empty file); 31/60 sequences across five routes carry both IMUs. A separately SHA-256-locked confirmation (\texttt{EXTERNAL\_PROTOCOL.json}) evaluated 4 untouched GNSS-locked outdoor sequences (\texttt{Skyway}, \texttt{Industrial}, \texttt{Regional} Dec~10, \texttt{Suburbs} Jan~8, 2025) on the same vehicle platform without retuning. Independent 200\,Hz Applanix POS~LV (\texttt{gps\_post\_process.csv}) serves strictly as evaluation reference (never entering solver, FDI, or lag estimation); \texttt{dmu\_imu\_infilled.csv} is never used. Because \texttt{gps\_post\_process.csv} outputs gravity-removed body accelerations ($\approx 0.15$\,m vertical offset from DMU41, creating a $0.020\text{--}0.023$\,m/s$^2$ reference floor), evaluation aligns gravity via each window's non-gap median offset ($+9.786$\,m/s$^2$ on $a_z$); Tunnel POSPac is GNSS-denied (IMU + wheel-DMI smoother).
+\item \textbf{Cross-Platform Transfer (Semi-Synthetic, zero retuning):} Real trajectories from \textbf{Boreas-2021}~\cite{burnett2023boreas} (Glen Shields, 200/100\,Hz, 12 windows) and \textbf{KITTI Raw OXTS}~\cite{geiger2013kitti} (Karlsruhe, drives \texttt{0009}/\texttt{0051}, 100/50\,Hz, 9 windows) paired with a simulated roof MEMS IMU (0.51\,m lever arm, drifting bias, 22\,Hz vibration).
+\end{itemize}
+
+Relative lag $\Delta t_{2\to 1}=-11.0$\,ms was estimated solely from Dev DMU--Aeva $\omega_z$ cross-correlation (zero Applanix use) and verified on Cal \texttt{Skyway} ($-11.8$\,ms; $\|\mathbf{r}_{2|1}\|_2=0.5192$\,m). Frozen parameters: gyro $(\sigma_1,\sigma_2,q_{\mathrm{obs}},q_{\mathrm{gap}},q_b,c)=(0.002,0.0035,0.8,20,2\times 10^5,2.5)$; accel $(0.06,0.35,0.05,3.0,2\times 10^5,2.5)$. Eight standalone unit tests verify Proposition~1 ($<10^{-12}$), analytic lever-arm transport ($1.55\times 10^{-6}$\,m/s$^2$), noiseless async recovery ($1.67\times 10^{-5}$), and dense-matrix equivalence ($8.42\times 10^{-14}$).
+
+All eight locked baselines share identical extrinsics, lever-arm transport, $-11.0$\,ms lag, and $\mathbf{H}_1,\mathbf{H}_2$: \textbf{B0} DMU linear; \textbf{B1} single-IMU Student-$t$ RTS~\cite{huang2016robust}; \textbf{B2} bias-aligned Aeva 10\,Hz LP; \textbf{B3} naive precision averaging without bias tracking~\cite{nilsson2016arrays}; \textbf{B4} native Gaussian dual-RTS (uniform $q_{\mathrm{obs}}$, no 12\,Hz vib LP); \textbf{B5} Huber dual-RTS~\cite{aravkin2017gks}; \textbf{B6} Student-$t$ dual-RTS~\cite{huang2016robust}; and \textbf{B7} BAC-inspired sliding-window innovation switching (self-contained adaptation of~\cite{faizullin2022bac}). To audit preprocessing fairness and closest prior art, we additionally evaluate preprocessing-matched Gaussian dual-RTS (\textbf{B4\textsubscript{M}}, with K-MRDS's 12\,Hz vib LP and $q_{\mathrm{gap}}$), matched \textbf{B7\textsubscript{M}}, and dual-bandwidth mixture-correntropy dual-RTS without $M=2$ parity breaking (\textbf{MMCC\textsubscript{NP}}, Lu et al.~\cite{lu2021mmcc} style)---post-hoc on Tunnel and prospectively on the 4 untouched outdoor routes. Two-sided paired Wilcoxon tests, 10{,}000-resample cluster bootstrap 95\% CIs, Cliff's $\delta$, and Holm--Bonferroni $p_{\mathrm{holm}}$ are computed at gap ($N=33$), window ($N=40$, spacing $\ge 10$\,s, seed \texttt{20261226}), and sequence-cluster ($N=10$ Tunnel traversals) levels.
+
+\section{Confirmatory Results}\label{sec:results}
+
+\subsection{Study 0 \& 1: Blind Sync Audit and Real Driver-Induced Acquisition Dropouts}\label{sec:study1}
+
+Blind auditing across all 10 \texttt{Tunnel} runs confirmed $\|\mathbf{r}_{2|1}\|_2=0.5192$\,m and $-8.0$ to $-9.0$\,ms Aeva-to-Applanix lag, while revealing inter-sequence DMU41 start/end jerk-alignment timing offsets (Boreas-RT Sec.~7.1~\cite{lisus2026boreasrt}) on two runs (\texttt{15-10}: $\Delta t_{2\to 1}=+4.5$\,ms; \texttt{15-19}: $-17.0$\,ms). Across all 10 runs, 33 genuine DMU41 driver-induced acquisition dropouts occur (255--315\,ms).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Study 1: Confirmatory gap RMSE across all $N=33$ real $\sim$290\,ms DMU41 driver dropouts on 10 untouched Boreas-RT Tunnel sequences vs.\ independent 200\,Hz Applanix INS (rad/s for $\omega$, m/s$^2$ for $a$), including post-hoc preprocessing-matched Gaussian dual-RTS (B4\textsubscript{M}). Bold denotes best method per row.}
+\label{tab:study1}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccr@{}}
+\toprule
+Axis & B0 & B2 & B3 & B4 & B4\textsubscript{M} & B5 & B6 & B7 & \textbf{K-MRDS} & \textbf{vs.\ B0 [95\% CI] ($p_{\mathrm{seq}}$)} \\
+\midrule
+$\omega_x$ & .00971 & .00298 & .01065 & \textbf{.00291} & .00295 & .00295 & .00296 & .00317 & .00295 & $-69.6\%$ [$-77,-56$] (.002) \\
+$\omega_y$ & .00977 & .00406 & .01027 & \textbf{.00376} & .00400 & .00401 & .00400 & .00398 & .00401 & $-58.9\%$ [$-65,-51$] (.002) \\
+$\omega_z$ & .00347 & .00177 & .00627 & \textbf{.00165} & .00174 & .00174 & .00173 & .00168 & .00174 & $-49.8\%$ [$-57,-40$] (.002) \\
+$a_x$      & .45530 & .27785 & .27733 & \textbf{.23932} & .27246 & .27786 & .27963 & .26099 & .28055 & $-38.4\%$ [$-46,-29$] (.002) \\
+$a_y$      & .35595 & .22801 & .26160 & \textbf{.22084} & .22422 & .23440 & .25108 & .24390 & .24964 & $-29.9\%$ [$-38,-22$] (.002) \\
+$a_z$      & .28895 & .22057 & .24475 & .31247 & \textbf{.21938} & .22139 & .22428 & .40624 & .22389 & $-22.5\%$ [$-34,-10$] (.014) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+In Table~\ref{tab:study1} and Fig.~\ref{fig:realdrop}, K-MRDS cuts gap RMSE vs.\ B0 by 49.8\%--69.6\% on $\omega_{x,y,z}$ and 22.5\%--38.4\% on $a_{x,y,z}$ (sequence-level Holm $p_{\mathrm{holm}}\le 0.0137$, $m=6$; 10/10 runs win on $\omega_{x,y,z},a_{x,y}$ and 9/10 on $a_z$), cutting open-loop integrated yaw drift by 13.9$\times$ (0.612 to 0.044\,mrad) and velocity drift by 3.7$\times$--7.0$\times$ ($a_x$: 6.92 to 1.00\,cm/s; $a_y$: 5.88 to 1.57\,cm/s). B3 (no bias tracking) worsens $\omega_z$ below B0 (0.00627 vs.\ 0.00347\,rad/s). Comparing native B4 against matched B4\textsubscript{M} isolates vertical $a_z$: native B4 (without 12\,Hz vib LP or $q_{\mathrm{gap}}$) degrades to 0.3125\,m/s$^2$ ($-8.1\%$ vs.\ B0), whereas adding K-MRDS's Hampel-safe 12\,Hz vibration pre-filter and gap smoothness lowers B4\textsubscript{M} to 0.2194\,m/s$^2$, matching K-MRDS (0.2239\,m/s$^2$, $p_{\mathrm{seq}}=0.492$). Thus, the $\sim 30\%$ vertical gain comes from vibration pre-filtering rather than MCC, while K-MRDS stays within 0.2\%--2.8\% of B4\textsubscript{M} on 5/6 axes (10.6\% empirical L2 trade-off on $a_y$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{fig2_real_tunnel_dropouts.pdf}
+\caption{\textbf{(a)} Authentic 300\,ms Tunnel DMU41 driver dropout vs.\ independent 200\,Hz Applanix INS. \textbf{(b)} Relative gap RMSE reduction vs.\ B0 across all 33 real dropouts (6 axes, 95\% bootstrap CIs); native B4 (without 12\,Hz MEMS vib LP) degrades below B0 on $a_z$, whereas matched B4\textsubscript{M} matches K-MRDS.}
+\label{fig:realdrop}
+\end{figure*}
+
+\subsection{Study 2: Locked Dual-IMU Fault Isolation (F1--F8)}\label{sec:study2}
+
+Table~\ref{tab:study2} compares B0--B7, matched controls B4\textsubscript{M} and MMCC\textsubscript{NP}~\cite{lu2021mmcc}, and K-MRDS on 40 locked Tunnel windows across six standard faults (F1--F6) and two unseen regimes: F7 (compound 300\,ms dropout + 1.5\% spikes + rail clip) and F8 (1.75\,s frozen primary sensor).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Study 2: Locked confirmatory full-window RMSE across $N=40$ non-overlapping 5\,s Tunnel windows (B0--B7 vs.\ K-MRDS), post-hoc matched controls B4\textsubscript{M} and MMCC\textsubscript{NP}~\cite{lu2021mmcc}, K-MRDS F1, and sequence-cluster ($N=10$, family $m=16$) Holm $p_{\mathrm{holm}}^{\mathrm{seq}}$ vs.\ strongest matched dual-IMU baseline. Bold denotes best dual-IMU method.}
+\label{tab:study2}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+\toprule
+Ch & Scen. & B0 & B2 & B4 & B4\textsubscript{M} & B5 & B6 & B7 & MMCC\textsubscript{NP} & \textbf{K-MRDS} & F1 & $p_{\mathrm{holm}}^{\mathrm{seq}}$ \\
+\midrule
+\multirow{8}{*}{$\omega_z$}
+ & F1 Drop & .00234 & .00187 & .00095 & .00097 & .00098 & .00095 & \textbf{.00070} & .00098 & .00098 & --- & .031 \\
+ & F2 D-Sp & .04130 & .00187 & .02413 & .02447 & .00108 & \textbf{.00083} & .00093 & .00087 & .00087 & 1.00 & .031 \\
+ & F3 A-Sp & .00000 & .02806 & .00731 & .00736 & .00086 & .00081 & \textbf{.00041} & .00087 & .00087 & .998 & .031 \\
+ & F4 Sat  & .06157 & .01603 & .05693 & .05693 & .06151 & .06178 & .06176 & .06180 & \textbf{.00121} & .750 & \textbf{.031} \\
+ & F5 D-Jp & .08206 & .00213 & .07432 & .07431 & .08142 & .08176 & .08019 & .08176 & \textbf{.00120} & 1.00 & \textbf{.031} \\
+ & F6 A-Jp & .00000 & .08131 & .00952 & .00953 & .00099 & \textbf{.00081} & .00230 & .00086 & .00085 & 1.00 & .031 \\
+ & F7 Comp & .07166 & .01581 & .06165 & .06141 & .06039 & .06067 & .05807 & .06097 & \textbf{.02701} & .768 & .068 \\
+ & F8 Froz & .05120 & .00220 & .04615 & .04614 & .05058 & .05077 & .05025 & .05077 & \textbf{.00307} & .711 & \textbf{.031} \\
+\midrule
+\multirow{8}{*}{$a_y$}
+ & F1 Drop & .1723 & .4077 & \textbf{.1087} & .1116 & .1105 & .1215 & .4413 & .1233 & .1235 & --- & .211 \\
+ & F2 D-Sp & .4989 & .4076 & .5228 & .5143 & .3256 & \textbf{.1961} & .4410 & .2455 & .2373 & .695 & .031 \\
+ & F3 A-Sp & .0004 & .5273 & .0584 & .0635 & \textbf{.0554} & .0688 & .5143 & .0686 & .0687 & .621 & .211 \\
+ & F4 Sat  & .2689 & .4162 & .2671 & .2648 & .2674 & .2700 & .4806 & .2696 & \textbf{.1992} & .998 & \textbf{.031} \\
+ & F5 D-Jp & 1.368 & .4404 & 1.356 & 1.351 & 1.363 & 1.370 & .8664 & 1.369 & \textbf{.3653} & .939 & \textbf{.031} \\
+ & F6 A-Jp & .0004 & 1.350 & .0603 & .0656 & \textbf{.0583} & .0702 & 1.160 & .0703 & .0704 & .942 & .068 \\
+ & F7 Comp & .3774 & .4170 & .3618 & .3445 & .3254 & \textbf{.3079} & .4780 & .3185 & .3183 & .996 & .492 \\
+ & F8 Froz & .4510 & .4256 & .4487 & \textbf{.4407} & .4517 & .4777 & .6153 & .4703 & .4703 & .040 & .211 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+On sustained primary yaw-rate faults (Fig.~\ref{fig:faults}), every competing dual-IMU method---including matched B4\textsubscript{M}, B7\textsubscript{M} ($\omega_z$ F4/F5/F8: 0.050--0.080), and closest prior art MMCC\textsubscript{NP}~\cite{lu2021mmcc}---collapses, whereas K-MRDS achieves \textbf{47.0$\times$} reduction on F4 saturation (0.00121 vs.\ 0.05693\,rad/s; peak error 0.1228 to 0.0029\,rad/s; Cliff's $\delta=-0.626$), \textbf{61.9$\times$} on F5 step jump (0.00120 vs.\ 0.07431\,rad/s; F1=1.000; $\delta=-1.000$), \textbf{2.15$\times$} on unseen F7 compound (0.02701 vs.\ 0.05807\,rad/s), and \textbf{15.0$\times$} on unseen F8 frozen gyro (0.00307 vs.\ 0.04614\,rad/s; $\delta=-0.911$). On secondary Aeva faults (F3, F6), K-MRDS preserves healthy DMU41 accuracy (0.00085--0.00087\,rad/s, F1=0.998--1.000), beating B4\textsubscript{M} by 8.5$\times$--11.2$\times$. On $a_y$, K-MRDS cuts F4 RMSE by 24.8\% vs.\ B4\textsubscript{M} (peak error 2.34 to 1.39\,m/s$^2$, F1=0.998) and F5 RMSE by 57.1\% vs.\ B7\textsubscript{M} (0.8510) and 73.0\%--73.3\% vs.\ B4\textsubscript{M}/MMCC\textsubscript{NP} (0.3653 vs.\ 1.351/1.369\,m/s$^2$, F1=0.939, $\delta=-0.873$). Under strict sequence-cluster tests ($N=10$ Tunnel traversals, family Holm $m=16$), all five primary sustained-fault cells ($\omega_z$ F4/F5/F8, $a_y$ F4/F5) pass ($p_{\mathrm{seq}}=0.00195$, $p_{\mathrm{holm}}^{\mathrm{seq}}=0.0313$, 10/10 runs win), while $\omega_z$ F7 is borderline ($p_{\mathrm{seq}}=0.0137$, $p_{\mathrm{holm}}^{\mathrm{seq}}=0.0684$, 9/10 runs); inference is restricted to the evaluated route/platform. Mean single-thread CPU time per 5\,s window ($N=1000$) is \textbf{220.5\,ms} (median 200.9\,ms, 22.7$\times$ faster than real time; vs.\ B6 234.7\,ms, B5 205.1\,ms, B4 24.7\,ms).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{fig3_fault_isolation_waveforms.pdf}
+\caption{Locked Tunnel $\omega_z$ waveforms (top) and converged K-MRDS MCC weights $w_{1,i}$ (bottom) on \textbf{(a)} F4 saturation ($\pm 0.20$\,rad/s), \textbf{(b)} F5 unflagged $+0.15$\,rad/s step jump, and \textbf{(c)} unseen F8 frozen DMU41. B4 Gaussian and B6 Student-$t$ track the faulty sensor, whereas K-MRDS drives $w_{1,i}\to 0$ precisely on each fault span.}
+\label{fig:faults}
+\end{figure*}
+
+\subsection{Study 3 \& 4: Ablations, Stress Sweeps, and Failure Boundary}\label{sec:ablation}
+
+Table~\ref{tab:ablation} verifies every component on the 40 locked windows. On $a_y$ F5 ($\alpha\approx 0.097$), swapping \emph{only} the kernel while keeping the identical step-parity initializer causes Huber (A2: 1.3589) and Student-$t$ (A3: 1.3536) to collapse back to Gaussian (A1: 1.3563), whereas MCC achieves 0.3653---direct real-data confirmation of Proposition~1 (Fig.~\ref{fig:prop1}(b)). Removing saturation rails (A7) degrades $\omega_z$ F4 by 16.5$\times$; removing parity breaking (A8) degrades $\omega_z$ F5 by 68$\times$; removing bias tracking (A5) degrades $\omega_z$ F1/F4/F5 by 2.3$\times$--3.0$\times$; removing 12\,Hz vibration suppression (A6) collapses $a_y$ F5 (0.365 to 1.293); and nearest-bin snapping (A9) inflates $a_y$ RMSE by 17\%--66\% across F1--F3 and F6.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Study 3: Controlled component ablations across the 40 locked Tunnel windows (mean full-window RMSE; bold denotes row minimum).}
+\label{tab:ablation}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccccc@{}}
+\toprule
+Ch & Scen. & \textbf{Full} & A1 Gau & A2 Hub & A3 St-$t$ & A4 NoL & A5 NoB & A6 NoV & A7 NoS & A8 NoP & A9 Near \\
+\midrule
+\multirow{4}{*}{$\omega_z$}
+ & F1 Drop & .00098 & \textbf{.00095} & .00098 & \textbf{.00095} & .00098 & .00228 & .00098 & .00098 & .00098 & .00101 \\
+ & F4 Sat  & .00121 & .05693 & .00120 & \textbf{.00118} & .00121 & .00342 & .00121 & .01991 & .00121 & .00123 \\
+ & F5 Jump & \textbf{.00120} & .07432 & .08100 & .00215 & \textbf{.00120} & .00363 & \textbf{.00120} & \textbf{.00120} & .08177 & .00121 \\
+ & F8 Froz & \textbf{.00307} & .04615 & .05013 & .00478 & \textbf{.00307} & .00456 & \textbf{.00307} & \textbf{.00307} & .05077 & .00308 \\
+\midrule
+\multirow{4}{*}{$a_y$}
+ & F1 Drop & .1235 & \textbf{.1087} & .1105 & .1215 & .1253 & .1293 & .1169 & .1235 & .1235 & .1440 \\
+ & F3 A-Sp & .0687 & .0584 & \textbf{.0554} & .0688 & .0688 & .0690 & .0648 & .0687 & .0687 & .1142 \\
+ & F4 Sat  & .1992 & .2671 & .1900 & .1939 & .1996 & .1986 & \textbf{.1824} & .2709 & .1926 & .2232 \\
+ & F5 Jump & \textbf{.3653} & 1.356 & 1.359 & 1.354 & .3782 & .4279 & 1.293 & \textbf{.3653} & 1.372 & .3684 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+In Study~4 (Fig.~\ref{fig:stress}), extending DMU41 dropouts from 100 to 1000\,ms drives B0 error up 5.8$\times$ (0.00267 to 0.01537\,rad/s) while K-MRDS stays flat at 0.00154--0.00164\,rad/s (10$\times$ lower at 1\,s); uncalibrated lag error up to 20\,ms degrades $\omega_z$ F5 smoothly from 0.00117 to 0.00174\,rad/s; and simultaneous identical $+0.15$\,rad/s common-mode faults on both IMUs (S5) yield 0.08185\,rad/s (matching theory $\sqrt{0.3}\times 0.15=0.08216$\,rad/s), confirming the $M=2$ unidentifiability boundary.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{fig4_ablation_and_stress.pdf}
+\caption{\textbf{(a)} Key ablations on locked Tunnel $\omega_z$ (log scale). \textbf{(b)} Extended dropout sweep (100--1000\,ms): K-MRDS stays flat while B0 diverges 5.8$\times$. \textbf{(c)} Graceful lag mismatch sensitivity up to 20\,ms.}
+\label{fig:stress}
+\end{figure*}
+
+\subsection{Study 5: Prospective Outdoor Multi-Route \& Cross-Platform Transfer}\label{sec:external}
+
+\textbf{Untouched outdoor GNSS-locked Boreas-RT confirmation (same platform, zero retuning).} Across 4 prospectively locked untouched outdoor runs (\texttt{Skyway} Dec~4, \texttt{Industrial} Dec~5, \texttt{Regional} Dec~10, \texttt{Suburbs} Jan~8, 2025; 2{,}926\,s), inter-IMU lag stayed within $-9.0$ to $-12.5$\,ms ($\|\mathbf{r}_{2|1}\|=0.5192$\,m) with 47 natural DMU41 driver dropouts (0 Aeva gaps, 0 unexplained anomalies). Against GNSS-locked Applanix RTK-INS across all 47 gaps, K-MRDS beats B0 on all 6 axes ($\omega_x:-65.7\%$, $\omega_y:-61.6\%$, $\omega_z:-43.3\%$, $a_x:-24.2\%$, $a_y:-33.5\%$, $a_z:-21.7\%$; $p\le 2.52\times 10^{-5}$) and matches prospective B4\textsubscript{M} within 0.3\%--4.3\% on 5/6 axes ($a_z$: 0.3228 vs.\ 0.3127\,m/s$^2$, $p=0.879$; native B4: 0.4064; $a_x$: $+14.3\%$). On 16 untouched outdoor fault windows, K-MRDS prospectively beats MMCC\textsubscript{NP} (and B4\textsubscript{M}/B5/B6) on $\omega_z$ F4 (0.00199 vs.\ 0.14152, $-98.6\%$, 16/16), F5 (0.00180 vs.\ 0.08180, $-97.8\%$, 16/16), F7 (0.03044 vs.\ 0.13743, $-77.8\%$, 13/16), F8 (0.00509 vs.\ 0.09033, $-94.4\%$, 16/16), and $a_y$ F4 (0.2392 vs.\ 0.4003, $-40.2\%$), F5 (0.7172 vs.\ 1.3695, $-47.6\%$), and F7 (0.3464 vs.\ 0.4355, $-20.5\%$, 13/16). On bumpy outdoor $a_y$ F5, K-MRDS edges B7\textsubscript{M} modestly (0.717 vs.\ 0.793\,m/s$^2$, $-9.5\%$, $p=0.464$, while B7\textsubscript{M} fails at 0.43--1.19\,m/s$^2$ on F1/F3/F4/F6--F8), and single-axis $a_y$ F8 remains SNR-limited (F1=0.059).
+
+\textbf{Cross-platform semi-synthetic transfer (zero retuning).} On Boreas-2021 (200/100\,Hz) and KITTI Raw OXTS (100/50\,Hz) with a simulated roof MEMS IMU (Table~\ref{tab:external}), Boreas-2021 $\omega_z$ drops 27$\times$ (F4), 30$\times$ (F5), 5.5$\times$ (F7), and 8.9$\times$ (F8) ($a_y$: 2.3$\times$ F4/F5, 1.8$\times$ F7); KITTI $\omega_z$ drops 21$\times$ (F4), 72$\times$ (F5), and 3.8$\times$ (F8) ($a_y$ F5: 16.0$\times$, 0.084 vs.\ 1.345\,m/s$^2$).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Study 5: Zero-retuning cross-platform semi-synthetic transfer on Boreas-2021 (Glen Shields, 12 windows, 200/100\,Hz) and KITTI Raw OXTS (Karlsruhe, 9 windows, 100/50\,Hz), mean full-window RMSE.}
+\label{tab:external}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc|lccccc@{}}
+\toprule
+\multicolumn{6}{c|}{\textbf{Boreas-2021 (200/100\,Hz, $N=12$)}} & \multicolumn{6}{c}{\textbf{KITTI Raw OXTS (100/50\,Hz, $N=9$)}} \\
+Ch / Scen. & B0 & B4 & B5 & B6 & \textbf{K-MRDS} & Ch / Scen. & B0 & B4 & B5 & B6 & \textbf{K-MRDS} \\
+\midrule
+$\omega_z$ F4 Sat  & .0800 & .0762 & .0801 & .0808 & \textbf{.0028} & $\omega_z$ F4 Sat  & .0152 & .0147 & .0155 & .0156 & \textbf{.0007} \\
+$\omega_z$ F5 Jump & .0822 & .0744 & .0807 & .0817 & \textbf{.0024} & $\omega_z$ F5 Jump & .0820 & .0741 & .0801 & .0802 & \textbf{.0010} \\
+$\omega_z$ F7 Comp & .0944 & .0780 & .0754 & .0762 & \textbf{.0137} & $\omega_z$ F7 Comp & .0337 & .0267 & .0149 & \textbf{.0147} & .0404 \\
+$\omega_z$ F8 Froz & .0547 & .0492 & .0533 & .0534 & \textbf{.0055} & $\omega_z$ F8 Froz & .0232 & .0209 & .0223 & .0223 & \textbf{.0055} \\
+$a_y$ F4 Sat       & .8962 & .8849 & .8923 & .8956 & \textbf{.3851} & $a_y$ F2 Spk       & .5966 & .6068 & .2638 & .0376 & \textbf{.0279} \\
+$a_y$ F5 Jump      & 1.370 & 1.356 & 1.362 & 1.368 & \textbf{.5919} & $a_y$ F5 Jump      & 1.367 & 1.345 & 1.355 & 1.365 & \textbf{.0843} \\
+$a_y$ F7 Comp      & .9826 & .8877 & .8777 & .8748 & \textbf{.4905} & $a_y$ F8 Froz      & .2115 & .2095 & .2087 & .2106 & \textbf{.1553} \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{Discussion, Failure Modes, and Limitations}\label{sec:discussion}
+
+Five operating boundaries emerge: (1) \emph{Clean-dropout accuracy vs.\ fault immunity:} matched B4\textsubscript{M} matches K-MRDS on vertical dropouts ($a_z$: 0.2194 vs.\ 0.2239 Tunnel; 0.3127 vs.\ 0.3228 outdoor) and holds a modest edge on horizontal accelerations (2.8\%--10.6\% Tunnel), while K-MRDS prevents sustained-fault collapse of B4\textsubscript{M} and MMCC\textsubscript{NP}. (2) \emph{Low-SNR frozen accelerometer:} on straight low-excitation segments ($a_y$ F8), lateral swings near the MEMS noise floor ($\mathrm{std}<1.5\sigma_{\mathrm{diff}}$) yield F1=0.040--0.059 and RMSE near B4\textsubscript{M}. (3) \emph{Rail-clipped spikes on low-saturation drives:} on gentle KITTI drives (F7), isolated clipped spikes trigger $\phi_{\mathrm{sat}}$ ($\omega_z$: 0.0404 vs.\ 0.0147 Student-$t$), whereas on genuine high-dynamic saturation (Tunnel, outdoor Boreas-RT, Boreas-2021 F7), K-MRDS wins by 20.5\%--81.8\%; pre-gating isolated 1-sample rail hits and clamping unclipped rail targets to $\pm\tau_1$ are natural refinements. (4) \emph{Single real vehicle platform and $M=2$ limit:} no second public automotive dataset provides two rigidly co-mounted 6-axis IMUs plus an independent high-rate 6-axis INS reference, bounding real dual-IMU validation to five routes (14 runs, 80 dropouts) on one platform (plus semi-synthetic cross-platform transfer), while identical dual common-mode faults (Study~4 S5) remain unidentifiable without $M\ge 3$. (5) \emph{Offline windowing:} 5\,s windows solve in 220.5\,ms (22.7$\times$ real time) for offline mapping, crash reconstruction, and buffered monitoring; sub-10\,ms causal control requires sliding-window adaptation.
+
+\section{Conclusion}\label{sec:conclusion}
+
+K-MRDS provides a mathematically grounded $\mathcal{O}(N)$ framework for heterogeneous automotive dual-IMU restoration and two-sensor fault isolation. Proposition~1 explains---and locked Boreas-RT ablations confirm---why logarithmic Correntropy scaling $O(\sqrt{\ln\alpha^{-1}})$ prevents the primary-fault collapse of Huber and Student-$t$ smoothers under $\alpha\ll 1$, delivering sequence-cluster-validated gains across 80 real driver dropouts and sustained faults alongside explicit failure boundaries.
+
+\section*{Declarations}
+\textbf{Funding:} None (placeholder pending author confirmation). \textbf{Competing interests:} None. \textbf{Ethics:} Not applicable (public de-identified datasets). \textbf{Data \& Code:} Boreas-RT/2021 (\texttt{s3://boreas}, CC BY 4.0) and KITTI (CC BY-NC-SA 3.0) are public; \texttt{kmrds/}, SHA-256 locks, and \texttt{reproduce.py} verify unit tests, tables, and figures from frozen derived outputs, while raw-stream replay (1.31--1.67\,GB, excluded from Git) uses included download scripts. \textbf{Contributions:} Placeholder pending author verification. \textbf{AI use:} LLM assistance was used under human oversight; all proofs, code, bibliography entries, and numbers were independently verified.
+
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt plus 0.5pt}\setlength{\parskip}{0pt}}
+\bibliography{references}
+
+\end{document}

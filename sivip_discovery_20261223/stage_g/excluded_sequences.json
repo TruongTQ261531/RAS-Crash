@@ -1,0 +1,8 @@
+[
+  {
+    "sequence": "boreas-2025-07-18-16-24",
+    "route": "Freeway",
+    "aeva_imu_bytes": 23,
+    "reason": "Header-only empty imu/aeva_imu.csv on Boreas-RT S3 (0 secondary IMU samples); ineligible for dual-IMU evaluation."
+  }
+]
