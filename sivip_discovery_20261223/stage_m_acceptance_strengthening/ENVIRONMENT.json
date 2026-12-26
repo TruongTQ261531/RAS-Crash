@@ -1,0 +1,8 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "raw_sensor_bytes": 0,
+  "network_note": "Metadata license/related-work lookups only; no sensor transfers"
+}

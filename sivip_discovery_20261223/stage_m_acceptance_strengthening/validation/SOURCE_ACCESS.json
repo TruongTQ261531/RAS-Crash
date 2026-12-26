@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://doi.org/10.1109/RCAE53607.2021.9638917",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/RCAE53607.2021.9638917",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://doi.org/10.1109/JSEN.2024.3425589",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/JSEN.2024.3425589",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://doi.org/10.1109/TAC.2020.2997315",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/TAC.2020.2997315",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.sigpro.2021.108215",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.sigpro.2021.108215",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://doi.org/10.1109/JSEN.2025.3536806",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/JSEN.2025.3536806",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://www.mdpi.com/1424-8220/14/5/8167",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9196092/",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2022.836349/full",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://www.frdr-dfdr.ca/repo/dataset/8f8b4d74-3264-4e7d-b851-8a7b4e804cf8",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/utiasASRL/pyboreas/master/DATA_LICENSE.md",
+    "bytes_read": 0,
+    "status": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "url": "https://link.springer.com/journal/11760/submission-guidelines",
+    "bytes_read": 0,
+    "status": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "url": "https://github.com/utiasASRL/pyboreas/blob/master/DATA_LICENSE.md",
+    "bytes_read": 168277,
+    "status": 200,
+    "sha256": "2138e464178857b4eef87ad0f742665796ede82fcb53c12f1887dcfb8d60c70c"
+  }
+]

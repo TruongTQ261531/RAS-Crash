@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "name": "navinst/urban02_chunks_100_299.bin",
+      "expected_bytes": 164982223,
+      "expected_sha256": "5aab4fad630de6e4597b8c101ceb3c73f4076cbc36cd4ed9b95774b7fed1172f",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/applanix/gps_post_process.csv",
+      "expected_bytes": 59142593,
+      "expected_sha256": "18633fdf67e663245e767e09ff461e25505bc7f42fd04d59f7d7d33c0cd481fd",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/calib/T_aeva_lidar.txt",
+      "expected_bytes": 155,
+      "expected_sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/calib/T_applanix_dmu.txt",
+      "expected_bytes": 159,
+      "expected_sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/calib/T_applanix_lidar.txt",
+      "expected_bytes": 147,
+      "expected_sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/calib/T_imu_aeva.txt",
+      "expected_bytes": 147,
+      "expected_sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/imu/aeva_imu.csv",
+      "expected_bytes": 10862279,
+      "expected_sha256": "9394ae6b692f7e6ca5f70e0344750e09f1a983bfdc117232f14c763b68103163",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "boreas_rt/boreas-2024-12-10-12-56/imu/dmu_imu.csv",
+      "expected_bytes": 20603511,
+      "expected_sha256": "c9032a8762b40c6d9c54c0a4bd217717505c3025b6a514768b96cdde69ae4881",
+      "actual_bytes": null,
+      "actual_sha256": null,
+      "status": "MISSING"
+    }
+  ],
+  "status": "BLOCKED_INPUT",
+  "downloaded_bytes": 0
+}

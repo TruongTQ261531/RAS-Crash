@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "classification": "synthetic mechanism/optimization/identifiability fixtures only",
+  "tests": 5,
+  "derivative_max_abs_error": 1.579424403763685e-10,
+  "noncensor_exact_B4_max_error": 6.447801274097028e-16,
+  "rail_sign_symmetry_max_error": 0.0,
+  "censored_solver": {
+    "status": "CONVERGED_NEWTON",
+    "n_rail": 62,
+    "objective_start": 9.999098348954105e-06,
+    "objective_end": 9.519207271056556e-06,
+    "grad_inf": 4.0838524375131496e-08,
+    "rmse_fixture": 9.106977030266846e-05,
+    "mask_rmse_fixture": 3.722626876925395e-05
+  },
+  "ambiguity": {
+    "candidate_RMSE_world0": 1.9042080320372911e-07,
+    "candidate_RMSE_world1": 0.10606601648398407,
+    "exact_minimax_RMSE": 0.05303300858899106,
+    "midpoint_world0_RMSE": 0.05303300858899106
+  }
+}

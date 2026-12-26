@@ -1,0 +1,3 @@
+# Preserve exact archive bytes, including the supplied CRLF table records.
+F1_F5_CONDITIONAL_TRADEOFF.csv -text whitespace=cr-at-eol
+PRACTICAL_VALUE_ALL_COMPARISONS.csv -text whitespace=cr-at-eol

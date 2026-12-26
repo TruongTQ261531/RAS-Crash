@@ -1,0 +1,77 @@
+{
+  "reference_commit": "6fb965b2a0ac0de5f4c852f9a3379404f50f9ee7",
+  "protected_files": 677,
+  "before_manifest_sha256": "be0daa91726a68ef1c400b866f89a3d9b1add0c1badc33bc0a3b1aa247c9be30",
+  "after_manifest_sha256": "be0daa91726a68ef1c400b866f89a3d9b1add0c1badc33bc0a3b1aa247c9be30",
+  "manifest_command": "git ls-tree -r --name-only -z 6fb965b2a0ac0de5f4c852f9a3379404f50f9ee7 | xargs -0 sha256sum (repository root)",
+  "upload_sha256": "a73672e4cb4c629f40a0645a45c24c946685ac0bb9fd5d393b652dde8bf3ba7e",
+  "archive_crc": "PASS",
+  "identical_members": 12,
+  "supplied_hashes_verified": 11,
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2"
+  },
+  "full_pytest": "120 passed, 3 skipped, 5 warnings, 27 subtests passed in 15.96s",
+  "skips": "SynSHRP2 private data absent",
+  "aggregate_check": "PASS",
+  "matched_smoke_runs": 2,
+  "smoke_sha256": "0171569c6338ba0e882e5aa72e707528f2d9faf99711813bfd36e23d12374b8d",
+  "stage_l": {
+    "derived_verification": "PASS",
+    "expected_causality_failures": 2,
+    "natural_gaps": 92,
+    "order_changes": 96,
+    "pair_reversals": 80,
+    "prospective_pairs": 210,
+    "raw_replay": false,
+    "regenerated": [
+      "ACCESSED_DIAGNOSTIC.csv",
+      "CAUSALITY_TEST_RECEIPT.json",
+      "FAULT_MASK_DIAGNOSTIC.csv",
+      "FINAL_MATCHED_BASELINE_SUMMARY.csv",
+      "HISTORICAL_ABLATION.csv",
+      "HYPOTHESIS_RECONCILIATION.csv",
+      "NATURAL_RMSE.csv",
+      "PROSPECTIVE_RECHECK.csv",
+      "REFERENCE_AGGREGATES.csv",
+      "REFERENCE_ALIGNMENT_REASSESSMENT.csv",
+      "REFERENCE_AND_COHORT_CLAIM_MAP.csv",
+      "STUDY2_RECHECK.csv",
+      "THEORY_NUMERICAL_CHECK.json",
+      "UNIT_TESTS.json",
+      "historical.tex",
+      "injection.tex",
+      "natural.tex",
+      "points.tex"
+    ],
+    "study2_pairs": 112,
+    "unit_functions": 11
+  },
+  "synthetic_stage_m": {
+    "supplied_tests": 5,
+    "integration_tests": 6,
+    "groups": 16,
+    "locked_method_rows": 208,
+    "new_method_rows": 16
+  },
+  "historical_reanalysis": {
+    "receipt_and_csv_byte_match": true,
+    "groups": 440,
+    "comparisons": 1008,
+    "frontiers": 48
+  },
+  "raw_evaluation": {
+    "status": "BLOCKED_INPUT",
+    "verified_objects": 0,
+    "expected_objects": 8,
+    "scored_groups": 0,
+    "expected_groups": 440,
+    "new_sensor_bytes": 0
+  },
+  "prospective": "BLOCKED_INPUT",
+  "promotion": "FAIL",
+  "submission": "HOLD"
+}
