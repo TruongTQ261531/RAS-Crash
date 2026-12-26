@@ -1,0 +1,199 @@
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\makeatletter\let\readtable\@@input\makeatother
+\raggedbottom
+\begin{document}
+\title[Selective repair of asynchronous inertial signals]{When does fault detection justify repair? Selective reconstruction of asynchronous vehicle inertial signals}
+\author{\fnm{Author details} \sur{pending}}
+\abstract{Two inertial units can detect disagreement without identifying which measurement to replace. We study this distinction in offline reconstruction of vehicle yaw rate and lateral acceleration. We derive a local exclusion test using bounded motion and exterior observations, and use the feasible values to compare repair with retention. A selective estimator combines this test with temporal evidence and action losses learned on synthetic signals. After development we froze the policy and compared 32 methods or variants on two unused traversals of one vehicle. Twenty windows yielded 360 controlled cases, including unmodified signals. Across six fault regimes, the selective policy lowered mean fault-interval root mean squared error relative to a fixed robust smoother in all four traversal--axis comparisons. A simpler detector with secondary replacement achieved lower error in all four. Despite event overlap scores above 0.84, only 32--60\% of affected samples were assigned to the correct instrument. In a diagnostic, 369 of 764 lateral replacements supported by a conditional bound increased error. The recorded target violated the assumed feasible set in every such instance. The findings favor testing attribution and intervention separately. They do not support routine use of the more complex selector.}
+\keywords{Inertial sensing, Signal restoration, Robust smoothing, Fault isolation, Selective prediction}
+\maketitle
+
+\section{Introduction}
+A primary gyroscope jumps during a turn. A second, noisier gyroscope does not. Replacing the first stream seems reasonable until timing, mounting and the possibility of a fault in the second instrument are considered. Even a good detector can supply poor repairs. Missing data pose a different decision because a missing observation carries direct evidence about which stream is unavailable.
+
+Our aim is to reconstruct recorded motion at the primary mounting point. The intended application is retrospective signal processing. Errors in this task cannot establish performance in crash prediction or feedback control. We ask whether a method that weighs the evidence for intervention can improve on the much simpler expedient of replacing the suspected interval with an aligned secondary trace.
+
+We make three contributions. First, we relate asynchronous observation constraints to a conditional decision about changing a sample. The test produces a prediction that can be checked against a withheld target. Second, we implement automatic detection and compare a learned policy, a physical rule, soft averaging and simple substitutions with the same observations. Third, we examine the discrepancy between detection, attribution and repair on two new recordings after fixing the policy. We report where the extra computation failed to improve accuracy.
+
+\section{Related work}
+Asymmetric inertial redundancy and fault diagnosis have been studied by Xiao and Lu and by Xiao et al.~\cite{xiao2021rcae,xiao2024jsen}. Mounier et al.~\cite{mounier2025multiimu} combine multi-instrument navigation and fault isolation. Composition of inertial axes is another route to choosing observations \cite{faizullin2022bac}. Our comparison targets errors inside a damaged waveform, including the cost of a decision to leave an observation unchanged. Access to complete texts of the closest diagnosis and robust estimation papers was limited. We cannot establish priority over their detailed rules.
+
+Correntropy \cite{liu2007correntropy}, half-quadratic optimization \cite{nikolova2005hq}, Student smoothing \cite{huang2016robust}, correntropy smoothing \cite{wang2021mcrtss} and mixture kernels \cite{lu2021mmcc} motivate fixed controls. A precise but corrupted primary can dominate such a smoother. Temporal evidence may help when point residuals fall inside a robust kernel's central region.
+
+A censored sample carries an inequality \cite{zaviska2021declipping}. Dang and Suh use motion constraints for inertial saturation \cite{dang2014sat}. Censored Kalman estimation \cite{loumponias2022censored} and joint censoring and outlier smoothing \cite{courbariaux2022scou} provide precedents for modeling the clipping event. We include Gaussian and contaminated likelihoods to test whether rail information alone accounts for the observed benefit.
+
+A hard selector is a switching estimator. Soft weighting resembles a mixture of experts. An interacting multiple model estimator propagates and mixes model-conditioned states. Here the candidates process the entire window independently. A separate two-state path control tests whether persistence alone suffices. The question is the incremental value of feasible-set evidence and learned costs over these alternatives. The controls are local implementations, with no claim to replicate all published systems.
+
+\section{What can two streams identify?}
+\subsection{Observation model}
+Write $x$ for the piecewise linear target on a 5 ms grid. At reported time $t_i$ stream $m$ observes
+\begin{equation}
+ y_{mi}=\mathcal C_{\tau_m}\big[H(t_i+\delta_m)x+
+ b_{mi}+d_{mi}+f_{mi}+e_{mi}\big].
+\end{equation}
+$H$ interpolates between neighboring grid points with endpoint clamping. $\delta_m$ is timing error, $b$ bias, $d$ a geometric term, $f$ corruption and $e$ noise. $\mathcal C$ clips at known symmetric limits if available. Missing data remove rows. Only relative bias is estimated. A shared disturbance or a drift indistinguishable from bias remains unresolved. For aligned specific force, secondary displacement $r$ from primary gives
+\begin{equation}
+ d=\dot\omega\times r+\omega\times(\omega\times r).
+\end{equation}
+We subtract this term from the secondary. Uniform gravity cancels in the difference. Angular rates are interpolated, low-pass filtered in both directions at 10 Hz and differentiated. This uses the full window.
+
+\subsection{Ambiguity and exclusion}
+Choose two admissible motions $u,v$ agreeing outside a block including exterior interpolation stencils. The reports $(H_1u,H_2v)$ admit either truth under arbitrary additive corruption of the other stream. The two laws coincide under identical noise. Equal prior odds give isolation error at least one half. By the triangle inequality any common reconstruction has worst-case root mean squared error (RMSE) at least half the RMSE between $u$ and $v$. Restricted fault models and additional anchors can break this symmetry.
+
+Assume a motion slope bound $L$. Let a corrected healthy observation have error radius $e_m$ including timing, noise, transport and residual bias. Linear interpolation adds at most $L$ times the weighted distance to the observations. A clock uncertainty $\Delta$ adds $L\Delta$. For exterior observations assumed reliable, define
+\begin{align}
+ J(t)&=\bigcap_a [y_a-r_a,y_a+r_a],\\
+ r_a&=e_a+L|t-t_a|,\\
+ U(t)&=J(t)\cap(C_1(t)\cup C_2(t)),
+\end{align}
+where $C_m$ is the report interval. With at least one healthy stream the truth belongs to $U$. A stream with empty intersection with $J$ is inconsistent. If both are empty the assumed model fails. If both remain possible there is no unique attribution from this test.
+
+A step of magnitude $A$ covering the interpolation stencil is excluded with certainty when $|A|>2e_1+2\min_a r_a$. Indeed the reported center is at least $|A|-e_1$ from truth, and the narrowest exterior interval has diameter $2\min_a r_a$. Larger gaps weaken separation. For a hold the effective magnitude is the change since its onset, possibly zero.
+
+\subsection{From feasibility to a decision}
+For nonempty bounded $U$, compare proposed value $h$ with primary interpolation $p$. Replacement strictly improves squared error for every feasible truth exactly when
+\begin{equation}
+ \max_{z\in\{\inf U,\sup U\}}(h-p)(h+p-2z)<0 .
+ \label{eq:guard}
+\end{equation}
+The difference in squared losses is affine in $z$, so the extreme values suffice even for a disconnected set. At distance $\eta$ from the set the upper bound increases by at most $2|h-p|\eta$. The bound is conditional. A corrupted exterior anchor can exclude a healthy primary and favor a harmful change. Gaussian noise also has unbounded support. We therefore measure how often the target falls outside the set on points passing this test.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{phase.pdf}
+\caption{Synthetic mechanism check. Columns and rows denote discrete settings. Each cell averages affected-sample fractions over secondary rates, noise, timing offsets, excitation and fault side. The first row evaluates attribution. The second uses direct secondary replacement only where the primary vote and strict dominance agree. Success means error within two primary noise scales. Prudent retention means that copying the secondary would increase error. This restricted policy differs from the complete selector.}\label{fig:phase}
+\end{figure*}
+
+\section{Restoration policies}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={draw=blue!45!black,fill=blue!4,rounded corners=2pt,align=center,font=\small,minimum height=7mm},>=stealth]
+\node (a) at (0,0) {Align clocks, rotate and transport};
+\node (b) at (-1.85,-1.15) {Find intervals\\and test feasibility};
+\node (c) at (1.85,-1.15) {Reconstruct with\\fixed estimators};
+\node (d) at (0,-2.45) {Predict losses and test replacement};
+\node (e) at (0,-3.5) {Apply action or keep primary};
+\foreach \x/\y in {a/b,a/c,b/d,c/d,d/e} \draw[->] (\x)--(\y);
+\end{tikzpicture}
+\caption{Offline policy. Only recorded observations and calibration enter inference. The reference is reserved for scoring.}\label{fig:flow}
+\end{figure}
+
+\subsection{Detection and attribution}
+Interpolate each stream and align by the median difference over common coverage. Nominal primary and secondary scales are 0.002 and 0.0035 rad/s for yaw, 0.06 and 0.35 m/s$^2$ for lateral acceleration. Use the larger of the root sum of squared scales and 1.4826 times the median absolute aligned discrepancy. Flag discrepancies exceeding 3.5 such scales, rail contacts, primary gaps or local variance collapse. Extend by two samples on either side. Coverage requires observations within 15 and 25 ms respectively.
+
+Compare edge jumps near either end of a run. A primary jump exceeding four nominal scales and 1.6 times its counterpart is evidence against the primary. An unusually quiet 21-point trace against an active counterpart suggests a hold. Additional pointwise jumps, coverage and rail tests give temporal votes. A primary vote with available secondary support can also arise from exclusion. Secondary exclusion vetoes the primary vote. When the bounds conflict the temporal heuristic can still intervene. It carries no guarantee.
+
+Exterior anchors are the primary samples immediately outside each run when available. Use $L=1$ rad/s$^2$ or 20 m/s$^3$, three primary and four secondary nominal scales plus interpolation and timing allowances of 2 and 5 ms respectively. These are engineering assumptions. They can underestimate residual bias, vibration or mounting error.
+
+\subsection{Fixed estimators}
+B0 retains the primary by interpolation. B2 aligns the secondary by a median offset and applies a zero-phase 10 Hz filter. B4, B5 and B6 are asynchronous Gaussian, Huber and Student smoothers. B7 switches by innovations. MMCC uses two correntropy bandwidths. The robust dual-IMU smoother K-MRDS estimates $x$ and relative bias $b$ with predictions $H_1x,H_2(x+b)$, second differences of $x$ and first differences of $b$. Primary gaps increase smoothing. The ordinary weights are
+\begin{equation}
+ \begin{aligned}w_m&=\beta_m\exp[-u_m^2/(2c^2)],\\
+ \beta_1&=1,\quad\beta_2=(s_1/s_{2e})^2 .\end{aligned}
+\end{equation}
+Here $u_m$ is a robustly scaled residual and $c=2.5$. Secondary acceleration preprocessing reduces its effective scale to 0.1925 m/s$^2$. The earlier revision AB combines an exact rail band with a 15 ms duration gate. A companion implementation rounds spacings to microseconds before comparing durations. Two samples at 100 Hz can still qualify. Temporal initialization and weight suppression can affect the final fixed point.
+
+For a primary rail of sign $d$ and threshold $\tau$, Gaussian censored likelihood (GCL) contributes
+$-s_1^2\log\Phi((dp-\tau)/s_1)$ at prediction $p$. Robust censored likelihood (RCL) mixes normal components of scales $s$ and $10s$ with masses 0.97 and 0.03 on both streams. It mixes densities for ordinary reports and tail probabilities for rails. We use responsibility-weighted curvature and backtracking on the actual mixture cost. The mixture need not be convex.
+
+\subsection{Action selection}
+Figure~\ref{fig:flow} summarizes the algorithm. For each grid point construct features from disagreement, amplitudes, jumps, spreads, interval duration, coverage, votes, exclusion flags and each action's departure from the primary. Apply a log transform after capping at 100. A ridge model with penalty 10 predicts absolute error in primary noise units, capped at 100 during fitting. Its eleven choices comprise B0, B2, B4--B6, original K-MRDS, AB and its timing variant, GCL, RCL and temporal replacement (TB2). Clip predicted costs below at zero. For primary cost $c_p$ and minimum cost $c_*$ use
+\begin{equation}
+ s=(c_p-c_*)/(1+c_p).
+\end{equation}
+This is a decision score without a probability interpretation.
+
+\begin{enumerate}
+\item Detect runs and compute votes and $U$.
+\item Form action values and choose the minimum predicted cost, denoted $h$.
+\item Require a primary vote and secondary support. Accept $h$ if $s\geq0.35$, a primary gap occurs or Eq.~\ref{eq:guard} holds away from gaps and rails.
+\item Else return B0. Store the score and decision flag.
+\end{enumerate}
+Risk always takes the minimum. A soft policy interpolates between B0 and $h$ with weight $s$. Rule uses RCL at rails, B2 for holds or gaps and the timing variant elsewhere on primary votes. TB2 applies B2 only on the original temporal vote. A two-state path minimizes heuristic vote costs with a switching penalty of four. With banded ordering, bounded state dimension and fixed line-search budget, $K$ smoothers with at most $I$ iterations on $m$ observations and $n$ nodes require order $KI(m+n)$ operations. General sparse factorization can incur additional fill. TB2 avoids iterative reconstruction.
+
+\section{Experimental design}
+\subsection{Prior evidence and development}
+Earlier studies examined 92 acquisition gaps of 254.75--314.69 ms in 15 Boreas Road Trip traversals \cite{lisus2026boreasrt}. Gaussian smoothing had lower mean error than the robust method in 17 of 18 cohort--axis combinations. Only acquisition gaps were natural. Subsequent controlled tests used a Regional recording on Boreas and two configurations of one NavINST Urban02 drive \cite{araujo2025navinst}. One used a separate KVH1750 gyro. Its acceleration target incorporated a median shift toward clean Xsens observations and omitted dynamic transport from KVH. It is alignment dependent. The other configuration and Boreas used pre-edit primary targets. All four historical hypotheses were only partially met, including an 11.13\% lateral clipping regression above a 5\% ceiling.
+
+In a retrospective comparison of 440 cases, the AB prediction matched the original scenario-dependent version in 340 cases, including all 32 yaw steps and all 32 yaw holds. AB lowered yaw step error inside the fault by 10.29--35.12\% against B2. It won only three yaw holds. GCL was added retrospectively. These data motivate testing the selector but provide no independent test of it.
+
+We fitted on 192 synthetic signals and screened on 216 other signals spanning 27 scenarios and four shifted sampling and noise settings. The screen included simultaneous faults, timing perturbations, vibration-scale mismatch, partial holds and common disturbances. A separate step experiment probes the conditional test (Fig.~\ref{fig:phase}). Among Rule, Risk, hard selective and gated soft policies we required unchanged healthy traces and minimized mean full-window RMSE divided by the primary scale. The hard policy (Selective) scored 4.48, behind TB2 at 3.80. Risk scored 3.40 but changed 61.0\% of healthy grid points. We kept the selection rule fixed.
+
+\subsection{Recording-level evaluation}
+We froze code, weights, thresholds, sample selection and endpoints internally before acquiring two previously unused recordings. There was no external timestamp. From the archived Boreas inventory we chose the smallest complete unexposed IMU pairs on distinct routes. Skyway and Regional share a vehicle and sensor configuration with earlier drives. We rotated DMU41 (about 200 Hz) and Aeva (about 100 Hz) into the Applanix frame, using the inherited $-11$ ms secondary correction. No alignment was fitted to test outcomes.
+
+Starting 30 s after common coverage began, we examined three-second windows at 10 s spacing. We required at least 540 and 250 observations, with maximum spacings below 20 and 40 ms. One Regional block failed coverage. The first ten eligible windows per traversal supplied yaw and lateral acceleration. The target was the pre-edit primary on the grid. This definition rewards leaving healthy values alone and does not measure absolute accuracy.
+
+We evaluated nine cases per axis and window. Six contributed equally to primary risk, comprising a signed primary step, primary hold, primary gap, secondary step, primary ramp and primary spike train. Onset was uniform from 0.4 to 1.55 s and duration from 0.6 to 1.3 s. Step magnitudes were 45--95\% of the imposed thresholds of 0.20 rad/s or 1.8 m/s$^2$. Spikes of twice the threshold occurred every nineteenth observation within the interval. Unchanged data, clipping alone and clipped spikes were additional cases. Edits occurred after geometric preparation and before estimator filtering. The synthetic limits were available throughout. Actual hardware saturation was not established.
+
+\subsection{Endpoints}
+We averaged fault-interval RMSE across windows within each regime and then equally across the six regimes. Full and outside-interval errors are separate. Rail-only masks were nonempty for three yaw and twelve lateral windows across both routes. Empty masks have undefined fault RMSE. We retained these cases in full-window analysis. Each method received the same damaged signals. The hidden target, cause, timing and mask entered scoring only.
+
+Our six hypotheses required success on both axes of both recordings. The minimum gain for selection and component comparisons was half a primary noise scale. This was also the allowed regression for preservation. These are engineering judgments. The supplement lists all conditions. With two dependent traversal clusters we report individual results and paired directions. Window resampling would not justify vehicle-level confidence intervals. There are no prospective significance claims.
+
+\section{Results}
+\begin{table}[t]
+\caption{Primary fault RMSE. R and S denote Regional and Skyway. Each column averages 60 controlled cases per method, drawn from ten windows. Lower is better.}\label{tab:primary}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule &\multicolumn{2}{c}{Yaw (rad/s)}&\multicolumn{2}{c}{Lateral (m/s$^2$)}\\
+Method&R&S&R&S\\\midrule
+\readtable{fault.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{waveforms.pdf}
+\caption{First eligible yaw step on each recording. Lines show every third grid value after alignment. The secondary is bias adjusted. B2 is the best fixed method on Regional yaw across the primary regimes. Shading marks suspected intervals above and accepted actions below. The dashed horizontal line marks the score threshold. Agreement of curves can obscure individual traces.}\label{fig:waves}
+\end{figure*}
+
+\subsection{Fixed versus selective restoration}
+Selective improved on AB on every traversal--axis mean (Table~\ref{tab:primary}). Yet TB2 beat Selective in every column, also on full-window errors. In Regional yaw, a two-state path achieved 0.01966 rad/s against 0.02384 for Selective. Skyway yaw favored change-based switching among the displayed methods. Direct B2 performed particularly well on lateral steps. On Skyway it achieved 0.3485 m/s$^2$ against 1.2757 for Selective. A policy that misses a sustained primary error retains that error even when a suitable alternative exists (Fig.~\ref{fig:waves}).
+
+An after-the-fact oracle chooses one fixed estimator for each window and case using its fault RMSE. Against the best fixed method per traversal and axis, Selective captured 36.1\% of the available mean gain for Skyway yaw and 1.7\% for Regional yaw. Both lateral fractions were negative. This comparison quantifies opportunity and cannot be used at inference.
+
+\begin{table}[t]
+\caption{Detection and attribution over all cases per traversal and axis. P and R are alert precision and event recall. A counts correct single-stream assignments including missed points in the denominator. C conditions on assignment.}\label{tab:attr}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}\toprule
+Trace&P&R&F1&A&C\\\midrule
+\readtable{attribution.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Detection does not establish attribution}
+An alert is a contiguous suspect run. Count an alert as supported if it overlaps any affected interval and count an interval as detected if it overlaps any alert. A single alert can cover multiple spikes. This lenient overlap convention helps explain the high F1 scores in Table~\ref{tab:attr}. Correct attribution falls sharply when unassigned points are included. In particular, the conditional lateral accuracy exceeds 0.96 while fewer than 0.34 of affected points receive a correct assignment.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\columnwidth]{coverage.pdf}
+\caption{RMSE on accepted points against their share of all grid samples. Circles around markers identify the fixed cut of 0.35. Each curve varies the score threshold while retaining gap and dominance exceptions.}\label{fig:coverage}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=.96\columnwidth]{failure.pdf}
+\caption{Post-evaluation check of Eq.~\ref{eq:guard}. Outside denotes a target outside the assumed feasible range. Harm denotes a larger absolute error after replacement. Counts are dependent grid points.}\label{fig:harm}
+\end{figure}
+
+At the chosen threshold, accepted actions covered 6.9--11.6\% of grid points including unchanged actions. Selective risk did not decrease consistently as coverage fell (Fig.~\ref{fig:coverage}). Overall errors charge each retained point its actual loss. The policy preserved all healthy yaw traces. On healthy Skyway lateral traces mean RMSE reached 0.05149 m/s$^2$, beyond the allowed 0.03. Skyway yaw gap error exceeded Gaussian smoothing by 0.00115 rad/s, also outside tolerance.
+
+A post-evaluation audit found that the target lay outside the computed range on 461 of 764 guarded lateral samples. Of those, 369 replacements increased error. No guarded yaw sample among 1,363 showed either event (Fig.~\ref{fig:harm}). The large lateral discrepancy challenges the assumed error budgets and exterior anchors. It does not contradict the conditional inequality.
+
+\subsection{Ablations and numerical behavior}
+The original yaw step ablation increased RMSE from 0.00120 to 0.08177 rad/s when temporal isolation was disabled. In the new experiment the same temporal decision paired with simple replacement outperformed learned routing. Removing deferral gave identical predictions on 322 of 360 cases. None of the six joint hypotheses met every condition. The contribution of adaptive routing remains unproven.
+
+Of 360 AB solves, 91 used the full 15 iterations. A diagnostic replay found only one of those 91 met the tolerance at iteration 15. Even with 50 iterations, 43 of the 91 missed tolerance. The RCL gradient criterion was missed in 53 cases. Finite final iterates remain scored. Median processor time was about 0.73 ms for detection, 0.50 ms for B2 and 38 ms for AB. The research batch with all alternatives took about 321 ms per three-second axis trace, excluding data preparation. These timings are offline measurements.
+
+\section{Discussion}
+Two separate choices determine performance. The first is which stream to distrust. The second is how to reconstruct the affected samples. A sustained step can defeat a robust loss initialized on the damaged trace, while a quiet hold can resemble genuine rest. An intervention policy can also spend most of its effort on clearly visible corruption and leave the harder errors unresolved. The direct detector comparison is therefore central to deciding whether extra optimization is warranted.
+
+On the evaluated mix, simple temporal replacement is preferable to our selector on both cost and accuracy. When the primary is reliable, preserving it is particularly effective against a secondary fault. In historical short gaps, ordinary Gaussian fusion often suffices. The censored model is relevant where a known physical limit actually produced the observation. The present data contain few yaw rail-only cases, and do not establish general behavior under saturation.
+
+The primary target contains sensor noise. Our score is restoration of a particular recording. An independent measurement could change rankings, especially in acceleration. The same vehicle supplied both new recordings and all severe faults were simulated. Earlier NavINST evidence concerns different algorithms and cannot establish transfer of this policy. The pointwise bounds require locally trustworthy observations that two channels cannot always supply. These limitations rule out treating the score as a calibrated safety measure.
+
+\section{Conclusion}
+A detectable disagreement can remain insufficient grounds for choosing a sensor or changing a waveform. The conditional test makes one source of harmful repair measurable. On two additional drives, a temporal detector with secondary replacement was more accurate than the proposed policy. Evidence for a more complex intervention rule would require reliable bounds, independent reference measurements and a consistent advantage over simple switching.
+
+\backmatter
+\section*{Availability and declarations}
+Derived scores and analysis code accompany this draft. Boreas Road Trip and NavINST inputs are attributed to their providers \cite{lisus2026boreasrt,araujo2025navinst}. Recorded data terms are CC BY 4.0. Transformations include alignment, controlled edits and subsampling. Raw objects are excluded. Human authors must confirm authorship, affiliations, contributions, funding, competing interests, ethics, consent, permissions and release terms. An OpenAI coding assistant developed code, performed numerical analyses, generated plots and drafted the text. Human verification and approval remain pending.
+\bibliography{references}
+\end{document}

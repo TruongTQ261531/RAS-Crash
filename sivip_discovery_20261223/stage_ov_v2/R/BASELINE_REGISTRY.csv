@@ -1,0 +1,43 @@
+method,implementation,trained,family
+Risk,Q/router.py,True,ridge policy
+BlindRisk,Q/router.py,True,ridge policy
+Soft,Q/router.py,True,ridge policy
+TB2,Q/router.py,False,fixed or ablation
+Markov,Q/router.py,False,fixed or ablation
+NoGuard,Q/router.py,True,ridge policy
+B2,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+Selective,Q/router.py,True,ridge policy
+NoDefer,Q/router.py,True,ridge policy
+Blend,Q/router.py,True,ridge policy
+Cold,Q/router.py,False,fixed or ablation
+Stable,Q/router.py,False,fixed or ablation
+AB,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+Nearest,Q/router.py,False,fixed or ablation
+NoBias,Q/router.py,False,fixed or ablation
+Change,Q/router.py,False,fixed or ablation
+TStable,Q/router.py,False,fixed or ablation
+A,Q/router.py,False,fixed or ablation
+NoLP,Q/router.py,False,fixed or ablation
+Residual,Q/router.py,False,fixed or ablation
+Rule,Q/router.py,False,fixed or ablation
+Student,Q/router.py,False,fixed or ablation
+Average,Q/router.py,False,fixed or ablation
+B,Q/router.py,False,fixed or ablation
+v1,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+RCL,R/mixture.py,False,fixed or ablation
+TRCL,Q/router.py,False,fixed or ablation
+GCL,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+NoTime,Q/router.py,False,fixed or ablation
+TGCL,Q/router.py,False,fixed or ablation
+StudentNoTime,Q/router.py,False,fixed or ablation
+B7,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+B4,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+Guard,Q/router.py,True,ridge policy
+TB4,Q/router.py,False,fixed or ablation
+MaskT,Q/router.py,False,fixed or ablation
+Gaussian,Q/router.py,False,fixed or ablation
+B5,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+MMCC,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+B6,R/BASELINE_IMPLEMENTATIONS,False,fixed or ablation
+TB6,Q/router.py,False,fixed or ablation
+B0,Q/router.py,False,fixed or ablation

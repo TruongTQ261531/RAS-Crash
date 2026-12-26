@@ -1,0 +1,50 @@
+{
+  "boreas-2024-12-04-12-19/imu/aeva_imu.csv": {
+    "bytes": 8583850,
+    "sha256": "43adfd5ba489e05ab45757f942ada6acbcbdef5756f92f51cbae457cd54b99eb"
+  },
+  "boreas-2024-12-04-12-19/imu/dmu_imu.csv": {
+    "bytes": 16137966,
+    "sha256": "bd362b6c1e0e01b1ce6d7d601d0c111b87210aa4deba10de667283640994f30c"
+  },
+  "boreas-2024-12-04-12-19/calib/T_aeva_lidar.txt": {
+    "bytes": 155,
+    "sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379"
+  },
+  "boreas-2024-12-04-12-19/calib/T_applanix_dmu.txt": {
+    "bytes": 159,
+    "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6"
+  },
+  "boreas-2024-12-04-12-19/calib/T_applanix_lidar.txt": {
+    "bytes": 147,
+    "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b"
+  },
+  "boreas-2024-12-04-12-19/calib/T_imu_aeva.txt": {
+    "bytes": 147,
+    "sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9"
+  },
+  "boreas-2024-12-03-13-34/imu/aeva_imu.csv": {
+    "bytes": 11040015,
+    "sha256": "e9d21ecff1622a8a8311b8e4d65b2630e787e308af04da3426e05d06b9e04661"
+  },
+  "boreas-2024-12-03-13-34/imu/dmu_imu.csv": {
+    "bytes": 20737123,
+    "sha256": "2f26feb28ba1a6f9cf3c5fae5aeee242185ced9a77d8968bf8dcae55c62e1ddd"
+  },
+  "boreas-2024-12-03-13-34/calib/T_aeva_lidar.txt": {
+    "bytes": 155,
+    "sha256": "1f1998bf5b2f8ab4412b831db288e3c277aadefa41133b6ead267191779aa379"
+  },
+  "boreas-2024-12-03-13-34/calib/T_applanix_dmu.txt": {
+    "bytes": 159,
+    "sha256": "6b892c50b515b61135336d43dd37cce25db00ef2908258c28e11d120c4e1e2e6"
+  },
+  "boreas-2024-12-03-13-34/calib/T_applanix_lidar.txt": {
+    "bytes": 147,
+    "sha256": "4864c4f38bc7446f76efb246d01a8942bc1ab9a16440ff2bf289de365096bf6b"
+  },
+  "boreas-2024-12-03-13-34/calib/T_imu_aeva.txt": {
+    "bytes": 147,
+    "sha256": "8a581c8b169d90f3df1d9353a6304d84d6e8e837dc484af688c95132b0ed44e9"
+  }
+}

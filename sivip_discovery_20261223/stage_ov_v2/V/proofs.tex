@@ -1,0 +1,19 @@
+\section{Conditional feasibility and decision loss}
+Let $x$ be $L$-Lipschitz. A corrected report $y_i$ at indicated $t_i$ has error at most $e_i$ when healthy. This includes noise, bias anchor error, transport error, and $L$ times clock uncertainty. Bias drift bounded by $D$ adds $D|t_i-t_b|$ relative to anchor time $t_b$. For interpolation with convex weights add $L\sum_i w_i|t_i-t|$ to the weighted errors. These bounds follow by the triangle inequality.
+\paragraph{Anchor test.}
+From assumed reliable exterior samples $a$ form
+$J(t)=\bigcap_a [y_a-r_a,y_a+r_a]$ with $r_a=e_a+L|t-t_a|$.
+Let $C_m$ be the corrected report interval at $t$ from sensor $m$.
+Suppose at least one stream is healthy here and the exterior bounds hold.
+Then $x(t)\in U=J\cap(C_1\cup C_2)$.
+If precisely one intersection is empty, the excluded stream must violate its model. If both are empty reject the assumptions. For a step of size $A$ on stream one, exclusion is certain if
+$|A|>2e_1+2\min_a r_a$,
+where $e_1$ includes healthy interpolation error and the entire interpolation stencil experiences the step. Indeed truth belongs to every exterior interval and each healthy report interval. The faulty center is at least $|A|-e_1$ from truth. Its interval therefore misses even the narrowest exterior interval under the stated separation. For a hold, substitute the change since inception for $A$. Without excitation the change can vanish.
+\paragraph{Decision test.}
+For nonempty bounded $U$, a proposed replacement $h$ strictly improves on $p$ for every feasible value exactly when
+\[
+ \max_{z\in\{\inf U,\sup U\}}(h-p)(h+p-2z)<0 .
+\]
+This follows by expanding the squared loss difference, affine in truth. If the actual truth is within distance $\eta$ of $U$, the upper bound increases by at most $2|h-p|\eta$. Summing gives an excess squared error bound over accepted samples, with zero excess on unchanged samples. It does not extend to unguarded repairs.
+\paragraph{Two worlds.}
+Choose two admissible grid motions $u,v$ agreeing outside a block and on any exterior interpolation stencils. Report $(H_1u,H_2v)$, assigning the other sensor's discrepancy to an additive fault under each truth. For identical noise laws the observation distributions coincide. Equal priors imply error probability at least one half for isolation. The triangle inequality gives maximum RMSE at least $\|u-v\|_2/(2\sqrt n)$ for a common estimate, also in expectation for randomized estimates. The midpoint attains this restricted minimax bound. An independent trusted observation separating the worlds invalidates the construction.

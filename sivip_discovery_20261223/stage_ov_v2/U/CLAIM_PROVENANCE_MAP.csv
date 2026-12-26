@@ -1,0 +1,25 @@
+section,claim,source,check,boundary
+Abstract,32 methods and 360 cases,T/ALL_METHOD_RESULTS.csv,U/verify.py,20 windows on same platform
+2,Prior studies,O/RELATED_WORK_VERIFIED.csv,O/SOURCE_VERIFICATION_LOG.json,inherited citations full text unavailable
+3,Conditional exclusion and harm,P/THEOREMS_AND_PROOFS.tex,P/verify.py,bounds may fail
+4,Features and votes,Q/evidence.py,R/BASELINE_FAIRNESS_TESTS/test_methods.py,offline only
+4,Estimation and risk,Q/router.py,S/train.py,synthetic supervision
+4,Mixture likelihood,R/mixture.py,R/BASELINE_FAIRNESS_TESTS/test_methods.py,no global optimum
+5,92 gaps and 17 of 18 means,O/data/NATURAL_RMSE.csv,U/check_paper.py,Boreas only
+5,Historical hypotheses,O/data/HYPOTHESIS_RECONCILIATION.csv,O/reconcile.py,promotion failed
+5,340 identical and yaw direction,O/data/scores.csv,O/reconcile.py,retrospective
+5,192 fit and 216 screen,S/screen.csv,S/EXTENDED_FAULT_PROTOCOL.json,synthetic
+5,Two new traversals,T/inputs.json,T/windows.csv,same vehicle pre-edit primary
+6,Fault full outside results,T/ALL_METHOD_RESULTS.csv,U/check_paper.py,60 cases per traversal-axis
+6,Attribution and coverage,T/EVENT_LEVEL_RESULTS.csv,U/derive.py,overlap not unique events
+6,Retrospective oracle,T/regret.csv,U/derive.py,no oracle inference
+6,Preservation and component outcomes,T/HYPOTHESIS_VERDICT_MATRIX.csv,U/verify.py,100 deterministic components
+6,Guard failure,U/conditional.csv,U/diagnose.py,post hoc
+6,Timing and cap,T/ALL_METHOD_RESULTS.csv,U/AB_CAP_DIAGNOSTIC.csv,offline finite iterates
+6,Historic temporal ablation,O/data/HISTORICAL_ABLATION.csv,R/FACTORIAL_ABLATION_REPORT.md,historical v1
+Figure 1,Phase map,P/IDENTIFIABILITY_PHASE_DIAGRAMS/map.csv,P/verify.py,simulated
+Figure 2,Workflow,Q/router.py,Q/METHOD_SPECIFICATION.md,implementation
+Figure 3,First steps,U/trace_points.csv,U/diagnose.py,subsampled derived coordinates
+Figure 4,Risk curve,T/risk_curve.csv,U/check_paper.py,score not calibrated
+Figure 5,Feasibility violations,U/conditional.csv,U/verify.py,hull diagnostic
+Supplement,Scalar limits,P/legacy.md,P/verify.py,local only

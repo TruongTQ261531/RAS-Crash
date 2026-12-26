@@ -1,0 +1,220 @@
+{
+  "utc": "2026-12-26T22:04:42.047002+00:00",
+  "probes": [
+    [
+      "https://doi.org/10.1109/RCAE53607.2021.9638917",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1109/RCAE53607.2021.9638917",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1109/RCAE53607.2021.9638917",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.1109/JSEN.2024.3425589",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1109/JSEN.2024.3425589",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1109/JSEN.2024.3425589",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.1109/TAC.2020.2997315",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1109/TAC.2020.2997315",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1109/TAC.2020.2997315",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.1016/j.sigpro.2021.108215",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1016/j.sigpro.2021.108215",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1016/j.sigpro.2021.108215",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.1109/JSEN.2025.3536806",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1109/JSEN.2025.3536806",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1109/JSEN.2025.3536806",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.3390/s140508167",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.3390/s140508167",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.3390/s140508167",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.1080/02664763.2020.1810645",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.1080/02664763.2020.1810645",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.1080/02664763.2020.1810645",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://doi.org/10.3389/fams.2022.836349",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works/https://doi.org/10.3389/fams.2022.836349",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.crossref.org/works/10.3389/fams.2022.836349",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://link.springer.com/journal/11760",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://link.springer.com/journal/11760/submission-guidelines",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://link.springer.com/journal/11760/aims-and-scope",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://link.springer.com/journal/11760/how-to-publish",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://www.springernature.com/gp/editorial-policies/artificial-intelligence--ai-/25428500",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://www.scimagojr.com/journalsearch.php?q=6200180165&tip=sid",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://www.frdr-dfdr.ca/repo/dataset/8f8b4d74-3264-4e7d-b851-8a7b4e804cf8",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://navinst.github.io/platform",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://arxiv.org/html/2502.13863",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9196092/",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://www.mdpi.com/1424-8220/14/5/8167",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://www.frontiersin.org/journals/applied-mathematics-and-statistics/articles/10.3389/fams.2022.836349/full",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=asymmetric%20dual%20IMU%20identifiability%20observability",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=asynchronous%20multirate%20fusion%20robust%20smoothing%20Student%20t%20correntropy",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=Tobit%20censoring%20robust%20outlier%20smoothing",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=IMM%20Bayesian%20switching%20state%20space%20changepoint",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=mixture%20of%20experts%20selective%20risk%20learning%20defer%20ensemble%20algorithm%20selection",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=sensor%20fault%20accommodation%20uncertainty",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ],
+    [
+      "https://api.openalex.org/works?per_page=5&search=Signal%20Image%20and%20Video%20Processing%20inertial%20restoration%202026",
+      "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      0
+    ]
+  ]
+}

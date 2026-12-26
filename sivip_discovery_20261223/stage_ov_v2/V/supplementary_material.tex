@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\makeatletter\let\readtable\@@input\makeatother
+\title{Supplementary material\\Selective reconstruction of asynchronous vehicle inertial signals}
+\date{}
+\begin{document}
+\maketitle
+\input{proofs}
+\paragraph{Limits.} With noiseless constant motion zero and a corrupted exterior anchor at ten, a zero slope model can exclude a true report at zero and accept a false report at ten. Conversely, identical observations during rest cannot reveal a hold. Even correct identification of a fault does not imply observability of arbitrary motion between samples.
+
+\section{Robust weighting and censoring}
+For a normalized primary discrepancy $u$ and a healthy secondary at zero the first scalar pull fraction at zero is $w_1(u)/(w_1(u)+\alpha_e)$. A required fraction at most $\gamma\in(0,1)$ gives a weight ceiling $a=\alpha_e\gamma/(1-\gamma)$ for $\alpha_e>0$. When $a\geq1$ every unit-normalized weight qualifies. For $0<a<1$, inversion gives minimum magnitudes $k/a$, $\sqrt{\nu(1/a-1)}$ and $c\sqrt{2\log(1/a)}$ for Huber, normalized Student and Welsch weights. Raw Student weights $(\nu+1)/(\nu+u^2)$ need the factor $\nu/(\nu+1)$ for this comparison. Scaling data weights also changes their balance against regularization. Half-rate precision scaling is illustrative only.
+
+Set $A=w_1(u-x)$ and $B=\alpha w_2(\sqrt{\alpha}x)$. For positive even nonincreasing radial weights, $T=uA/(A+B)$ is nondecreasing on $[0,r]$ for $0<r<u$. Thus invariance is equivalent to $A(r)(u/r-1)\leq B(r)$. Continuity then ensures a fixed point. A uniform Lipschitz constant below one suffices for contraction. Local derivative magnitude below one gives local attraction. For fixed $x$, the Huber limit is $k/[\alpha w_2(\sqrt{\alpha}x)]$. It equals $k/\alpha$ in the unit core. At $\alpha=0.25,k=1.345,r=0.95,u=1$ both weights are one, giving $T=0.8$. Student with $\nu=2.5,\alpha=0.25,r=1,u=100$ gives $T(1)\approx0.112$. These examples rule out unconditional Huber failure and exclusive retention by Welsch. No scalar argument proves global convergence of the coupled solver.
+
+For RCL let $\ell_j$ be the negative log density or negative log tail for component $j$ with prior mass $\pi_j$. Differentiate $-s_1^2\log\sum_j\pi_j\exp(-\ell_j)$. The gradient is $s_1^2\sum_j r_j\nabla\ell_j$ with normalized responsibilities $r_j$. The exact Hessian subtracts the scaled covariance of component gradients from their averaged curvature. Dropping that subtraction produces a positive curvature model. For rail sign $d$, $z=(dp-\tau)/s$ and $\lambda=\phi(z)/\Phi(z)$, derivatives before common scaling are $-d\lambda/s$ and $\lambda(z+\lambda)/s^2$. The mixture is evaluated in log space. Zero contamination recovers GCL. No rail gives the ordinary mixture. Smoothness and relative bias penalties are shared with GCL. The finite last iterate is retained when the infinity norm of the gradient misses $10^{-6}$.
+
+\section{Design and inference}
+Each traversal contributes ten windows. Nine cases on two axes yield 180 evaluations per traversal per method. Six cases have equal weight for the primary endpoint. A fault mask uses the indicated interval for steps, gaps, holds and ramps. Spike and rail support comes from interpolating the indicator of a changed primary observation, thresholded above 0.01. The other cases remain in the secondary endpoints. RMSE is taken before averaging. Correct attribution counts assignments on the affected grid. Conditional attribution excludes unassigned points. Harm compares absolute error with primary interpolation, using a numerical tolerance of $10^{-10}$. Coverage includes acceptance of unchanged values. Full-window RMSE includes fallback. Signed cumulative error is the grid sum of errors times 0.005 s. Integrated absolute error places the modulus inside that sum.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Condition&Met&Missed\\\midrule
+\readtable{checks.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+The counts concern component inequalities. Each hypothesis required all its components. Attribution required a 0.05 gain against each of two rules. Selection required an improvement by half a nominal primary scale against twelve controls. Preservation allowed a half-scale loss on healthy full-window and gap fault RMSE. Deferral required retaining 90\% of zero-cut offers, avoiding one harmful change per 600 points on average and limiting overall regression to half a scale. Transfer required no mean regression against B2, TB2 and AB. Increment required a half-scale gain over three ablations. These tests are deterministic decisions for the observed traversals. There is no assumption that the components are independent.
+
+\section{Additional results}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Full window &\multicolumn{2}{c}{Yaw (rad/s)}&\multicolumn{2}{c}{Lateral (m/s$^2$)}\\
+Method&Regional&Skyway&Regional&Skyway\\\midrule
+\readtable{rmse.tex}
+\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Outside fault &\multicolumn{2}{c}{Yaw (rad/s)}&\multicolumn{2}{c}{Lateral (m/s$^2$)}\\
+Method&Regional&Skyway&Regional&Skyway\\\midrule
+\readtable{outside.tex}
+\bottomrule\end{tabular}
+\end{center}
+Both tables use the 60 primary cases per traversal and axis. B4 and GCL coincide in the absence of rail-band readings. An isolated spike train is not clipped in this subset. The reported oracle for each case takes the lowest fault RMSE among B0, B2, B4, B5, B6, both historical robust versions, the timing variant, GCL, RCL, MMCC and masked Student. The fraction captured is $(F-S)/(F-O)$ for best fixed mean $F$, selective mean $S$ and oracle mean $O$. It can be negative.
+
+\section{Reproduction boundaries}
+Original signal providers are Lisus et al., Boreas Road Trip, DOI 10.1177/02783649261479362, and Marques de Araujo et al., NavINST data DOI 10.20383/103.01089. Historical sensor configurations include a remaining Livox model discrepancy. Preprocessing, alignment and scalar edits are changes to source signals. The companion package provides input hashes and derived scores. The new recordings permit a replay of the additional traversal experiment with lawfully obtained data. Historical raw sensor replay needs a separate repository checkout and cache. An independent external replication and human approval remain outstanding.
+\end{document}

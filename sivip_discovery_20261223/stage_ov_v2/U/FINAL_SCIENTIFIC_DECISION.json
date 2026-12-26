@@ -1,0 +1,20 @@
+{
+ "version":"v2.0 research draft",
+ "mathematical_correctness":"PASS",
+ "theoretical_originality":"INCONCLUSIVE",
+ "algorithmic_originality":"INCONCLUSIVE",
+ "experimental_strength":"PARTIAL",
+ "reference_validity":"PARTIAL",
+ "fairness":"PASS",
+ "statistical_strength":"PARTIAL",
+ "external_validity":"PARTIAL",
+ "practical_significance":"FAIL",
+ "reproducibility":"PASS",
+ "editorial_priority":"FAIL",
+ "venue_and_author_approval":"BLOCKED",
+ "H-V2":["FAIL","FAIL","FAIL","FAIL","FAIL","FAIL"],
+ "historical_promotion":"FAIL",
+ "active":["IMPLEMENTATION_COMPLETE","NUMERICAL_VERIFICATION_PASS","MANUSCRIPT_BUILD_PASS","REPRODUCIBILITY_PASS","AUTHOR_REVIEW_REQUIRED","SUBMISSION_HOLD"],
+ "scope":"Numerical verification applies to arithmetic and tests. Internal reproducibility covers new raw T and derived scores. No general convergence or selection advantage.",
+ "recommendation":"Reject (-2) as a proposed algorithm. Reconsider as empirical study after independent reference and novelty review."
+}

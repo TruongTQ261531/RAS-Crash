@@ -1,0 +1,14 @@
+{
+  "files": 145,
+  "tables": 5,
+  "quantitative_figures": 4,
+  "tests": 7,
+  "checks": {
+    "rows": 20592,
+    "tests": 3456,
+    "gates": 100,
+    "curves": 2880,
+    "status": "PASS"
+  },
+  "raw": false
+}

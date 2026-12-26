@@ -1,0 +1,16 @@
+{
+  "main": {
+    "pages": 9,
+    "fonts_embedded": true,
+    "overfull": 0,
+    "undefined": 0,
+    "rendered": true
+  },
+  "supplementary_material": {
+    "pages": 4,
+    "fonts_embedded": true,
+    "overfull": 0,
+    "undefined": 0,
+    "rendered": true
+  }
+}

@@ -1,0 +1,40 @@
+[{
+  "status": "PASS_DERIVED",
+  "base_commit": "fc7e74aaf0e41bb7e39191cb119d31e1ff0aa524",
+  "cache_claims_reconciled": 8,
+  "raw_bytes_present": false,
+  "raw_replay_here": false,
+  "score_sha256": "ee8ee6d333a0002545143243745813838c88743c90034c1d919e90f1ac6d248d",
+  "matched_groups": 440,
+  "unique_rows": 6160,
+  "historical_exact_rows": 5720,
+  "nulls_exact_rows": 5720,
+  "methods": 14,
+  "controls": 13,
+  "verified_prior_manifests": {
+    "stage_l_inputs": 42,
+    "stage_m_supplied": 11,
+    "stage_m_integration": 10
+  },
+  "new_solve_statuses": {
+    "CONVERGED_LINEAR": 326,
+    "CONVERGED_NEWTON": 114
+  },
+  "new_censored_samples": 20632,
+  "new_max_gradient": 1.5152291015126107e-07,
+  "new_max_iterations": 8,
+  "cell_means": 1176,
+  "paired_cell_comparisons": 1092,
+  "figure_ratios": 9,
+  "classification": "derived score verification; Stage M reported raw replay; no new prospective data"
+},
+{
+  "status": "PASS",
+  "derived_outputs": 6,
+  "manuscript_exhibits": 5,
+  "groups": 440,
+  "rows": 6160,
+  "historical_exact_rows": 5720,
+  "raw_replay": false
+}
+]

@@ -1,0 +1,8 @@
+{
+  "exact_except_time_and_memory": {
+    "ALL_METHOD_RESULTS": 11520,
+    "EVENT_LEVEL_RESULTS": 360,
+    "SELECTIVE_RISK_RESULTS": 2880
+  },
+  "scope": "T only, same inputs, separate environment and checkpoint directory"
+}

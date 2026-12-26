@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>K-MRDS v2.0 | Báo cáo nghiên cứu</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{font:17px/1.62 system-ui,sans-serif;color:#153143;background:#edf2f2}
+  body{max-width:1100px;margin:3vw auto;background:white;padding:4vw;box-shadow:0 4px 20px #152e4212}
+  h1{font-size:2rem;line-height:1.25;color:#12394f;margin-top:2rem;border-bottom:4px solid #198175;padding-bottom:.8rem}
+  h2{font-size:1.34rem;color:#145e62;margin:2.5rem 0 .3rem}
+  a{color:#155e73;text-decoration:none}a:hover{text-decoration:underline}
+  strong{color:#962c14}
+  nav ul{list-style:none;padding:0;columns:2}nav li{break-inside:avoid}
+  nav>ul{columns:1;background:#eef6f5;border-left:4px solid #198175;padding:1rem 1.5rem}nav>ul>li>a{font-weight:700}
+  p,td{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.86rem}
+  td,th{padding:.6rem .7rem;text-align:left;border-bottom:1px solid #c9d9df}
+  tr:nth-child(even){background:#f1f6f7}th{background:#12394f;color:white}
+  pre{padding:1rem;background:#153143;color:#eaf9f7;font-size:.83rem;overflow:auto}
+  @media(max-width:670px){nav ul{columns:1}table{display:block;overflow:auto}th,td{min-width:6em}}
+  @media print{body{margin:0;padding:0;box-shadow:none}nav{display:none}tr,h2{break-inside:avoid}h2{break-after:avoid}th{color:black}}
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#k-mrds-v20--báo-cáo-thực-nghiệm-và-bàn-giao"
+id="toc-k-mrds-v20--báo-cáo-thực-nghiệm-và-bàn-giao">K-MRDS v2.0 — Báo
+cáo thực nghiệm và bàn giao</a>
+<ul>
+<li><a href="#a-công-việc" id="toc-a-công-việc">A. Công việc</a></li>
+<li><a href="#b-tệp" id="toc-b-tệp">B. Tệp</a></li>
+<li><a href="#c-tổng-hợp-p0p2" id="toc-c-tổng-hợp-p0p2">C. Tổng hợp
+P0–P2</a></li>
+<li><a href="#d-tính-mới" id="toc-d-tính-mới">D. Tính mới</a></li>
+<li><a href="#e-toán-học" id="toc-e-toán-học">E. Toán học</a></li>
+<li><a href="#f-thuật-toán" id="toc-f-thuật-toán">F. Thuật toán</a></li>
+<li><a href="#g-dữ-liệu" id="toc-g-dữ-liệu">G. Dữ liệu</a></li>
+<li><a href="#h-kết-quả-thực-nghiệm" id="toc-h-kết-quả-thực-nghiệm">H.
+Kết quả thực nghiệm</a></li>
+<li><a href="#i-đối-chiếu-v13" id="toc-i-đối-chiếu-v13">I. Đối chiếu
+v1.3</a></li>
+<li><a href="#j-đối-chứng" id="toc-j-đối-chứng">J. Đối chứng</a></li>
+<li><a href="#k-giả-thuyết" id="toc-k-giả-thuyết">K. Giả thuyết</a></li>
+<li><a href="#l-độ-bền-số" id="toc-l-độ-bền-số">L. Độ bền số</a></li>
+<li><a href="#m-thất-bại" id="toc-m-thất-bại">M. Thất bại</a></li>
+<li><a href="#n-giới-hạn" id="toc-n-giới-hạn">N. Giới hạn</a></li>
+<li><a href="#o-phản-biện" id="toc-o-phản-biện">O. Phản biện</a></li>
+<li><a href="#p-bản-thảo-và-gói-kiểm-chứng"
+id="toc-p-bản-thảo-và-gói-kiểm-chứng">P. Bản thảo và gói kiểm
+chứng</a></li>
+<li><a href="#q-tác-giả-xác-nhận" id="toc-q-tác-giả-xác-nhận">Q. Tác giả
+xác nhận</a></li>
+<li><a href="#r-tái-lập" id="toc-r-tái-lập">R. Tái lập</a></li>
+<li><a href="#s-phần-còn-thiếu" id="toc-s-phần-còn-thiếu">S. Phần còn
+thiếu</a></li>
+</ul></li>
+<li><a href="#đánh-giá-nội-bộ-theo-từng-tiêu-chí"
+id="toc-đánh-giá-nội-bộ-theo-từng-tiêu-chí">Đánh giá nội bộ theo từng
+tiêu chí</a></li>
+</ul>
+</nav>
+<h1 id="k-mrds-v20--báo-cáo-thực-nghiệm-và-bàn-giao">K-MRDS v2.0 — Báo
+cáo thực nghiệm và bàn giao</h1>
+<p><strong>SUBMISSION_HOLD · AUTHOR_REVIEW_REQUIRED</strong></p>
+<p>Không đạt mục tiêu Accept hay Strong Accept. Mỗi giả thuyết H-V2 đều
+trượt ít nhất một điều kiện đã khóa. Không nâng cấp phương pháp thành
+lựa chọn mặc định. Có thể phát triển thành nghiên cứu thực nghiệm về
+khoảng cách giữa phát hiện lỗi và quyết định sửa tín hiệu.</p>
+<h2 id="a-công-việc">A. Công việc</h2>
+<p>Kiểm tra commit 30d96c1d4ea2bd1654751334837bc52d2072c5a2, bộ Stage N,
+đối soát kết quả G–M, xây dựng mô hình toán, cài đặt và kiểm thử, huấn
+luyện trên mô phỏng, khóa nội bộ, đánh giá trên hai bản ghi mới, kiểm
+toán số, viết và biên dịch bản thảo, thử gói đã giải nén. Không push,
+merge vào main, gửi tạp chí hay công khai dữ liệu.</p>
+<h2 id="b-tệp">B. Tệp</h2>
+<p>Toàn bộ sản phẩm mới thuộc sivip_discovery_20261223/stage_ov_v2. O–V
+lần lượt là kiểm toán, lý thuyết, thuật toán, đối chứng, phát triển,
+đánh giá mới, xác minh và bản thảo. FILES.sha256 liệt kê từng tệp. Không
+sửa 706 đường dẫn đã theo dõi. Xem O/before.sha256 và O/after.sha256.
+Bản ghi gốc nằm ngoài Git.</p>
+<h2 id="c-tổng-hợp-p0p2">C. Tổng hợp P0–P2</h2>
+<p>Nhóm ưu tiên dưới đây là cách phân loại công việc để bàn giao. Kết
+quả khoa học và trạng thái thi hành được báo riêng.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Work item</th>
+<th>Previous status</th>
+<th>New status</th>
+<th>Evidence</th>
+<th>Remaining issue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0 bảo toàn và kiểm toán</td>
+<td>v1.3, promotion thất bại</td>
+<td>PASS số học, giữ FAIL</td>
+<td>O/identity.json và O/signed_rank.csv</td>
+<td>Thiếu log dừng cũ</td>
+</tr>
+<tr class="even">
+<td>P0 nhận dạng</td>
+<td>Hai thế giới</td>
+<td>PASS có điều kiện</td>
+<td>P/THEOREMS_AND_PROOFS.tex</td>
+<td>Giả định neo có thể sai</td>
+</tr>
+<tr class="odd">
+<td>P0 lựa chọn</td>
+<td>Không có chọn thích nghi</td>
+<td>Cài đặt xong, FAIL ưu thế</td>
+<td>Q/router.py và T/primary.csv</td>
+<td>TB2 tốt hơn</td>
+</tr>
+<tr class="even">
+<td>P0 đối chứng</td>
+<td>14 phương pháp lịch sử</td>
+<td>PASS triển khai</td>
+<td>R/BASELINE_REGISTRY.csv</td>
+<td>HOLD tối ưu hóa</td>
+</tr>
+<tr class="odd">
+<td>P1 kiểm tra độ bền</td>
+<td>Ít dạng lỗi</td>
+<td>PARTIAL</td>
+<td>S/ROBUSTNESS_RESULTS.csv</td>
+<td>Mô phỏng</td>
+</tr>
+<tr class="even">
+<td>P1 kiểm chứng mới</td>
+<td>Urban03 bị chặn</td>
+<td>Đã chạy, FAIL 6 giả thuyết</td>
+<td>T/gates.csv</td>
+<td>Cùng xe</td>
+</tr>
+<tr class="odd">
+<td>P1 tham chiếu</td>
+<td>KVH dịch trung vị</td>
+<td>BLOCKED</td>
+<td>S/REFERENCE_CORRECTION_REPORT.md</td>
+<td>Không có lát Urban02</td>
+</tr>
+<tr class="even">
+<td>P1 ưu tiên khoa học</td>
+<td>Chưa xác minh toàn văn</td>
+<td>BLOCKED</td>
+<td>O/SOURCE_VERIFICATION_LOG.json</td>
+<td>Cần quyền truy cập nguồn</td>
+</tr>
+<tr class="odd">
+<td>P2 kiểm toán và artifact</td>
+<td>Dẫn xuất lịch sử</td>
+<td>PASS phạm vi mới</td>
+<td>CLEANROOM_RECEIPT.json và U/RAW_REPLAY.json</td>
+<td>Chưa tái lập bên ngoài</td>
+</tr>
+<tr class="even">
+<td>P2 bài báo</td>
+<td>v1.3</td>
+<td>PDF hoàn tất, HOLD</td>
+<td>V/main.pdf</td>
+<td>Tác giả và yêu cầu SIViP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-tính-mới">D. Tính mới</h2>
+<p>Tám công trình gần nhất được lập bảng O/RELATED_WORK_VERIFIED.csv. Có
+thêm 36 đầu mối chưa xác minh trong O/SEARCH_LEADS.csv. 43 truy vấn DOI,
+OpenAlex, Crossref, toàn văn, nguồn dữ liệu và chính sách gặp 403. Mô
+hình chuyển trạng thái, chọn chuyên gia, ước lượng bền vững và kiểm
+duyệt đều có tiền lệ. Không đủ căn cứ tuyên bố đầu tiên hoặc ưu thế tổng
+quát.</p>
+<h2 id="e-toán-học">E. Toán học</h2>
+<p>Từ chặn độ dốc, sai lệch giờ và các mẫu lân cận, xây dựng miền giá
+trị khả thi cho từng cảm biến. So sánh chênh lệch tổn thất bình phương
+tại hai đầu miền để quyết định sửa có lợi trong mọi trường hợp thuộc
+miền hay không. Đã chứng minh điều kiện loại trừ một báo cáo, sai số khi
+miền bị lệch và giới hạn hai thế giới. Kiểm tra lại chuẩn hóa Student,
+giới hạn Huber, bước nội suy và phản ví dụ. Không có bảo đảm hội tụ toàn
+cục. Xem P và bản phụ lục.</p>
+<h2 id="f-thuật-toán">F. Thuật toán</h2>
+<p>Bộ phát hiện tìm khoảng bất thường từ dữ liệu quan sát. Mô hình ridge
+dự đoán tổn thất tuyệt đối cho 11 lựa chọn. Selective dùng phiếu quy
+lỗi, độ tin cậy tương đối và điều kiện miền khả thi, giữ nội suy sơ cấp
+nếu từ chối. Có cả quy tắc vật lý, chuyển cứng, trộn mềm, mô hình hai
+trạng thái, GCL và hỗn hợp kiểm duyệt RCL. Ngưỡng 0,35 là điểm quyết
+định. Chưa hiệu chuẩn xác suất. Xem Q/METHOD_SPECIFICATION.md.</p>
+<h2 id="g-dữ-liệu">G. Dữ liệu</h2>
+<p>192 tín hiệu mô phỏng huấn luyện, 216 tín hiệu mới để sàng lọc gồm 27
+tình huống. Hai bản ghi Boreas-RT Skyway và Regional không có trong nhật
+ký sử dụng trước. Đã khóa mã, tham số và giao thức trước khi tải 12 tệp,
+tổng 56.500.170 byte. Trần còn lại tối đa 13.065.439 byte trước các
+khoản chưa đo. Không tải lại. Hai lượt trên cùng xe, tuyến đã biết, 21
+đoạn được xét, 20 đoạn đủ điều kiện. Mỗi đoạn 3 giây, hai trục, chín
+tình huống. Đích là tín hiệu sơ cấp trước khi chèn lỗi. Chỉ các khoảng
+mất dữ liệu lịch sử là quan sát tự nhiên. Các lỗi nặng đều nhân tạo.</p>
+<h2 id="h-kết-quả-thực-nghiệm">H. Kết quả thực nghiệm</h2>
+<p>T/ALL_METHOD_RESULTS.csv có 11.520 dòng, T/EVENT_LEVEL_RESULTS.csv có
+360 dòng, T/SELECTIVE_RISK_RESULTS.csv có 2.880 dòng.
+S/ROBUSTNESS_RESULTS.csv có 9.072 dòng. T/STATISTICAL_ANALYSIS.csv chứa
+đầy đủ so sánh ghép cặp. Rủi ro chính lấy trung bình RMSE từng khoảng
+lỗi cho sáu tình huống có trọng số bằng nhau. Bảng sau theo thứ tự
+Regional rồi Skyway.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phương pháp</th>
+<th style="text-align: right;">Yaw R rad/s</th>
+<th style="text-align: right;">Yaw S rad/s</th>
+<th style="text-align: right;">Ngang R m/s²</th>
+<th style="text-align: right;">Ngang S m/s²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AB</td>
+<td style="text-align: right;">0,02802</td>
+<td style="text-align: right;">0,01496</td>
+<td style="text-align: right;">0,3938</td>
+<td style="text-align: right;">0,6912</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td style="text-align: right;">0,02424</td>
+<td style="text-align: right;">0,02302</td>
+<td style="text-align: right;">0,3682</td>
+<td style="text-align: right;">0,4428</td>
+</tr>
+<tr class="odd">
+<td>TB2</td>
+<td style="text-align: right;">0,01974</td>
+<td style="text-align: right;">0,00799</td>
+<td style="text-align: right;">0,3688</td>
+<td style="text-align: right;">0,5534</td>
+</tr>
+<tr class="even">
+<td>Markov</td>
+<td style="text-align: right;">0,01966</td>
+<td style="text-align: right;">0,00799</td>
+<td style="text-align: right;">0,3674</td>
+<td style="text-align: right;">0,5519</td>
+</tr>
+<tr class="odd">
+<td>Selective</td>
+<td style="text-align: right;">0,02384</td>
+<td style="text-align: right;">0,00995</td>
+<td style="text-align: right;">0,3816</td>
+<td style="text-align: right;">0,5770</td>
+</tr>
+</tbody>
+</table>
+<h2 id="i-đối-chiếu-v13">I. Đối chiếu v1.3</h2>
+<p>v1.3 là bản thảo mô tả AB. Trong 440 ca lịch sử có 340 dự đoán AB
+trùng v1 theo kịch bản. Trùng toàn bộ 312 ngoài F4 và F7, bao gồm 32 ca
+yaw F5 và 32 ca yaw F8. 17/18 trung bình nhóm–trục cho 92 khoảng mất dữ
+liệu tự nhiên nghiêng về Gaussian. H1–H4 vẫn PARTIAL, promotion FAIL. H2
+hồi quy 11,13% vượt mức 5%. Chỉ so trực tiếp AB và v2 trên cùng dữ liệu
+mới. Không coi hai giao thức là tương đương.</p>
+<h2 id="j-đối-chứng">J. Đối chứng</h2>
+<p>Selective tốt hơn AB trong bốn tổ hợp nhưng đều thua TB2. B2 độc lập
+tốt hơn Selective ở cả hai phép thử gia tốc. Hiệu quả tùy tỷ lệ bước và
+giữ mẫu, xem O/prevalence.csv và T/prevalence.csv. Chỉ số thu hồi lợi
+ích so với phương pháp cố định tốt nhất là 36,1% cho yaw Skyway và 1,7%
+cho yaw Regional, âm ở cả hai trục ngang. Oracle chỉ dùng sau đánh giá.
+Chi phí CPU trung vị khoảng 0,73 ms cho phát hiện, 0,50 ms cho B2 và 38
+ms cho AB. Không suy diễn độ trễ trực tuyến.</p>
+<h2 id="k-giả-thuyết">K. Giả thuyết</h2>
+<p>Số điều kiện đạt trên tổng số lần lượt là 3/8, 30/48, 6/8, 4/12, 6/12
+và 1/12. Cả sáu kết luận chung đều FAIL. Đã tái tính 210 so sánh cũ với
+Wilcoxon và Holm. Hai lượt xe không đủ cho kiểm định quần thể mới. Phân
+tích bỏ từng cửa sổ chỉ mang tính nhạy cảm. Không có bằng chứng tương
+đương thống kê.</p>
+<h2 id="l-độ-bền-số">L. Độ bền số</h2>
+<p>140 phép giải kiểm tra 5, 10, 15, 30 và 50 vòng lặp với hai khởi tạo.
+Trong 91 ca AB mới chạm 15 vòng chỉ một ca đạt dung sai ở vòng cuối, 43
+ca vẫn chưa đạt sau 50. 53 ca RCL chưa đạt dung sai được giữ nguyên. Quy
+tắc làm tròn khoảng cách thời gian tới micro giây ổn định hơn tại biên
+15 ms nhưng không làm thay đổi dự đoán trên 360 ca mới. Chưa phân giải
+được nguyên nhân dừng cho 174 ca lịch sử.</p>
+<h2 id="m-thất-bại">M. Thất bại</h2>
+<p>F1 chồng lấn khoảng lỗi cao nhưng chỉ quy đúng cảm biến ở khoảng
+32–60% số mẫu bị tác động. Trên 764 mẫu gia tốc ngang mà phép kiểm tra
+ủng hộ thay thế, 461 đích nằm ngoài khoảng giả định và 369 thay đổi có
+hại. Trên yaw tương ứng có 1.363 mẫu và không có thay đổi có hại trong
+nhóm đó. Không suy rộng cho mọi can thiệp. Lỗi khỏe gia tốc Skyway và
+mất mẫu yaw Skyway vượt mức cho phép.</p>
+<h2 id="n-giới-hạn">N. Giới hạn</h2>
+<p>Đích trước chèn lỗi ưu ái giữ nguyên sơ cấp. Cả hai lượt xe mới đều
+không có tham chiếu vật lý độc lập. Chỉ ba cửa sổ yaw có mặt nạ cắt
+ngưỡng đơn thuần khác rỗng. Hai cấu hình NavINST lịch sử cùng Urban02.
+Chưa thể xác minh Livox theo bản ghi hoặc vận chuyển gia tốc tham chiếu
+KVH sang Xsens. Chưa kiểm tra lỗi phần cứng nghiêm trọng tự nhiên.</p>
+<h2 id="o-phản-biện">O. Phản biện</h2>
+<p>Bảng 28 tiêu chí ở phần cuối. Đánh giá nội bộ −2 cho đề xuất thuật
+toán. Nên giữ bài để tác giả cân nhắc cách trình bày kết quả âm và giá
+trị của điều kiện nhận dạng. Chưa đủ cơ sở ưu tiên biên tập cao.</p>
+<h2 id="p-bản-thảo-và-gói-kiểm-chứng">P. Bản thảo và gói kiểm chứng</h2>
+<p>V/main.pdf 9 trang, V/supplementary_material.pdf 4 trang kèm mã
+nguồn, bản đồ tuyên bố và tài liệu nộp bài dự thảo.
+V/reviewer_artifact.zip đã kiểm CRC, SHA-256, chạy tách biệt và biên
+dịch lại. 17 kiểm thử lịch sử và 7 kiểm thử mới đạt. Tái lập T từ raw
+cache trong môi trường Python độc lập khớp tuyệt đối ngoài thời gian và
+bộ nhớ. Không có tái lập raw Stage M tại đây.</p>
+<h2 id="q-tác-giả-xác-nhận">Q. Tác giả xác nhận</h2>
+<p>Cần xác minh tác giả, đơn vị, ORCID, liên hệ, đóng góp, tài trợ,
+quyền sử dụng, xung đột, đạo đức, đồng thuận, công bố dữ liệu và hỗ trợ
+AI. Không tự khai đã được con người xác minh. Kiểm tra giới hạn trang,
+phản biện ẩn danh, lập chỉ mục theo năm và ngành, lựa chọn xuất bản và
+phí. Xem V/author_actions_required.md.</p>
+<h2 id="r-tái-lập">R. Tái lập</h2>
+<p>Tại thư mục giải nén mới dùng Python và các gói trong
+requirements.txt. Các lệnh chi tiết có trong README_REVIEWER.md.</p>
+<pre><code>python review.py
+(cd V &amp;&amp; bash build.sh)
+python -m T.field ../run/raw ../run/field
+python -m T.analyse
+python -m U.derive
+python -m U.verify</code></pre>
+<p>Hai lệnh đầu dùng gói đã giải nén. Các lệnh sau cần bộ nhớ đệm đúng
+mã băm T/inputs.json và thư mục chạy mới. Không tải thêm hay khóa lại
+giao thức.</p>
+<h2 id="s-phần-còn-thiếu">S. Phần còn thiếu</h2>
+<p>Urban03 chưa xác thực. Không có dữ liệu hiệu chỉnh NavINST cần thiết
+trong hạn mức. Còn thiếu toàn văn và quy định trực tiếp, đánh giá trên
+xe mới, xác minh ngoài nhóm tác giả và hiệu chuẩn xác suất. Chưa đạt
+điều kiện nộp bài.</p>
+<p>Kích hoạt IMPLEMENTATION_COMPLETE, NUMERICAL_VERIFICATION_PASS trong
+phạm vi kiểm tra số, MANUSCRIPT_BUILD_PASS, REPRODUCIBILITY_PASS trong
+phạm vi đã ghi, AUTHOR_REVIEW_REQUIRED và SUBMISSION_HOLD. Không kích
+hoạt DEVELOPMENT_VALIDATION_PASS, PROSPECTIVE_VALIDATION_PASS,
+SCIENTIFIC_EVIDENCE_PASS hay SUBMISSION_READY.</p>
+<h1 id="đánh-giá-nội-bộ-theo-từng-tiêu-chí">Đánh giá nội bộ theo từng
+tiêu chí</h1>
+<p>Điểm có dấu * lấy từ nhận xét v1.3 do người dùng cung cấp hoặc tiêu
+chí tương ứng trực tiếp. Các điểm còn lại do tôi tự đánh giá, kể cả toàn
+bộ cột v2.0. Đối chiếu chung với O/RESEARCH_BASELINE_AUDIT.md và bản PDF
+Stage N. Thang điểm từ −3 đến +3. Không cộng trung bình.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th style="text-align: right;">v1.3 score</th>
+<th style="text-align: right;">v2.0 score</th>
+<th>Evidence of improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SIViP scope alignment</td>
+<td style="text-align: right;">+3*</td>
+<td style="text-align: right;">+3</td>
+<td>V/main.tex, khôi phục tín hiệu ngoại tuyến</td>
+</tr>
+<tr class="even">
+<td>Research motivation</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">+2</td>
+<td>O/prevalence.csv, điểm đổi ưu thế giữa bước và giữ mẫu</td>
+</tr>
+<tr class="odd">
+<td>Research gap</td>
+<td style="text-align: right;">−1*</td>
+<td style="text-align: right;">0</td>
+<td>O/RESEARCH_GAP_AND_CONTRIBUTIONS.md, tách phát hiện và can
+thiệp</td>
+</tr>
+<tr class="even">
+<td>Originality</td>
+<td style="text-align: right;">−2*</td>
+<td style="text-align: right;">−1</td>
+<td>O/NOVELTY_FALSIFICATION_REPORT.md, chưa xác nhận ưu tiên</td>
+</tr>
+<tr class="odd">
+<td>Theoretical contribution</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td>P/THEOREMS_AND_PROOFS.tex, miền khả thi kiểm chứng được</td>
+</tr>
+<tr class="even">
+<td>Mathematical correctness</td>
+<td style="text-align: right;">+2*</td>
+<td style="text-align: right;">+2</td>
+<td>P/THEORY_NUMERICAL_VERIFICATION.csv, điều kiện cục bộ</td>
+</tr>
+<tr class="odd">
+<td>Algorithmic contribution</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">−1</td>
+<td>T/primary.csv, thua TB2 ở bốn tổ hợp</td>
+</tr>
+<tr class="even">
+<td>Identifiability analysis</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+2</td>
+<td>U/conditional.csv, đối chiếu vi phạm miền</td>
+</tr>
+<tr class="odd">
+<td>Automatic fault recognition</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">0</td>
+<td>T/detection.csv, còn bỏ sót quy lỗi</td>
+</tr>
+<tr class="even">
+<td>Adaptive estimator selection</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">−1</td>
+<td>T/regret.csv, tỷ lệ thu hồi âm cho gia tốc</td>
+</tr>
+<tr class="odd">
+<td>Uncertainty estimation</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">−1</td>
+<td>U/confidence_bins.csv, chưa hiệu chuẩn xác suất</td>
+</tr>
+<tr class="even">
+<td>Ablation quality</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td>R/COMPONENT_ATTRIBUTION.csv, có tương tác, chưa toàn phần</td>
+</tr>
+<tr class="odd">
+<td>Baseline competitiveness</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+2</td>
+<td>R/BASELINE_REGISTRY.csv, detector chung, hỗn hợp kiểm duyệt</td>
+</tr>
+<tr class="even">
+<td>Dataset quality</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td>S/DATASET_AND_EXPOSURE_REGISTRY.csv, thêm hai lượt</td>
+</tr>
+<tr class="odd">
+<td>Ground-truth validity</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">−1</td>
+<td>S/REFERENCE_CORRECTION_REPORT.md, mục tiêu trước chèn lỗi</td>
+</tr>
+<tr class="even">
+<td>Statistical rigor</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">+1</td>
+<td>T/STATISTICAL_ANALYSIS.csv, đối chiếu ghép cặp, hai cụm</td>
+</tr>
+<tr class="odd">
+<td>External validity</td>
+<td style="text-align: right;">−1*</td>
+<td style="text-align: right;">−1</td>
+<td>T/windows.csv, v2 chỉ thử trên một xe đã biết</td>
+</tr>
+<tr class="even">
+<td>Practical significance</td>
+<td style="text-align: right;">−1*</td>
+<td style="text-align: right;">−1</td>
+<td>T/primary.csv, đối chứng đơn giản tốt hơn</td>
+</tr>
+<tr class="odd">
+<td>Numerical robustness</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">−1</td>
+<td>U/AB_CAP_DIAGNOSTIC.csv, vẫn gặp giới hạn vòng lặp</td>
+</tr>
+<tr class="even">
+<td>Computational efficiency</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1</td>
+<td>T/EVENT_LEVEL_RESULTS.csv, nhiều lần giải tốn CPU</td>
+</tr>
+<tr class="odd">
+<td>Reproducibility</td>
+<td style="text-align: right;">+2*</td>
+<td style="text-align: right;">+2</td>
+<td>U/RAW_REPLAY.json, lặp độc lập trong cùng môi trường máy</td>
+</tr>
+<tr class="even">
+<td>Scientific transparency</td>
+<td style="text-align: right;">+3*</td>
+<td style="text-align: right;">+3</td>
+<td>T/HYPOTHESIS_VERDICT_MATRIX.csv, giữ mọi thất bại</td>
+</tr>
+<tr class="odd">
+<td>Literature completeness</td>
+<td style="text-align: right;">−2*</td>
+<td style="text-align: right;">−2</td>
+<td>O/SOURCE_VERIFICATION_LOG.json, truy cập bị chặn</td>
+</tr>
+<tr class="even">
+<td>Academic writing</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td>V/main.tex, giảm mã nội bộ</td>
+</tr>
+<tr class="odd">
+<td>Figure and table quality</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+2</td>
+<td>V/waveforms.pdf và V/phase.pdf, thêm sóng và miền lỗi</td>
+</tr>
+<tr class="even">
+<td>Technical formatting</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+<td>V/main.pdf, 9 trang, hướng dẫn hiện hành chưa xác minh</td>
+</tr>
+<tr class="odd">
+<td>Submission readiness</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">−2</td>
+<td>V/author_actions_required.md, chờ con người</td>
+</tr>
+<tr class="even">
+<td>Editorial priority</td>
+<td style="text-align: right;">−2*</td>
+<td style="text-align: right;">−2</td>
+<td>U/EDITORIAL_PRIORITY_ASSESSMENT.md, chưa chứng minh lợi ích
+thêm</td>
+</tr>
+</tbody>
+</table>
+<p>Khuyến nghị tổng thể với tư cách bài đề xuất thuật toán vẫn là Reject
+(−2). Giá trị nổi bật nhất là phép kiểm tra trực tiếp khi nào điều kiện
+lý thuyết cho phép sửa mẫu nhưng miền giả định không chứa tín hiệu đích.
+Xem U/ADVERSARIAL_REVIEW.md và U/EDITORIAL_PRIORITY_ASSESSMENT.md để
+biết mô phỏng quyết định biên tập.</p>
+</body>
+</html>

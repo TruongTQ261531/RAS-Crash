@@ -1,0 +1,3 @@
+# Human decisions pending
+
+Confirm names, affiliations, corresponding author and email, ORCID, author order, contributions, funding and grants, conflicts, ethics and consent applicability, data permissions and third-party materials, originality and related submissions, accessible code and data locations, chosen publication license, fees and waivers. Review all proofs, code, outcome tables and adverse results. Recheck literature and live venue. The draft discloses OpenAI assistance across implementation, analysis, graphics and writing. Human responsibility and approval have not been asserted. The reviewer ZIP is private. No release or submission is authorized.

@@ -1,0 +1,15 @@
+check,absolute_error_or_violations
+Huber,1.1102230246251565e-16
+Student,1.1102230246251565e-16
+Welsch,1.6653345369377348e-16
+Student scale,0.0
+Huber limit,1.9999998031039468e-06
+Student retained,0.0
+asynchronous,1.1102230246251565e-16
+midpoint,0.0
+affine,0.0
+step2,0.0
+step5,0.0
+step10,0.0
+step20,0.0
+step40,0.0

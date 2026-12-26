@@ -1,0 +1,62 @@
+{
+  "boreas-2024-12-04-12-19/imu/aeva_imu.csv": [
+    8583850,
+    "8583850",
+    "\"067e030e18f4e4050c3d80d2d292757d-2\""
+  ],
+  "boreas-2024-12-04-12-19/imu/dmu_imu.csv": [
+    16137966,
+    "16137966",
+    "\"16cd668c25c98c62bdb52aa7146e9241-2\""
+  ],
+  "boreas-2024-12-04-12-19/calib/T_aeva_lidar.txt": [
+    155,
+    "155",
+    "\"34026301e5471e705ab3fe65b254e683\""
+  ],
+  "boreas-2024-12-04-12-19/calib/T_applanix_dmu.txt": [
+    159,
+    "159",
+    "\"1b47951dc82e8a1d90a0bdb678fc69fb\""
+  ],
+  "boreas-2024-12-04-12-19/calib/T_applanix_lidar.txt": [
+    147,
+    "147",
+    "\"14bbcbf50f93248672fc0ee03f7ef3fe\""
+  ],
+  "boreas-2024-12-04-12-19/calib/T_imu_aeva.txt": [
+    147,
+    "147",
+    "\"55b7b71f2eaa33afb64938f58ddfd547\""
+  ],
+  "boreas-2024-12-03-13-34/imu/aeva_imu.csv": [
+    11040015,
+    "11040015",
+    "\"265f8a3e50551f1d453051b73f79f608-2\""
+  ],
+  "boreas-2024-12-03-13-34/imu/dmu_imu.csv": [
+    20737123,
+    "20737123",
+    "\"88c99ccf81909136c3a3ca5de64b5c4a-3\""
+  ],
+  "boreas-2024-12-03-13-34/calib/T_aeva_lidar.txt": [
+    155,
+    "155",
+    "\"34026301e5471e705ab3fe65b254e683\""
+  ],
+  "boreas-2024-12-03-13-34/calib/T_applanix_dmu.txt": [
+    159,
+    "159",
+    "\"1b47951dc82e8a1d90a0bdb678fc69fb\""
+  ],
+  "boreas-2024-12-03-13-34/calib/T_applanix_lidar.txt": [
+    147,
+    "147",
+    "\"14bbcbf50f93248672fc0ee03f7ef3fe\""
+  ],
+  "boreas-2024-12-03-13-34/calib/T_imu_aeva.txt": [
+    147,
+    "147",
+    "\"55b7b71f2eaa33afb64938f58ddfd547\""
+  ]
+}
