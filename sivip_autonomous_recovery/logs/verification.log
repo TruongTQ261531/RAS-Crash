@@ -1,0 +1,42 @@
+C0 ok
+R0 ok
+C1 ok
+R1 ok
+CH0 ok
+RH0 ok
+CH1 ok
+RH1 ok
+CH2 ok
+RH2 ok
+CH3 ok
+RH3 ok
+CH4 ok
+RH4 ok
+CH5 ok
+RH5 ok
+CB0 ok
+RB0 ok
+CB1 ok
+RB1 ok
+Traceback (most recent call last):
+  File "/workspace/RAS-Crash/sivip_autonomous_recovery/crosscheck.py", line 74, in <module>
+    check(key,phase,'--raw' in sys.argv)
+  File "/workspace/RAS-Crash/sivip_autonomous_recovery/crosscheck.py", line 11, in check
+    row=pd.read_csv(f/'mechanism.csv').iloc[0]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/RAS-Crash/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/RAS-Crash/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/RAS-Crash/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/RAS-Crash/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/workspace/RAS-Crash/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/reserve/CB2/mechanism.csv'

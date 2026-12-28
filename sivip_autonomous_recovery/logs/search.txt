@@ -1,0 +1,101 @@
+3 cross HTTP Error 429: Too Many Requests
+3 alex https://doi.org/10.1038/s41597-024-03917-6 Multiple and Gyro-Free Inertial Datasets
+3 alex https://doi.org/10.1109/tim.2026.3676210 Attitude and Heading Estimation in Symmetrical Inertial Arrays
+4 cross 10.2514/6.2022-0615 ['Angular Velocity Estimation and Error-Covariance Analysis from Accelerometers Using Least Squares']
+4 cross 10.2514/1.g006720 ['Angular Velocity Estimation and Error-Covariance Analysis from Accelerometers Using Least Squares']
+4 cross 10.1107/s0021889881009874 ['A rigid-body least-squares program with angular and translation scan facilities']
+4 cross 10.1017/cbo9780511803789.017 ['Vector angular velocity and rigid body kinematics']
+4 cross 10.1109/aim.2014.6878139 ['Geometry-aided low-noise angular velocity sensing of rigid-body manipulator using MEMS rate gyros and linear accelerometers']
+4 cross 10.1109/rast.2007.4284060 ['Determining the Angular Motion of a Rigid Body Using Linear Accelerometers Without Integration']
+4 cross 10.55640/eijmrms-02-04-27 ['ANGULAR VELOCITY AND ANGULAR ACCELERATION IN THE ROTATIONAL MOTION OF A RIGID BODY']
+4 cross 10.1115/1.4006364 ['Estimating the Angular Velocity From Body-Fixed Accelerometers']
+4 cross 10.1190/1.9781560802488.appa ['Appendix A: Least-Squares and the Velocity Spectrum']
+4 cross 10.1109/cdc.1992.371780 ['Angular velocity control of rigid body motions']
+4 cross 10.23919/ecc51009.2020.9143668 ['Global exponential estimation of rigid body angular velocity directly from multiple vector measurements']
+4 cross 10.2307/3608778 ['2558. Angular velocity of a rigid body']
+0 cross 10.3390/s18092888 ['A Three-Stage Accelerometer Self-Calibration Technique for Space-Stable Inertial Navigation Systems']
+0 cross 10.1109/jsen.2021.3050010 ['Self-Calibration of Inertial Sensor Arrays']
+0 cross 10.1109/inertial53425.2022.9787522 ['Towards Real-Time Frequency Modulated Accelerometer Bias Calibration']
+0 cross 10.1109/isiss.2018.8358145 ['High-density wide-range digital accelerometer arrays with high detection resolution']
+0 cross 10.1109/sensors59705.2025.11330632 ['Inertial Measurement Unit Size Effect Calibration for Arbitrarily Rotated Accelerometer Triad']
+0 cross 10.1002/navi.135 ['The Limits of In-Run Calibration of MEMS Inertial Sensors and Sensor Arrays']
+0 cross 10.1109/inertialsensors.2014.7049412 ['Versatile land navigation using inertial sensors and odometry: Self-calibration, in-motion alignment and positioning']
+0 cross 10.1109/inertial60399.2024.10502042 ['Improvements to Calibration Modeling of a Tri-Axial Accelerometer Using Response Surface Methods']
+0 cross 10.1109/isiss.2014.6782522 ['Self-calibration-method for an inertial navigation system with three 3D sensors']
+0 cross 10.1109/inertial60399.2024.10502051 ['Auxiliary Gyroscope Approach for Balanced Performance via Gyro Self-Calibration']
+0 cross 10.1109/inertialsensors.2014.7049405 ['High performance MEMS accelerometer (Gemini accelerometer)']
+0 cross 10.21236/ada384788 ['Calibration of Inertial Sensors']
+0 alex https://doi.org/10.48550/arxiv.2201.11983 Inertial Navigation Using an Inertial Sensor Array
+0 alex None Pose Estimation and Calibration Algorithms for Vision and Inertial Sensors
+0 alex https://doi.org/10.1007/s41315-025-00438-2 Artificial neural network-based MEMS accelerometer array calibration
+0 alex https://doi.org/10.1016/j.measurement.2025.117929 SVD calibration of inertial sensors
+0 alex https://doi.org/10.3390/s22249933 Self-Test and Self-Calibration of Digital Closed-Loop Accelerometers
+0 alex https://doi.org/10.1109/maes.2014.130191 Navigation using inertial sensors [Tutorial]
+0 alex https://doi.org/10.1109/jsen.2021.3090273 Quantifying the Uncertainty of the Relative Geometry in Inertial Sensors Arrays
+0 alex https://doi.org/10.1109/tim.2023.3301860 IMU Hand Calibration for Low-Cost MEMS Inertial Sensors
+0 alex https://doi.org/10.3384/lic.diva-106882 Probabilistic modeling for positioning applications using inertial sensors
+0 alex https://doi.org/10.2312/gfz.nmsop-2_ch5 Seismic Sensors and their Calibration
+4 alex https://doi.org/10.82308/19069 Design of multiaxial accelerometers with simplicial architectures for rigid-body pose-and-twist estimation
+4 alex None Robust longitudinal rate gyro bias estimation for reliable pitch attitude observation through utilization of a displaced accelerometer array
+4 alex None Accelerometer-Based Longitudinal Center of Gravity Estimation with Lateral Acceleration Compensation
+4 alex https://doi.org/10.14288/1.0080905 Argo Project: Machine vision based motion capture for tracking the trajectory of the pose of a mobile rigid body
+4 alex https://doi.org/10.26021/1487 Robust Dynamic Orientation Sensing Using Accelerometers: Model-based Methods for Head Tracking in AR
+4 alex https://doi.org/10.70675/7fec8ec1z837az4791zb14fz6751bffa1d89 Magnetometer array-based indoor navigation using Kalman filter
+4 alex https://doi.org/10.1016/j.actaastro.2024.11.014 In-orbit system identification of a flexible satellite with variable mass using dual Unscented Kalman filters
+4 alex https://doi.org/10.1109/tnsre.2025.3567833 Inertial Sensing for Human Motion Analysis: Enabling Sensor-to-Body Calibration Through an Anatomical and Functional Combined Approach
+4 alex None A framework for design, modeling, and identification of compliant biomimetic swimmers
+4 alex https://doi.org/10.25904/1912/476 Bat Swing Analysis in Cricket
+5 cross HTTP Error 429: Too Many Requests
+5 alex https://doi.org/10.1515/ama-2017-0016 Bias Drift Estimation for MEMS Gyroscope Used in Inertial Navigation
+5 alex https://doi.org/10.47897/bilmes.2001369 Exploring Accelerometer Noise, Gyroscope Bias, and Filter Tuning in MEMS Sensor Fusion
+5 alex https://doi.org/10.1002/navi.135 The Limits of In-Run Calibration of MEMS Inertial Sensors and Sensor Arrays
+5 alex https://doi.org/10.1109/maes.2014.130191 Navigation using inertial sensors [Tutorial]
+5 alex https://doi.org/10.4233/uuid:7be51192-65f2-47c4-a1ca-9f15bab12dbc Characterising Angular Accelerometers using a Two-Axis Motion Simulator
+5 alex https://doi.org/10.1575/1912/9305 Multi-modal and inertial sensor solutions for navigation-type factor graphs
+5 alex https://doi.org/10.3390/s23115022 Unsupervised Gait Event Identification with a Single Wearable Accelerometer and/or Gyroscope: A Comparison of Methods across Running Speeds, Surfaces, and Foot Strike Patterns
+5 alex https://doi.org/10.14288/1.0065578 Design and modeling of advanced gyroscopes
+5 alex https://doi.org/10.6092/polito/porto/2562362 ISWEC: a Gyroscopic Wave Energy Converter
+5 alex https://doi.org/10.3390/s17040832 Use of the Magnetic Field for Improving Gyroscopes’ Biases Estimation
+1 cross 10.3990/1.9789036574723 ['Drift Happens : Advancing calibration-free kinematic estimation with a minimal inertial sensor set']
+1 cross 10.1007/978-981-15-4972-4_2 ['Gyro-Free Inertial Navigation Principle']
+1 cross 10.1021/acs.analchem.1c05577.s001 ['Addressable Label-Free Photoelectric Sensor Array with Self-Calibration for Detection of Neuron Specific Enolase']
+1 cross 10.1007/978-981-15-4972-4_6 ['Accelerometer Mounting Error Calibration']
+1 cross 10.1109/inertial60399.2024.10502051 ['Auxiliary Gyroscope Approach for Balanced Performance via Gyro Self-Calibration']
+1 cross 10.1109/itsc.1997.660618 ['Accelerometer based gyro-free multi-sensor generic inertial device for automotive applications']
+1 cross 10.1021/acs.analchem.3c02794.s001 ['Magnetically Controlled and Addressable Photoelectrochemical Sensor Array with Self-Calibration for the Label-Free Detection of Amyloid Proteins']
+1 cross 10.1016/j.measurement.2019.07.077 ['Scale-free PSO for in-run and infield inertial sensor calibration']
+1 cross 10.1109/chicc.2006.4347633 ['Systematic Calibration Method for the Laser Gyro Strapdown Inertial Navigation System']
+1 cross 10.1109/inertial69196.2026.11557959 ['Hardware Validation of a Bias Self-Calibration Based Virtual Gyro']
+1 cross 10.1109/inertial48129.2020.9090089 ['MEMS Gyro Array Employing Array Signal Processing for Interference and Outlier Suppression']
+1 cross 10.17504/protocols.io.q26g71qk1gwz/v1 ['Chronic lens implantation and inertial sensor holder placement v1']
+2 cross 10.2139/ssrn.4189355 ['If Estimation in Multi-Sensor Scenario with Unknown Sensor Array Geometry']
+2 cross 10.18494/sam.2017.1477 ['Finite Geometry Permutation Decoding for Wireless Sensor Network Applications']
+2 cross 10.1109/isit.2019.8849447 ['Permutation Recovery from Multiple Measurement Vectors in Unlabeled Sensing']
+2 cross 10.1021/acsaem.6c01130.s002 ['Thermogalvanic Sensor Array for Heat Flux Mapping and Radiative Sensing']
+2 cross 10.1021/acs.analchem.2c04997.s001 ['Recognition Engineering-Mediated Multichannel Sensor Array for Gut Microbiota Sensing']
+2 cross 10.1021/acsaem.6c01130.s001 ['Thermogalvanic Sensor Array for Heat Flux Mapping and Radiative Sensing']
+2 cross 10.1021/acssensors.6b00496.s005 ['Sensor Selectivity Enhancement via Electrochemical Shielding in a Recessed Microelectrode Array: The Gatekeeper Geometry']
+2 cross 10.1021/acssensors.6b00496.s008 ['Sensor Selectivity Enhancement via Electrochemical Shielding in a Recessed Microelectrode Array: The Gatekeeper Geometry']
+2 cross 10.1021/acssensors.6b00496.s003 ['Sensor Selectivity Enhancement via Electrochemical Shielding in a Recessed Microelectrode Array: The Gatekeeper Geometry']
+2 cross 10.1021/acssensors.1c02173.s001 ['Impact of Lateral SnO2 Nanofilm Channel Geometry on a 1024 Crossbar Chemical Sensor Array']
+2 cross 10.1021/acssensors.6b00496.s001 ['Sensor Selectivity Enhancement via Electrochemical Shielding in a Recessed Microelectrode Array: The Gatekeeper Geometry']
+2 cross 10.1021/acssensors.6b00496.s004 ['Sensor Selectivity Enhancement via Electrochemical Shielding in a Recessed Microelectrode Array: The Gatekeeper Geometry']
+1 alex https://doi.org/10.1145/3340293 A Survey on Gait Recognition via Wearable Sensors
+1 alex https://doi.org/10.48550/arxiv.2612.06755 AT-Match: Trust-Anchored Sensor Assignment Against Coordinated Manipulation in Multi-User IoT Wearables
+1 alex https://doi.org/10.1016/j.trip.2023.100980 Vehicle-to-everything (V2X) in the autonomous vehicles domain – A technical review of communication, sensor, and AI technologies for road user safety
+1 alex None The effect of multimodal data sources in parallel on the accuracy and reliability of optical motion capture of human subjects
+1 alex None The integrated sound, space and movement environment : The uses of analogue and digital technologies to correlate topographical and gestural movement with sound
+1 alex https://doi.org/10.1575/1912/72190 Certifiable cooperative localization for underwater navigation
+1 alex None Cloud point labelling in optical motion capture systems
+1 alex None A framework for design, modeling, and identification of compliant biomimetic swimmers
+1 alex None The interplanetary Pioneers. Volume 2: System design and development
+2 alex https://doi.org/10.1109/sr.2025.3584750 Resonance-Based Optical Gas Sensors
+2 alex https://doi.org/10.1021/acs.iecr.5c05144 Transfer Learning for Soft Sensors in Process Industries: A Review and Future Perspectives
+2 alex https://doi.org/10.66857/jirt.v3i2.50 Sparse Point-Cloud Semantic Understanding for Autonomous Mobile Sensing with Cross-Sensor Scene-Graph Reasoning in Complex Environments
+2 alex https://doi.org/10.3390/s25123668 A Survey of Deep Learning-Driven 3D Object Detection: Sensor Modalities, Technical Architectures, and Applications
+2 alex https://doi.org/10.48550/arxiv.2611.09263 Model-based learning for DoA estimation and array calibration via continuous sparse recovery
+2 alex None Fault Diagnosis Of Sensor And Actuator Faults In Multi-Zone Hvac Systems
+2 alex https://doi.org/10.3390/make8120433 Predictive Representations for Compact Bayesian Decision Making: Controlled Compression and Compositional Sensor Diagnosis
+2 alex https://doi.org/10.1016/j.jrst.2026.05.005 A comprehensive review of railway track condition monitoring: From sensor selection to data processing for defect-oriented, task-driven applications
+2 alex https://doi.org/10.1177/0278364919850296 Sparse depth sensing for resource-constrained robots
+2 alex None Homomorphic Sensing: Sparsity and Noise

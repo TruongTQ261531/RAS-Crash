@@ -1,0 +1,110 @@
+verified 198 complete files and 48 slices
+running io_mag.py C0 R0 C1 R1
+R0 0.381 0.943 0.533 (np.float64(0.381), np.float64(0.943497865632648), np.float64(0.5331230512816891)) 9309
+C1 0.606 0.776 0.613 (np.float64(0.606), np.float64(0.7785158490275499), np.float64(0.6104533132750369)) 22387
+C0 0.681 0.838 0.72 (np.float64(0.681), np.float64(0.8371476680992513), np.float64(0.7176139013346312)) 20637
+R1 0.617 0.937 0.517 (np.float64(0.617), np.float64(0.9369232490812086), np.float64(0.5169976365756854)) 22343
+running -c from hypothesis import evaluate
+from concurrent.futures import ProcessPoolExecutor
+with ProcessPoolExecutor(4) as pool: list(pool.map(evaluate, ['C0', 'R0', 'C1', 'R1'], ['dev']*4))
+done R0
+done C0
+done C1
+done R1
+running io_mag.py CH0 RH0 CH1 RH1 CH2 RH2 CH3 RH3 CH4 RH4 CH5 RH5
+CH0 -0.354 0.918 0.687 (np.float64(-0.353), np.float64(0.918119076472421), np.float64(0.7022699053869899)) 24506
+RH0 0.298 0.958 0.499 (np.float64(0.298), np.float64(0.9582295446236307), np.float64(0.4987573056140498)) 21083
+CH1 0.695 0.711 0.516 (np.float64(0.695), np.float64(0.7100642884458188), np.float64(0.5136611447579571)) 30512
+RH1 0.734 0.696 0.247 (np.float64(0.734), np.float64(0.6958392284715869), np.float64(0.24665173639854587)) 27728
+RH2 0.657 0.968 0.485 (np.float64(0.657), np.float64(0.9683777956811405), np.float64(0.48551800551688923)) 11353
+CH2 -1.662 0.901 0.554 (np.float64(-1.658), np.float64(0.8125328250356775), np.float64(0.3529007525866487)) 32349
+CH3 0.434 0.787 0.691 (np.float64(0.434), np.float64(0.7894895768729199), np.float64(0.6868578934003357)) 31468
+RH3 0.721 0.869 0.403 (np.float64(0.721), np.float64(0.8694959785607125), np.float64(0.4025835567135412)) 19945
+CH4 0.429 0.731 0.577 (np.float64(0.429), np.float64(0.7310540609494153), np.float64(0.5765837033020031)) 26020
+RH4 1.901 0.01 0.0 (np.float64(-1.748), np.float64(0.09060944475239345), np.float64(0.01917123093502973)) 18278
+CH5 0.451 0.621 0.291 (np.float64(0.451), np.float64(0.6212132201640945), np.float64(0.29070779281590137)) 24351
+RH5 0.628 0.983 0.569 (np.float64(0.628), np.float64(0.9830298486101928), np.float64(0.5694105504503656)) 23109
+running -c from hypothesis import evaluate
+from concurrent.futures import ProcessPoolExecutor
+with ProcessPoolExecutor(4) as pool: list(pool.map(evaluate, ['CH0', 'RH0', 'CH1', 'RH1', 'CH2', 'RH2', 'CH3', 'RH3', 'CH4', 'RH4', 'CH5', 'RH5'], ['confirm']*12))
+done CH0
+done RH0
+done RH1
+done CH1
+done RH2
+done RH3
+done CH2
+done CH4
+done CH3
+done RH4
+done CH5
+done RH5
+running evaluate.py
+{'sync': False, 'B1': True, 'B2': False, 'B3': True}
+running phase2_io.py CB0 RB0 CB1 RB1 CB2 RB2
+RB0 0.555 0.973 0.476 (np.float64(0.555), np.float64(0.973309326376602), np.float64(0.47564787608081177)) 21068
+CB0 0.38 0.877 0.163 (np.float64(0.38), np.float64(0.877312454109646), np.float64(0.1661009144320521)) 32478
+CB1 0.427 0.853 0.521 (np.float64(0.428), np.float64(0.8565000061977671), np.float64(0.5195345560829896)) 33857
+CB2 0.779 0.763 0.254 (np.float64(0.78), np.float64(0.7640538532216479), np.float64(0.23412762045182456)) 33057
+RB2 0.347 0.959 0.509 (np.float64(0.347), np.float64(0.9589305223729487), np.float64(0.5094511747042281)) 20024
+RB1 2.564 0.956 0.529 (np.float64(2.564), np.float64(0.9562238725628152), np.float64(0.5292615623502344)) 23485
+running -c from replication import evaluate
+from concurrent.futures import ProcessPoolExecutor
+with ProcessPoolExecutor(4) as pool: list(pool.map(evaluate, ['CB0', 'RB0', 'CB1', 'RB1', 'CB2', 'RB2'], ['reserve']*6))
+done RB0
+done RB1
+done CB0
+done CB1
+done RB2
+done CB2
+running evaluate_replication.py
+{'sync': True, 'B1': False, 'B2': True, 'B3': True}
+running face_test.py
+{'key': 'F1', 'platform': 'Car', 'c': 2, 'scenario': 'Bloom LM 1', 'matched': True, 'n': 1415, 'upper': np.float64(0.9401755973910064), 'lower': np.float64(-0.02092266725157774), 'registered': np.float64(1.0760502648535717), 'top_error': np.float64(0.055638733927341436), 'bottom_error': np.float64(0.2189368750108124), 'reg_error': np.float64(0.020103602340766424), 'gain': np.float64(0.9081762615832825), 'agreement': np.float64(0.7339880670070811), 'rms_h': np.float64(0.176951676863278), 'abs_gain': np.float64(0.198833272670046)}
+{'key': 'F2', 'platform': 'Car', 'c': 2, 'scenario': 'MP LM 1', 'matched': True, 'n': 1401, 'upper': np.float64(1.0732349068932594), 'lower': np.float64(0.07755406042879939), 'registered': np.float64(0.978755945053701), 'top_error': np.float64(0.018227571998186257), 'bottom_error': np.float64(0.04843847190265855), 'reg_error': np.float64(0.01718071116618985), 'gain': np.float64(0.6453085638061409), 'agreement': np.float64(0.49491557987708257), 'rms_h': np.float64(0.05144495609599468), 'abs_gain': np.float64(0.0312577607364687)}
+{'key': 'F3', 'platform': 'Car', 'c': 3, 'scenario': 'bloom square 1', 'matched': True, 'n': 1450, 'upper': np.float64(0.8745108409823779), 'lower': np.float64(-0.011725460730862903), 'registered': np.float64(1.0146811902671198), 'top_error': np.float64(0.22054061637672706), 'bottom_error': np.float64(0.220361871362724), 'reg_error': np.float64(0.02921373666006018), 'gain': np.float64(0.8674283510146215), 'agreement': np.float64(0.3503709635408474), 'rms_h': np.float64(0.19108487169216562), 'abs_gain': np.float64(0.1911481347026638)}
+{'key': 'F4', 'platform': 'ROSBOT', 'c': 2, 'scenario': 'sine fast 1', 'matched': True, 'n': 1426, 'upper': np.float64(1.0110688941249106), 'lower': np.float64(-0.012967761696318783), 'registered': np.float64(1.000269851783794), 'top_error': np.float64(0.034320791158317356), 'bottom_error': np.float64(0.6925963657414862), 'reg_error': np.float64(0.027200975536930665), 'gain': np.float64(0.9607260781569225), 'agreement': np.float64(0.9570344585592894), 'rms_h': np.float64(0.6527066446093678), 'abs_gain': np.float64(0.6653953902045555)}
+{'key': 'F5', 'platform': 'ROSBOT', 'c': 3, 'scenario': 'rectangle fast 2', 'matched': True, 'n': 1405, 'upper': np.float64(1.1540185126743465), 'lower': np.float64(-0.053557311171547016), 'registered': np.float64(1.072527339355415), 'top_error': np.float64(0.1829578609377729), 'bottom_error': np.float64(0.5820933662424328), 'reg_error': np.float64(0.05196670389965905), 'gain': np.float64(0.910724452616394), 'agreement': np.float64(0.7657485398108326), 'rms_h': np.float64(0.5386248369699833), 'abs_gain': np.float64(0.5301266623427737)}
+{'key': 'F6', 'platform': 'ROSBOT', 'c': 3, 'scenario': 'sine medium 2', 'matched': True, 'n': 1423, 'upper': np.float64(1.0648466107649424), 'lower': np.float64(-0.01252944197136067), 'registered': np.float64(1.0640365446702893), 'top_error': np.float64(0.04559840233176096), 'bottom_error': np.float64(0.40318319972765115), 'reg_error': np.float64(0.02698152589332238), 'gain': np.float64(0.9330787445718266), 'agreement': np.float64(0.9086258749651991), 'rms_h': np.float64(0.3766318500272945), 'abs_gain': np.float64(0.3762016738343288)}
+running independent.py --raw
+matched 6 max discrepancy 3.5360603334311236e-13
+                     gain  abs_gain  agreement     upper     lower  registered  rank
+hz subset shift                                                                     
+2  all     0     0.915810  0.248246   0.826178  1.004838 -0.019312    1.041813   1.0
+4  all    -1     0.858761  0.273099   0.749868  1.032193 -0.011255    1.033966   1.0
+           0     0.909450  0.287517   0.749868  1.037958 -0.012749    1.039359   1.0
+           1     0.883242  0.278404   0.749868  1.033824 -0.016509    1.037855   1.0
+   lower   0     0.907752  0.286856   0.749868  1.038700 -0.012914    1.040610   1.0
+   upper   0     0.906245  0.287224   0.749868  1.037693 -0.013052    1.038877   1.0
+6  all     0     0.902289  0.315516   0.744908  1.034732 -0.010745    1.040039   1.0
+key  hz subset  shift    upper     lower  registered     gain  abs_gain  agreement  rank    rms_h  reg_error  bottom_error  top_error
+ F1   4    all      0 0.940176 -0.020923    1.076050 0.908176  0.198833   0.733988     1 0.176952   0.020104      0.218937   0.055639
+ F2   4    all      0 1.073235  0.077554    0.978756 0.645309  0.031258   0.494916     1 0.051445   0.017181      0.048438   0.018228
+ F3   4    all      0 0.874511 -0.011725    1.014681 0.867428  0.191148   0.350371     1 0.191085   0.029214      0.220362   0.220541
+ F4   4    all      0 1.011069 -0.012968    1.000270 0.960726  0.665395   0.957034     1 0.652707   0.027201      0.692596   0.034321
+ F5   4    all      0 1.154019 -0.053557    1.072527 0.910724  0.530127   0.765749     1 0.538625   0.051967      0.582093   0.182958
+ F6   4    all      0 1.064847 -0.012529    1.064037 0.933079  0.376202   0.908626     1 0.376632   0.026982      0.403183   0.045598
+running crosscheck.py --raw
+C0 ok
+R0 ok
+C1 ok
+R1 ok
+CH0 ok
+RH0 ok
+CH1 ok
+RH1 ok
+CH2 ok
+RH2 ok
+CH3 ok
+RH3 ok
+CH4 ok
+RH4 ok
+CH5 ok
+RH5 ok
+CB0 ok
+RB0 ok
+CB1 ok
+RB1 ok
+CB2 ok
+RB2 ok
+PASS 78 CSV tables, 3 verdicts and all convergence flags and update counts

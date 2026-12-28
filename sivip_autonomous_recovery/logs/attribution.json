@@ -1,0 +1,82 @@
+{
+  "titles": [
+    {
+      "title": "Multiple and Gyro-Free Inertial Datasets"
+    }
+  ],
+  "creators": [
+    {
+      "name": "Yampolsky, Zeev",
+      "givenName": "Zeev",
+      "familyName": "Yampolsky",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Stolero, Yair",
+      "givenName": "Yair",
+      "familyName": "Stolero",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Pri-Hadash, Nitsan",
+      "givenName": "Nitsan",
+      "familyName": "Pri-Hadash",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Solodar, Dan",
+      "givenName": "Dan",
+      "familyName": "Solodar",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Massas, Shira",
+      "givenName": "Shira",
+      "familyName": "Massas",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Savin, Itai",
+      "givenName": "Itai",
+      "familyName": "Savin",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Klein, Itzik",
+      "givenName": "Itzik",
+      "familyName": "Klein",
+      "nameIdentifiers": [
+        {
+          "schemeUri": "https://orcid.org",
+          "nameIdentifier": "https://orcid.org/0000-0001-7846-0654",
+          "nameIdentifierScheme": "ORCID"
+        }
+      ],
+      "affiliation": []
+    }
+  ],
+  "doi": "10.6084/m9.figshare.26927089.v1",
+  "rightsList": [
+    {
+      "rights": "Creative Commons Attribution 4.0 International",
+      "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "schemeUri": "https://spdx.org/licenses/",
+      "rightsIdentifier": "cc-by-4.0",
+      "rightsIdentifierScheme": "SPDX"
+    }
+  ],
+  "publisher": "figshare",
+  "publicationYear": 2024,
+  "record": "https://api.datacite.org/dois/10.6084/m9.figshare.26927089.v1",
+  "datacite_sha256": "e8298496cb148eef4462644b5f9b48b3f9cc8e8a12050c45659f08dfcba2c7d6",
+  "source": "https://github.com/ansfl/MAGF-ID",
+  "revision": "4db09264c293d72406af65f0851509bd34dc2f2e",
+  "tree_receipt_sha256": "5045768127f0baa851548fce5e0f30845fbc794473eb97d3f7f7238113d22408",
+  "note": "The DOI record specifies CC BY 4.0. The pinned Git version is the research copy. Equivalence of every file across both hosts was not tested."
+}

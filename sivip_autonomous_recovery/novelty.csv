@@ -1,0 +1,13 @@
+key,title,DOI,evidence_level,overlap_and_boundary
+mag,Multiple and Gyro-Free Inertial Datasets,10.1038/s41597-024-03917-6,PMC full paper Fig 7 and Table 2,"Layout source, no claim about actual software or a hardware fault"
+smimu,Attitude and Heading Estimation in Symmetrical Inertial Arrays,10.1109/TIM.2026.3676210,Author version arXiv:2510.08161,"Diagonal pairs match our drawing interpretation. We test a fixed relative mapping and face-specific transfer, not their attitude performance."
+skog,"Inertial Sensor Arrays, Maximum Likelihood, and Cramér–Rao Bound",10.1109/tsp.2016.2560136,Author version arXiv:1509.06494,Position-conditioned concentrated likelihood and sign ambiguity. We test motion suppression under discrete label error.
+naa,Angular Velocity Estimation Using Non-Coplanar Accelerometer Array,10.1109/jsen.2021.3107470,Author version arXiv:2108.09834,Array geometry and correlated errors in temporal estimation. We isolate cross-face convention before integration.
+schopp,Self-Calibration of Accelerometer Arrays,10.1109/tim.2016.2549758,OpenAlex indexed abstract,Reference-free pose and motion estimation predates this work. Discrete falsification on fixed arrays is narrower.
+unc,Quantifying the Uncertainty of the Relative Geometry in Inertial Sensors Arrays,10.1109/jsen.2021.3090273,OpenAlex indexed abstract/metadata,Continuous geometry uncertainty. Our hypothesis is a discrete cyclic correspondence.
+unlab,Unlabeled Sensing With Random Linear Measurements,10.1109/tit.2018.2809002,OpenAlex indexed abstract,Permutation in random linear systems. Our constrained cuboid has a gauge symmetry.
+tan,Design of Accelerometer-Based Inertial Navigation Systems,10.1109/tim.2005.858129,OpenAlex indexed abstract,"Observability by sensor configuration, not a sufficiency claim from rank alone."
+field,"An accelerometer-only algorithm for determining the acceleration field of a rigid body, with application in studying the mechanics of mild traumatic brain injury",10.1016/j.jmps.2020.104014,OpenAlex metadata,"Acceleration field reconstruction as related problem, no priority claimed for affine estimation."
+lu,An innovative high-precision gyroscope-free strapdown inertial navigation scheme,10.1088/1361-6501/ae131d,Crossref abstract,"Noncentered accelerometers and orthogonality constraints, not a tested comparison here."
+carl,Self-Calibration of Inertial Sensor Arrays,10.1109/jsen.2021.3050010,Crossref metadata,"General self-calibration, no priority claim"
+chang,General measurement model of distributed accelerometers for inertial navigation,10.1088/1361-6501/adc9cf,Crossref abstract,"12-state navigation model, not the present channel test"

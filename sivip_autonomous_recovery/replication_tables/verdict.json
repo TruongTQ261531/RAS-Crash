@@ -1,0 +1,10 @@
+{
+  "gates": {
+    "sync": true,
+    "B1": false,
+    "B2": true,
+    "B3": true
+  },
+  "empirical_B": false,
+  "n": 6
+}

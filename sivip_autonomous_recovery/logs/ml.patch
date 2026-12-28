@@ -1,0 +1,14 @@
+--- logs/ml_pre_patch.py.txt	2026-12-28 16:37:31.728680173 +0000
++++ ml.py	2026-12-28 16:37:32.164660800 +0000
+@@ -5,8 +5,9 @@
+ def spatial_ml(x,r,y,dt,sigma,paired=False):
+     # equal variance concentrated ML. Project out intercept and tangential term
+     if paired:
+-        assert np.allclose(r[:4],-r[[7,6,4,5]])
+-        x=(x[:,:4]-x[:,[7,6,4,5]])/2
++        opposite=4+np.linalg.norm(r[:4,None,:]+r[None,4:,:],axis=2).argmin(axis=1)
++        assert len(set(opposite))==4 and np.allclose(r[:4],-r[opposite])
++        x=(x[:,:4]-x[:,opposite])/2
+         r=r[:4]
+         sigma/=np.sqrt(2)
+     H=-skew(r).reshape(-1,3)

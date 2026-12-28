@@ -1,0 +1,428 @@
+{
+ "F1": {
+  "platform": "Car",
+  "c": 2,
+  "scenario": "Bloom LM 1",
+  "files": [
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f77df757479205d6b18c0a06047a31f521f8b8fe",
+    "size": 3512808,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/f77df757479205d6b18c0a06047a31f521f8b8fe"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "942850910344969b5a2c70dc91d331c8c5f3cc30",
+    "size": 3563914,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/942850910344969b5a2c70dc91d331c8c5f3cc30"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b666731e6eebdae95ed44c038511d0281b23aae",
+    "size": 3515528,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/1b666731e6eebdae95ed44c038511d0281b23aae"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "363ff64b6ed6b12830a80c9b6879170ff26b1a98",
+    "size": 3523636,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/363ff64b6ed6b12830a80c9b6879170ff26b1a98"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "548d6c15db0411d9ca729631e4d6eb5380d415ae",
+    "size": 3549702,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/548d6c15db0411d9ca729631e4d6eb5380d415ae"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "140535ed6ce2845428b446267dcb3949c31be9de",
+    "size": 3536716,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/140535ed6ce2845428b446267dcb3949c31be9de"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf4167e10ff0b37c4255270900ce83b6475efa10",
+    "size": 3558273,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/cf4167e10ff0b37c4255270900ce83b6475efa10"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 Bloom LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aa70e7d0df5a463604b1e81f77d6586ee49e1894",
+    "size": 3530075,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/aa70e7d0df5a463604b1e81f77d6586ee49e1894"
+   }
+  ]
+ },
+ "F2": {
+  "platform": "Car",
+  "c": 2,
+  "scenario": "MP LM 1",
+  "files": [
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "61471567d3c6166cf1f176044fe786bd67e1b50f",
+    "size": 3916928,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/61471567d3c6166cf1f176044fe786bd67e1b50f"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a88ff17850462f455ab10975ab4b768d5fed206",
+    "size": 3965904,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/6a88ff17850462f455ab10975ab4b768d5fed206"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2bbdb9e77b011f70283006a5a9143a536236c67a",
+    "size": 3924102,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/2bbdb9e77b011f70283006a5a9143a536236c67a"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0adfa140b40fecf999f529114a97f712fed768be",
+    "size": 3924478,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/0adfa140b40fecf999f529114a97f712fed768be"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "37326134c88c7726de873c171adf13923acaa067",
+    "size": 3956014,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/37326134c88c7726de873c171adf13923acaa067"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a62afae5f33fc6bb448488c13f1c9ea2975e58f9",
+    "size": 3942738,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/a62afae5f33fc6bb448488c13f1c9ea2975e58f9"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7938938c2a066400bee810aabd35ad9fb9ef5bff",
+    "size": 3972228,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/7938938c2a066400bee810aabd35ad9fb9ef5bff"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 MP LM 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1b0a6fad37a3d07fb79bf74a3231d5f6d0844492",
+    "size": 3926957,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/1b0a6fad37a3d07fb79bf74a3231d5f6d0844492"
+   }
+  ]
+ },
+ "F3": {
+  "platform": "Car",
+  "c": 3,
+  "scenario": "bloom square 1",
+  "files": [
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8af085b496a6e1b4df13337f8d53fb85418cf4b",
+    "size": 2677773,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/b8af085b496a6e1b4df13337f8d53fb85418cf4b"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4a06375f2817a7956297a30eef27011eccfa5f33",
+    "size": 2713824,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/4a06375f2817a7956297a30eef27011eccfa5f33"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b4c33398badaf70451c5f89605775e92e2cdfc55",
+    "size": 2681293,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/b4c33398badaf70451c5f89605775e92e2cdfc55"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "45b4c487e35457b1368cb817bc419347e4e074e5",
+    "size": 2685881,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/45b4c487e35457b1368cb817bc419347e4e074e5"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3445138fbe0f5cdf3768c01bd6b93c38840f7c9d",
+    "size": 2709548,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/3445138fbe0f5cdf3768c01bd6b93c38840f7c9d"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7170104fde7248372aaf71a2615c1d506402422a",
+    "size": 2695748,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/7170104fde7248372aaf71a2615c1d506402422a"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fe962f91146f62529a78938d88e634a8aa730df5",
+    "size": 2707134,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/fe962f91146f62529a78938d88e634a8aa730df5"
+   },
+   {
+    "path": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 bloom square 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "386e043f3e53ce0fcce9c9f3db9b1e421aee6674",
+    "size": 2693289,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/386e043f3e53ce0fcce9c9f3db9b1e421aee6674"
+   }
+  ]
+ },
+ "F4": {
+  "platform": "ROSBOT",
+  "c": 2,
+  "scenario": "sine fast 1",
+  "files": [
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a6b092cbeb18954c770f5f58de77f4cef31678f9",
+    "size": 1191384,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/a6b092cbeb18954c770f5f58de77f4cef31678f9"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "02493305e875def74119e8d0bba96a9c5065e737",
+    "size": 1204733,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/02493305e875def74119e8d0bba96a9c5065e737"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0116db8b7d029aafc07622480801f2d63fe5cf7",
+    "size": 1183820,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/b0116db8b7d029aafc07622480801f2d63fe5cf7"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5ebb107e1949701615de644fa083291cbde9a7c8",
+    "size": 1187598,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/5ebb107e1949701615de644fa083291cbde9a7c8"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5da791de70bbbae7544e421c65609e98758eef17",
+    "size": 1197226,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/5da791de70bbbae7544e421c65609e98758eef17"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8876c54f4b5752d11b171e5760fa541c6c8efabb",
+    "size": 1199919,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/8876c54f4b5752d11b171e5760fa541c6c8efabb"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1ec33f322fed8fb25221368ef2249709703fb438",
+    "size": 1205478,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/1ec33f322fed8fb25221368ef2249709703fb438"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 sine fast 1.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2944774c84df002afbf504cfd8fe1da9b8c5089e",
+    "size": 1198837,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/2944774c84df002afbf504cfd8fe1da9b8c5089e"
+   }
+  ]
+ },
+ "F5": {
+  "platform": "ROSBOT",
+  "c": 3,
+  "scenario": "rectangle fast 2",
+  "files": [
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2e7fc050fd96287368e8c50c4d335937161bbbc",
+    "size": 2838412,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/b2e7fc050fd96287368e8c50c4d335937161bbbc"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a898b7d4417973a1838cda6ced6c5abd74395f35",
+    "size": 2866885,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/a898b7d4417973a1838cda6ced6c5abd74395f35"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c065f9938046edc59bbd048e7c726fc0ca8b7c8e",
+    "size": 2831321,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/c065f9938046edc59bbd048e7c726fc0ca8b7c8e"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5c91c41cc02b53a97021c85f8d6b109b6e9bf850",
+    "size": 2836921,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/5c91c41cc02b53a97021c85f8d6b109b6e9bf850"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5674e14fcbc81a0926cc2f52f463eab193982424",
+    "size": 2855623,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/5674e14fcbc81a0926cc2f52f463eab193982424"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "843842300ab66450657395f61cfbe2d95fcd5735",
+    "size": 2842993,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/843842300ab66450657395f61cfbe2d95fcd5735"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7420312018593c87bb7a6586b3dc964e9cec9241",
+    "size": 2859869,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/7420312018593c87bb7a6586b3dc964e9cec9241"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 rectangle fast 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "97c3f585b406bc416c1bcf8e729fb96fe624683b",
+    "size": 2849511,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/97c3f585b406bc416c1bcf8e729fb96fe624683b"
+   }
+  ]
+ },
+ "F6": {
+  "platform": "ROSBOT",
+  "c": 3,
+  "scenario": "sine medium 2",
+  "files": [
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "312c8c8fd5943a3d650e1562812c3aeccb86fa8a",
+    "size": 1667244,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/312c8c8fd5943a3d650e1562812c3aeccb86fa8a"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a92066a22228bee282a7192b125df5d86327669",
+    "size": 1690396,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/1a92066a22228bee282a7192b125df5d86327669"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ea1d42191284c2cac339f796c6b995e7f63d9f5b",
+    "size": 1662501,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/ea1d42191284c2cac339f796c6b995e7f63d9f5b"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "499e1b59cb996c8539d02f5fb8463ef88ba06c98",
+    "size": 1666555,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/499e1b59cb996c8539d02f5fb8463ef88ba06c98"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "125dcfe6f2373e190baa6cc11b5b9339d0b095a1",
+    "size": 1680385,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/125dcfe6f2373e190baa6cc11b5b9339d0b095a1"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "25b8f1e64770cb2fc28e795a41904ae1b6cdd3c4",
+    "size": 1673389,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/25b8f1e64770cb2fc28e795a41904ae1b6cdd3c4"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e6313182b724a3859ee5fc89347d00b71dfd814d",
+    "size": 1680753,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/e6313182b724a3859ee5fc89347d00b71dfd814d"
+   },
+   {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 sine medium 2.csv",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ba520948b4d43d20d0e0808c0f4e00b0dc3f67bc",
+    "size": 1684323,
+    "url": "https://api.github.com/repos/ansfl/MAGF-ID/git/blobs/ba520948b4d43d20d0e0808c0f4e00b0dc3f67bc"
+   }
+  ]
+ }
+}

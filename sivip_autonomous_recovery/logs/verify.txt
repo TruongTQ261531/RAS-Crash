@@ -1,0 +1,57 @@
+SHA-256: source and study locks verified
+C0 ok
+R0 ok
+C1 ok
+R1 ok
+CH0 ok
+RH0 ok
+CH1 ok
+RH1 ok
+CH2 ok
+RH2 ok
+CH3 ok
+RH3 ok
+CH4 ok
+RH4 ok
+CH5 ok
+RH5 ok
+CB0 ok
+RB0 ok
+CB1 ok
+RB1 ok
+CB2 ok
+RB2 ok
+matched 6 max discrepancy 3.5360603334311236e-13
+                     gain  abs_gain  agreement     upper     lower  registered  rank
+hz subset shift                                                                     
+2  all     0     0.915810  0.248246   0.826178  1.004838 -0.019312    1.041813   1.0
+4  all    -1     0.858761  0.273099   0.749868  1.032193 -0.011255    1.033966   1.0
+           0     0.909450  0.287517   0.749868  1.037958 -0.012749    1.039359   1.0
+           1     0.883242  0.278404   0.749868  1.033824 -0.016509    1.037855   1.0
+   lower   0     0.907752  0.286856   0.749868  1.038700 -0.012914    1.040610   1.0
+   upper   0     0.906245  0.287224   0.749868  1.037693 -0.013052    1.038877   1.0
+6  all     0     0.902289  0.315516   0.744908  1.034732 -0.010745    1.040039   1.0
+key  hz subset  shift    upper     lower  registered     gain  abs_gain  agreement  rank    rms_h  reg_error  bottom_error  top_error
+ F1   4    all      0 0.940176 -0.020923    1.076050 0.908176  0.198833   0.733988     1 0.176952   0.020104      0.218937   0.055639
+ F2   4    all      0 1.073235  0.077554    0.978756 0.645309  0.031258   0.494916     1 0.051445   0.017181      0.048438   0.018228
+ F3   4    all      0 0.874511 -0.011725    1.014681 0.867428  0.191148   0.350371     1 0.191085   0.029214      0.220362   0.220541
+ F4   4    all      0 1.011069 -0.012968    1.000270 0.960726  0.665395   0.957034     1 0.652707   0.027201      0.692596   0.034321
+ F5   4    all      0 1.154019 -0.053557    1.072527 0.910724  0.530127   0.765749     1 0.538625   0.051967      0.582093   0.182958
+ F6   4    all      0 1.064847 -0.012529    1.064037 0.933079  0.376202   0.908626     1 0.376632   0.026982      0.403183   0.045598
+ signed_radius     ratio   rmse_D   rmse_R      gain   duration key   phase  uncovered  inside_gain
+     -0.005509 -0.050921 0.088907 0.092975 -0.045759 175.126328 CH5 confirm         89    -0.044821
+              min    median       max
+phase                                
+confirm -0.262337  0.039666  0.126510
+dev      0.039812  0.066184  0.100567
+faces    0.019796  0.149308  0.345251
+reserve  0.010404  0.043107  0.148081
+running -m pytest -p no:cacheprovider -q test_audit.py test_science.py
+.....                                                                    [100%]
+5 passed in 2.88s
+running evaluate.py
+{'sync': False, 'B1': True, 'B2': False, 'B3': True}
+running evaluate_replication.py
+{'sync': True, 'B1': False, 'B2': True, 'B3': True}
+running displays.py
+PASS. 246 distinct source blobs, 44 converged fits, 352 rate rows, three decisions, six regenerated LaTeX tables.

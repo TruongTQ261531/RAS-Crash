@@ -21,3 +21,9 @@ The smoke run emits a reproducibility manifest for original synthetic test signa
 - [Project status](MASTER_EXECUTION_STATUS.md) and [next actions](NEXT_ACTIONS.md)
 - [Open-data policy](docs/research/OPEN_DATA_POLICY.md) and [dataset license register](docs/research/DATASET_LICENSE_REGISTER.md)
 - [Cloud capability](docs/research/P00_5_CLOUD_CAPABILITY.md) and [engineering handoff](docs/research/DATASET_INDEPENDENT_ENGINEERING.md)
+
+## SIViP measurement study
+
+The [recovery archive](sivip_autonomous_recovery/README.md) includes the [Vietnamese report](sivip_autonomous_recovery/paper/report_vn.pdf), [English draft](sivip_autonomous_recovery/paper/article.pdf), [supplement](sivip_autonomous_recovery/paper/supplement.pdf) and [review](sivip_autonomous_recovery/REVIEW.md). Two composite checks failed. A separate six-excerpt experiment supported a face-specific response loss on MAGF-ID. The rate estimator did not outperform the strongest offline control.
+
+The archive preserves the original handoff wording and checksums. Its data comprise derived signals and selected inertial excerpts from MAGF-ID (Yampolsky et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Use its pinned environment and run `cd sivip_autonomous_recovery && bash verify_offline.sh`. The repository-level pytest run excludes the standalone archive. The integration file conftest.py sits outside the original checksum list.

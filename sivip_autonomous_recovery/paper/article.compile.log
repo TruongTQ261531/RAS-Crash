@@ -1,0 +1,727 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./article.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./article.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./article.out) (./article.out)
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 4505) in paragraph at lines 29--30
+[]\OT1/cmr/m/n/10 Geometry cal-i-bra-tion is well estab-lished.
+
+Underfull \hbox (badness 1043) in paragraph at lines 29--30
+\OT1/cmr/m/n/10 Schopp et al. [[]] esti-mate poses and motion
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[2 <./layouts.pdf>]
+Underfull \hbox (badness 1502) in paragraph at lines 70--72
+\OT1/cmr/m/n/10 there-fore mea-sures rel-a-tive con-sis-tency con-di-
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+\OT1/cmr/m/n/10 We dis-carded the ini-tial-iza-tion row and
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[3]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+(./face.tex)
+Underfull \hbox (badness 1622) in paragraph at lines 111--112
+\OT1/cmr/m/n/10 tion checks passed. The signed trans-fer met
+(./real.tex)
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[4]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[5 <./response.pdf>]
+
+Underfull \hbox (badness 1226) in paragraph at lines 144--145
+\OT1/cmr/m/n/10 include a dif-fer-ent draw-ing view-point, iden-ti-
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[6 <./traces.pdf>] (./article.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+[]\OT1/cmr/m/n/10 Tan, C.-W., Park, S.: Design of
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+\OT1/cmr/m/n/10 Accelerometer-Based Iner-tial Nav-i-ga-tion
+
+
+Underfull \hbox (badness 1038) in paragraph at lines 82--97
+[]\OT1/cmr/m/n/10 Rahaman, M.M., Fang, W., Fawzi, A.L.,
+
+Underfull \hbox (badness 6477) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 rai, A.: Iner-tial Sen-sor Arrays, Max-i-
+
+Underfull \hbox (badness 1430) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 4218--4227 (2016) [][]$https : / / doi . org / 10 . 1109 /
+
+Underfull \hbox (badness 1552) in paragraph at lines 118--128
+\OT1/cmr/m/n/10 23459 (2021) [][]$https : / / doi . org / 10 . 1109 / jsen .
+
+Underfull \hbox (badness 7064) in paragraph at lines 132--145
+[]\OT1/cmr/m/n/10 Chang, G., Ye, Y., Gong, S., Yuan,
+
+Underfull \hbox (badness 2486) in paragraph at lines 132--145
+\OT1/cmr/m/n/10 Y.: Gen-eral mea-sure-ment model of dis-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+[]\OT1/cmr/m/n/10 Lu, K., Yang, J., Wang, X., Nie,
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 G.: An inno-va-tive high-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 gyroscope-free strap-down iner-tial nav-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 i-ga-tion scheme. Mea-sure-ment Sci-ence
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 and Tech-nol-ogy \OT1/cmr/bx/n/10 36\OT1/cmr/m/n/10 , 106309 (2
+025)
+
+Underfull \hbox (badness 2401) in paragraph at lines 182--193
+[]\OT1/cmr/m/n/10 Carlsson, H., Skog, I., Jalden, J.: Self-
+
+Underfull \hbox (badness 2689) in paragraph at lines 197--210
+\OT1/cmr/m/n/10 Sen-sors Jour-nal \OT1/cmr/bx/n/10 21\OT1/cmr/m/n/10 , 19362--1
+9373 (2021)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[7])
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[8] (./article.aux)
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.985pt have occurred.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cmextra/cmbsy9.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on article.pdf (8 pages, 415187 bytes).
+Transcript written on article.log.
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+The top-level auxiliary file: article.aux
+The style file: sn-mathphys-num.bst
+Database file #1: sources.bib
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./article.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./article.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./article.out) (./article.out)
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 4505) in paragraph at lines 29--30
+[]\OT1/cmr/m/n/10 Geometry cal-i-bra-tion is well estab-lished.
+
+Underfull \hbox (badness 1043) in paragraph at lines 29--30
+\OT1/cmr/m/n/10 Schopp et al. [[]] esti-mate poses and motion
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[2 <./layouts.pdf>]
+Underfull \hbox (badness 1502) in paragraph at lines 70--72
+\OT1/cmr/m/n/10 there-fore mea-sures rel-a-tive con-sis-tency con-di-
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+\OT1/cmr/m/n/10 We dis-carded the ini-tial-iza-tion row and
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[3]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+(./face.tex)
+Underfull \hbox (badness 1622) in paragraph at lines 111--112
+\OT1/cmr/m/n/10 tion checks passed. The signed trans-fer met
+(./real.tex)
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[4]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[5 <./response.pdf>]
+
+Underfull \hbox (badness 1226) in paragraph at lines 144--145
+\OT1/cmr/m/n/10 include a dif-fer-ent draw-ing view-point, iden-ti-
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[6 <./traces.pdf>] (./article.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+[]\OT1/cmr/m/n/10 Tan, C.-W., Park, S.: Design of
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+\OT1/cmr/m/n/10 Accelerometer-Based Iner-tial Nav-i-ga-tion
+
+
+Underfull \hbox (badness 1038) in paragraph at lines 82--97
+[]\OT1/cmr/m/n/10 Rahaman, M.M., Fang, W., Fawzi, A.L.,
+
+Underfull \hbox (badness 6477) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 rai, A.: Iner-tial Sen-sor Arrays, Max-i-
+
+Underfull \hbox (badness 1430) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 4218--4227 (2016) [][]$https : / / doi . org / 10 . 1109 /
+
+Underfull \hbox (badness 1552) in paragraph at lines 118--128
+\OT1/cmr/m/n/10 23459 (2021) [][]$https : / / doi . org / 10 . 1109 / jsen .
+
+Underfull \hbox (badness 7064) in paragraph at lines 132--145
+[]\OT1/cmr/m/n/10 Chang, G., Ye, Y., Gong, S., Yuan,
+
+Underfull \hbox (badness 2486) in paragraph at lines 132--145
+\OT1/cmr/m/n/10 Y.: Gen-eral mea-sure-ment model of dis-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+[]\OT1/cmr/m/n/10 Lu, K., Yang, J., Wang, X., Nie,
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 G.: An inno-va-tive high-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 gyroscope-free strap-down iner-tial nav-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 i-ga-tion scheme. Mea-sure-ment Sci-ence
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 and Tech-nol-ogy \OT1/cmr/bx/n/10 36\OT1/cmr/m/n/10 , 106309 (2
+025)
+
+Underfull \hbox (badness 2401) in paragraph at lines 182--193
+[]\OT1/cmr/m/n/10 Carlsson, H., Skog, I., Jalden, J.: Self-
+
+Underfull \hbox (badness 2689) in paragraph at lines 197--210
+\OT1/cmr/m/n/10 Sen-sors Jour-nal \OT1/cmr/bx/n/10 21\OT1/cmr/m/n/10 , 19362--1
+9373 (2021)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[7])
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[8] (./article.aux)
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.985pt have occurred.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cmextra/cmbsy9.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on article.pdf (8 pages, 415187 bytes).
+Transcript written on article.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./article.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./sn-jnl.cls
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/fleqn.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/sttools/cuted.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/threeparttable/threeparttable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/appendix/appendix.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/wrapfig/wrapfig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./article.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./article.out) (./article.out)
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <4.51686> not available
+(Font)              size <5> substituted on input line 13.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 4505) in paragraph at lines 29--30
+[]\OT1/cmr/m/n/10 Geometry cal-i-bra-tion is well estab-lished.
+
+Underfull \hbox (badness 1043) in paragraph at lines 29--30
+\OT1/cmr/m/n/10 Schopp et al. [[]] esti-mate poses and motion
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[2 <./layouts.pdf>]
+Underfull \hbox (badness 1502) in paragraph at lines 70--72
+\OT1/cmr/m/n/10 there-fore mea-sures rel-a-tive con-sis-tency con-di-
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 80--81
+\OT1/cmr/m/n/10 We dis-carded the ini-tial-iza-tion row and
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[3]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.015> not available
+(Font)              size <5> substituted on input line 94.
+
+(./face.tex)
+Underfull \hbox (badness 1622) in paragraph at lines 111--112
+\OT1/cmr/m/n/10 tion checks passed. The signed trans-fer met
+(./real.tex)
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[4]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[5 <./response.pdf>]
+
+Underfull \hbox (badness 1226) in paragraph at lines 144--145
+\OT1/cmr/m/n/10 include a dif-fer-ent draw-ing view-point, iden-ti-
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[6 <./traces.pdf>] (./article.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+[]\OT1/cmr/m/n/10 Tan, C.-W., Park, S.: Design of
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--78
+\OT1/cmr/m/n/10 Accelerometer-Based Iner-tial Nav-i-ga-tion
+
+
+Underfull \hbox (badness 1038) in paragraph at lines 82--97
+[]\OT1/cmr/m/n/10 Rahaman, M.M., Fang, W., Fawzi, A.L.,
+
+Underfull \hbox (badness 6477) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 rai, A.: Iner-tial Sen-sor Arrays, Max-i-
+
+Underfull \hbox (badness 1430) in paragraph at lines 101--114
+\OT1/cmr/m/n/10 4218--4227 (2016) [][]$https : / / doi . org / 10 . 1109 /
+
+Underfull \hbox (badness 1552) in paragraph at lines 118--128
+\OT1/cmr/m/n/10 23459 (2021) [][]$https : / / doi . org / 10 . 1109 / jsen .
+
+Underfull \hbox (badness 7064) in paragraph at lines 132--145
+[]\OT1/cmr/m/n/10 Chang, G., Ye, Y., Gong, S., Yuan,
+
+Underfull \hbox (badness 2486) in paragraph at lines 132--145
+\OT1/cmr/m/n/10 Y.: Gen-eral mea-sure-ment model of dis-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+[]\OT1/cmr/m/n/10 Lu, K., Yang, J., Wang, X., Nie,
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 G.: An inno-va-tive high-precision
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 gyroscope-free strap-down iner-tial nav-
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 i-ga-tion scheme. Mea-sure-ment Sci-ence
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--162
+\OT1/cmr/m/n/10 and Tech-nol-ogy \OT1/cmr/bx/n/10 36\OT1/cmr/m/n/10 , 106309 (2
+025)
+
+Underfull \hbox (badness 2401) in paragraph at lines 182--193
+[]\OT1/cmr/m/n/10 Carlsson, H., Skog, I., Jalden, J.: Self-
+
+Underfull \hbox (badness 2689) in paragraph at lines 197--210
+\OT1/cmr/m/n/10 Sen-sors Jour-nal \OT1/cmr/bx/n/10 21\OT1/cmr/m/n/10 , 19362--1
+9373 (2021)
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[7])
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]| []
+[8] (./article.aux)
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.985pt have occurred.
+
+ )
+(see the transcript file for additional information)</usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cmextra/cmbsy9.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on article.pdf (8 pages, 415187 bytes).
+Transcript written on article.log.

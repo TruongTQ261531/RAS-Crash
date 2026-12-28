@@ -1,0 +1,35 @@
+                   0         1         2         3
+key               C0        C1        R0        R1
+j                 17        17        17        17
+jp                17        17        17        17
+margin      2.382982  4.406525  2.060722  2.771252
+coverage    0.051509  0.043767  0.063857  0.066185
+orig        0.104989  0.157355  0.249921  0.192845
+reg         0.045387  0.122906  0.082974  0.036424
+gain        0.567702   0.21892  0.667997  0.811126
+rms3_orig   0.141151  0.177102  0.334469  0.242261
+rms3_reg    0.099682  0.127654  0.132051  0.067543
+corr        0.978768  0.972126  0.988856  0.993592
+rm_model     0.02339  0.028766  0.043489  0.021969
+rm_null     0.112566  0.120276   0.27631  0.194412
+gain_model   0.79221  0.760838  0.842609  0.886999
+gain_spin   0.540627  0.630643  0.556207  0.353881
+gain_nom    0.419988  0.083448  0.827357  0.892018
+slope       0.466207   0.46959  0.528736  0.499122
+slope_reg   0.996167  0.998343  1.061627  1.001092
+{'key': 'R0', 'tag': 'doc', 'robust': False, 'integrate': np.float64(2.0616717929176223), 'RTS': np.float64(0.33837146356227044)}
+{'key': 'C0', 'tag': 'doc', 'robust': False, 'integrate': np.float64(3.76832694088341), 'RTS': np.float64(0.3306015397526965)}
+{'key': 'C1', 'tag': 'doc', 'robust': False, 'integrate': np.float64(0.8360410347091134), 'RTS': np.float64(0.5860064204986805)}
+{'key': 'R1', 'tag': 'doc', 'robust': False, 'integrate': np.float64(1.7507354054962372), 'RTS': np.float64(0.21851373341008656)}
+{'key': 'R0', 'tag': 'doc', 'robust': True, 'integrate': np.float64(2.870619071036362), 'RTS': np.float64(0.369972270231773), 'solved': True, 'n': 45, 'rate': np.float64(0.30443623706943573)}
+{'key': 'R0', 'tag': 'match', 'robust': False, 'integrate': np.float64(0.28239172615176394), 'RTS': np.float64(0.060608820689332106)}
+{'key': 'C0', 'tag': 'doc', 'robust': True, 'integrate': np.float64(3.4851531661840753), 'RTS': np.float64(0.3030722389196226), 'solved': True, 'n': 20, 'rate': np.float64(0.2840845328625261)}
+{'key': 'R0', 'tag': 'match', 'robust': True, 'integrate': np.float64(0.3144074780696625), 'RTS': np.float64(0.07900281819886183), 'solved': True, 'n': 49, 'rate': np.float64(0.10763837878357589)}
+{'key': 'C0', 'tag': 'match', 'robust': False, 'integrate': np.float64(6.196204994831603), 'RTS': np.float64(0.24267045804430243)}
+{'key': 'C1', 'tag': 'doc', 'robust': True, 'integrate': np.float64(0.9918180722713503), 'RTS': np.float64(0.5978689319619239), 'solved': True, 'n': 49, 'rate': np.float64(0.5294594507245878)}
+{'key': 'R1', 'tag': 'doc', 'robust': True, 'integrate': np.float64(2.108983257105995), 'RTS': np.float64(0.25390248003356375), 'solved': True, 'n': 49, 'rate': np.float64(0.16856952891910984)}
+{'key': 'C1', 'tag': 'match', 'robust': False, 'integrate': np.float64(3.996135815516905), 'RTS': np.float64(0.5117198080175263)}
+{'key': 'C0', 'tag': 'match', 'robust': True, 'integrate': np.float64(6.183776079057768), 'RTS': np.float64(0.2734769052815072), 'solved': True, 'n': 29, 'rate': np.float64(0.15078365252571638)}
+{'key': 'R1', 'tag': 'match', 'robust': False, 'integrate': np.float64(1.6341708429493185), 'RTS': np.float64(0.12769359083274)}
+{'key': 'C1', 'tag': 'match', 'robust': True, 'integrate': np.float64(4.145869326373658), 'RTS': np.float64(0.5530996417820773), 'solved': True, 'n': 51, 'rate': np.float64(0.4375689306118799)}
+{'key': 'R1', 'tag': 'match', 'robust': True, 'integrate': np.float64(1.8914849475476714), 'RTS': np.float64(0.11745076666067948), 'solved': True, 'n': 53, 'rate': np.float64(0.12251524637810693)}
