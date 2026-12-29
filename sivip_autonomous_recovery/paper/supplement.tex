@@ -1,5 +1,6 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm]{geometry}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\geometry{reset,a4paper,margin=23mm,headheight=16pt}
+\input{numbers.tex}
 \usepackage{booktabs,amsmath,amssymb,graphicx}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -28,11 +29,11 @@ ID & Rig & Recording & Lag & Index & Ratio & $E_D$ & $E_R$ & Corr. & $G_0$ & $G_
 \end{center}
 The upper block is the first cohort. The lower block is its replication. Lag in seconds is added to DOT time to query the MRU-P. Ratio is second-lowest divided by lowest spatial residual energy. $E$ is pooled vertical angular acceleration RMSE in \A. Correlation compares the measured layout difference $d$ with the predicted $p=-h/2+q/2$, where $h$ is the external reference derivative and $q$ the predicted lower centrifugal contrast. With $\|\,\cdot\,\|$ denoting RMS, $G_0=1-\|d-p\|/\|d\|$ and $G_a=1-\|d-p\|/\|d+h/2\|$.
 
-\textbf{Synchronization.} Every record must have peak cosine at least 0.50, a margin of at least 0.05 over offsets more than 50 ms away, a peak strictly inside the search range and agreement to 20 ms between the two windows. The first cohort failed on RH4. Searching beyond the original range after observing the failure gave 3.033 s and a predicted gain $G_0=0.853$. This exploratory repair has no effect on the table. A separate support check found 89 extrapolated CH5 samples under endpoint continuation. Restriction to common support changed the gain from $-4.58\%$ to $-4.48\%$.
+\textbf{Synchronization.} Every record must have peak cosine at least 0.50, a margin of at least 0.05 over offsets more than 50 ms away, a peak strictly inside the search range and agreement to 20 ms between the two windows. The first cohort failed on RH4. Searching beyond the original range after observing the failure gave \valLag{} s. This exploratory repair has no effect on the table. A separate support check found \valRemoved{} extrapolated CH5 samples under endpoint continuation. Restriction to common support changed the gain from $\valOrig{}\%$ to $\valInside{}\%$.
 
 \textbf{Three required checks.} The selector must choose index 17 with ratio at least 1.20 in at least five of six records per platform, rounded up proportionally in replication. Prediction requires correlation at least 0.85 and $G_0\ge0.50$ in at least ten of twelve or five of six records, with median $G_a\ge0.20$. Measurement gain must be positive in the same counts per platform as the selector, with median reductions of at least 25\% and 0.025~\A. Median 3D error must decrease, and median vertical gains must remain positive on each platform at 2, 4 and 6 Hz, at both 5 ms shifts and for the alternate offset.
 
-The first evaluation failed synchronization and prediction. The replication failed selection on CB0. The selector and measurement checks required all three recordings per platform in replication. Neither composite passed. The median paired vertical gain in replication was 49.4\%. Its leave-one-out range was 37.6--61.2\%. Stratified recording resampling gave a descriptive 2.5--97.5 percentile range of 47.0--64.9\% (10,000 draws, seed 42). Only two platforms are represented.
+The first evaluation failed synchronization and prediction. The replication failed selection on CB0. The selector and measurement checks required all three recordings per platform in replication. Neither composite passed. The median paired vertical gain in replication was \valExternalGain{}\%. Its leave-one-out range was \valLooMin{}--\valLooMax{}\%. Stratified recording resampling gave a descriptive 2.5--97.5 percentile range of \valBootMin{}--\valBootMax{}\% (10,000 draws, seed 42). Only two platforms are represented.
 
 \newpage
 \heading{S2\quad Testing which face carries the response}
@@ -59,7 +60,7 @@ Hz & Gyros & Shift & $G$ & $A$ & $I$ & Upper & Lower $D$ & Lower $R$\\\midrule
 \readtable{stress.tex}
 \bottomrule\end{tabular}
 \end{center}
-The upper-only reference shares no individual sensing unit with the lower accelerometers. It still shares the rig, environment and timing system. The accelerometer-only comparison between faces does not involve a gyroscope. On F3, a noisy upper plate limits the reduction in disagreement to 35.0\% despite the improvement relative to the rate derivative.
+The upper-only reference shares no individual sensing unit with the lower accelerometers. It still shares the rig, environment and timing system. The accelerometer-only comparison between faces does not involve a gyroscope. On F3, a noisy upper plate limits the reduction in disagreement to \valWeakFace{}\% despite the improvement relative to the rate derivative.
 
 \newpage
 \heading{S3\quad External triangulation and angular-rate controls}
@@ -70,7 +71,7 @@ ID & Upper & Lower $D$ & Lower $R$ & $G$ & $I$ & $Q$ & Corr.\\\midrule
 \readtable{crossref.tex}
 \bottomrule\end{tabular}
 \end{center}
-The pattern of signed responses is consistent across both platforms. On RB1 the quadratic prediction reduces error by just 1.3\%. On CB2 the reduction in disagreement is only 5.4\%. A small signed response alone does not guarantee that a deterministic model explains all of the residual.
+The pattern of signed responses is consistent across both platforms. On RB1 the quadratic prediction reduces error by just \valWeakCross\%. On CB2 the reduction in disagreement is only \valWeakAgree\%. A small signed response alone does not guarantee that a deterministic model explains all of the residual.
 
 \textbf{Rate controls.} Values below are median 3D rate RMSE in \W{} across the same six recordings. The 3D error is the square root of the time mean of the squared vector norm. Each column uses identical input geometry, acceleration channels and static centering. The input window starts at 24 s. Rates are interpolated to the external clock and scored from second 26 to two seconds before the DOT end. There is no terminal rate observation.
 \begin{center}\small
@@ -97,9 +98,90 @@ Minimize the sum of componentwise Huber losses with transition 1.5 plus half the
 \[
  J^\top \operatorname{diag}(\rho''(e))J+\sum_j\rho'(e_j)\nabla^2 e_j .
 \]
-At exact transition the implementation uses the inside curvature. To obtain a descent direction it progressively blends this banded Hessian with the positive weighted normal matrix $A$, then uses Armijo backtracking. It requires successful Cholesky factorization of the local Hessian and $\max_j |g_j|/\sqrt{A_{jj}}<10^{-5}$ within 120 updates. All 44 fits across 22 full recordings and both geometries satisfied these conditions in 19--77 updates. This is a local check. A different sign or temporal prior can give a different stationary point. For the two historical starts, separate continuations required 12 and 6 updates, respectively.
+At exact transition the implementation uses the inside curvature. To obtain a descent direction it progressively blends this banded Hessian with the positive weighted normal matrix $A$, then uses Armijo backtracking. It requires successful Cholesky factorization of the local Hessian and $\max_j |g_j|/\sqrt{A_{jj}}<10^{-5}$ within 120 updates. All \valFits{} fits across 22 full recordings and both geometries satisfied these conditions in \valMinFits{}--\valMaxFits{} updates. This is a local check. A different sign or temporal prior can give a different stationary point. For the two historical starts, separate continuations required \valCarSteps{} and \valRobotSteps{} updates, respectively.
 
 \textbf{Verification.} Finite differences test the gradient and Hessian. Translation-only motion and all 24 assignments are tested with ideal fields. A second implementation uses edge differences, a separate filter realization and least squares on the face experiment. A separate full-record calculation checks the layout contrast by QR projections and the predicted waveform by full matrix multiplication. These are software checks by the same research effort.
 
 \textbf{Data and scope.} Source files are from Yampolsky et al., DOI 10.6084/m9.figshare.26927089.v1 (CC BY 4.0). We fixed the Git revision at \texttt{4db09264c293d72406af65f0851509bd34dc2f2e}. The artifact specifies file paths, recording assignments and exact byte ranges. Processing includes centering, filtering, time alignment, differentiation and spatial contrasts. Derived data exclude geographic coordinates. No external hardware survey or replication by another group has been performed.
+
+\newpage
+\heading{S5\quad Complete transfer and separation table}
+Take the trial lower array in the sign order $(-,+),(+,-),(+,+),(-,-)$ and the physical one in the row order indicated by the digits. For the MAGF-ID example, the four trial rows correspond to sensor IDs 9, 10, 11 and 15. The index in column one is lexicographic, starting at zero. Each row supplies both the least-squares transfer and the residual gap. Let $D=\operatorname{diag}(X,Y)$, $B$ be the trial sign matrix and $B_\pi$ its row permutation. Compute
+\[
+ M=B_\pi^\top B/4=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ K=(B_\pi-B)^\top(I-BB^\top/8)(B_\pi-B).
+\]
+The four coefficients $u,v,w,z$ give the following response at any positive aspect ratio
+\[
+ s_\pi=u\alpha_z+v\omega_x\omega_y+
+ w(Y/X)(\omega_x^2+\omega_z^2)+z(X/Y)(\omega_y^2+\omega_z^2).
+\]
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rlrrrrrrrrrrrr}\toprule
+ID & Order & $a$ & $b$ & $c$ & $d$ & $u$ & $v$ & $w$ & $z$ & $K_{11}$ & $K_{12}$ & $K_{22}$ & Rank\\\midrule
+\readtable{permutations.tex}
+\bottomrule\end{tabular}
+\end{center}
+Rank denotes $\operatorname{rank} M$. Every balanced sign column on four slots equals, up to sign, one of $B_{:1}$, $B_{:2}$ or their elementwise product. Two different columns are required. Using the first two in either order yields the signed permutation matrices. Using the product discards one dimension under projection and yields a single signed nonzero entry. This exhausts the table. For the latter group, replacing physical coordinates by $DMD^{-1}$ alone would omit the spatial residual.
+
+\textbf{A diagnostic distinction.} Cases 17 and 22 produce opposite quadratic responses but the same planar residual energy. Each is separated from the correct layout during a planar turn. An equal cost for two wrong fits therefore need not imply ambiguity of the best fit. For a general three-dimensional field, $K_{12}$ enters through the inner product of the first two field columns. Exact translations yield zero cost for all candidates. An unmodeled mounting rotation breaks the common translation assumption.
+
+\newpage
+\heading{S6\quad Selective decisions and hardware transfer}
+\textbf{Generator.} Use $Y=0.15$ m, $Z=0.10$ m and $X/Y\in\{0.5,0.75,1,1.5,2\}$. Each trial starts with two seconds of rest and continues for four seconds at 40 Hz. With motion time $t$ measured from the end of rest, set $\omega_j=A d_j\sin^2(2\pi f_j t)$ with independent random signs on $(0.45,0.55,1)$ and $f_j$ uniform on $[0.45,1.6]$ Hz. Use its analytic derivative. Common acceleration has sinusoidal components of amplitude 1.5 m/s$^2$ with angular frequencies uniform on $[1,10]$ rad/s. These are synthetic specific-force waveforms. No change of gravity projection is modeled separately.
+
+Cross independent per-coordinate Gaussian noise scales $(0.005,0.03,0.1)$ m/s$^2$, mounting angles $(0,1,2)$ degrees and displacement magnitudes $(0,1.5,3)$ mm with isotropic axes. Use four draws for each combination of assignment, geometry, motion and error levels. Accuracy is one minus risk among accepted cases. FAR divides erroneous decisions by all attempts in the row. A decision on a pure translation always counts as erroneous.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}\toprule
+&\multicolumn{6}{c}{Initial protocol}&\multicolumn{2}{c}{New draws, extra screen}\\
+$A$ (\W) & Trials & Accept & Wrong & Cover (\%) & Risk (\%) & FAR (\%) & Accept & Wrong\\\midrule
+\readtable{amplitude.tex}
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Additional screen.} Under translation after rest centering, let $a_i=R_i f+e_i$ with rotation angle bounded by $\theta=2^\circ$ and RMS vector error bounded by $\epsilon$. The pooled mean $\bar a$ satisfies $\|\bar a\|\ge\cos(\theta)\|f\|-\epsilon$ by projecting onto $f$ and applying the triangle inequality. Spatial centering is contractive and $\|R_i-I\|_2\le2\sin(\theta/2)$. Thus a necessary condition for translation is
+\[
+ \operatorname{RMS}(a_i-\bar a)
+ \le 2\sin(\theta/2)(\|\bar a\|+\epsilon)/\cos(\theta)+\epsilon .
+\]
+Withhold the assignment whenever this inequality holds. Use 1.5 times rest vector RMS for $\epsilon$, an empirical proxy. On the same \valGuardN{} new trials, per-attempt error changed from \valBaseFar\% to \valGuardFar\%, and conditional error from \valBaseRisk\% to \valGuardRisk\%. The original translation failure remains on record.
+
+\textbf{External board.} On MIMU4444 use nominal half-spans $(9.45,9.45,1)$ mm and lower/upper orders $(2,8,6,4)$ and $(3,5,1,7)$. Map each triad to IMU 3 by affine least squares on 20 static orientation means, with full column rank. Use the first rest for the floor and 62 samples per block at 62.5 Hz. Inject permutations of calibrated streams before scoring. Rows report retained blocks, floor (\A), minimum margin, correlation and agreement gain across assignments, then correct nominal and injected decisions.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}\toprule
+Run & Blocks & Floor & Margin & Correlation & Gain & Nominal & Injected\\\midrule
+\readtable{mimu.tex}
+\bottomrule\end{tabular}
+\end{center}
+
+\newpage
+\heading{S7\quad Timing, derivative uncertainty and rate spectra}
+\textbf{Retrospective timing.} Search the acceleration cosine over $\pm10$ s on a 10 ms grid and refine the best and competing peaks at 1 ms. Require full coverage of the 12--20 s query window, cosine at least 0.50 and ratio at least 1.05 to a competitor outside 50 ms. The new screen passed \valClocks{} full records. RH4 gave $+\valLag$ s. Restrict interpolation to the common time interval. CH5 loses \valRemoved{} samples. Neither the new ratio nor the support correction changes the historical decisions in S1. Clock drift remains unmeasured.
+
+\textbf{Derivative.} With sample spacing $\Delta t$, one-sided rest rate PSD $S$ and the fourth-order one-pass digital Butterworth response $B_c$, forward-backward filtering followed by a central difference gives the stationary interior variance
+\[
+ V_c=\int_0^{1/(2\Delta t)} S(f)|B_c(f)|^4
+ \frac{\sin^2(2\pi f\Delta t)}{\Delta t^2}\,df .
+\]
+We use Hann windows of length 240, half overlap, constant detrending and a 2048-point transform on the 2--10 s rest interval. Use interpolated MRU-P rate for CB/RB. For F there is no rest segment. Use the pointwise median of the rest PSDs of the median DOT gyro across full recordings. The largest RMS change $d_c$ under either one-sample shift of the processed trace probes phase error. Report $B_c^*=\sqrt{V_c}+d_c$, an empirical stress scale. No independence assumption or calibrated tail probability is attached.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lrrrrrrrrrrr}\toprule
+& & \multicolumn{3}{c}{2 Hz}&\multicolumn{3}{c}{4 Hz}&\multicolumn{3}{c}{6 Hz}&\\
+ID & $\rho_4$ & $10^4V$ & $d$ & $B^*$ & $10^4V$ & $d$ & $B^*$ & $10^4V$ & $d$ & $B^*$ & $\rho_4/B_4^*$\\\midrule
+\readtable{budget.tex}
+\bottomrule\end{tabular}
+\end{center}
+Amplitude units are \A{}, variance units are squared. Only the 4 Hz ratio compares matched bandwidths. CB1 and F2 are closest to a tie on their respective instruments, with radii \valCarRadius{} and \valFaceRadius{}~\A. The ratios do not bound deformation, drift, calibration error or motion-dependent reference noise.
+
+\textbf{Spectral decomposition.} The first columns report the percentage of reference rate power at or below 4 Hz, the relative RMS mismatch of the symmetric acceleration field with the MRU-P quadratic prediction (both filtered at 4 Hz), and the estimated 1-norm condition number of the initial weighted normal matrix in millions. Remaining columns give vector error RMS in \W{} from one-sided rectangular DFT power on the common scoring interval. The bands are $[0,0.1)$, $[0.1,4]$ and above 4 Hz. Squared band errors add to the full squared error. Offsets and finite-record leakage are included.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}\toprule
+& & & &\multicolumn{3}{c}{Nonlinear fit}&\multicolumn{3}{c}{Ridge}\\
+ID & Low (\%) & Mismatch & $\kappa/10^6$ & Slow & Mid & High & Slow & Mid & High\\\midrule
+\readtable{power.tex}
+\bottomrule\end{tabular}
+\end{center}
+A sign change leaves the instantaneous quadratic tensor unchanged. Weak rates therefore constrain the estimate mainly through the derivative. Spatial error in that derivative persists under temporal smoothing. This comparison does not isolate numerical conditioning as its cause.
 \end{document}

@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small Accelerometer array correspondence}\fancyhead[R]{\small Supplementary information}
+\fancyfoot[C]{\thepage}
+\makeatletter\let\readtable\@@input\makeatother
+\newcommand{\A}{\ensuremath{\mathrm{rad\,s^{-2}}}}
+\newcommand{\W}{\ensuremath{\mathrm{rad\,s^{-1}}}}
+\newcommand{\heading}[1]{\noindent{\Large\bfseries #1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+\heading{S1\quad Full recordings and decision rules}
+All decisions used unrounded values. The drawing layout $D$ corresponds to lower rows 9, 10, 11 and 15 in the original coordinate order. For $R$ these rows take coordinates from rows 11, 15, 10 and 9 respectively. The assignment index is zero-based in lexicographic order. No recording uses its selected index in place of the fixed contrast.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrrrrrrrr}\toprule
+ID & Rig & Recording & Lag & Index & Ratio & $E_D$ & $E_R$ & Corr. & $G_0$ & $G_a$\\\midrule
+\readtable{allconfirm.tex}
+\midrule
+\readtable{allreserve.tex}
+\bottomrule\end{tabular}
+\end{center}
+The upper block is the first cohort. The lower block is its replication. Lag in seconds is added to DOT time to query the MRU-P. Ratio is second-lowest divided by lowest spatial residual energy. $E$ is pooled vertical angular acceleration RMSE in \A. Correlation compares the measured layout difference $d$ with the predicted $p=-h/2+q/2$, where $h$ is the external reference derivative and $q$ the predicted lower centrifugal contrast. With $\|\,\cdot\,\|$ denoting RMS, $G_0=1-\|d-p\|/\|d\|$ and $G_a=1-\|d-p\|/\|d+h/2\|$.
+
+\textbf{Synchronization.} Every record must have peak cosine at least 0.50, a margin of at least 0.05 over offsets more than 50 ms away, a peak strictly inside the search range and agreement to 20 ms between the two windows. The first cohort failed on RH4. Searching beyond the original range after observing the failure gave 3.033 s and a predicted gain $G_0=0.853$. This exploratory repair has no effect on the table. A separate support check found 89 extrapolated CH5 samples under endpoint continuation. Restriction to common support changed the gain from $-4.58\%$ to $-4.48\%$.
+
+\textbf{Three required checks.} The selector must choose index 17 with ratio at least 1.20 in at least five of six records per platform, rounded up proportionally in replication. Prediction requires correlation at least 0.85 and $G_0\ge0.50$ in at least ten of twelve or five of six records, with median $G_a\ge0.20$. Measurement gain must be positive in the same counts per platform as the selector, with median reductions of at least 25\% and 0.025~\A. Median 3D error must decrease, and median vertical gains must remain positive on each platform at 2, 4 and 6 Hz, at both 5 ms shifts and for the alternate offset.
+
+The first evaluation failed synchronization and prediction. The replication failed selection on CB0. The selector and measurement checks required all three recordings per platform in replication. Neither composite passed. The median paired vertical gain in replication was 49.4\%. Its leave-one-out range was 37.6--61.2\%. Stratified recording resampling gave a descriptive 2.5--97.5 percentile range of 47.0--64.9\% (10,000 draws, seed 42). Only two platforms are represented.
+
+\newpage
+\heading{S2\quad Testing which face carries the response}
+Six disjoint recording excerpts formed a new experiment. Both the index assignment and the windows were fixed before reading those signals. Each file contributed an identical byte range. Scored durations reflect the resulting timestamp intersections and removal of one second at either edge. Centering suppresses constant terms, so no result on these excerpts establishes accuracy for constant spin.
+
+\textbf{Reference sensitivity.} Let $v_D,v_R$ denote the fixed estimates, $h$ the processed reference, and $E_D,E_R$ the corresponding errors. The signed RMS distance to a tie is
+\[
+ \rho=\frac{E_D^2-E_R^2}{2\|v_D-v_R\|}.
+\]
+Adding $e$ to the reference changes the squared loss difference by $-2\operatorname{mean}[(v_D-v_R)e]$. Cauchy--Schwarz gives the minimum perturbation norm $|\rho|$, attained by $e=\rho(v_D-v_R)/\|v_D-v_R\|$. It is an arbitrary waveform sensitivity calculation. It is neither a physical calibration nor a probability of reversal.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ID & Scored seconds & $E_D$ & $E_R$ & $\rho$ (\A) & $100\rho/\|h\|$\\\midrule
+\readtable{radius.tex}
+\bottomrule\end{tabular}
+\end{center}
+The first six rows use both faces and the MRU-P. The last six use the lower plate and the median DOT gyroscope derivative. All errors are in \A. The denominator of the final column is reference RMS on that interval. Numerical tie checks use absolute tolerance $10^{-12}$.
+
+\textbf{Post hoc stress tests on the six excerpts.} Each entry is a median across recordings. Shift denotes samples of reference advance. $G$ is relative error reduction, $A$ absolute reduction in \A, and $I$ relative inter-face RMS reduction. The final three columns are signed slopes. Only the 4 Hz, all-gyroscope, unshifted row was specified for the original decision.
+\begin{center}\small
+\begin{tabular}{rlrrrrrrr}\toprule
+Hz & Gyros & Shift & $G$ & $A$ & $I$ & Upper & Lower $D$ & Lower $R$\\\midrule
+\readtable{stress.tex}
+\bottomrule\end{tabular}
+\end{center}
+The upper-only reference shares no individual sensing unit with the lower accelerometers. It still shares the rig, environment and timing system. The accelerometer-only comparison between faces does not involve a gyroscope. On F3, a noisy upper plate limits the reduction in disagreement to 35.0\% despite the improvement relative to the rate derivative.
+
+\newpage
+\heading{S3\quad External triangulation and angular-rate controls}
+\textbf{Cross-instrument check after the primary analyses.} We decomposed the six external replication recordings into individual plates. We used the same aligned and filtered MRU-P derivative. Slopes are centered. Error gains use the original static centering. $G$ and $I$ are defined as in S2. $Q=1-\|v_D-q\|/\|v_D\|$ tests whether the entire lower drawing trace is explained by the predicted quadratic term compared to zero. The final column gives its correlation with that prediction.
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}\toprule
+ID & Upper & Lower $D$ & Lower $R$ & $G$ & $I$ & $Q$ & Corr.\\\midrule
+\readtable{crossref.tex}
+\bottomrule\end{tabular}
+\end{center}
+The pattern of signed responses is consistent across both platforms. On RB1 the quadratic prediction reduces error by just 1.3\%. On CB2 the reduction in disagreement is only 5.4\%. A small signed response alone does not guarantee that a deterministic model explains all of the residual.
+
+\textbf{Rate controls.} Values below are median 3D rate RMSE in \W{} across the same six recordings. The 3D error is the square root of the time mean of the squared vector norm. Each column uses identical input geometry, acceleration channels and static centering. The input window starts at 24 s. Rates are interpolated to the external clock and scored from second 26 to two seconds before the DOT end. There is no terminal rate observation.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Method & Drawing & Reassigned\\\midrule
+\readtable{rate.tex}
+\bottomrule\end{tabular}
+\end{center}
+Int integrates forward. EKF is a non-coplanar array adaptation with correlated process and tensor errors. RTS adds a backward pass. IRLS-RTS replaces the spatial field by four robust reweightings. The two likelihood diagnostics use concentrated fits, with actual antipodes and a variance gate for the symmetric variant. They stop after at most 15 updates and retain nonstationary cases. These adaptations do not establish published-method rankings. Forward methods use less future information by construction.
+
+The offline ridge control reflects acceleration with an odd extension and applies the inverse-derivative multiplier $-i\nu/(\nu^2+(2\pi\,0.05)^2)$, where $\nu$ is angular frequency. ST is the nonlinear fit in S4. Its median error exceeded the ridge error even after successful optimization. Differences between columns are diagnostics of indexing. A fair rate comparison holds the column fixed.
+
+\newpage
+\heading{S4\quad Optimization, verification and provenance}
+\textbf{Spatial field and covariance.} The skew and symmetric parts supply a three-vector of angular acceleration and a six-vector of quadratic terms. We estimate their covariance $R$ on the initial static interval and shrink it by 10\% toward its diagonal, adding $10^{-12}I$. For the robust variant the norm of each triad residual is divided by three times a robust static scale. At ratio $z$ the weight is $1/(\max(1,z)\sqrt{1+z^2})$.
+
+\textbf{Batch objective.} Let $C(w)$ encode the six unique components of $ww^\top-\|w\|_2^2I$ in the same basis as the measurements. For each nonterminal index form
+\[
+ e_k=L^{-1}\left(\begin{bmatrix}(w_{k+1}-w_k)/\Delta t\\ C(w_k)\end{bmatrix}-y_k\right),\qquad LL^\top=R .
+\]
+Minimize the sum of componentwise Huber losses with transition 1.5 plus half the squared norms of three residuals. These are the terminal tensor whitened by its marginal covariance, $1000w_0$, and the second difference of rate scaled componentwise by $0.1/(\Delta t\sqrt{R_{jj}})$ for $j=1,2,3$. The latter discourages rough acceleration. It does not resolve the sign ambiguity of an isolated tensor measurement.
+
+\textbf{Convergence.} Starting from IRLS-RTS, the solver retains the residual curvature of the tensor and removes surrogate curvature outside the Huber quadratic region. Away from a transition the Hessian contribution is
+\[
+ J^\top \operatorname{diag}(\rho''(e))J+\sum_j\rho'(e_j)\nabla^2 e_j .
+\]
+At exact transition the implementation uses the inside curvature. To obtain a descent direction it progressively blends this banded Hessian with the positive weighted normal matrix $A$, then uses Armijo backtracking. It requires successful Cholesky factorization of the local Hessian and $\max_j |g_j|/\sqrt{A_{jj}}<10^{-5}$ within 120 updates. All 44 fits across 22 full recordings and both geometries satisfied these conditions in 19--77 updates. This is a local check. A different sign or temporal prior can give a different stationary point. For the two historical starts, separate continuations required 12 and 6 updates, respectively.
+
+\textbf{Verification.} Finite differences test the gradient and Hessian. Translation-only motion and all 24 assignments are tested with ideal fields. A second implementation uses edge differences, a separate filter realization and least squares on the face experiment. A separate full-record calculation checks the layout contrast by QR projections and the predicted waveform by full matrix multiplication. These are software checks by the same research effort.
+
+\textbf{Data and scope.} Source files are from Yampolsky et al., DOI 10.6084/m9.figshare.26927089.v1 (CC BY 4.0). We fixed the Git revision at \texttt{4db09264c293d72406af65f0851509bd34dc2f2e}. The artifact specifies file paths, recording assignments and exact byte ranges. Processing includes centering, filtering, time alignment, differentiation and spatial contrasts. Derived data exclude geographic coordinates. No external hardware survey or replication by another group has been performed.
+\end{document}

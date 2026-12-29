@@ -1,0 +1,6 @@
+{
+  "scope": "four sentinel records, nominal board, joint trials and fresh grid only. Excludes pitch stress and independent hardware validation",
+  "record_criteria": true,
+  "no_new_fresh_error": true,
+  "combined": true
+}

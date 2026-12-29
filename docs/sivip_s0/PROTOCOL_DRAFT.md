@@ -1,0 +1,48 @@
+# CUCF | S0 design proposal only
+
+All numerical settings below are prospective design choices for review. No S1 authorization. No access to archived evaluation rows, including for sample sizing.
+
+## Outcome and partition unit
+
+Estimate the paired change in Crash recall at nominal 2% Near-Crash FPR for retrospective verification under degraded IMU with independently shifted calibration. Require the same event definition, synchronized 10 Hz eight-channel window [−2,+6) seconds relative to event start and four declared frames Prior, Start, Impact, End. Document label provenance, event-time availability and synthesis dependence. Exclude reaction frames. A real paired recording without matching endpoints requires a revised task. Synthetic imagery supports benchmark claims only.
+
+Freeze aliases before splitting. Union same driver, vehicle, trip, overlapping source intervals, parent event, render family, duplicate hash and visually linked scene (Prior cosine ≥0.90 using frozen encoder) into connected components. Quarantine unresolved links and all components touching any historically used source. Require the custodian's blinded overlap attestation before enrolling a final cohort. No old fold can become that cohort. In each new component select one event by lowest SHA-256 of a fixed S0 salt and canonical event ID before inspecting labels. Estimand is component-balanced at this sampling scheme. Retain siblings only for separately labeled sensitivity. No frame, corruption, window or repeat counts as an extra independent unit.
+
+Assign eligible components deterministically by SHA-256 of "CUCF-S0-split|" and stable component ID interpreted as a fraction of 2^256. Intervals [0,.60), [.60,.80), [.80,1) define fit, calibration, independent confirmation. Require an externally sequestered final partition and separate authorization. Never reshuffle to achieve support. Within fit use five grouped cross-fitting folds by a second salt "CUCF-S0-oof|" modulo five. Split before augmentation. Fit transforms and expert thresholds only inside the respective fit subset. Fit provisional thresholds on a distinct fifth of each inner training portion by salt "CUCF-S0-inner|" modulo five equal to zero. Missing classes anywhere required stop the design.
+
+## Signal and utility hypothesis
+
+Use identical fixed experts for the candidate and gate controls. I uses the T1 augmented IMU feature chain. F uses the T1 augmented early concatenation chain. Freeze estimator defaults and code version at 83c21ea. Use the same rows, labels, seeds, clean-only scalers and visual PCA per training partition. No grid or early selection. Paired out-of-fold predictions produce provisional actions a_I and a_F from their own inner shifted thresholds at 2%. Proposed loss L(y,a) = 1[y=1,a=0] + 10 × 1[y=0,a=1]. The factor ten is a design assumption, not an elicited clinical cost. Regress D = L(y,a_I) − L(y,a_F) on information available before applying the fusion decision. Fit on out-of-fold clean, IMU-noisy, blur and occluded observations with equal total weight per component. Refit experts on fit only. D measures model-dependent decision utility, not a physical or causal quantity. Check the mismatch between provisional and final actions explicitly.
+
+Inputs X are I score, absolute distance from 0.5, log1p mean squared second difference of acceleration axes on samples 0–15, fraction of exactly repeated adjacent acceleration vectors there, and across-frame means of log1p Laplacian variance, 1−|mean gray−127.5|/127.5 and gray standard deviation. Use only actually observed inputs. No oracle corruption tags, labels, future metadata, scene IDs, thresholds fitted on evaluation, or hidden clean reference. Motion can mimic jitter and zero fill can mimic flatline. Require matched missingness records before interpreting either as sensor failure. This rule already consumes image quality and makes no acquisition saving claim.
+
+Proposed estimator is one standardized ridge regression (penalty 1, intercept) with fit-only scaling. Allow F only when predicted D > 0 and camera available. Otherwise abstain from fusion and return the I decision. No sample is discarded. Freeze routing before cal. Report F coverage, fallback rate, both directions of decision changes, AP on the selected continuous expert score, realized FPR and recall. AP is descriptive because two thresholds govern decisions.
+
+## Locked stress grid if adopted
+
+All arms use the same component order and same corrupted copies. Apply independently to clean inputs unless specified. Seed index j is inner fold 0–4, or 5 for final refit. Training follows v3_1.augment, clean N then noisy N then blur/occlusion partition N, seeds 5000+j and 6000+j. Use one deterministic draw per component and condition. Calibration noise seed 2005 and prospective evaluation noise seed 1005. Camera transformations use the archived extraction notebook with seed 42 in fixed event/frame order. Freeze notebook checksum, preprocessing and channel map before any release.
+
+|Condition|Transformation|Primary calibration for reporting|
+|---|---|---|
+|clean|identity|clean|
+|imu_degraded|independent Gaussian noise SD = channel RMS / sqrt(10) per event, clip first three axes to ±2 g|shifted|
+|dark|uint8(255 × .18 × (RGB/255)^2.5)|clean|
+|blur|Gaussian 25 × 25, sigma 6|clean|
+|occlusion|black rectangle with rounded H/√2 by W/√2 dimensions, uniform valid origin|clean|
+|cam_dropout|zero visual input and explicit unavailability, candidate must return I|clean|
+
+Also report the opposite calibration for each row as descriptive only. No joint corruption search. For quality dependence permute each modality's quality vector across eligible observations with equal availability while freezing expert scores, masks and thresholds. Separately derange complete camera bundles within class and recompute quality and fusion. Use seeds 42,43,44 without fixed points for each diagnostic. A singleton stratum gives NA and blocks the corresponding claim. Neither intervention establishes causality.
+
+## Calibration and comparisons
+
+For each regime independently require n ≥ 1000 distinct calibration negatives. Set k = ceil(.98(n+1)), m = max(0,n−k). For I, always-F and all unrouted baselines take kth ascending negative score (+∞ if k>n). Use strict exceedance. For a frozen gate preserve I threshold on fallback. Count its negative alarms f. Stop if f>m. For s routed negatives and r=m−f use +∞ when r=0 or s=0, −∞ when r≥s>0, otherwise ascending rank s−r. Assert total FP≤m and exact fallback equality. This is an empirical calibration cap. Routing and reuse of cal preclude inferring a population NP guarantee from it. Estimate prospective FPR independently.
+
+Primary comparator is matched augmented I. Mandatory competitors are always-F, a loss-difference gate with score and confidence alone, the same gate with quality alone, and a cost-sensitive cascade on full X. Implement the latter by squared regression on sign(D) weighted by |D|, dropping zero ties, same ridge penalty and routing rule. Audit algebraic equivalence including loss scale before claiming innovation. Also include a full-X direct regression of D as an identity check. If an existing cascade matches the full procedure, REFRAME_NOVELTY regardless of its scores. Freeze training budget for every matched pair. T1, M6, SeqPCA64 and QMF-adapted historical means cannot replace prospective refits or supply paired intervals.
+
+## Precision and decision gates
+
+Planning approximation with independent paired positives, discordance d=.10, detectable difference .02, two-sided 5% and 80% marginal power gives ceil((1.960+0.842)^2 d/.02²) = 1963 positives. At FPR .02, approximate 95% half-width .005 requires ceil(1.96² × .02 × .98/.005²) = 3012 negatives. These are screening minima on confirmation alone. At the assumed effect, requiring a point estimate ≥.02 additionally reduces pass probability. Marginal planning does not power joint gates, nuisance threshold estimation or a +.0025 FPR difference bound. Before approval require independently justified discordance, attrition and joint power ≥80% at a prespecified alternative larger than the decision margin, with calibration variation included. No estimates from old test.
+
+- **S0_GO** requires verified rights per file, usable synchronization and labels, zero unresolved overlap, attestable support above both minima and calibration minimum, credible joint power and a documented distinction beyond prior art. Any equivalent method triggers REFRAME_NOVELTY. Any missing critical input otherwise triggers BLOCKED_INPUT. Human GO is separately required.
+- **Future primary gate** after separate approval requires recall gain ≥.02 over I and a strictly positive paired lower bound, realized FPR ≤.025 and excess ≤.0025 over I. Require ≥0 lower recall difference against the strongest matched nonidentity cascade to proceed with a performance claim. Require clean and blur recall changes ≥−.005 versus I as stopping screens, and zero outage flips.
+- **Measurement claim** requires positive lower bounds for recall differences against confidence-only and mean quality-shuffled decisions on the primary slice with the same FPR limits. Test paired contrasts by 10,000 common component-bootstrap draws stratified by label, seed 7042, thresholds fixed. Use two-sided 98.75% percentile intervals for the four recall contrasts (I, cascade, confidence-only, shuffled), reporting all four. Report Wilson FPR intervals and paired FPR changes, no population guarantee. A failed or undefined required check stops the corresponding claim. Never substitute a secondary regime.

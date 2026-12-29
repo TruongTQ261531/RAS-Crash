@@ -1,6 +1,9 @@
 """Offline result validation. Write outputs only to a disposable directory."""
 import json, tempfile, shutil, sys, os, subprocess
 from pathlib import Path
+from importlib.util import find_spec
+if find_spec('pytest') is None:
+    sys.exit(f"Missing pytest. Run {sys.executable} -m pip install -r requirements.txt")
 import pandas as pd, numpy as np
 from replay import prepare,src,run
 
@@ -41,6 +44,9 @@ def check():
         for d in ['faces','results','replication_tables','tables']:
             shutil.copytree(src/d,out/d,dirs_exist_ok=True)
         for p in (src/'logs').glob('*schema_*.json'):shutil.copy(p,out/'logs')
+        (out/'upgrade/mimu').mkdir(parents=True)
+        for file in [*src.glob('upgrade/*.csv'),src/'upgrade/mimu/scores.csv',*src.glob('logs/newton*.csv')]:
+            shutil.copy(file,out/file.relative_to(src))
         run(out,'-m','pytest','-p','no:cacheprovider','-q','test_audit.py','test_science.py')
         for cmd in ['evaluate.py','evaluate_replication.py','displays.py']:
             run(out,cmd)
@@ -50,6 +56,9 @@ def check():
                 pd.testing.assert_frame_equal(pd.read_csv(out/name/(a+'.csv')),pd.read_csv(src/name/(a+'.csv')),rtol=0,atol=1e-12)
         pd.testing.assert_frame_equal(pd.read_csv(out/'tables/rates.csv'),T,atol=1e-12,rtol=0)
         for p in (out/'paper').glob('*.tex'):assert p.read_bytes()==(src/'paper'/p.name).read_bytes()
-        assert len(list((out/'paper').glob('*.tex')))==6
-    print('PASS. 246 distinct source blobs, 44 converged fits, 352 rate rows, three decisions, six regenerated LaTeX tables.')
+        assert {f.name for f in (out/'paper').glob('*.tex')} == {f.name for f in (src/'paper').glob('*.tex')} - {'article.tex','supplement.tex','report_vn.tex'}
+        for figure in ['layouts','traces','response','coverage']:
+            assert (out/'paper'/f'{figure}.pdf').stat().st_size>1000
+            assert (out/'paper'/f'{figure}.pdf').read_bytes()==(src/'paper'/f'{figure}.pdf').read_bytes(),figure
+    print('PASS. 246 distinct source blobs, 44 converged fits, 352 rate rows, three decisions, all generated TeX inputs byte-identical and four plots rebuilt.')
 if __name__=='__main__':check()

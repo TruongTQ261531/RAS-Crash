@@ -1,0 +1,3 @@
+# Post hoc completeness check for the MIMU parsing protocol
+
+Use the ten already exposed arrays with nominal coordinates only. Archive per-run duration between first and last motion timestamp, largest componentwise static fit RMSE across sensors and three whole-motion skew standard deviations after per-sensor rest subtraction and forward-backward fourth-order 4 Hz filtering. Cross-check with signed edge differences. Values describe the measured contrasts. The thin vertical span amplifies horizontal noise. This check does not validate axis accuracy, alter scores, add a decision threshold or select a motion subset.

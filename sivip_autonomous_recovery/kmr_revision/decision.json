@@ -1,0 +1,143 @@
+{
+  "joint_correct": {
+    "MAGF": 72,
+    "MIMU": 40
+  },
+  "primary": "M1",
+  "ablation": "M1-base",
+  "simulation_reuse": true,
+  "prospective_hardware_replication": false,
+  "First": {
+    "n": 12,
+    "accepted": 11,
+    "both_positive_exploratory": 10,
+    "both_positive_primary": 10,
+    "conflict": 0,
+    "B1_match17": 12,
+    "B2_match17": 12,
+    "B3_match17": 11,
+    "M1_match17": 11
+  },
+  "Repeat": {
+    "n": 6,
+    "accepted": 6,
+    "both_positive_exploratory": 6,
+    "both_positive_primary": 6,
+    "conflict": 0,
+    "B1_match17": 5,
+    "B2_match17": 6,
+    "B3_match17": 4,
+    "M1_match17": 6
+  },
+  "MC1": {
+    "n": 8,
+    "accepted": 8,
+    "both_positive_exploratory": 6,
+    "both_positive_primary": 6,
+    "conflict": 0,
+    "benefit_pass": true
+  },
+  "C1": {
+    "n": 6,
+    "accepted": 5,
+    "both_positive_exploratory": 5,
+    "both_positive_primary": 1,
+    "conflict": 0,
+    "benefit_pass": false,
+    "identity_pass": false
+  },
+  "MIMU": {
+    "n": 10,
+    "accepted": 10,
+    "both_positive_exploratory": 0,
+    "both_positive_primary": 0,
+    "conflict": 0
+  },
+  "sim": {
+    "B3": {
+      "n": 16200,
+      "correct": 3993,
+      "accept": 4020,
+      "wrong": 27,
+      "coverage": 0.24814814814814815,
+      "risk": 0.006716417910447761,
+      "far": 0.0016666666666666668,
+      "top1": 0.4845061728395062,
+      "translations": 4,
+      "high": 0.9993827160493827,
+      "passed": false
+    },
+    "M1": {
+      "n": 16200,
+      "correct": 6949,
+      "accept": 6949,
+      "wrong": 0,
+      "coverage": 0.4289506172839506,
+      "risk": 0.0,
+      "far": 0.0,
+      "top1": 0.6123456790123457,
+      "translations": 0,
+      "high": 1.0,
+      "passed": true
+    },
+    "M1-base": {
+      "n": 16200,
+      "correct": 7849,
+      "accept": 7854,
+      "wrong": 5,
+      "coverage": 0.4848148148148148,
+      "risk": 0.0006366182836771072,
+      "far": 0.00030864197530864197,
+      "top1": 0.6123456790123457,
+      "translations": 2,
+      "high": 1.0,
+      "passed": false
+    }
+  },
+  "CB0": {
+    "B2": {
+      "ratio": 1.6081636029638686,
+      "top": 17,
+      "label": 17
+    },
+    "B3": {
+      "ratio": 5.121462434062059,
+      "top": 17,
+      "label": 17
+    },
+    "M1": {
+      "ratio": 1.5872605300705518,
+      "top": 17,
+      "label": 17
+    },
+    "B1": {
+      "ratio": 1.0031017233399755,
+      "top": 1,
+      "label": 1
+    },
+    "upper_M1_base0": {
+      "ratio": 1.0823745742873174,
+      "top": 0,
+      "label": -1
+    },
+    "upper_B3": {
+      "ratio": 1.5173105080288052,
+      "top": 0,
+      "label": 0
+    },
+    "upper_M1_base17": {
+      "ratio": 1.5334561720580846,
+      "top": 0,
+      "label": 0
+    }
+  },
+  "not_synced": [
+    "TT4",
+    "TT5"
+  ],
+  "retrospective_all_match": false,
+  "mimu_stress_pass": {
+    "B3": true,
+    "M1": true
+  }
+}

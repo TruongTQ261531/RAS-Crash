@@ -1,0 +1,17 @@
+{
+  "development_only": true,
+  "original": "NO_GO_EXPANSION",
+  "checks": {
+    "2": {
+      "converged": false,
+      "GF-RTS": false,
+      "IRLS-RTS": false
+    },
+    "3": {
+      "converged": false,
+      "GF-RTS": false,
+      "IRLS-RTS": true
+    }
+  },
+  "verdict": "STOP"
+}

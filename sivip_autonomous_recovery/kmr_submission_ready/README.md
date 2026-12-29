@@ -1,0 +1,12 @@
+# KMR-Select · READY_FOR_HUMAN_SIGN_OFF
+
+Read submission_packet/AUTHOR_SIGN_OFF.pdf first. The review files do not constitute author approval. The current manuscript has provisional declarations. The private handover, its audit metadata and preservation inventories should not be submitted to the journal.
+
+* manuscript/main.pdf and supplement/supplement.pdf are the final review proofs.
+* KMR_Submission_LaTeX.zip contains the 29 active source and figure files for these proofs. Author edits require rebuilding and repackaging. Do not put unblinded details in review files, including comments.
+* Run bash build.sh at the handover root with pdfLaTeX, BibTeX and pdfinfo. For an isolated build extract the clean ZIP into a fresh directory and copy build.sh into its root. The class and bibliography style are unchanged.
+* audit/DIFF_FROM_KMR_TECHNICAL.md gives all source edits by line. audit/FINAL_GATE_RECEIPT.json records the final build, CSV checks, unit test exceptions and file hashes. Logs buildA through buildC are intermediate checks. build.log and zip_rebuild.log are final.
+* audit/metadata contains metadata receipts for 28 Crossref records and two official publication pages. Matching used the ordered authors, titles and publication years after accent, punctuation and case normalization. This does not replace human assessment of a paper.
+* Check the extracted private handover with sha256sum -c manifests/OUTPUT_SHA256.txt. The manifest excludes itself and the containing archive. The separate download checksum covers both ZIP files.
+* The workspace-only audit scripts require the frozen sibling directories kmr_technical and kmr_revision_final, with their recorded paths and original pinned Python environment. The latter supplies archived CSVs missing from the immediate release, including full.csv, mc.csv.gz and legacy sensitivity tables. The audit never substitutes generated measurements. It recalculates summaries only. The two original simulator-dependent tests are excluded in audit/tests.sh. Two stored-data checks cover their ledger logic. The render sheet details.png is a cropped inspection aid. The complete 150 dpi pages are numbered separately.
+* No data collection, submission, public release, or transfer of authorship occurred. The prior AI and ethics statements require review. Publisher policy URLs returned HTTP 503, so their current wording remains a human check.

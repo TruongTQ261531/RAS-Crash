@@ -1,0 +1,32 @@
+{
+  "status": "BLOCKED_SAMPLE",
+  "sequence": "boreas-2024-12-03-13-13",
+  "route": "Regional",
+  "selection": "Earliest development ID outside both named pyboreas RT benchmark lists. No substitution.",
+  "license": "CC BY 4.0",
+  "scope": "Boreas-RT development fixture only",
+  "limit_bytes": 60000000,
+  "dataset_bytes_received": 0,
+  "requested_payload_GETs": 0,
+  "parsed_files": [],
+  "actual_camera_count": null,
+  "usable_intervals": null,
+  "listing_command": "aws s3 ls s3://boreas/ --no-sign-request",
+  "cli": "awscli 1.46.3, unsigned, us-west-2",
+  "listing_result": "Initial CLI absent. Temporary CLI encountered missing profile. Explicit anonymous execution failed to connect to proxy. HTTPS ListObjectsV2 and HEAD on selected P_camera.txt rejected at CONNECT (403). No S3 service response.",
+  "head_url": "https://boreas.s3.us-west-2.amazonaws.com/boreas-2024-12-03-13-13/calib/P_camera.txt",
+  "official_source_sha256": {
+    "https://raw.githubusercontent.com/utiasASRL/dre/c588e2b2e86ecc168e22a2f9cf34ed9e8ea7dacd/dre/radar_datasets/boreas.py": "e4a0a1da94c79937f8a8bd2c17407937e2c7061ec56ed9b99773153cf651e472",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/DATA_RT_REFERENCE.md": "9a805670c2fef7525f9660b45110a62770a8551bf902f274ad58c4ed7b2af774",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/splits.py": "e57488ff5f3234f97ba1f321de836920c4434aa1bce32b5569475c7b943517a4",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/metadata_splits.py": "228eaf047202a5703eb415b3d22c93938d9a8f2f20d37ca23876190c9d12bdd2",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/DATA_LICENSE.md": "92368d96fe04291eaa6e56c22faabd9860d34f1d4ce1ecad0f0b3ba9e953a52d",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/CHANGELOG.md": "4f8db5fa9e7ca76da71fe330f85821701117ab895f2237006e1cbad2ec93e8f6",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/auxsensors.py": "8a4e5af6d80e776b48e9faec9c30bdf8523b3cd9da3fd723ee7ad46c24c9a393",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/calib.py": "4e8c28a7f0fb0494fa0ee0e38b377f7a879a7f2e22809b974d28fdff1b0876e7",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/tutorials/imu.ipynb": "e68c719c1997445d1a5ab8fe01f4ca7e518b27964034f89fc02337e5b7f20f8a",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/tutorials/lidar_camera_projection.ipynb": "ed432d65703bb6241201240d02fe780e8eb428afdfcd21f7697fb05e92944476",
+    "https://raw.githubusercontent.com/utiasASRL/pyboreas/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/sequence.py": "95fb169021c472a300fc01646c140ef167cae0e74be2842a06fb0d77e09b7de2",
+    "https://raw.githubusercontent.com/awslabs/open-data-registry/4c094ab96b312233c4d7691b3d2b77e2bdbcc3e2/datasets/boreas.yaml": "9a639f90aefbd4412c15f073754f16fc0a20019167c006be555b6cc36eefea24"
+  }
+}

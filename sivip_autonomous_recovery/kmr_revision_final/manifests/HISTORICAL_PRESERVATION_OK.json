@@ -1,0 +1,11 @@
+{
+  "unchanged": 3978,
+  "modified": 0,
+  "verified": {
+    "scratch/kmrds360/sivip_discovery_20261223/stage_wzaa_v3/manifests/before.sha256": 866,
+    "sivip-pr/sivip_autonomous_recovery/evidence.sha256": 475,
+    "sivip-pr/sivip_autonomous_recovery/kmr_core/evidence.sha256": 89,
+    "sivip-pr/sivip_autonomous_recovery/kmr_revision/evidence.sha256": 124
+  },
+  "input_snapshot": "8672b05f1c74c55ed2347f6019382c2baa06824531f2ffba6717a3bb9b188934"
+}

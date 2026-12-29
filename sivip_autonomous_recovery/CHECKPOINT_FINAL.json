@@ -1,6 +1,6 @@
 {
-  "status": "RECORDING_LEVEL_FACE_MECHANISM_SUPPORTED",
-  "scope": "MAGF-ID C2/C3 only; separate six-excerpt face study",
+  "status": "DIAGNOSTIC_TRANSFER_SUPPORTED_WITH_LIMITS",
+  "scope": "MAGF-ID historical evaluations plus simulation and second-board correspondence screening only",
   "method_A": "REJECTED",
   "origin": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
   "history": "360ecc5898d7dad0585bd438333a0fc4ad400814",
@@ -31,7 +31,7 @@
     "absolute": 0.2875174732521874,
     "agreement": 0.7498683034089568
   },
-  "independent_hardware_replication": false,
+  "independent_hardware_replication": true,
   "priority_verified": false,
   "publication_ready": false,
   "submission": "HOLD",
@@ -40,8 +40,9 @@
   "protected_files": 692,
   "input_policy": "All 28 records now exposed. Do not reuse as new validation.",
   "remaining": [
-    "Verify physical channel mapping on another installation with independent reference calibration.",
-    "Check current journal rules, literature priority and author declarations."
+    "Retain the original Monte Carlo failure. Test the extra screen independently under measured mounting tolerances before use.",
+    "Verify the physical map and the differentiated reference with independent instrumentation.",
+    "Full-text priority assessment, venue requirements and author declarations remain open."
   ],
   "sha256": {
     "split.sha256": "f0390286768494d4f5c1740487e4eca0ce3a5384f27aa8a2eec3c2756efa8f79",
@@ -58,8 +59,127 @@
     "tables/verdict.json": "cbc475829e6cef4f746f204c52e9c61b64c7fe29403ae43263e8573391cde801",
     "replication_tables/verdict.json": "768e848c228e9fa126b9f68671cad407c7e18ec744a8285b74888ce8b3feb6db",
     "faces/decision.json": "b22514376a0ccf998435c3db32f03d5488ae81875c4126bad81c0a724142620c",
-    "paper/article.pdf": "cf838bf020839165c36b648670a2f7daa02c5ca140475e4b6786a72c38aec298",
-    "paper/supplement.pdf": "002034c11e1cbc21d82ac562cb214699d8b48ffd899d8af6db045340132ca1ec",
-    "paper/report_vn.pdf": "79eb95d91969211094433a3793ba1f42c999ea0f131b0a2bbabae7dcfae856b1"
+    "paper/article.pdf": "200923eb76a43dbad60c6b0197323bae697e70ae7874d3a8f382e004dde3c92c",
+    "paper/supplement.pdf": "c90c8c42b28c1d80036db706526e074b27889db08f84502a29b2b69f09c1883b",
+    "paper/report_vn.pdf": "79eb95d91969211094433a3793ba1f42c999ea0f131b0a2bbabae7dcfae856b1",
+    "legacy/CHECKPOINT_FINAL.json": "183f96592236dc58607357f2b2a7618edf2d8342caf211f698d71d012e86c6fd",
+    "legacy/original_evidence.sha256": "92f62a215ab3261c819ccf770ccea25cc278a7b562f7a897a45154108767cf80",
+    "upgrade/protected_before.log": "6c3dfa711bca137c701db101e6285bb9ae395d7637ebbe290d87a4775ad821ef",
+    "upgrade/protected_after.log": "6c3dfa711bca137c701db101e6285bb9ae395d7637ebbe290d87a4775ad821ef",
+    "upgrade/mimu/scores.csv": "2e92b24ed9b9ff8e0832a27b150e093a2866b55a1e704085aabebe8d7404cdc4",
+    "upgrade/guard.csv": "024606cc688c6f4fb2a9c8bfc37db9c9427961daba0de9a8009d1b6b8ba7a67c",
+    "upgrade/simulation.csv": "7d0b6ecc96eaeedc37f7905dd767a46594b07ae4a715aa3a8b27529135e36a78",
+    "novelty.csv": "2572fceaf9eb014ad3ef0b947f34c1c0b152385ea4d5282359f4a24e8b0a1629",
+    "paper/sources.bib": "1091e0d7a6c9af81aec0092e4cee6725af515b32923625c5ae76c016cb081921",
+    "locks/acquire.sha256": "eec9a26ef91d0d1f606e2ef27d7aa62f1a03cc02e631a636edcb612dacdd74a5",
+    "locks/axes.sha256": "ebac297095470a1401c91115887ca3bbcc24c986e5e306f3cfa9779ed46cb79b",
+    "locks/clock.sha256": "7669423fe94aef383555160e415cd3105b217c87b85257c919b1ac919d16cc12",
+    "locks/guard.sha256": "552a92407d269ff0be9be768c03e42df720f9ce59fd7dc13a1c68e4acfc383e8",
+    "locks/hardware.sha256": "95369b2a155fa31248243ed0b912d65bea62900ba651ad5a54c6351553543ca3",
+    "locks/ig.sha256": "2b80f1d577d4ae7714eea4c991033f83435c411dbaa854898d970ea7e9a83870",
+    "locks/mimu.sha256": "3d0a5e2ca68da0c8933d61ffd0473bd885ec0a073519a5a0e7c4684c22d9f82c",
+    "locks/mimu_inputs.sha256": "0c774c164223e8420ed33400ad562e7b02e76f740928582586efbbe781688efd",
+    "locks/power.sha256": "eecf8a79bdd04c30580d7cbfc6bdba7dc31861bb099e03626d75bab5983c190f",
+    "locks/rate_input.sha256": "858c1e91d4dc970c7eb4146e45909c692c0cd68ea091e6093c0cb301c3b137a3",
+    "locks/sens.sha256": "a7e96de7436a5b204580902005acd3cc8b940c72446f6a67705dd04f7515e6ac",
+    "locks/time_inputs.sha256": "1d7a3595226f9bf8568563c6e6b6f288bff1868f382464042998b4f7ab99b871"
+  },
+  "base_revision": "d6c1edace65b804a3ef53725e8766b0b47175baa",
+  "hardware_replication_scope": "Original IG-CFD correspondence screen only. No independent physical mapping survey, angular-rate superiority or hardware validation of the additional screen.",
+  "hardware": {
+    "source": "MIMU4444",
+    "boards": 1,
+    "recordings": 10,
+    "nominal_correct": 10,
+    "injected_correct": 230,
+    "wrong_acceptances": 0,
+    "abstentions": 0,
+    "injections_independent": false
+  },
+  "initial_simulation": {
+    "n": 64800,
+    "accepted": 30688,
+    "wrong": 88,
+    "far": 0.001358024691358,
+    "coverage": 0.4735802469135802,
+    "risk": 0.0028675703858185,
+    "selective_accuracy": 0.9971324296141816,
+    "translation_acceptances": 25,
+    "highest_level_coverage": 1.0,
+    "passed": false
+  },
+  "paired_followup": {
+    "original": {
+      "n": 64800,
+      "accepted": 30779,
+      "wrong": 81,
+      "far": 0.00125,
+      "coverage": 0.4749845679012345,
+      "risk": 0.0026316644465382,
+      "selective_accuracy": 0.9973683355534618,
+      "translation_acceptances": 21,
+      "highest_level_coverage": 1.0,
+      "passed": false
+    },
+    "extra_translation_screen": {
+      "n": 64800,
+      "accepted": 23304,
+      "wrong": 2,
+      "far": 3.08641975308642e-05,
+      "coverage": 0.3596296296296296,
+      "risk": 8.582217645039479e-05,
+      "selective_accuracy": 0.9999141778235496,
+      "translation_acceptances": 0,
+      "highest_level_coverage": 1.0,
+      "passed": true
+    }
+  },
+  "clocks": {
+    "passed": 22,
+    "RH4_s": 3.033,
+    "CH5_removed": 89
+  },
+  "radius_over_empirical_scale_4Hz": {
+    "CB0": 2.19829484991361,
+    "CB1": 1.008699199313661,
+    "CB2": 2.7212823452506707,
+    "RB0": 2.540776309941008,
+    "RB1": 1.5929111689396331,
+    "RB2": 2.178341608352278,
+    "F1": 8.208422114614473,
+    "F2": 1.963217465619308,
+    "F3": 8.888279663177995,
+    "F4": 5.473815237918411,
+    "F5": 3.991862445755831,
+    "F6": 4.555955224316564
+  },
+  "uncertainty_is_calibrated_bound": false,
+  "acceptance": {
+    "G-ALG": "PASS",
+    "G-SIM": "PARTIAL",
+    "G-IND": "PASS",
+    "G-SENS": "PASS",
+    "G-LIT": "PARTIAL",
+    "G-ENG": "PASS",
+    "G-PAPER": "PASS"
+  },
+  "acceptance_complete": false,
+  "sources": {
+    "verified_dois": 27,
+    "abstract_only": 13
+  },
+  "protected_unchanged": 692,
+  "previous_checkpoint": "legacy/CHECKPOINT_FINAL.json",
+  "engineering": {
+    "python": "3.12.14",
+    "tests": [
+      5,
+      9
+    ],
+    "source_csv_replay": 78,
+    "article_pages": 11,
+    "supplement_pages": 7,
+    "printed_tables": 13,
+    "macros": 90
   }
 }

@@ -1,0 +1,15 @@
+# Evidence and limits of the comparison
+
+The study uses a targeted technical search. The search receipt gives the queried corpus, terms and retrieved-body digest. A zero byte count records an unavailable response. Search topics include inertial array geometry, gyro-free estimation, calibration, unlabeled sensing, sensor misassignment and redundant-IMU fault diagnosis. The selection rule was mechanistic proximity to the actual measurement or ambiguity. This is not an exhaustive systematic review.
+
+For every entry the Crossref record and the corresponding OpenAlex record agree on the DOI. See doi.json for bibliographic fields and literature_receipts.csv for the response and abstract-index fingerprints. The bibliography is produced by bibliography.py. The matrix records 10 kinematics studies, six calibration studies, five permutation studies, five fault studies and the MAGF-ID data paper. Sources in novelty.csv can be open author versions of the published papers. The published DOI is the citation identity. Equation numbers in author versions can differ from final pagination.
+
+## Closest comparisons
+
+* Skog et al., Eq. 10, eliminate linear nuisance variables while conditioning on given offsets. Eliminating an affine field is established. The question here is the derivative response under a permutation relative to an upper anchor.
+* Maynard and Vikas, Eqs. 16–18, connect the rate estimate to process and measurement terms. A nominally converged rate fit can retain biased spatial inputs.
+* Unnikrishnan et al., Theorem II.1, require a random continuous design with at least twice the signal dimension in observed rows. Their signal uniqueness result cannot certify every physical label on a symmetric, deterministic cuboid.
+* Libero and Klein, author version Eq. 35 and the specified opposite pairs, motivate checking both conventions. The pair list does not establish which identifier convention a third party actually used.
+* The Schopp et al. abstract supports comparison to continuous pose calibration. It cannot rule out special duplicate or unlabeled cases in their full treatment. A second lookup gave no open copy from the index. The Freiburg publications site returned HTTP 503. The open IEEE PDF link for the Carlsson uncertainty article returned HTTP 418 and the institutional record requests returned HTTP 403. The author code and measurement schema were available separately for the Carlsson calibration study. No access restrictions were bypassed.
+
+The sources cover technical passages in 12 open papers, the full data article, one abstract plus author implementation and 13 indexed abstracts. Review of an abstract cannot support a negative assertion about omissions from a full paper. We leave priority_verified false. The defensible claim concerns an explicit transfer, conditional energy separation and measured behavior under this protocol. The proof and experiments do not establish first invention of residual ranking, abstention, sensor registration or channel fault detection.

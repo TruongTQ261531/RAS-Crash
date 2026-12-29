@@ -1,0 +1,35 @@
+% Review defaults. See submission_packet/AUTHOR_SIGN_OFF.md before upload.
+% Do not put identifying information even in comments of a blinded archive.
+\newif\ifblinded
+\blindedtrue
+\ifblinded
+  \newcommand{\PaperAuthors}{\author{\fnm{Author information} \sur{withheld for review}}}
+\else
+  % Template only. Replace by the approved author list, affiliations and email.
+  % \author*[1]{\fnm{Given name} \sur{Family name}}\email{Corresponding address}
+  % \affil*[1]{\orgname{Institution}, \orgaddress{\city{City}, \country{Country}}}
+  \newcommand{\PaperAuthors}{\author{\fnm{Author details} \sur{pending confirmation}}}
+\fi
+% 1. Replace with applicable wording after checking all support.
+% The authors received no funding for this work.
+% This work was supported by [funder] under grant [number].
+\newcommand{\AuthorFunding}{Funding information awaits author confirmation.}
+% 2. If true, use "The authors declare no competing interests."
+% Otherwise disclose the relevant financial and non-financial interests.
+\newcommand{\AuthorCompetingInterests}{The authors' declarations are pending.}
+% 3. Confirm institutional requirements for this secondary analysis.
+\newcommand{\AuthorEthics}{This secondary analysis used publicly accessible instrument recordings. No participants were recruited and no intervention was performed.}
+% 4. Verify the recording licence separately from software. Update the last sentence accordingly.
+\newcommand{\AuthorDataAvailability}{MAGF-ID \cite{mag} is available under CC BY 4.0 at \url{https://doi.org/10.6084/m9.figshare.26927089.v1}. MIMU4444 experiments 1--10 are in the \href{https://github.com/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/tree/2f2a8b179882f05b2343e1be6e861af50d583b3d/experimental_data/calibration}{calibration directory} of Carlsson et al. \cite{carl}, revision 2f2a8b1. The MIT software notice does not establish recording reuse rights. These require confirmation.}
+% 5. Once a rights-cleared, anonymized artifact is attached and public deposit approved:
+% The offline verification bundle and scripts accompany this submission.
+% The public archive will be available at \url{https://doi.org/[Zenodo or Figshare DOI]}.
+\newcommand{\AuthorCodeAvailability}{An offline verification bundle and scripts are prepared for review. Public archiving awaits author approval.}
+% 6. Repeat per author with their actual CRediT roles, for example
+% [Initials] contributed to conceptualization, methodology and analysis.
+% [Initials] wrote the software and validated the results.
+\newcommand{\AuthorContributions}{Individual CRediT roles await author approval.}
+% 7. Verify tool name, version, actual tasks and journal-required placement.
+% Append only after sign-off: The authors verified the mathematics, code,
+% experimental results and text and take full responsibility for this work.
+\newcommand{\AuthorAIDisclosure}{OpenAI Codex assisted with drafting, implementation and numerical checks. The tool has no authorship role. Deterministic code produced all figures from geometry and data without generative imagery. The authors are responsible for the content.}

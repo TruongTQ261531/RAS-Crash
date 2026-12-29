@@ -1,0 +1,119 @@
+[
+ [
+  "de",
+  "https://api.crossref.org/works/10.1109/jsen.2025.3536806",
+  8196,
+  "8b5bad2bfcf595fb44ba1aa3de9a1a1034310e83d5b0398a83452042e045af3b"
+ ],
+ [
+  "spectral",
+  "https://api.crossref.org/works/10.1109/tsp.2025.3590466",
+  7935,
+  "36ce37255baa045e9684d6b036c193193d6cf51f9956859c87be8c5417a5bc5f"
+ ],
+ [
+  "detect",
+  "https://api.crossref.org/works/10.1109/tit.2026.3659093",
+  10005,
+  "333b2bdc4c84ec98d3357cc6649c9a28aedfff87e24695447489c85e8f92b1cd"
+ ],
+ [
+  "cryang",
+  "https://api.crossref.org/works?rows=8&query.title=Online%20self-calibration%20for%20visual%20inertial%20navigation%20systems%20models%20analysis%20degeneracy&query.author=Yang&filter=issn:0278-3649",
+  94713,
+  "767c2ea6d63496a963605565c361fab284e3861e59ac1dcd09ec9e6f6a60ec60"
+ ],
+ [
+  "oyang",
+  "https://api.openalex.org/works?search=Online%20self-calibration%20for%20visual%20inertial%20navigation%20systems%20models%20analysis%20degeneracy&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "cryang2",
+  "https://api.crossref.org/works?rows=8&query.title=Yang%20multi-IMU%20calibration%20observability&query.author=Yang&filter=issn:0278-3649",
+  148635,
+  "5119d2c68698363e42e925baa3b62863be1a096105915557c8da78a415a13b32"
+ ],
+ [
+  "oyang2",
+  "https://api.openalex.org/works?search=Yang%20multi-IMU%20calibration%20observability&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "crchen",
+  "https://api.crossref.org/works?rows=8&query.title=accelerometer%20array&filter=from-pub-date:2021-01-01,until-pub-date:2021-12-31,issn:1530-437X&query.author=Chen",
+  56965,
+  "52fa5580f5a1b20d45a9ca12f2b6ad53443141766491635990ae90514e960ca0"
+ ],
+ [
+  "ochen",
+  "https://api.openalex.org/works?search=accelerometer%20array&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "crchen2",
+  "https://api.crossref.org/works?rows=8&query.title=inertial%20sensor%20array%20calibration&filter=from-pub-date:2021-01-01,until-pub-date:2021-12-31,issn:1530-437X&query.author=Chen",
+  54964,
+  "9d2aa8621340f97cc350135a012c75cd4316a98fb19c4e34a357e15ca94d7ef1"
+ ],
+ [
+  "ochen2",
+  "https://api.openalex.org/works?search=inertial%20sensor%20array%20calibration&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "crchen3",
+  "https://api.crossref.org/works?rows=8&query.title=gyroscope-free&filter=from-pub-date:2021-01-01,until-pub-date:2021-12-31,issn:1530-437X&query.author=Chen",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "ochen3",
+  "https://api.openalex.org/works?search=gyroscope-free&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "crmimu",
+  "https://api.crossref.org/works?rows=8&query.title=OpenShoe%20MIMU4444",
+  186,
+  "712837a88003732a5489a0e61bc48e67211b906c8d01360299882509996d37e2"
+ ],
+ [
+  "omimu",
+  "https://api.openalex.org/works?search=OpenShoe%20MIMU4444&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "crhoff",
+  "https://api.crossref.org/works?rows=8&query.title=The%20variation%20of%20the%20spectrum%20of%20a%20normal%20matrix",
+  32743,
+  "a001c8334ba16655dc0fdaa84d3a6fe78affaa92aa3445f76e935152a5cea108"
+ ],
+ [
+  "ohoff",
+  "https://api.openalex.org/works?search=The%20variation%20of%20the%20spectrum%20of%20a%20normal%20matrix&per_page=10",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "yanglist",
+  "https://api.crossref.org/journals/0278-3649/works?filter=from-pub-date:2024-01-01,until-pub-date:2024-12-31&query.author=Yang&rows=60",
+  85465,
+  "e486cef42eb314f35ee1bcbd70f12a10a494a354d32cb81a3b4984ca56ee8760"
+ ],
+ [
+  "mimu2",
+  "https://www.openshoe.org/?page_id=54",
+  "<urlopen error Tunnel connection failed: 403 Forbidden>"
+ ],
+ [
+  "arxall",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Self-Calibration+of+Inertial+Sensor+Arrays%22",
+  772,
+  "3f89a056fead55e5b912385da565f795f42fca69fc24a109182097d076dc1ce6"
+ ],
+ [
+  "mimuarchive",
+  "https://raw.githubusercontent.com/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/2f2a8b179882f05b2343e1be6e861af50d583b3d/experimental_data/calibration/REAME.md",
+  960,
+  "5abc40324b6226bf5a4c0857ef6a94737e0676766e3300b2b807f885b57ec61b"
+ ]
+]

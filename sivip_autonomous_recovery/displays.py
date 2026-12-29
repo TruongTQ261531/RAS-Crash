@@ -39,7 +39,7 @@ ax.set_xscale('log');ax.set(xlim=(.01,1),xlabel='Lower-face RMSE (rad/s², log s
 ax.legend(loc='upper center',frameon=False,ncol=2,fontsize=8)
 ax.set_title('b   Acceleration error',loc='left',weight='bold',fontsize=10)
 fig.savefig(p/'response.pdf');plt.close()
-fig,axs=plt.subplots(3,2,figsize=(7.1,4.05),layout='constrained',sharex=True)
+fig,axs=plt.subplots(3,2,figsize=(7.1,4.30),layout='constrained',sharex=True)
 for ax,k in zip(axs.T.flat,f.key):
  d=np.load('faces/'+k+'.npz')
  w=np.deg2rad(np.median(d['gyro_z'],axis=1))
@@ -47,8 +47,8 @@ for ax,k in zip(axs.T.flat,f.key):
  v=np.column_stack([h,project(d['acc'],f.set_index('key').loc[k,'c'])[:,1:]])[120:-120]
  v-=v.mean(0)
  ax.grid(axis='y',color=grey);ax.set_axisbelow(True)
- ax.text(.02,.88,k,weight='bold',fontsize=8,transform=ax.transAxes,va='top')
- for z,col,label,lw,ls in zip(v.T,[navy,red,teal],['Rate derivative','Lower, drawing','Lower, reassigned'],[1.7,.72,1],['-','-',(0,(3,1.5))]):
+ ax.set_title(k,loc='left',weight='bold',fontsize=8,pad=1)
+ for z,col,label,lw,ls in zip(v.T,[navy,red,teal],['Rate derivative','Lower, drawing','Lower, reassigned'],[1.7,1.1,1],['-',':',(0,(3,1.5))]):
   ax.plot(np.arange(len(z))*.008333,z,lw=lw,color=col,label=label,ls=ls)
  ax.set_xlim(-.05,12.2)
 fig.legend(*axs[0,0].get_legend_handles_labels(),ncol=3,loc='outside upper center',frameon=False)
@@ -68,3 +68,6 @@ for phase,path in [('confirm','tables'),('reserve','replication_tables')]:
  rows('all'+phase,[(r.key,'C'+str(r.conf),r.scenario,f'{r.lag:.3f}',r.chosen,f'{r.margin:.2f}',f'{r.orig:.3f}',f'{r.reg:.3f}',f'{r.corr:.3f}',f'{r.gain_model:.3f}',f'{r.gain_spin:.3f}') for r in v.itertuples()])
 v=g.groupby(['hz','subset','shift'])[['gain','abs_gain','agreement','upper','lower','registered']].median()
 rows('stress',[(k[0],k[1],k[2],*[f'{w:.3f}' for w in q]) for k,q in v.iterrows()])
+
+from paper_metrics import generate
+generate(rows,plt)

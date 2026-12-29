@@ -1,13 +1,16 @@
+\RequirePackage{fix-cm}
 \documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \makeatletter\let\readtable\@@input\makeatother
 \raggedbottom
 \newcommand{\unitA}{\ensuremath{\mathrm{rad\,s^{-2}}}}
 \newcommand{\unitW}{\ensuremath{\mathrm{rad\,s^{-1}}}}
+\input{numbers.tex}
 \begin{document}
 \title[Face-specific loss of angular acceleration]{When an accelerometer array loses half its angular acceleration signal}
 \author{\fnm{Author information} \sur{withheld for review}}
-\abstract{An accelerometer array can have full spatial rank and still report roughly half the expected angular acceleration. We study this behavior in two cuboid configurations of the public MAGF-ID dataset. A cyclic reassignment of the four lower channels predicts two simultaneous effects under a particular reading of the published layout. The lower face loses its direct response to vertical angular acceleration and acquires a quadratic rate term. The upper face retains the response. We derive the signed discrepancy without fitting a gain and test it against an external rate reference. Two successive evaluations failed their composite requirements, first because of synchronization and prediction errors and then because a shake-based selector was ambiguous. Nevertheless, in the second cohort the fixed reassignment reduced median paired vertical angular acceleration error by 49.4\% across six recordings. We then locked a separate face-level prediction and tested it on six untouched recording excerpts. Median signed responses relative to differentiated gyroscope measurements were 1.038 on the upper face, $-0.013$ on the lower face, and 1.039 after reassignment. Inter-face disagreement fell by a median 75.0\%. These results identify a reproducible processing sensitivity on these rigs. They do not establish the physical origin of the discrepancy or a general advantage for angular-rate smoothing.}
+\abstract{A cuboid accelerometer array can have full affine rank yet lose half its response to angular acceleration. We derive the signed transfer for every permutation of four lower channels relative to a fixed upper plate. For a one-corner cycle, the lower skew response becomes quadratic in rate. We give an exact residual separation condition and test an acceleration-only diagnostic that abstains on weak or inconsistent signals. Two composite evaluations on MAGF-ID failed, one on timing and prediction, the other on channel selection. A fixed reassignment nevertheless reduced median paired vertical angular acceleration error by \valExternalGain\% on the second cohort. On six separate excerpts, inter-face disagreement fell by \valAgreement\%. In \valSimN{} simulated trials the diagnostic accepted \valSimCoverage\% and erred on \valSimRisk\% of those decisions. Mounting errors produced false decisions even during translation. A separate screen reduced this failure at a cost in coverage. On another physical array the original diagnostic recovered the nominal order in \valNominal{} recordings and reversed \valInjected{} controlled relabelings. These dependent injections test consistency on one board. They cannot identify the physical source of the MAGF-ID discrepancy. The results support checking spatial registration before fitting temporal models.}
+
 \keywords{Accelerometer arrays, Angular acceleration, Sensor registration, Unlabeled sensing, Rigid-body motion}
 \maketitle
 
@@ -16,7 +19,7 @@ Suppose that a vehicle turns and two four-sensor plates observe the same motion.
 
 We encountered this problem while reconstructing angular rate from eight accelerometers in MAGF-ID \cite{mag}. Our initial estimates were sensitive to regularization and relative orientation fitting. Changing the optimizer reduced its objective but left a structured discrepancy. Comparing the two plates suggested a more specific question. Can a single discrete convention predict the waveform error, including its sign, on other recordings?
 
-We make three contributions. We derive a transfer equation for a one-corner cycle on a rectangular plate. It predicts an angular-acceleration term and a centrifugal term with coefficients fixed by geometry. We test the transfer against an external instrument and disclose two unsuccessful composite evaluations. Finally, we separate the two plates and test a prediction on new intervals using a different scoring channel. The practical decision is whether to pool signals from both plates under an assumed correspondence.
+We first derive the response of the lower skew contrast and the exact separation of candidate layouts under an ideal rigid field. We then test a rule for withholding the assignment when excitation, separation or signed consistency is inadequate. We distinguish the historical MAGF-ID evaluations from subsequent simulations and a transfer experiment on another board. Finally, we quantify how reference sensitivity and temporal regularization limit the conclusions that follow from recovering the spatial signal.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{layouts.pdf}
@@ -29,6 +32,21 @@ Accelerometer-only navigation depends on both sensor geometry and motion excitat
 Geometry calibration is well established. Schopp et al.~\cite{schopp} estimate poses and motion jointly. Carlsson et al.~consider inertial array self-calibration and geometry uncertainty \cite{carl,unc}. A discrete correspondence is also a form of unlabeled sensing \cite{unlab}. Guarantees for random designs do not directly apply to symmetric cuboids. Our array has symmetries that make absolute identification impossible from an unrestricted affine field alone.
 
 The closest application is the symmetric array of Libero and Klein \cite{smimu}. The MAGF-ID pairs listed in their author version are $\{12,9\}$, $\{5,11\}$, $\{7,15\}$ and $\{8,10\}$. They coincide with the opposite corners in our reading of Fig.~\ref{fig:layout}a,b. We study the consequences of a specified file-to-position transformation. We have no evidence of how other investigators resolved identifiers in their software. The contribution concerns the measured transfer under two explicit interpretations. We claim neither priority for sensor calibration nor an error in another study.
+
+Work on inertial navigation, vibratory motion and angular velocity highlights the dependence on geometry and the available motion \cite{chen,vib,zou}. Extrinsic and robust calibration estimate continuous sensor parameters \cite{lee,yu,hong}. Multiple responses, local permutations and sampling diversity change what can be recovered from shuffled observations \cite{diverse,local,dok,mmv}. Here every sample shares a fixed four-slot ambiguity, and the measurement field itself depends on motion. Redundancy tests and inter-sensor agreement also provide useful fault indicators \cite{parity,sapd,mpca,mvmd,watson}. We ask which signed component a reassignment removes, and when a residual minimum should be left uninterpreted. Table~\ref{tab:scope} limits the comparison to the specific operations considered. Priority over all prior registration methods remains unverified.
+
+\begin{table*}[t]
+\caption{Technical scope of the closest comparisons. The Schopp comparison is limited to the published abstract.}\label{tab:scope}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.21\textwidth}p{.36\textwidth}p{.36\textwidth}@{}}\toprule
+Source & Operation or assumption & Question addressed here\\\midrule
+Skog et al.~\cite{skog} & Concentrated likelihood with given offsets, Eq.~10 & Which skew component survives a discrete change of offsets?\\
+Schopp et al.~\cite{schopp} & Joint calibration of array geometry and motion & Can a fixed nominal layout explain a signed discrepancy?\\
+Unlabeled sensing \cite{unlab} & Random continuous design, signal recovery in Theorem II.1 & When do symmetric deterministic designs separate labels?\\
+Maynard and Vikas \cite{naa} & Non-coplanar correlated-error filter, Eqs.~16--18 & Is the spatial input informative before filtering?\\
+Libero and Klein \cite{smimu} & Opposite-corner constraint, Eq.~35 of the author version & How does changing one plate affect those pairings?\\
+\bottomrule\end{tabular}
+\end{table*}
 
 \section{A testable transfer law}
 \subsection{Spatial model}
@@ -70,6 +88,40 @@ Let $D_\pi$ have rows $(1,r_i^\top)$ for a candidate lower permutation $\pi$. Ke
 \end{equation}
 We compare all 24 bijections on an initial shake and record the ratio of the second lowest energy to the lowest. Pure translation gives equal energy for all assignments. Global invertible coordinate changes preserve the column space. The method therefore measures relative consistency conditional on the upper convention. It cannot certify individual physical labels. We also compare opposite-pair sums after array centering. The registered layout is fixed across records regardless of the selector.
 
+\subsection{All lower permutations}
+Let $B$ have rows $(-1,1),(1,-1),(1,1),(-1,-1)$ and $D=\operatorname{diag}(X,Y)$. Relabel the lower rows so the trial layout is $BD$ and the physical layout is $B_\pi D$ with $B_\pi$ a row permutation. Define
+\[
+ M=B_\pi^\top B/4=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+ \qquad T_\pi=DMD^{-1}.
+\]
+Since $B^\top B=4I$, least squares on the lower plate gives $H_{:,1:2}T_\pi$, where the slice includes both columns. In rank-one cases this is only the fitted component. A checkerboard component orthogonal to the in-plane regressors remains. Taking the skew gives
+\begin{align}
+s_\pi={}&\tfrac{a+d}{2}\alpha_z+\tfrac{a-d}{2}\omega_x\omega_y\nonumber\\
+&-\tfrac{cY}{2X}(\omega_x^2+\omega_z^2)
++\tfrac{bX}{2Y}(\omega_y^2+\omega_z^2).
+\end{align}
+Of the 24 cases, \valPlus{} preserves the derivative, \valMinus{} reverses it, \valNull{} eliminate it and \valMixed{} mix a half-strength signed derivative with a product of rates. Rank and derivative loss are separate properties (Supplement S5).
+
+\subsection{Identifiability of the residual minimum}
+\textbf{Proposition.} Assume noiseless rigid measurements, known positive half-spans, a fixed upper assignment and a common aligned coordinate system. Put $L=B_\pi-B$, $K=L^\top(I-BB^\top/8)L$ and $J_t=H_{t,:,1:2}$. The correct layout is the unique minimum exactly when every nonidentity relative permutation has
+\begin{equation}
+ E_\pi-E_*=\sum_t\operatorname{tr}(J_tDKDJ_t^\top)>0 .
+ \label{eq:gap}
+\end{equation}
+\emph{Proof.} The true residual is zero. Subtract the trial field with the true coefficients. The discrepancy has lower rows $LDJ_t^\top$ and zero upper rows. Its column sums on each face vanish, so fitting intercept and height removes nothing. The two normalized horizontal regressors have lower block $B/\sqrt{8}$. Projecting the discrepancy off both columns gives Eq.~\eqref{eq:gap} by the Pythagorean identity. A tie occurs precisely when the remaining squared norm vanishes. \hfill$\square$
+
+For a planar turn $J_t^\top J_t=(\alpha_z^2+\omega_z^4)I$. The gap is therefore
+\[
+ Y^2[(X/Y)^2K_{11}+K_{22}]
+ \sum_t(\alpha_z^2+\omega_z^4).
+\]
+For a nonidentity permutation $L\ne0$, and $I-BB^\top/8$ has smallest eigenvalue $1/2$. Thus any nonzero planar rotational energy separates all candidates in the ideal model. Translation gives a complete tie. In three dimensions the off-diagonal terms of $J_t^\top J_t$ matter. A scalar rotation norm alone cannot give the general gap. For stacked additive error $N$, orthogonal projection is a contraction. The true residual norm is at most $\|N\|_F$, and each competing norm is at least its ideal norm minus $\|N\|_F$. An ideal minimum separation in norm exceeding $2\|N\|_F$ suffices. The unknown noise norm prevents direct use as a certificate.
+
+\subsection{An abstaining diagnostic}
+We call the operational rule the identifiability-gated cross-face diagnostic (IG-CFD). Its gates are engineering screens. They may reject identifiable motions such as constant spin. Subtract each rest mean and separately filter rest and motion forward and backward at 4~Hz (fourth-order Butterworth). Split motion into disjoint blocks of one nominal second, rounding the sample count and discarding the tail. Retain blocks where the upper skew standard deviation reaches the larger of 0.15~\unitA{} and four times its filtered rest standard deviation. Fewer than two blocks implies abstention.
+
+Pool retained blocks and minimize $E_\pi$. Require second-to-best energy ratio at least 1.20. Let $u$ and $v$ be upper and selected lower skew traces. Require centered correlation at least 0.80 and $\|u-v\|\le0.80\|u-v_0\|$. For a proposed change $v_0$ is the original trace. For identity $v_0=0$ represents missing lower response. These operating points differ, so we report nominal and injected outcomes separately. Any failure withholds the label and calls for a mounting check or further rotational excitation.
+
 \section{Data and study design}
 \subsection{Source and isolation}
 We used the public MAGF-ID release \cite{mag} at a fixed Git revision, with separate car and ROSBOT recordings. From Table~2 and the accompanying origin offsets we used spans $(0.232,0.332,0.160)$ m for C2 and $(0.218,0.314,0.322)$ m for C3, following the axis captions in Figs.~4 and 5. We subtracted the stated offsets once from the full spans. Both designs have affine rank four. We applied no fitted relative rotations. All accelerometer estimates use the same measured acceleration channels in both layouts.
@@ -83,7 +135,7 @@ For external assessment, we aligned the mean DOT acceleration to the MRU-P accel
 
 Scoring ran from second 26 to two seconds before the common DOT end. The primary measure was paired change in root mean squared error (RMSE) of vertical angular acceleration at a 4~Hz cutoff. For each record the reduction was $1-E_R/E_D$ using reassigned and drawing-based RMSE. We summarize recordwise reductions by medians. The transfer test compares observed layout differences against the independently computed right-hand side of Eq.~\eqref{eq:law}, with zero difference and derivative-only predictions as controls. The supplementary material specifies all thresholds, failed criteria and sensitivity tests.
 
-\subsection{Independent face experiment}
+\subsection{Historical face experiment}
 A failed shake selector motivated a separate test of the two plates. We locked the six file sets, byte interval and acceptance conditions before requesting the excerpts. Each CSV contributed bytes 530000--759999 inclusive. This deterministic rule samples different physical times across files because CSV line lengths vary. We retained complete rows at common timestamps. After trimming 120 samples at each end, the scored intervals lasted about 12~s. This sampling cannot establish full-trip effects.
 
 We computed the two lower-face estimates and one upper estimate independently from acceleration. The scoring reference was the central difference of the filtered samplewise median of the eight DOT vertical gyroscopes. Gyroscope data were excluded from the estimators. These sensors share housings and clocks. They provide a separate sensing channel with different limitations from the MRU-P. We centered each waveform on its scored interval. For a centered reference $h$ and estimate $v$, define the signed slope $\beta=h^\top v/(h^\top h)$.
@@ -101,14 +153,19 @@ ID & Recording & Rig & Upper & Lower $D$ & Lower $R$ & RMSE $D$ & RMSE $R$ & Agr
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.93\textwidth]{response.pdf}
-\caption{Response slopes and errors on the six new excerpts. The lower drawing response clusters near zero. The reassigned response approaches the upper response. Each row represents a recording.}\label{fig:slopes}
+\caption{Response slopes and errors on the six historical excerpts. The lower drawing response clusters near zero. The reassigned response approaches the upper response. Each row represents a recording.}\label{fig:slopes}
 \end{figure*}
+
+\subsection{Subsequent experiments}
+All 28 MAGF-ID recordings were already exposed when we designed IG-CFD. We used CB0 solely for retrospective diagnosis. We locked a balanced simulation over all lower assignments, five aspect ratios and five motion scales, crossing acceleration noise with mounting and position errors (S6). An accepted translation counts as an error even if its index matches by chance. We fixed targets of at most 1\% errors both per attempt and per acceptance, no accepted translations and at least 50\% coverage at the highest excitation.
+
+We then transferred the original screen without threshold changes to the MIMU4444 experiments of Carlsson et al.~\cite{carl}. The nominal correspondence and each injected permutation were evaluated after static alignment, using no gyro information. The predeclared transfer criteria required at least eight correct nominal assignments across ten records, at least 80\% coverage of injections and no wrong acceptance. We locked the data hashes and parsing rules before scoring. The physical unit of replication is a single additional board.
 
 \section{Results}
 \subsection{What the full-record tests established}
-In the first 12 recordings, the 4~Hz shake selector chose the same cycle in all 12, with the required margin in 11. One robot recording had a shake offset outside the search interval. Its reference comparison was invalid. A separate clock-support audit found 89 samples beyond the reference on the last car recording. Removing these samples in a diagnostic check left the unfavorable direction unchanged. Keeping all denominators fixed, nine of twelve met both transfer prediction requirements, below the required ten. The composite evaluation failed. Searching the wider interval on the failed recording later recovered a 3.033~s offset in both calibration windows. We preserve the original failure.
+In the first 12 recordings, the 4~Hz shake selector chose the same cycle in all 12, with the required margin in \valFirstMargin{}. One robot recording had a shake offset outside the search interval. Its reference comparison was invalid. A separate clock-support audit found \valRemoved{} samples beyond the reference on the last car recording. Removing these samples in a diagnostic check left the unfavorable direction unchanged. Keeping all denominators fixed, \valFirstHits{} of twelve met both transfer prediction requirements, below the required ten. The composite evaluation failed. Searching the wider interval on the failed recording later recovered a \valLag~s offset in both calibration windows. We preserve the original failure.
 
-In the six-record replication all synchronization checks passed. The signed transfer met the individual correlation and error requirements on five recordings. Adding the quadratic term reduced median paired prediction error by 38.9\% compared with attenuation alone. In the first car recording, the selected permutation differed from the fixed cycle, with a second-to-best energy ratio of only 1.003. The selector requirement failed, so the full composite again failed.
+In the six-record replication all synchronization checks passed. The signed transfer met the individual correlation and error requirements on \valSecondHits{} recordings. Adding the quadratic term reduced median paired prediction error by \valQuadratic{}\% compared with attenuation alone. In the first car recording, the selected permutation differed from the fixed cycle, with a second-to-best energy ratio of only \valRatio{}. The selector requirement failed, so the full composite again failed.
 
 \begin{table}[t]
 \caption{External MRU-P replication. $D$ and $R$ denote vertical angular acceleration RMSE in \unitA{}. Gain is percentage reduction. Law is percentage reduction in predicting the layout difference versus predicting zero.}\label{tab:external}
@@ -119,36 +176,54 @@ ID & Recording & $D$ & $R$ & Gain & Law\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-The fixed transfer reduced vertical RMSE in all six recordings (Table~\ref{tab:external}). The median paired reduction was 49.4\%, or 0.041~\unitA{} in absolute terms. Median reductions remained positive on both platforms at 2 and 6~Hz and under the timing perturbations. Median gains were 44.2\% with robust spatial regression and 43.6\% with a planar tangential fit. These results concern the layout contrast. They do not validate automatic identification from a single calibration shake.
+The fixed transfer reduced vertical RMSE in all six recordings (Table~\ref{tab:external}). The median paired reduction was \valExternalGain{}\%, or \valAbsolute~\unitA{} in absolute terms. Median reductions remained positive on both platforms at 2 and 6~Hz and under the timing perturbations. Median gains were \valRobust{}\% with robust spatial regression and \valPlanar{}\% with a planar tangential fit. These results concern the layout contrast. They do not validate automatic identification from a single calibration shake.
 
 \subsection{Which plate lost its response?}
-All six new excerpts met the face criteria (Table~\ref{tab:face}, Fig.~\ref{fig:slopes}). The median signed slopes were 1.038, $-0.013$ and 1.039 for upper, lower drawing and lower reassigned estimates. The smallest reference improvement was 64.5\% on F2. Across the six excerpts the median paired reduction was 90.9\%, or 0.288~\unitA{}. The median inter-face reduction was 75.0\%. These large percentages describe one affected plate over short centered intervals. They must not be compared directly with the pooled full-record percentage.
+All six historical excerpts met the face criteria (Table~\ref{tab:face}, Fig.~\ref{fig:slopes}). The median signed slopes were \valFaceUpper{}, $\valFaceLower$ and \valFaceRegistered{} for upper, lower drawing and lower reassigned estimates. The smallest reference improvement was \valFaceMin{}\% on F2. Across the six excerpts the median paired reduction was \valFaceGain{}\%, or \valFaceAbsolute{}~\unitA{}. The median inter-face reduction was \valAgreement{}\%. These large percentages describe one affected plate over short centered intervals. They must not be compared directly with the pooled full-record percentage.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.95\textwidth]{traces.pdf}
 \caption{Every scored excerpt, in file-list order within each platform. Left column, car. Right column, robot. The two accelerometer estimates use identical observations. Vertical scales vary by recording. The reference can overlap the reassigned trace.}\label{fig:waves}
 \end{figure*}
 
-The waveforms in Fig.~\ref{fig:waves} show why slope and error were both necessary. F3 had upper slope 0.875, yet its upper RMSE was 0.221~\unitA{}. A slope close to one does not ensure a clean trace. In post hoc sensitivity tests, using only upper-face gyros for scoring gave a median 90.6\% reduction on the lower plate. Shifting the scoring channel by one sample in either direction left the reduction above 85\%. An independent implementation using opposite-edge differences reproduced the primary summary measures within $10^{-8}$.
+The waveforms in Fig.~\ref{fig:waves} show why slope and error were both necessary. F3 had upper slope \valSlope{}, yet its upper RMSE was \valUpperError{}~\unitA{}. A slope close to one does not ensure a clean trace. In post hoc sensitivity tests, using only upper-face gyros for scoring gave a median \valUpperOnly{}\% reduction on the lower plate. Shifting the scoring channel by one sample in either direction left the reduction at or above \valShiftMin\%. An independent implementation using opposite-edge differences reproduced the primary summary measures within $10^{-8}$.
 
-We subsequently measured the two faces separately on the six longer replication recordings, reusing the external MRU-P. Median centered slopes were 1.038 on the upper face, $-0.001$ on the lower drawing face and 1.057 after reassignment. The quadratic prediction alone reduced lower drawing error relative to a zero prediction by a median 53.7\%, with considerable variation. These are post hoc checks on previously exposed recordings. They address the shared housing of the DOT sensors but add no independent recordings.
+We subsequently measured the two faces separately on the six longer replication recordings, reusing the external MRU-P. Median centered slopes were \valExternalUpper{} on the upper face, $\valExternalLower$ on the lower drawing face and \valExternalRegistered{} after reassignment. The quadratic prediction alone reduced lower drawing error relative to a zero prediction by a median \valCrossGain{}\%, with considerable variation. These are post hoc checks on previously exposed recordings. They address the shared housing of the DOT sensors but add no independent recordings.
+
+\subsection{When the diagnostic abstains}
+On CB0 the historical minimum had index \valChosen{} instead of 17. Over both the original and widened initialization intervals the largest block standard deviation was \valPeak~\unitA{}, below the 0.15 floor. The new rule abstained before comparing residuals. This example helped motivate the screen.
+
+In simulation the rule accepted \valSimAccepted{} of \valSimN{} trials (coverage \valSimCoverage\%). Among these, \valSimWrong{} decisions were wrong, giving \valSimAcc\% selective accuracy and \valSimFar\% false acceptances per attempt. However, it accepted \valTranslations{} of \valNullTrials{} translations. The prespecified screen therefore failed. Relative mounting errors can turn common acceleration into an apparent spatial gradient. Figure~\ref{fig:risk} shows why the acceptance fraction must accompany error rates.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{coverage.pdf}
+\caption{Selective decisions. Left, varying only the residual margin on the initial simulated draws. The square marks the locked point. Right, paired coverage on fresh draws with and without an additional translation screen. The horizontal axis in panel b lists discrete motion scales.}\label{fig:risk}
+\end{figure*}
+
+We specified a separate translation screen (S6) and tested it on a fresh draw of the same factorial design. Errors fell from \valBaseWrong{} to \valGuardWrong{}, and translation decisions from \valNullBase{} to \valNullGuard{}. Coverage fell from \valBaseCoverage\% to \valGuardCoverage\%. This trade-off is conditional on the simulation and on a mounting tolerance. The extra screen was never used for the hardware result.
+
+On MIMU4444 the original rule recovered \valNominal{}/\valNominalTotal{} nominal assignments and \valInjected{}/\valInjectedTotal{} injected assignments. All passed the gates. Permuting the lower streams permutes the candidate energies. Thus the injections largely check equivariance and the consistency gate. They provide no additional independent motions and cannot establish resistance to physical rewiring, flex or natural faults.
 
 \subsection{Consequences for angular-rate estimation}
-After reassignment, a simple frequency-domain regularized integrator achieved median 3D rate RMSE of 0.111~\unitW{} in the six full replication records. A nonlinear robust batch fit achieved 0.178~\unitW{} despite satisfying a scaled gradient and positive curvature check. A Gaussian backward smoother achieved 0.219~\unitW{}. The supplementary comparison includes both layouts. Stabilizing a spatial contrast and finding a stationary solution do not establish a better angular-rate estimator.
+After reassignment, a simple frequency-domain regularized integrator achieved median 3D rate RMSE of \valRidge{}~\unitW{} in the six full replication records. A nonlinear robust batch fit achieved \valRobustST{}~\unitW{} despite satisfying a scaled gradient and positive curvature check. A Gaussian backward smoother achieved \valSmoother{}~\unitW{}. The supplementary comparison includes both layouts. Stabilizing a spatial contrast and finding a stationary solution do not establish a better angular-rate estimator.
+
+Reassignment decreased the median error of all \valImproved{} controls. Ridge beat the nonlinear fit on \valWins{} of six registered recordings. Median reference energy at or below 4~Hz was \valEnergy\%, including DC. The symmetric-field mismatch was \valMismatch{} times the reference tensor norm at the median. The initial normal matrix had median estimated condition number $\valCondition\times10^6$ (S7). The quadratic term constrains the sign weakly near rest because its Jacobian vanishes at zero. The regularized integrator limits low-frequency amplification and avoids that quadratic measurement. These observations are consistent with sensitivity to small field errors. A large condition number alone does not establish their cause. A temporal filter operating only on a corrupted scalar skew cannot in general reconstruct the lost derivative.
 
 \section{Discussion}
 For a fixed installation the most informative first check is a comparison of the signed face responses during turns. A nearly absent lower response can coexist with a strong upper response. Treating their average as a uniformly scaled sensor and multiplying by two would also double the quadratic contamination. Equation~\eqref{eq:law} predicts when such a correction will be particularly harmful. During steady spin the true derivative approaches zero while the quadratic term persists.
 
 One operational implication is to archive the channel-to-corner transformation with the preprocessing code and verify each face before choosing a temporal prior. A weak separation between candidate assignments should prompt an independent mounting check. Directly selecting the lowest residual assignment can be unreliable, as in the first replication car recording.
 
-The observations support an effective correspondence on these files. Competing explanations include a different drawing viewpoint, identifier changes during acquisition, an implementation convention, and mechanical deformation. The direction of the measured discrepancy constrains the net transfer but cannot distinguish these causes. The upper convention is an explicit gauge choice. The same physical rig or route family may recur. Our study cannot infer performance on unrelated assemblies. A half-sample shift probes timing sensitivity. Even in the aligned replication, an adversarial perturbation of the reference with RMS as small as 0.0104~\unitA{} would tie the two layouts on the weakest recording. This is a mathematical sensitivity threshold. We lack an instrument-specific uncertainty bound for the differentiated reference. The two failed evaluations also limit what can be inferred from the successful narrower experiment.
+The observations support an effective correspondence on these files. Competing explanations include a different drawing viewpoint, identifier changes during acquisition, an implementation convention, and mechanical deformation. The direction of the measured discrepancy constrains the net transfer but cannot distinguish these causes. The upper convention is an explicit gauge choice. The same physical rig or route family may recur. Our study cannot infer performance on unrelated assemblies. A half-sample shift probes timing sensitivity. Even in the aligned replication, an adversarial perturbation of the reference with RMS as small as \valCarRadius{}~\unitA{} would tie the two layouts on the weakest recording. This is a mathematical sensitivity threshold. We lack an instrument-specific uncertainty bound for the differentiated reference. The two failed evaluations also limit what can be inferred from the successful narrower experiment.
+
+We revisited synchronization with a coarse-to-fine search on common support and examined the differentiated reference noise (S7). At 4~Hz the ratio of the tie distance to an empirical noise-plus-delay scale was \valCarFactor{} on CB1 and \valFaceFactor{} on F2. CB1 is especially sensitive. Rest spectra omit motion-dependent error, and the DOT analysis borrows noise spectra from other records. A ratio above unity gives no guarantee of ranking stability.
 
 \section{Conclusion}
-A one-corner cycle can move the direct vertical angular acceleration response out of the lower face's skew contrast. The upper face then contributes approximately half the pooled response while a quadratic rate component remains. We observed this selective loss and its reversal on six previously unused excerpts. The reproducible contribution is a measurement diagnostic with a quantitative prediction. Neither autonomous calibration nor superiority in angular-rate reconstruction was established.
+A one-corner cycle can move the direct vertical angular acceleration response out of the lower face's skew contrast. The upper face then contributes approximately half the pooled response while a quadratic rate component remains. We observed this selective loss and its reversal on six excerpts held aside for the historical face study. The reproducible contribution is a measurement diagnostic with a quantitative prediction. Neither autonomous calibration nor superiority in angular-rate reconstruction was established.
 
 \backmatter
 \section*{Data and code availability}
-MAGF-ID is available under CC BY 4.0 at DOI 10.6084/m9.figshare.26927089.v1. The accompanying artifact identifies all source files and the pinned revision, includes processing code and records the exclusions and failed checks. No private location traces are included.
+MAGF-ID is available under CC BY 4.0 at DOI 10.6084/m9.figshare.26927089.v1. The accompanying artifact identifies all source files and the pinned revision, includes processing code and records the exclusions and failed checks. The second source is the MIT-licensed MIMU4444 archive accompanying \cite{carl}. Revision hashes, attribution, static transformations and the per-experiment results accompany the artifact. No private location traces are included.
 \section*{Declarations}
 This research draft requires author confirmation of authorship, funding, competing interests, data-use review and the applicable ethics and submission declarations. AI assistance was used in implementation, analysis and drafting. The authors must verify the work and accept responsibility before submission.
 \bibliography{sources}

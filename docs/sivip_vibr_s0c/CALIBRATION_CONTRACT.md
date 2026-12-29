@@ -1,0 +1,44 @@
+# Boreas-RT | S0c input contract
+
+**BLOCKED_GEOMETRY.** This describes file semantics and an intended validation procedure. No object was retrieved or parsed. The [v3 article](https://arxiv.org/html/2602.16870v3) and PDF were blocked by the network proxy. The [official reference](https://github.com/utiasASRL/pyboreas/blob/3bfb93f06acfec148de1bc24a103818aa86a718b/DATA_RT_REFERENCE.md) refers clock and calibration details to the paper. Do not infer a zero offset from a common nominal clock.
+
+## Source and permissions
+
+[UTIAS DATA_LICENSE](https://github.com/utiasASRL/pyboreas/blob/3bfb93f06acfec148de1bc24a103818aa86a718b/DATA_LICENSE.md) explicitly covers Boreas and Boreas Road Trip under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribute creators and dataset, cite version and source, link terms, indicate changes and respect privacy. No imagery or traces reproduced. The [AWS registry](https://registry.opendata.aws/boreas/) front end was blocked. Its [official source](https://github.com/awslabs/open-data-registry/blob/4c094ab96b312233c4d7691b3d2b77e2bdbcc3e2/datasets/boreas.yaml) confirms bucket boreas in us-west-2 and the license. Dataset classification comes from the provider's route metadata, since the bucket also hosts original Boreas.
+
+## Signal, time and axes
+
+- Camera is rectified FLIR Blackfly S, nominal 2448 × 2048 at 10 Hz. Interpret the integer PNG stem as UTC microseconds at exposure midpoint. Do not add another half exposure. LastModified describes storage, not capture.
+- Only imu/dmu_imu.csv is eligible. DMU41 nominal 200 Hz, columns time, wx, wy, wz, ax, ay, az. The [official reader](https://github.com/utiasASRL/pyboreas/blob/3bfb93f06acfec148de1bc24a103818aa86a718b/pyboreas/data/auxsensors.py) identifies body angular velocity in rad/s and DMU time in ns. The IMU tutorial agrees. Do not convert the advertised ±490 degrees/s instrument range into a unit conversion on CSV values. Do not assume wx,wy,wz use Applanix pose-file ordering.
+- Keep integer timestamps. Multiply the image stem by 1000 to get ns. Subtract a shared epoch before converting differences to seconds. UTIAS DRE divides DMU ns by 1000 for µs. Scaling is not clock correction. Verify the DMU epoch, timestamp semantics, drift, and whether any provider correction was applied already. Record the signed map from exposure time to DMU time t_D = a(t_C − t0) + t0 + b with provenance. Never add a second correction. [Issue 92](https://github.com/utiasASRL/pyboreas/issues/92#issuecomment-5483231438) concerns earlier Boreas and explicitly leaves RT unresolved. Do not import its proposed offset.
+- Require independent calibration evidence meeting S0b (timing residual ≤5% of shortest accepted image interval, axis error ≤1 degree). No optimizing alignment on the masked interval or held-out data. The signed physical down direction in the navigation body frame, DMU axis signs and actual installed orientation still need verification. Neither nominal wz nor Euler heading derivative is automatically the target.
+
+## Spatial transform contract
+
+Use column vectors. T_X_Y maps Y coordinates to X. Let C be the calibrated camera, L lidar, A Applanix body frame and D DMU. The [UTIAS reference implementation](https://github.com/utiasASRL/dre/blob/c588e2b2e86ecc168e22a2f9cf34ed9e8ea7dacd/dre/radar_datasets/boreas.py) uses T_R_L inverse(T_A_L) T_A_D for radar. The pyboreas lidar-camera tutorial applies T_C_L to lidar points. Thus
+
+    T_C_D = T_camera_lidar · inverse(T_applanix_lidar) · T_applanix_dmu
+    R_A_C = R_A_L · transpose(R_C_L)
+    x_i   = down_Aᵀ R_A_D [wx_i, wy_i, wz_i]ᵀ
+
+Use only static calibration matrices, never a time-varying navigation solution. Validate finite rigid 4×4 matrices, homogeneous last row, rotation orthogonality and determinant +1 within 1e−4, signed axes and nondegenerate projection. Reject missing files even if the SDK substitutes identity. Inspect the actual P_camera layout and rectified projection against the delivered PNGs before extracting K. [Changelog 2026-08-07](https://github.com/utiasASRL/pyboreas/blob/3bfb93f06acfec148de1bc24a103818aa86a718b/CHANGELOG.md) records updated RT intrinsics, camera-lidar extrinsics and image rectification. Require matched revisions. Do not undistort twice.
+
+If visual odometry maps static scene coordinates from camera j to j+1 with rotation Q, the active increment is Qᵀ. Compute b_j = down_Aᵀ vee(log(R_A_C Qᵀ R_A_Cᵀ)). No translation term in angular velocity. Camera-only estimation must handle translation, moving objects, degeneracy and uncertainty. Require independent positive-rotation sign validation. A single sample can test schema and plausibility only.
+
+## Reference boundary and identifiability
+
+Use the inherited 0.50 s artificial burst and context rules only where native support is complete. Flag duplicate, reversed, invalid or missing samples and raw separations above 7.5 ms (1.5 nominal periods). Flag incomplete camera intervals including separations above 150 ms. Exclude windows touching such defects from synthetic scoring, retaining an exclusion ledger by route. Do not bridge a natural outage by a long hold. Real dropouts have no observed internal target. Analyze them qualitatively in a separate register.
+
+The scorer alone would retain genuine gyro rows deliberately hidden. Mask all gyro axes for every hold cell overlapping the burst, including boundary straddlers. No dmu_imu_infilled.csv, Applanix poses, GPS, Applanix IMU, wheel, Aeva IMU, alternative gyro, motion labels or derivatives in either reference or camera features. Context uses only allowed unmasked raw rates. No gyro-assisted feature tracking in the direct visual arm.
+
+For verified sample times s_i and mapped image times T_j, H_ji is the length of the intersection of [s_i,s_{i+1}) with [T_j,T_{j+1}). Use a left hold only if timestamp semantics justify it. With Δ_j = T_{j+1}−T_j the archived interval reference is H_j x / Δ_j in rad/s. **Under exact commuting rotation, calibrated geometry and exact discrete integration, b_j = H_j x, so b_j / Δ_j already recovers the entire target.** No internal waveform is identified. In 3D, noncommuting rotations, gyro bias, sampling and clock error can break equality. In a band |H_j x−b_j|≤ε_j, direct division already supplies the interval (b_j±ε_j)/Δ_j. VIBR must improve on that trivial band as well as point estimates. Empirical bands imply no deterministic guarantee.
+
+## Sample receipt interpretation
+
+SAMPLE_RECEIPT.json records a failed access attempt. Once a listing is available, verify each key and revision. On the selected sequence only, cap the four calibration objects jointly at 1 MB, the first raw IMU byte range at 2 MB and three successive PNGs jointly at 57 MB, decimal. Count all payload bytes including partial reads and retries. Require 206 for the range, drop only an incomplete trailing record, never switch to a full transfer. Use the first three complete image intervals' starting frames inside the verified raw span. Stop on unsupported clock, coverage or size. Hash bytes, validate header and numeric fields, PNG signature, decoding, shape, time order and calibration without estimating motion. No fallback sequence.
+
+## Novelty boundary
+
+NOVELTY_MATRIX.csv distinguishes evidence inherited from S0b, newly inspected sources, mathematical controls and inaccessible leads. Searches for IMU data imputation, inertial gap filling, visual gyroscope yaw and camera interval set-membership returned implementation leads and bibliographies. OpenAlex, Google Patents and the direct Measurement article were blocked. No priority claim follows. Review the full physical/diffusion IMU literature and vehicle yaw patent claims before any later novelty decision. If equivalent conditional interval projection and selective reporting already exist, reframe.
+
+The only remaining hypothesis is whether the intersection of camera bands and unmasked sensor constraints can give **narrower useful bounds at matched containment and safer rejection at equal coverage**. Compare direct division with identical camera-error calibration, the sensor envelope alone, timestamp interpolation, Kalman/RTS, a weighted smoother, SAITS, and a residual-calibrated strong smoother. For a common burst list report simultaneous coverage by route, width at matched coverage, error on accepted intervals at 50/75/90/100% coverage and all-interval risk with mandatory observed-context fallback. Rank by each method's independently frozen uncertainty and also compare the same accepted intervals. Count OPEN and INFEASIBLE separately, preserve natural gap exclusions. A method that simply abstains more often, a narrower interval with reduced containment, or LP implementation alone is insufficient. No risk claims can be calibrated from this route count under S0b.

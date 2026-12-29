@@ -1,0 +1,10 @@
+% Local reading proof. Use manuscript_paa_t4b.tex directly with the journal class.
+\def\ReadingProof{1}
+\def\proofwidth{1}
+\makeatletter
+\AtBeginDocument{%
+  \renewenvironment{table*}[1][]{\par\medskip\noindent\hfil\begin{minipage}{\proofwidth\linewidth}\def\@captype{table}}{\end{minipage}\hfil\par\medskip}
+  \renewenvironment{figure*}[1][]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}{\end{minipage}\par\medskip}
+}
+\makeatother
+\input{manuscript_paa_t4b.tex}

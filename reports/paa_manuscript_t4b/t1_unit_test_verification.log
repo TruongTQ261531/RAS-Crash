@@ -1,0 +1,19 @@
+$ python3 -B -m pytest -p no:cacheprovider tests/test_t1_aug_controls.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /workspace/RAS-Crash/.venv/bin/python3
+rootdir: /workspace/RAS-Crash
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_t1_aug_controls.py::test_denied_keys_never_reach_archive PASSED [ 12%]
+tests/test_t1_aug_controls.py::test_hash_barrier_precedes_unpickle PASSED [ 25%]
+tests/test_t1_aug_controls.py::test_exact_control_inputs_and_clean_temperature PASSED [ 37%]
+tests/test_t1_aug_controls.py::test_calibration_grid_and_over_budget_rejection PASSED [ 50%]
+tests/test_t1_aug_controls.py::test_identical_cluster_draws_and_ties PASSED [ 62%]
+tests/test_t1_aug_controls.py::test_branch_uses_only_primary_candidate_and_correct_protocol PASSED [ 75%]
+tests/test_t1_aug_controls.py::test_roundoff_guard_never_changes_strict_exceedance PASSED [ 87%]
+tests/test_t1_aug_controls.py::test_degenerate_draws_continue_same_stream_for_both_classes PASSED [100%]
+
+============================== 8 passed in 10.73s ==============================
+
+exit code: 0

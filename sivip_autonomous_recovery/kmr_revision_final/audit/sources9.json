@@ -1,0 +1,223 @@
+[
+ [
+  "bytitle_schopp",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Self-Calibration%20of%20Accelerometer%20Arrays%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_unc",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Quantifying%20the%20Uncertainty%20of%20the%20Relative%20Geometry%20in%20Inertial%20Sensors%20Arrays%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_tan",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Design%20of%20Accelerometer-Based%20Inertial%20Navigation%20Systems%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_lu",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22An%20innovative%20high-precision%20gyroscope-free%20strapdown%20inertial%20navigation%20scheme%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_carl",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Self-Calibration%20of%20Inertial%20Sensor%20Arrays%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_chang",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22General%20measurement%20model%20of%20distributed%20accelerometers%20for%20inertial%20navigation%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_parity",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Fault%20Detection%20and%20Isolation%20for%20Redundant%20Inertial%20Measurement%20Unit%20under%20Quantization%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_sapd",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22A%20Novel%20Algorithm%20for%20the%20Fault%20Diagnosis%20of%20a%20Redundant%20Inertial%20Measurement%20Unit%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_mpca",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22A%20Fault%20Detection%20Method%20of%20Redundant%20IMU%20Using%20Modified%20Principal%20Component%20Analysis%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_watson",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Fault%20and%20calibration%20shift%20detection%20in%20a%20robust%20MEMS%20accelerometer%20array%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_mvmd",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Fault%20Detection%20and%20Isolation%20of%20MEMS%20IMU%20Array%20Based%20on%20WOA-MVMD-GLT%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_mmv",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Unlabeled%20Compressed%20Sensing%20From%20Multiple%20Measurement%20Vectors%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_chen",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Gyroscope%20free%20strapdown%20inertial%20measurement%20unit%20by%20six%20linear%20accelerometers%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_vib",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Identification%20of%20the%203D%20Vibratory%20Motion%20of%20a%20Rigid%20Body%20by%20Accelerometer%20Measurements%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_zou",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22An%20Algorithm%20for%20Rigid-Body%20Angular%20Velocity%20and%20Attitude%20Estimation%20Based%20on%20Isotropic%20Accelerometer%20Strapdowns%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_hong",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22A%20Unified%20Method%20for%20Robust%20Self-Calibration%20of%203-D%20Field%20Sensor%20Arrays%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_yang",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Multi-visual-inertial%20system%3A%20Analysis%2C%20calibration%2C%20and%20estimation%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_de",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Multi-IMU%20System%20for%20Robust%20Inertial%20Navigation%3A%20Kalman%20Filters%20and%20Differential%20Evolution-Based%20Fault%20Detection%20and%20Isolation%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_detect",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22A%20Computational%20Transition%20for%20Detecting%20Multivariate%20Shuffled%20Linear%20Regression%20by%20Low-Degree%20Polynomials%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_peng",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Linear%20Regression%20Without%20Correspondences%20via%20Concave%20Minimization%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_cross",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Cross-Channel%20Unlabeled%20Sensing%20over%20a%20Union%20of%20Signal%20Subspaces%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_tune",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Tunable%20Virtual%20IMU%20Frame%20by%20Weighted%20Averaging%20of%20Multiple%20Non-Collocated%20IMUs%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_liang",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22A%20field-theoretic%20view%20of%20unlabeled%20sensing%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_gauge",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Gauge%20Freedom%20Optimization%20for%20Truncation%20Error%20Reduction%20in%20Inertial%20Navigation%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_micro",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Attitude%20Algorithm%20of%20Gyroscope-Free%20Strapdown%20Inertial%20Navigation%20System%20Using%20Kalman%20Filter%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_hoff",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22The%20variation%20of%20the%20spectrum%20of%20a%20normal%20matrix%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_yangchen",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Gyro-Free%20Inertial%20Measurement%20Unit%20With%20Unfettered%20Accelerometer%20Array%20Distribution%20and%20for%20the%20Object%20With%20Position%20Change%20in%20Center%20of%20Gravity%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_distill",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22IMUDistill%3A%20Knowledge%20Transfer%20for%20Enhancing%20Low%20Precision%20IMU%20Performance%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_slaw",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Linear%20regression%20with%20sparsely%20permuted%20data%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_pan",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Linear%20Regression%20With%20Shuffled%20Data%3A%20Statistical%20and%20Computational%20Limits%20of%20Permutation%20Recovery%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_koka",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Shuffled%20multi-channel%20sparse%20signal%20recovery%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_nie",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Design%20and%20evaluation%20of%20a%206-DOF%20vibration%20measurement%20device%20based%20on%20four%20triaxial%20accelerometers%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_beckreg",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Regularization%20in%20Regression%20with%20Bounded%20Noise%3A%20A%20Chebyshev%20Center%20Approach%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_spectral",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Shuffled%20Linear%20Regression%20via%20Spectral%20Matching%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "bytitle_toepl",
+  "https://export.arxiv.org/api/query?search_query=ti%3A%22Toeplitz%20Unlabeled%20Sensing%22&start=0&max_results=2",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "primary_mmv",
+  "https://arxiv.org/pdf/2406.08290",
+  550057,
+  "581b64a737d8fcded4f2e0b771e4d4e121148eae632225c2cf8f2f050cd0c69a"
+ ],
+ [
+  "primary_unlab",
+  "https://arxiv.org/pdf/1512.00115",
+  302531,
+  "a2299b4361ddee02af0e3b5e8c0e12090e871e2b318c2e5049d5e4c8aa4b0f4b"
+ ],
+ [
+  "primary_naa",
+  "https://arxiv.org/pdf/2108.09834",
+  5645257,
+  "837fb483fdcce4481a94d6891350c67eb035b63bff71c749d9dce44a9c9f563a"
+ ],
+ [
+  "primary_diverse",
+  "https://arxiv.org/pdf/1909.02496",
+  721891,
+  "ac42ad786ca8c7ab8283a782cee178650ab44879d4b6d8531f4c73837e929076"
+ ],
+ [
+  "primary_field",
+  "https://www.sciencedirect.com/science/article/am/pii/S0022509620302490",
+  "<urlopen error Tunnel connection failed: 403 Forbidden>"
+ ],
+ [
+  "primary_local",
+  "https://ieeexplore.ieee.org/ielx7/8782710/9336068/09440727.pdf",
+  2024546,
+  "4c361eb538f59f133566e50bc54c5065d4424b3fb7f5339697bbb873bf2a218d"
+ ],
+ [
+  "primary_unc",
+  "https://ieeexplore.ieee.org/ielx7/7361/9525468/09458231.pdf",
+  1907423,
+  "8fe671e0c2f754391148815e4b0ae0ecc133d18be815fabea257ee56031e9eca"
+ ],
+ [
+  "primary_vib",
+  "https://downloads.hindawi.com/journals/sv/2004/372037.pdf",
+  "HTTP Error 403: Forbidden"
+ ]
+]

@@ -1,0 +1,35 @@
+[
+ [
+  "kth_1",
+  "https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-295268",
+  7065,
+  "e361962f75e8231a900c3a8875354743d50577c6817a28a63e1382281c1ef7f7"
+ ],
+ [
+  "liu_1",
+  "https://urn.kb.se/resolve?urn=urn:nbn:se:liu:diva-174644",
+  7065,
+  "5520da814f6119ef8e326a4418f010d86a07a586906b0f653671b4f98fe71bf9"
+ ],
+ [
+  "venue_final",
+  "https://link.springer.com/journal/11760/submission-guidelines",
+  "HTTP Error 503: Service Unavailable"
+ ],
+ [
+  "field_oa",
+  "https://arxiv.org/pdf/1911.09556",
+  4576395,
+  "6edf3fb9376278c57b46e6d55ffeeede0f37645a6b4a09f6207789ee12b0a720"
+ ],
+ [
+  "panquery",
+  "https://export.arxiv.org/api/query?search_query=au%3APananjady%20AND%20ti%3A%22permutation%22&max_results=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "chen_exact",
+  "https://api.crossref.org/journals/1530-437X/works?filter=from-pub-date:2021-01-01,until-pub-date:2021-12-31&query.author=Chen&query.title=Gyro-Free+Inertial&rows=25",
+  "The read operation timed out"
+ ]
+]

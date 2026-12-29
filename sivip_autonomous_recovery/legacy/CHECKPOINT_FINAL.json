@@ -1,0 +1,65 @@
+{
+  "status": "RECORDING_LEVEL_FACE_MECHANISM_SUPPORTED",
+  "scope": "MAGF-ID C2/C3 only; separate six-excerpt face study",
+  "method_A": "REJECTED",
+  "origin": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
+  "history": "360ecc5898d7dad0585bd438333a0fc4ad400814",
+  "first": {
+    "gates": {
+      "sync": false,
+      "B1": true,
+      "B2": false,
+      "B3": true
+    },
+    "empirical_B": false,
+    "n": 12
+  },
+  "replication": {
+    "gates": {
+      "sync": true,
+      "B1": false,
+      "B2": true,
+      "B3": true
+    },
+    "empirical_B": false,
+    "n": 6
+  },
+  "faces": {
+    "passed": true,
+    "records": 6,
+    "gain": 0.9094503570998382,
+    "absolute": 0.2875174732521874,
+    "agreement": 0.7498683034089568
+  },
+  "independent_hardware_replication": false,
+  "priority_verified": false,
+  "publication_ready": false,
+  "submission": "HOLD",
+  "stage_AA_accessed": false,
+  "public_push": false,
+  "protected_files": 692,
+  "input_policy": "All 28 records now exposed. Do not reuse as new validation.",
+  "remaining": [
+    "Verify physical channel mapping on another installation with independent reference calibration.",
+    "Check current journal rules, literature priority and author declarations."
+  ],
+  "sha256": {
+    "split.sha256": "f0390286768494d4f5c1740487e4eca0ce3a5384f27aa8a2eec3c2756efa8f79",
+    "confirm.sha256": "2d50e8628e5953b3c3d92aadf3b969fd6f6411dd3454454c3114f5660037efd4",
+    "reserve.sha256": "f612ccb810766f60e98362a727eba962869061a6a72036ef0d7c0fcdafdc7452",
+    "face.sha256": "8ef2ce4c2bec9ee843166efef92c277a0f38508b8b269475c57dad83dddb6d77",
+    "logs/analysis.sha256": "0f4df37353f7614a50e83a5216cd2f9e30ac0b679bcf97556f5defebe3f65404",
+    "logs/history.json": "300844d7838314416fb32a0719c5d3861639cf1325d4bad456a3b52bbcd70db0",
+    "logs/history_after.log": "6c3dfa711bca137c701db101e6285bb9ae395d7637ebbe290d87a4775ad821ef",
+    "logs/replay.log": "f3dba6fb10451139f4cc58c388e8afe4cba8cf22664dbd2ea9c23e1c95ab4b89",
+    "logs/replay_checks.log": "99e9e0771a2b6153c3349c3a2cc625a27fd8b3ed6d2fd1ee0e26535f8eeaf2ee",
+    "logs/verify.txt": "3f3f0fc55ca56b43b1871d070ad2be819e992ae6a6c69d1534bf3a82febfa497",
+    "source_index.csv": "c92401f70137cc2c719307f76d64276ca54fdbc65ec1128f1c09c7d31dcf0a97",
+    "tables/verdict.json": "cbc475829e6cef4f746f204c52e9c61b64c7fe29403ae43263e8573391cde801",
+    "replication_tables/verdict.json": "768e848c228e9fa126b9f68671cad407c7e18ec744a8285b74888ce8b3feb6db",
+    "faces/decision.json": "b22514376a0ccf998435c3db32f03d5488ae81875c4126bad81c0a724142620c",
+    "paper/article.pdf": "cf838bf020839165c36b648670a2f7daa02c5ca140475e4b6786a72c38aec298",
+    "paper/supplement.pdf": "002034c11e1cbc21d82ac562cb214699d8b48ffd899d8af6db045340132ca1ec",
+    "paper/report_vn.pdf": "79eb95d91969211094433a3793ba1f42c999ea0f131b0a2bbabae7dcfae856b1"
+  }
+}

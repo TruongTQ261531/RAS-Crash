@@ -1,0 +1,9 @@
+{
+ "new_diagnostics_only": true,
+ "sweep_seed": 20271201, "trials_per_cell": 4096,
+ "truth_deg":[0.5,1,1.5,2,2.1,2.5,3,4,5],
+ "caps_deg":[2,2.5,3], "norm":[1.5,3], "sigma":0.00912, "sensors":8,
+ "design":"Single instantaneous contrast, unit x common signal. Exact angle, independent uniform axes or random common perpendicular axis with four plus and four minus rotations. Gaussian noise per component. Share draws across gates. Report noiseless and noisy slope exceedance plus exceedance with separate rest q999 from 100000 centered noise draws. No classifier FAR inferred. Additional noise-free rotation-only thresholds at given radii.",
+ "projection_seed":34811, "size":320,
+ "known_results":"All R2 outcomes were already visible. No classifier or decision is changed."
+}

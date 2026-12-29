@@ -1,0 +1,56 @@
+[
+  {
+    "DOI": "10.1088/1361-6501/ae131d",
+    "title": [
+      "An innovative high-precision gyroscope-free strapdown inertial navigation scheme"
+    ],
+    "volume": "36",
+    "page": "106309",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          27
+        ]
+      ]
+    },
+    "issue": "10",
+    "container-title": [
+      "Measurement Science and Technology"
+    ],
+    "authors": [
+      "Lu",
+      "Yang",
+      "Wang",
+      "Nie"
+    ],
+    "source": "https://api.crossref.org/works/10.1088/1361-6501/ae131d",
+    "response_sha256": "fc9b2758c4f7a53b624068e0d1d02b9ba576ab75aa988bbd9745885c38dfd5cd"
+  },
+  {
+    "DOI": "10.1109/tim.2026.3676210",
+    "title": [
+      "Attitude and Heading Estimation in Symmetrical Inertial Arrays"
+    ],
+    "volume": "75",
+    "page": "1-11",
+    "published": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "issue": null,
+    "container-title": [
+      "IEEE Transactions on Instrumentation and Measurement"
+    ],
+    "authors": [
+      "Libero",
+      "Klein"
+    ],
+    "source": "https://api.crossref.org/works/10.1109/TIM.2026.3676210",
+    "response_sha256": "237b1587f3f34cc82600527ba3ff99c577f6c61a88d15709bdfba2b5eca20f9b"
+  }
+]

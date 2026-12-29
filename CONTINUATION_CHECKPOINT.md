@@ -1,5 +1,8 @@
 # V5 continuation · 18 December 2026
 
+> Current work is [KMR-Select](sivip_autonomous_recovery/kmr_submission_ready/manuscript/main.pdf), ready for [human sign-off](sivip_autonomous_recovery/kmr_submission_ready/submission_packet/AUTHOR_SIGN_OFF.md). Earlier workstream decisions below remain historical.
+
+
 **BLOCKED on new independent paired evidence. Scientific FAIL.** Work on research/sensor-vision only. Starting implementation c1fe71a6db27256f184b38ea3bbb273321fc471e and CHAT-06 review 5c313c0eb5414b66a9ffce17441f3127d375127c. Restarted from 4ec9fad after the cloud scratch reset. M4 and family transfer at 33f65f0, M5 and second environment at ba29501, learned controls at 54c1278, M6 at ceecb5a. Do not reuse pre-reset M5 outputs. All accepted evidence files are tracked on this branch. No running job, test exposure or external payload required.
 
 From branch root, verify without training or downloads:

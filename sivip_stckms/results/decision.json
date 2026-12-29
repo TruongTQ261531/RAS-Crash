@@ -1,0 +1,41 @@
+{
+  "records": {
+    "2": {
+      "gates": {
+        "calibration": false,
+        "convergence": false,
+        "relative": false,
+        "absolute": false
+      },
+      "pass_all": false,
+      "gain_range": [
+        -8.661526452965704,
+        -8.622184717988358
+      ],
+      "max_rotation_deg": 35.88837358844376,
+      "rms_C_reference": 0.070195724941356,
+      "rms_C_static_LS": 0.30280269589881603,
+      "rms_C_measured_LS": 0.6135757060103192,
+      "peak_RSS_MiB": 205.0078125
+    },
+    "3": {
+      "gates": {
+        "calibration": false,
+        "convergence": false,
+        "relative": false,
+        "absolute": true
+      },
+      "pass_all": false,
+      "gain_range": [
+        7.818120065253908,
+        7.832854336079803
+      ],
+      "max_rotation_deg": 34.67748337132758,
+      "rms_C_reference": 0.09155073268501727,
+      "rms_C_static_LS": 0.026759718456115477,
+      "rms_C_measured_LS": 0.7663936739131129,
+      "peak_RSS_MiB": 205.0078125
+    }
+  },
+  "decision": "NO_GO_EXPANSION"
+}

@@ -1,0 +1,1344 @@
+{
+  "C0": {
+    "role": "legacy",
+    "conf": 2,
+    "scenario": "bloom square 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 bloom square 2.csv",
+        "size": 2707624,
+        "sha": "ad8ec92fe9818ae99b1a4405cfb53bc89146b15e"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 bloom square 2.csv",
+        "size": 2749784,
+        "sha": "235b2333cc141a645b27dc9c81844fb961793bfd"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 bloom square 2.csv",
+        "size": 2711643,
+        "sha": "2508c1e91177d623fe8a101c0218fcb1a099589c"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 bloom square 2.csv",
+        "size": 2718047,
+        "sha": "64a0b7221a49697d888aa78b20f6c5264461f531"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 bloom square 2.csv",
+        "size": 2738012,
+        "sha": "60b8463f70b765e5ec0a24392fe2dcee3271f23c"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 bloom square 2.csv",
+        "size": 2729875,
+        "sha": "0ce0046544a6d9b9fe79fb30d790405bfc5f80cc"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 bloom square 2.csv",
+        "size": 2745959,
+        "sha": "5acf3f5f193d933ee9dbc50feaf7104a46edecfc"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 bloom square 2.csv",
+        "size": 2721008,
+        "sha": "90125e38238fde77072009d560d36d30fec295c1"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_2/MRU/MRU measurs bloom square 2.csv",
+        "size": 1823662,
+        "sha": "a99ff8ce06edb106ff4d09bd89ba0b6e54600656"
+      }
+    ]
+  },
+  "R0": {
+    "role": "legacy",
+    "conf": 3,
+    "scenario": "sine fast 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 sine fast 2.csv",
+        "size": 1218904,
+        "sha": "a75bed3ab0c79bfd3523209314d5c28dbd223215"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 sine fast 2.csv",
+        "size": 1235307,
+        "sha": "b78dd1ffcb8fa8451538a0ec4ea03509ab9ed5fc"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 sine fast 2.csv",
+        "size": 1215834,
+        "sha": "5537a0796961aed1832d63f2954c661a9902bdd0"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 sine fast 2.csv",
+        "size": 1217535,
+        "sha": "676449b482371ff0954a653576fe886c0de42ef5"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 sine fast 2.csv",
+        "size": 1226472,
+        "sha": "0376e915baeb68c20e4f6e486c16840b473d39f8"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 sine fast 2.csv",
+        "size": 1223076,
+        "sha": "3fb384d3fce298381364fe36f8e7ca29423a0302"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 sine fast 2.csv",
+        "size": 1228181,
+        "sha": "f88e586c0d4f2f0c86dca726971e8d70261f63dc"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 sine fast 2.csv",
+        "size": 1230748,
+        "sha": "ac600fd67cbae0d850572a7d5b643dd032916d17"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs sine fast 2.csv",
+        "size": 813479,
+        "sha": "df64ca9852e4c2399e73f20ba6a68f8f3c8e0d71"
+      }
+    ]
+  },
+  "C1": {
+    "role": "dev",
+    "conf": 3,
+    "scenario": "Bloom LM 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 Bloom LM 1.csv",
+        "size": 2911700,
+        "sha": "4c1aff8a77cdfa743bffeb96d217fad82f1be29e"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 Bloom LM 1.csv",
+        "size": 2954346,
+        "sha": "eeb06050d06e1dbb0ca718f862668d02a90fbf52"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 Bloom LM 1.csv",
+        "size": 2915372,
+        "sha": "edf4fa6fe5d3b4d1490e450f4f3cfd3f0335f8cf"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 Bloom LM 1.csv",
+        "size": 2920253,
+        "sha": "d66c5078868d0a0601e0bb3249d5dc0db0c2ad98"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 Bloom LM 1.csv",
+        "size": 2947390,
+        "sha": "c09dedf4b5501b7d5da10c2fa9fcb23b3df58aaa"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 Bloom LM 1.csv",
+        "size": 2931663,
+        "sha": "dd9dce9875699d5aa39e7ac740954270d9d558b8"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 Bloom LM 1.csv",
+        "size": 2944634,
+        "sha": "4f5090a945f00c5cda78cb591a35fe826b66c28c"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 Bloom LM 1.csv",
+        "size": 2929786,
+        "sha": "e97a754fa0dee7894e33842ebe74a71b379e1f4c"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs Bloom LM 1.csv",
+        "size": 1982656,
+        "sha": "0b4f60842998a767f602665c57fa3d1f4f6d609b"
+      }
+    ]
+  },
+  "R1": {
+    "role": "dev",
+    "conf": 2,
+    "scenario": "circle medium 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 circle medium 1.csv",
+        "size": 2916353,
+        "sha": "9dd273915bc96cb27ac3b7d7bb21b92796f37751"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 circle medium 1.csv",
+        "size": 2956081,
+        "sha": "a256fb6bc62632415803585ebb5624d83a972c14"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 circle medium 1.csv",
+        "size": 2910014,
+        "sha": "ce441b54f644d4c6a93c8ec94039fb151a20859d"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 circle medium 1.csv",
+        "size": 2922669,
+        "sha": "37091ccd0514b044a998804492fe06376019fe31"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 circle medium 1.csv",
+        "size": 2943882,
+        "sha": "6df6abe18e25e62b11cfabf167c7ba62acb4a5ac"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 circle medium 1.csv",
+        "size": 2942880,
+        "sha": "ed60bb9822b6a4b7340cdd1b4f510eca1a4659e5"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 circle medium 1.csv",
+        "size": 2955617,
+        "sha": "bcc264cbc0b2fd261b305ea78fbd01bf0c333e64"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 circle medium 1.csv",
+        "size": 2943865,
+        "sha": "927d0f1d428a93dd41cd62ff7e686c7433f182bf"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs circle medium 1.csv",
+        "size": 2336774,
+        "sha": "92b36a09487df766a5f6ade4d9b59a7da63ba736"
+      }
+    ]
+  },
+  "CH0": {
+    "role": "confirm",
+    "conf": 2,
+    "scenario": "MP square 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 MP square 1.csv",
+        "size": 3218057,
+        "sha": "161aa988772550e61d8a169231ed700925f8a598"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 MP square 1.csv",
+        "size": 3256563,
+        "sha": "fa8aba224db68ed161cc64febcdb0e0a2166ebd2"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 MP square 1.csv",
+        "size": 3222621,
+        "sha": "088f78a055eaa1034ac3763ba2cd543b4c51de7d"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 MP square 1.csv",
+        "size": 3224092,
+        "sha": "8dda317a2fa1167277924dd288577cdf5fc4fa92"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 MP square 1.csv",
+        "size": 3248707,
+        "sha": "1dad72f5f7585e7561d2aea0475205bc640d25a5"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 MP square 1.csv",
+        "size": 3242076,
+        "sha": "96aba3407654b0191f79c47b46fb1c01467f3861"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 MP square 1.csv",
+        "size": 3262062,
+        "sha": "431af09261ff55e4b52f951d9c7ba6bac5a053e8"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 MP square 1.csv",
+        "size": 3226624,
+        "sha": "bc91e9473e716f05f55d4ff608682a56285993c6"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_2/MRU/MRU measurs MP square 1.csv",
+        "size": 2162528,
+        "sha": "939aefcdcf0ac57b55ae8a24185ccf7bd40ae55e"
+      }
+    ]
+  },
+  "RH0": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "rectangle fast 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 rectangle fast 1.csv",
+        "size": 2775908,
+        "sha": "be1be91003bddb5ade000fe3cd6ecce79da8f234"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 rectangle fast 1.csv",
+        "size": 2804020,
+        "sha": "57b5029cac2491b8dd76d885336c9abd6c8c588a"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 rectangle fast 1.csv",
+        "size": 2769454,
+        "sha": "fbd1a2a25e8cfbbb7d3a1a74df743961214e07b3"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 rectangle fast 1.csv",
+        "size": 2776664,
+        "sha": "6687e887eb2c01b222d36e9dffe7cdc0ada67fb0"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 rectangle fast 1.csv",
+        "size": 2793635,
+        "sha": "e126ddd8d8244ba7baab2b771435ec5b232ee5b4"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 rectangle fast 1.csv",
+        "size": 2779381,
+        "sha": "b18e9e420870141b602bc3b5d95553137d621dcd"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 rectangle fast 1.csv",
+        "size": 2795113,
+        "sha": "b3cd922b6ccbab330b9ca9b01870d465588ec5d2"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 rectangle fast 1.csv",
+        "size": 2787173,
+        "sha": "4a927a6548edcc1512f46eb37d63328614f4e1ca"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs rectangle fast 1.csv",
+        "size": 1872523,
+        "sha": "113d6374d499477956b9af7c2b3edf58c6226de3"
+      }
+    ]
+  },
+  "CH1": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "MP LM 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 MP LM 2.csv",
+        "size": 4018869,
+        "sha": "a9a604849585b27f601ebcd386a8ad1d7416e2de"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 MP LM 2.csv",
+        "size": 4063842,
+        "sha": "a5bba09e46733865d7298ba33bcdc163d2605192"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 MP LM 2.csv",
+        "size": 4024471,
+        "sha": "f9b90af95e5e6acc20cf98fcb16f0832dba30c6f"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 MP LM 2.csv",
+        "size": 4023183,
+        "sha": "e96315d918cd7f4adc5cc76e49d72ba080dd38b3"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 MP LM 2.csv",
+        "size": 4056718,
+        "sha": "c93e3fb8ee5ac53bca43e35b09cebc24f422d59d"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 MP LM 2.csv",
+        "size": 4040033,
+        "sha": "832e285094549e54d288293341fb266849e29959"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 MP LM 2.csv",
+        "size": 4062182,
+        "sha": "3d7af6a04832b11b4f15f4b1d95f7e08c9ead5d6"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 MP LM 2.csv",
+        "size": 4030365,
+        "sha": "d809ecddb976b64f47be3ca1625f30eeff0bb402"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs MP LM 2.csv",
+        "size": 2722929,
+        "sha": "ed2d3bbc144704b0006e3c2dc224c0dc75c6d75a"
+      }
+    ]
+  },
+  "RH1": {
+    "role": "confirm",
+    "conf": 2,
+    "scenario": "rectangle slow 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 rectangle slow 2.csv",
+        "size": 3653268,
+        "sha": "c69aefe1a8e77dde2735beef8a9f25d0bcb01def"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 rectangle slow 2.csv",
+        "size": 3684565,
+        "sha": "29a971d200c2b27f2afdb981b30be6f1ca003b1e"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 rectangle slow 2.csv",
+        "size": 3644799,
+        "sha": "f1375f48efff93d818d76dcdae4f5ef62919f7b0"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 rectangle slow 2.csv",
+        "size": 3645825,
+        "sha": "ad0172c424f3bc1e693b2f091b8a268bdffa98d4"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 rectangle slow 2.csv",
+        "size": 3687043,
+        "sha": "db57a9bea959589816a3f3b26ba6d2f1dc79e53a"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 rectangle slow 2.csv",
+        "size": 3687780,
+        "sha": "108bea586e5f0bcc68c0b20179508122f9647e49"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 rectangle slow 2.csv",
+        "size": 3696021,
+        "sha": "1132b6fcc04701f116d09881b97436d6e5c00b89"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 rectangle slow 2.csv",
+        "size": 3682003,
+        "sha": "f624fb4a76b07c1fe7a0f6c3fa9ac5161ea44505"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs rectangle slow 2.csv",
+        "size": 2446959,
+        "sha": "e7a9fdfe395f988d705b2b4f63514b89ad9170c9"
+      }
+    ]
+  },
+  "CH2": {
+    "role": "confirm",
+    "conf": 2,
+    "scenario": "Bloom to MP 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 Bloom to MP 1.csv",
+        "size": 4220221,
+        "sha": "5e5a081de752be227f67f670fc9ca27b913e161c"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 Bloom to MP 1.csv",
+        "size": 4277578,
+        "sha": "12e6ec9bb679b3e684076018239d1a08bc139fc2"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 Bloom to MP 1.csv",
+        "size": 4226415,
+        "sha": "b1a92e0912b2e1b5aa6fffc95807dd3778d745d4"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 Bloom to MP 1.csv",
+        "size": 4228664,
+        "sha": "a3adf3d8a9c19d6728289d69a665fe3149aff88d"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 Bloom to MP 1.csv",
+        "size": 4265498,
+        "sha": "478d53d9f0fade7faa8b2eab1d4e68c578ffd76b"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 Bloom to MP 1.csv",
+        "size": 4256926,
+        "sha": "90c6b121e3440b2b8870ee20f7e7603c83e2b00c"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 Bloom to MP 1.csv",
+        "size": 4283908,
+        "sha": "2b24a6d75ca3da4fee682d9a040c9b976c753aa9"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 Bloom to MP 1.csv",
+        "size": 4233546,
+        "sha": "af680c8c507249894268608883cc6cd5a0580573"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_2/MRU/MRU measurs Bloom to MP 1.csv",
+        "size": 2866622,
+        "sha": "f01faef1b1a86b25a7b49ab09d8ff25cbe83a95c"
+      }
+    ]
+  },
+  "RH2": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "sine medium 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 sine medium 1.csv",
+        "size": 1487256,
+        "sha": "14cfad0085443bb3105cc46996bd53e239d18af7"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 sine medium 1.csv",
+        "size": 1506229,
+        "sha": "1f8fd1e5951091bc1fd636a66ce9ba0ce494c82e"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 sine medium 1.csv",
+        "size": 1481187,
+        "sha": "d6f6d810c2a5cd4aef482af435a0ec7436d155d3"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 sine medium 1.csv",
+        "size": 1486694,
+        "sha": "2e7603cdb51d0a8fcacbceea1f6e1cb65deb2c76"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 sine medium 1.csv",
+        "size": 1498615,
+        "sha": "2e32c8bcb7f746f313a5f8a8e3bf7c69c5aee62b"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 sine medium 1.csv",
+        "size": 1491732,
+        "sha": "c65931cc88b2ce73c94e6bf4f035cda252a374d3"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 sine medium 1.csv",
+        "size": 1499329,
+        "sha": "c53485444847afe37b4e33490fd6f76ca5af8e3a"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 sine medium 1.csv",
+        "size": 1498480,
+        "sha": "c8f82041990f58a52478fbb2c1ab58a8a56f0530"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs sine medium 1.csv",
+        "size": 984220,
+        "sha": "e5a17e1fa812606da931db932697988d04ce3eae"
+      }
+    ]
+  },
+  "CH3": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "MP to Bloom 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 MP to Bloom 2.csv",
+        "size": 4150031,
+        "sha": "4719e78169fab8b3d17621520d825f90a4542023"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 MP to Bloom 2.csv",
+        "size": 4196761,
+        "sha": "f67961143673e88783e6ec2739cd9dee74d6510e"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 MP to Bloom 2.csv",
+        "size": 4156579,
+        "sha": "4d823f7b32063bd82e8ef5976395020aeb1801ca"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 MP to Bloom 2.csv",
+        "size": 4155328,
+        "sha": "66cb0efedc1d367875fcfa58981e0aaadace271a"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 MP to Bloom 2.csv",
+        "size": 4193751,
+        "sha": "9b93eb672146ed4e727b0aa17701a7738458ce94"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 MP to Bloom 2.csv",
+        "size": 4174155,
+        "sha": "0243ff71d9490e9ccc3c2179c1f8180bec3b3ff7"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 MP to Bloom 2.csv",
+        "size": 4199939,
+        "sha": "5e96b324c1aa624f2848dbaead4954835e45eb01"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 MP to Bloom 2.csv",
+        "size": 4162950,
+        "sha": "04ac4c3b78d46ef079ec23e23c1a3affabe6cae1"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs MP to Bloom 2.csv",
+        "size": 2795047,
+        "sha": "8121070436177ee049f6e361f16f61126758821a"
+      }
+    ]
+  },
+  "RH3": {
+    "role": "confirm",
+    "conf": 2,
+    "scenario": "sine slow 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 sine slow 2.csv",
+        "size": 2619444,
+        "sha": "d02e3eedde1e50ebb33332b35d675cded4abb98f"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 sine slow 2.csv",
+        "size": 2645357,
+        "sha": "afca5fadd52c0344de3cb6c35ad995763f50a6c8"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 sine slow 2.csv",
+        "size": 2610584,
+        "sha": "50d8f092aad223e24c5ec537f635510e2752d2df"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 sine slow 2.csv",
+        "size": 2620888,
+        "sha": "f92393861301163c270698d3c44c4c5173328869"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 sine slow 2.csv",
+        "size": 2641178,
+        "sha": "8dbb25800d3c28188f2f6a5fe82498d04886ee10"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 sine slow 2.csv",
+        "size": 2640630,
+        "sha": "db58e252ded79b2defaf1097af26ded35b990b6e"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 sine slow 2.csv",
+        "size": 2650666,
+        "sha": "436588d82e199cc15888c3cf3c1c8f968e8b7c94"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 sine slow 2.csv",
+        "size": 2644753,
+        "sha": "7b88966a2f5964685c1050a738bfd175e4be772b"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs sine slow 2.csv",
+        "size": 1760347,
+        "sha": "fb62771a64f51ab040d6be3b072fbf1db3b05f9f"
+      }
+    ]
+  },
+  "CH4": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "Bloom Double LM 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 Bloom Double LM 1.csv",
+        "size": 3418173,
+        "sha": "2cce395ce3916731dcefc72f67c24f196bf179bf"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 Bloom Double LM 1.csv",
+        "size": 3461825,
+        "sha": "b6608aa121acfdca3541d2a40b25723dde7210ee"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 Bloom Double LM 1.csv",
+        "size": 3420371,
+        "sha": "564395b63f846a983e6eb99260665313ad988dc0"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 Bloom Double LM 1.csv",
+        "size": 3427568,
+        "sha": "f7e47082ab5bcaad48e35f0a1405512c4d7e2dc7"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 Bloom Double LM 1.csv",
+        "size": 3454567,
+        "sha": "1dd67526c5e45fe3b270b61a09d726e3ab3f11bd"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 Bloom Double LM 1.csv",
+        "size": 3437965,
+        "sha": "6f527d87a93eba44e8d1226e821251975173e575"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 Bloom Double LM 1.csv",
+        "size": 3455345,
+        "sha": "f739ab0c73071ff418fc7335ad39d532cba93435"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 Bloom Double LM 1.csv",
+        "size": 3436759,
+        "sha": "e6a114bc2fdc8818f663b552c6b2b08181af15bc"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs Bloom Double LM 1.csv",
+        "size": 2310283,
+        "sha": "92f52a220b2c5b3320492beb41bf813597ca3c0b"
+      }
+    ]
+  },
+  "RH4": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "circle fast 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 circle fast 2.csv",
+        "size": 2392308,
+        "sha": "dce40a4a6d1e829de0ad72d9b434f5731ffa3711"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 circle fast 2.csv",
+        "size": 2416563,
+        "sha": "25d75c1d7eae068cc9cb55fe741e8f5151af3c3f"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 circle fast 2.csv",
+        "size": 2385729,
+        "sha": "4d2c25cf2efa5d1f0692867aad0bde0140c658d6"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 circle fast 2.csv",
+        "size": 2392084,
+        "sha": "c241d81c0f8243cd4be797ef5414d8c01623acfe"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 circle fast 2.csv",
+        "size": 2405855,
+        "sha": "3ba96bc8acb715009b01a109cb2713e4767445bb"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 circle fast 2.csv",
+        "size": 2394936,
+        "sha": "2a9aec262ac936b4825635b6ae52f57caa926c0b"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 circle fast 2.csv",
+        "size": 2407077,
+        "sha": "af2a45731af8fe3074dc8c335b207d77db3b4761"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 circle fast 2.csv",
+        "size": 2401073,
+        "sha": "b842102545c62fac86d38d1384603580a292d6f1"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs circle fast 2.csv",
+        "size": 1651553,
+        "sha": "85f52418351fd9e19084a409762071e6b9ca7928"
+      }
+    ]
+  },
+  "CH5": {
+    "role": "confirm",
+    "conf": 3,
+    "scenario": "MP square 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 MP square 2.csv",
+        "size": 3200718,
+        "sha": "9488e089ada55d253a9b6ecd21c65e65ae2a3dcf"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 MP square 2.csv",
+        "size": 3236695,
+        "sha": "bd68f96197287b2a8302b29d61891eb9a4788098"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 MP square 2.csv",
+        "size": 3203933,
+        "sha": "66a44b0105c76e90e649bc7d5c249974729cc3c9"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 MP square 2.csv",
+        "size": 3203465,
+        "sha": "c38f9ddf34be4f818590049cb7cd2194b4e0de6e"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 MP square 2.csv",
+        "size": 3230198,
+        "sha": "0863ad427f5d6b1f99807682d8411b8cdb40e49f"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 MP square 2.csv",
+        "size": 3217924,
+        "sha": "0a25266cddc8bd33f1a6074c929d87049904f7c6"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 MP square 2.csv",
+        "size": 3233630,
+        "sha": "691a4a6b3465eff06589d48085a8d874427dc185"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 MP square 2.csv",
+        "size": 3207695,
+        "sha": "9d34cfcb6af1dc891493fc9d575f28b49fd9cc6e"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs MP square 2.csv",
+        "size": 2135471,
+        "sha": "a4c3df7dfd0d921828934890aef3a8af459c20e0"
+      }
+    ]
+  },
+  "RH5": {
+    "role": "confirm",
+    "conf": 2,
+    "scenario": "rectangle medium 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 rectangle medium 2.csv",
+        "size": 3046505,
+        "sha": "36fc7a23425cea7c246ba6a932b7917a80932e52"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 rectangle medium 2.csv",
+        "size": 3073965,
+        "sha": "749763594af3fdb1d2f8241a3fd3d960d0e74196"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 rectangle medium 2.csv",
+        "size": 3037870,
+        "sha": "ef0ea76bf5ed41460090aea83e73d61457b59247"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 rectangle medium 2.csv",
+        "size": 3040072,
+        "sha": "7e6cca7c2f49e53f7302ea878f6a4c3c0dcd8ad1"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 rectangle medium 2.csv",
+        "size": 3069503,
+        "sha": "9ad72d704781805f7ea00df7d2b56717f87b59a2"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 rectangle medium 2.csv",
+        "size": 3066166,
+        "sha": "127ac4e792b2ecaceb457c246412240e18bdd2d5"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 rectangle medium 2.csv",
+        "size": 3075227,
+        "sha": "fb1a8215aa30ad6ed1d94c57db3b5c7ae01023b0"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 rectangle medium 2.csv",
+        "size": 3064315,
+        "sha": "e5ac4c576ef8b7f8253268b999e35407a5a6be8a"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs rectangle medium 2.csv",
+        "size": 2051380,
+        "sha": "caecd683780a7c5d367c99e5a6c6db2fa094adb0"
+      }
+    ]
+  },
+  "CB0": {
+    "role": "reserve",
+    "conf": 3,
+    "scenario": "MP LM 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 MP LM 1.csv",
+        "size": 4282497,
+        "sha": "c376b62ebf7f2f8ec1ed2f7579caabea599585f1"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 MP LM 1.csv",
+        "size": 4328884,
+        "sha": "02aecc5ac51552f434e2cc697ead21bba0d59bb8"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 MP LM 1.csv",
+        "size": 4287035,
+        "sha": "d521840d6915ad1dd858e3e565dd655929947566"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 MP LM 1.csv",
+        "size": 4286177,
+        "sha": "bee4b430d2f02cfca9b80fa7b4b340a93230a389"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 MP LM 1.csv",
+        "size": 4323446,
+        "sha": "c22994d247bffd7680f6ed2f2c07cef287fcb61f"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 MP LM 1.csv",
+        "size": 4306019,
+        "sha": "25073752d74b39774d8f3e44754c65b7fe734422"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 MP LM 1.csv",
+        "size": 4330292,
+        "sha": "1ad0d850c5244ae8e283b8ab7d091f28ee3a399a"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 MP LM 1.csv",
+        "size": 4294945,
+        "sha": "a5f04f10df0c0cdd659103425feea79afff3ab5b"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs MP LM 1.csv",
+        "size": 2894984,
+        "sha": "8540751e8ae1b3ec2b7d705d387a0c3b827d75e2"
+      }
+    ]
+  },
+  "RB0": {
+    "role": "reserve",
+    "conf": 2,
+    "scenario": "rectangle fast 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 rectangle fast 2.csv",
+        "size": 2776306,
+        "sha": "ea6808fc02f78ecd039c74e8c5e6a95cdf9b4c17"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 rectangle fast 2.csv",
+        "size": 2802331,
+        "sha": "1d12b30e09e8de1d7e12cf1b701677b6b81612aa"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 rectangle fast 2.csv",
+        "size": 2768237,
+        "sha": "d62ec9d2b3e7933bff94534d4a901b777e9dd5bb"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 rectangle fast 2.csv",
+        "size": 2772614,
+        "sha": "e7644ec44315ef774ad7cfb28c35fbea1548e61c"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 rectangle fast 2.csv",
+        "size": 2791950,
+        "sha": "b1db61f6cf3e5b5ad3b862da27a9ed20879d75a7"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 rectangle fast 2.csv",
+        "size": 2791518,
+        "sha": "e6daf0bc0eaaeaa53ac06d0931770e2f32c6a1ff"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 rectangle fast 2.csv",
+        "size": 2800338,
+        "sha": "5d29962118b4190d8607016ed62b21d8c5b3958c"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 rectangle fast 2.csv",
+        "size": 2789411,
+        "sha": "bc0ac40491b4d5f9296c94e9c15f7662069897a4"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs rectangle fast 2.csv",
+        "size": 1882075,
+        "sha": "ee105775cb5ccbaeb34dd9f9a0129c0e033055d7"
+      }
+    ]
+  },
+  "CB1": {
+    "role": "reserve",
+    "conf": 3,
+    "scenario": "Bloom to MP 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 Bloom to MP 2.csv",
+        "size": 4452804,
+        "sha": "3bde42bc854a390751a83fc0e54dacb43751787d"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 Bloom to MP 2.csv",
+        "size": 4506410,
+        "sha": "b320013eb1b2a62adf6094207634f59fda48a0cd"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 Bloom to MP 2.csv",
+        "size": 4458345,
+        "sha": "664d5ed93f480967722924fedb34fd720019a7db"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 Bloom to MP 2.csv",
+        "size": 4461334,
+        "sha": "a5b2a3afaa44746f5bc42c0b46f5ba8d9982b649"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 Bloom to MP 2.csv",
+        "size": 4504662,
+        "sha": "0c4126dbb2e56069f3b43857d8328bd5eb6fe955"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 Bloom to MP 2.csv",
+        "size": 4483789,
+        "sha": "557029f7a01f6039a91b8073c6a6601ff27be489"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 Bloom to MP 2.csv",
+        "size": 4507494,
+        "sha": "7da77645bc38615c81c22ce289aec52245892a25"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 Bloom to MP 2.csv",
+        "size": 4471307,
+        "sha": "482682823fea47ff4bb746f2fa4cd28525b65e95"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs Bloom to MP 2.csv",
+        "size": 3025912,
+        "sha": "1c2b545b2e22dfa80681f6687dcd5f043afbf838"
+      }
+    ]
+  },
+  "RB1": {
+    "role": "reserve",
+    "conf": 3,
+    "scenario": "circle slow 2",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 circle slow 2.csv",
+        "size": 3096424,
+        "sha": "9b463d267718d6190f4e1ee955dc512c07db82a7"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 circle slow 2.csv",
+        "size": 3132052,
+        "sha": "f3ec408277d310c79a8ea5c5923ce1a7ac19a47f"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 circle slow 2.csv",
+        "size": 3087666,
+        "sha": "39c8c23601dbb5a2f05c57e1873c83404a064b0c"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 circle slow 2.csv",
+        "size": 3097581,
+        "sha": "0c0b6ce9db01eced76e7535732013d544db91b1d"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 circle slow 2.csv",
+        "size": 3126967,
+        "sha": "e0ea901b0ce80b7bf69334f4250e35e28804afec"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 circle slow 2.csv",
+        "size": 3103942,
+        "sha": "61c1f43011030d4b6afd22829350abf0f28394d9"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 circle slow 2.csv",
+        "size": 3117218,
+        "sha": "ebf08245f2dc4a5a13378cd82207d205d165bb2a"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 circle slow 2.csv",
+        "size": 3122047,
+        "sha": "87721126dba4dd5f9bd8debe144b087a384df1a0"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs circle slow 2.csv",
+        "size": 2093975,
+        "sha": "ed9827ba6cac1608015e9bb67f7cb6146854b3b1"
+      }
+    ]
+  },
+  "CB2": {
+    "role": "reserve",
+    "conf": 3,
+    "scenario": "MP to Bloom 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 9 MP to Bloom 1.csv",
+        "size": 4361461,
+        "sha": "92d1b0a853b60e5dc255d819556515c07b30f034"
+      },
+      {
+        "id": "10",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 10 MP to Bloom 1.csv",
+        "size": 4412127,
+        "sha": "ff93e8e6efc68a6417fdd2d29002b5d13d74453c"
+      },
+      {
+        "id": "11",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 11 MP to Bloom 1.csv",
+        "size": 4369407,
+        "sha": "12d25b9570fa32cb50e86b6419b212139f70fcc8"
+      },
+      {
+        "id": "15",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Bottom/DOT 15 MP to Bloom 1.csv",
+        "size": 4365893,
+        "sha": "fa5bfbb014ef1819a26125d2b13bd2d9818b28f1"
+      },
+      {
+        "id": "5",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 5 MP to Bloom 1.csv",
+        "size": 4410286,
+        "sha": "be36471dcaea09167ed2983ebd1898e606985614"
+      },
+      {
+        "id": "7",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 7 MP to Bloom 1.csv",
+        "size": 4389925,
+        "sha": "55d670b7b3b3c2f9f2b046add93002a439e4349a"
+      },
+      {
+        "id": "8",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 8 MP to Bloom 1.csv",
+        "size": 4415164,
+        "sha": "9365df19dbe55676463562fea9b068a42684245a"
+      },
+      {
+        "id": "12",
+        "key": "Data/Car_Exp/Conf_3/DOTs/Top/DOT 12 MP to Bloom 1.csv",
+        "size": 4377734,
+        "sha": "89187004e00d5ed9e9cf57259cf28d41b5b40047"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/Car_Exp/Conf_3/MRU/MRU measurs MP to Bloom 1.csv",
+        "size": 2940385,
+        "sha": "119ab2dec3a68127794268f431cf50a76467dd57"
+      }
+    ]
+  },
+  "RB2": {
+    "role": "reserve",
+    "conf": 2,
+    "scenario": "sine slow 1",
+    "files": [
+      {
+        "id": "9",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 9 sine slow 1.csv",
+        "size": 2618482,
+        "sha": "9572e097ac3adaff6b3eac0a1667bdf133a2612b"
+      },
+      {
+        "id": "10",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 10 sine slow 1.csv",
+        "size": 2641888,
+        "sha": "dfc13ed922514be83432223ec175745316dab300"
+      },
+      {
+        "id": "11",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 11 sine slow 1.csv",
+        "size": 2606513,
+        "sha": "5b44bbe83ea91dd59f87d2e40ff60ce98d849e1b"
+      },
+      {
+        "id": "15",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Bottom/DOT 15 sine slow 1.csv",
+        "size": 2614082,
+        "sha": "92f634940eef71e67778625f98b13fa655f84c6b"
+      },
+      {
+        "id": "5",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 5 sine slow 1.csv",
+        "size": 2635717,
+        "sha": "53cc44c944c26a72451825ae62f9f9e070395cdb"
+      },
+      {
+        "id": "7",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 7 sine slow 1.csv",
+        "size": 2634475,
+        "sha": "6264812e02dc2b402da5d0b9d58c5d1a9bbff7f5"
+      },
+      {
+        "id": "8",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 8 sine slow 1.csv",
+        "size": 2646191,
+        "sha": "6c3dfc2532cbb72261bff75cf429f6362adec4bd"
+      },
+      {
+        "id": "12",
+        "key": "Data/ROSBOT_Exp/Conf_2/DOTs/Top/DOT 12 sine slow 1.csv",
+        "size": 2641199,
+        "sha": "e60df60e9410b7bde7a72bdc82c021ed0daf9c02"
+      },
+      {
+        "id": "MRU",
+        "key": "Data/ROSBOT_Exp/Conf_2/MRU/MRU measurs sine slow 1.csv",
+        "size": 1746182,
+        "sha": "b237ce9e01587923a815631bb04f7afae08c93f1"
+      }
+    ]
+  }
+}

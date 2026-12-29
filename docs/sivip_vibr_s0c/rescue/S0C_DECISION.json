@@ -1,0 +1,72 @@
+{
+  "S0C_DECISION": "BLOCKED_GEOMETRY",
+  "GO_FOR_PREFLIGHT": false,
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "TEST": "HOLD",
+  "SUBMISSION": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "predecessor_sha256": "7a2c4201a40617dec1aff8edee580df13a209337b9782eff7f43f4437c3945d2",
+  "preserved_prior_outputs": {
+    "SEQUENCE_INVENTORY.csv": "76a64a8fa0f54c2f29a0fe53c1f9f9ced1c783553c740bd74ff65dd8cc52234a",
+    "OBJECT_INVENTORY.csv": "6745d4abfdfb7802a4d14f6ca5e03358e92b7e338fe379ba69786753d3df8a08",
+    "CALIBRATION_CONTRACT.md": "0a14f15ca03c14c0d057fd8cc2b01d94839a855611cab8d31a9c3c707cb445d0",
+    "GROUPED_SPLIT_FEASIBILITY.md": "a1b114f5ef98d9d97ed8e451f8a38a670d25d8fd8ef933e21e2b9e734d18542d",
+    "NOVELTY_MATRIX.csv": "72923ec234bf249cf766f4bb05a545009dda58b31f138a7e9c3fb64c9a925dd8",
+    "SAMPLE_RECEIPT.json": "e1332432a8b55103180dd713e8f38bd25edc80898f4670bb2126dda35e3b2297"
+  },
+  "base": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
+  "main": "dd53e86252a45860db410525d61832f8743ec4e2",
+  "license": "CC BY 4.0 verified",
+  "route_counts": {
+    "Suburbs": 10,
+    "Regional": 6,
+    "Skyway": 5,
+    "Tunnel": 10,
+    "Industrial": 5,
+    "Forest": 4,
+    "Farm": 10,
+    "Freeway": 3,
+    "Urban": 7
+  },
+  "prefixes_confirmed": 60,
+  "object_counts": {
+    "calib": 240,
+    "imu": 60,
+    "camera": 677800
+  },
+  "sample_status": "PASS_SCHEMA_ONLY",
+  "sample_bytes": 12370538,
+  "complete_gyro_rows": 14505,
+  "decoded_images": 3,
+  "timestamp_screen_windows": 14,
+  "windows_passing_timestamp_screen": 12,
+  "fully_decoded_bursts": 0,
+  "cohort_usable_bursts": null,
+  "raw_dropout_intervals": 3,
+  "geometry": "PASS_MATRIX_STRUCTURE_ONLY",
+  "independent_support": "DESCRIPTIVE_ONLY",
+  "route_95_percent_conformal_claim": false,
+  "novelty": "UNRESOLVED",
+  "remaining_blockers": [
+    "Verify RT clock correction already applied or required, independent residual timing and signed axis uncertainty.",
+    "Resolve direct IMU imputation and bounded interval recovery priority against original texts.",
+    "Full original confirmatory support remains impossible on nine routes. Proposed revision is descriptive only."
+  ],
+  "old_test_access": false,
+  "held_out_payloads": 0,
+  "solver_runs": 0,
+  "model_fits": 0,
+  "benchmarks": 0,
+  "pushed": false,
+  "merged": false,
+  "sha256": {
+    "GROUPED_SPLIT_FEASIBILITY.md": "9634a11c1dcb964dca2849ee824dd065d1581708a8780b15387e647b14715295",
+    "NOVELTY_REVIEW.md": "524d9ec0a9d8fa5827e1276c63881b0e9499cba3c703ac41a4d2dcb7fab37064",
+    "SEQUENCE_INVENTORY.csv": "6e566836623ffb92205f60a35cbbd0a96af19cd324fbd6926b81728c19640b10",
+    "OBJECT_INVENTORY.csv.gz": "54a6a18d21e62719ab9363979b3196a348659db0c194eb8e779339371319f404",
+    "SAMPLE_RECEIPT.json": "da6e40137d3bc223e708d4818890f291c3a123f0564fa16aaf74151d7a3868e5",
+    "CALIBRATION_CONTRACT.md": "c3ccd239b6ce35d4a6954d69f8cfd70c580150cc77e1ae65eeaf54f7e4c3c327",
+    "NOVELTY_MATRIX.csv": "87d989bf5cf0f373bbb17e1f71841bc2af7615d282a90005e23995daf6e58a6c"
+  }
+}

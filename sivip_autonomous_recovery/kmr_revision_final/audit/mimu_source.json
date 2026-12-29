@@ -1,0 +1,85 @@
+{
+  "url": "https://raw.githubusercontent.com/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/2f2a8b179882f05b2343e1be6e861af50d583b3d/",
+  "files": [
+    {
+      "path": "experimental_data/calibration/exp_1/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0251b187af22973189caf575b903d677cd3bbbe",
+      "size": 13484874,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/f0251b187af22973189caf575b903d677cd3bbbe"
+    },
+    {
+      "path": "experimental_data/calibration/exp_10/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f859930d13ad2cc73facf2b8732fb0c4ab5ee9b",
+      "size": 14042218,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/1f859930d13ad2cc73facf2b8732fb0c4ab5ee9b"
+    },
+    {
+      "path": "experimental_data/calibration/exp_2/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33d572b18878d3df41ac206ad74f10fb48690507",
+      "size": 13656890,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/33d572b18878d3df41ac206ad74f10fb48690507"
+    },
+    {
+      "path": "experimental_data/calibration/exp_3/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf5ce63882a8b21a5ac7f286d201968cb52e3bd4",
+      "size": 13444938,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/cf5ce63882a8b21a5ac7f286d201968cb52e3bd4"
+    },
+    {
+      "path": "experimental_data/calibration/exp_4/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "094bed9f2164a9fce3e561022c80c974d656cb84",
+      "size": 13699834,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/094bed9f2164a9fce3e561022c80c974d656cb84"
+    },
+    {
+      "path": "experimental_data/calibration/exp_5/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0168eb3cd911bccf8fa824384bbd0df7ca432721",
+      "size": 13392506,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/0168eb3cd911bccf8fa824384bbd0df7ca432721"
+    },
+    {
+      "path": "experimental_data/calibration/exp_6/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c48ffd1ba499045a0a907a242a9b6ee105eb732",
+      "size": 13684090,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/9c48ffd1ba499045a0a907a242a9b6ee105eb732"
+    },
+    {
+      "path": "experimental_data/calibration/exp_7/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34febf44801f4377476f0905e5744d42ea9a24b9",
+      "size": 13573978,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/34febf44801f4377476f0905e5744d42ea9a24b9"
+    },
+    {
+      "path": "experimental_data/calibration/exp_8/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecd305d5c3c9eb6c033bfe43ed52192d03bb929f",
+      "size": 13648490,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/ecd305d5c3c9eb6c033bfe43ed52192d03bb929f"
+    },
+    {
+      "path": "experimental_data/calibration/exp_9/measurements_static_and_dynamic.hdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec3c588180720913d98829e4d33cf57488d9b767",
+      "size": 13655546,
+      "url": "https://api.github.com/repos/hcarlsso/Self-Calibration-Inertial-Sensor-Arrays-BCD.jl/git/blobs/ec3c588180720913d98829e4d33cf57488d9b767"
+    }
+  ]
+}

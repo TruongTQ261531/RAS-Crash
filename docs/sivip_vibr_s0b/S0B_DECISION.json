@@ -1,0 +1,68 @@
+{
+  "S0B_DECISION": "BLOCKED_INPUT",
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "TEST": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "SUBMISSION": "HOLD",
+  "prior": {
+    "CUCF": "BLOCKED_INPUT",
+    "SeqPCA64": "STOP_KEEP_PR1",
+    "QMF": "STOP_DO_NOT_INVEST"
+  },
+  "base": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
+  "main": "dd53e86252a45860db410525d61832f8743ec4e2",
+  "tracked_diff_empty": true,
+  "old_test_accessed": false,
+  "model_fits": 0,
+  "solver_implemented": false,
+  "push": false,
+  "merge": false,
+  "dataset_payload_bytes": 0,
+  "sample": {
+    "status": "BLOCKED_SAMPLE",
+    "reason": "Data-specific MIT grant unverified. No acquisition or parsing.",
+    "commit": "4c7f1a6e1957745beadc1def0e7225f559b09a2a",
+    "tree": "fca45098c06e9c0b4e01662af5d3b7ea67502c64",
+    "candidate_bytes": 37701930,
+    "verified_pairs": 0
+  },
+  "gates": {
+    "permission": false,
+    "pairing": false,
+    "geometry": "BLOCKED_GEOMETRY",
+    "independent_support": false,
+    "novelty": "UNRESOLVED",
+    "equivalence_verified": false
+  },
+  "primary": "camera-interval average of down-axis body rate in rad/s",
+  "checks": {
+    "inventory_rows": 71,
+    "matrix_rows": 24,
+    "paper_section_sources": 4,
+    "full_text_requirement_met": false,
+    "exact_rational_synthetic_interval_means": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1/5",
+        "-1/5"
+      ]
+    ]
+  },
+  "blockers": [
+    "Read original paper and verify dataset license and sample availability",
+    "Validate paired timestamps, dimensions, decoding, clock and per-device extrinsics",
+    "Review official KITTI terms and object listing, obtain explicit approval before acquisition",
+    "Verify distinct eligible recording groups, overlap and planning variance",
+    "Complete primary full-text and patent equivalence review including physical and diffusion IMU imputation"
+  ],
+  "sha256": {
+    "DATASET_FILE_INVENTORY.csv": "8a9a0553c208163c1e3719ecd4b02d260ba01206cc6e46fd7ce3d83cb637246f",
+    "PRIOR_ART_MATRIX.csv": "672c64d9acfc35bf12acc499cd50f99fffb6bfd7a585776691b3eb944b01b301",
+    "DATA_CONTRACT.md": "865bc140d99127e5e30b74e7d1bafd83f19dc4bad4fe18b838e89053a10a75ec",
+    "PROTOCOL_DRAFT.md": "88498472ff08f4f633d84a3d70b0a585d331e30f16bf2ec09c012b145e14f897"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "S0_DECISION": "BLOCKED_INPUT",
+  "GATE_S1": "HOLD",
+  "TRAIN": "HOLD",
+  "TEST": "HOLD",
+  "M1_DEFAULT": "LOCKED",
+  "default_model": "M1_IMU_HistGB",
+  "SUBMISSION": "HOLD",
+  "push": false,
+  "merge": false,
+  "test_payload_accessed": false,
+  "new_data_downloads": 0,
+  "model_fits": 0,
+  "provider_contacts": 0,
+  "branch": "research/t1-paa-t4b",
+  "base": "83c21eaa6dbb3cb6949ae8b08f0039d97e02b720",
+  "main": "dd53e86252a45860db410525d61832f8743ec4e2",
+  "trees": {
+    "reports": "27a21cf020273ded302c314bad11fcfe54ea900b",
+    "docs/research": "75925ecfadeba49c18671d61dfd453908ad9db49",
+    "src": "a7e59a694d47fd37bf040557f4d0e52a3cd25ae6"
+  },
+  "prior_verdicts": {
+    "SeqPCA64": "STOP_KEEP_PR1",
+    "QMF_adapted": "STOP_DO_NOT_INVEST",
+    "qmf_preflight": "PASS_READY_FOR_REVIEW"
+  },
+  "historical_receipts_only": {
+    "pack_sha256": "10a2904000f4348a665a6ede1aa05caf1bedfb9594b311f86846104261ecb929",
+    "split_sha256": "965bd8248d7c823ac0df1097acc91039352d3a09c5d8e2f0f149550f16648967",
+    "versions": {
+      "numpy": "2.3.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.17.0",
+      "pandas": "2.3.3",
+      "pyarrow": "26.0.1",
+      "torch": "2.16.0+cpu"
+    },
+    "protected_hash_map_equal": 101,
+    "note": "Receipt agreement across T1 and both pilots. No rehash of pack, split, checkpoints or evaluation data. Git trees are object IDs."
+  },
+  "local_stat_bytes": {
+    "data_features/synshrp2_features_pack.zip": 115437356,
+    "data_features/v22/split.npz": 292378,
+    "data_features/v3/split.npz": 292378,
+    "data_features/v3_1/split.npz": 292378
+  },
+  "fold_usage_from_T1": [
+    {
+      "fold": 0,
+      "n_train": 3916,
+      "n_cal": 653,
+      "n_tune": 653,
+      "clusters": 640,
+      "class_cluster_counts": [
+        508,
+        134
+      ]
+    },
+    {
+      "fold": 1,
+      "n_train": 3917,
+      "n_cal": 653,
+      "n_tune": 653,
+      "clusters": 79,
+      "class_cluster_counts": [
+        6,
+        75
+      ]
+    },
+    {
+      "fold": 2,
+      "n_train": 3917,
+      "n_cal": 653,
+      "n_tune": 653,
+      "clusters": 77,
+      "class_cluster_counts": [
+        5,
+        75
+      ]
+    },
+    {
+      "fold": 3,
+      "n_train": 3915,
+      "n_cal": 653,
+      "n_tune": 653,
+      "clusters": 79,
+      "class_cluster_counts": [
+        6,
+        75
+      ]
+    },
+    {
+      "fold": 4,
+      "n_train": 3917,
+      "n_cal": 653,
+      "n_tune": 653,
+      "clusters": 79,
+      "class_cluster_counts": [
+        6,
+        75
+      ]
+    }
+  ],
+  "independent_verified_new_cohorts": 0,
+  "old_test_unseen": false,
+  "novelty": "Unresolved. Gain alone reduces to cost-sensitive deferral. REFRAME_NOVELTY if an equivalent full procedure is established.",
+  "blockers": [
+    "No independent label-compatible paired cohort with lineage, permissions and sufficient support",
+    "Version and per-file metadata incomplete for additional sources",
+    "No joint precision/power justification",
+    "Primary full-text comparison and non-equivalence to cost-sensitive cascades outstanding"
+  ],
+  "next": [
+    "Verify version-specific rights, sizes and metadata before requesting any payload",
+    "Obtain blinded cross-release driver, scene and event overlap certificate and eligible class counts",
+    "Resolve nearest prior art and distinguish measurement hypothesis",
+    "Review joint power, then require separate human decision before S1"
+  ],
+  "matrix_rows": 21,
+  "metadata_sources_pending": 11,
+  "verified_local_sha256": {
+    "src/qaf_sv/qmf_adapted.py": "37ab5815060025221e179dd050d13914f35775ac4ceceae0ba34b7f10c4e83c5",
+    "tests/test_qmf_adapted_preflight.py": "b1313796c6b811c460733483aff8866aa4154b7193f7ef944f8ff0e98abef803",
+    "scripts/run_qmf_preflight.py": "1fe766528d35b62e90d89f4426ca9a38f9c58455b57894df5ff005a6777728b2",
+    "reports/qaf_sv_qmf_preflight/FAIR_COMPARISON_SPEC.md": "dc25c3bfd0423985602d2ad3abe6679e6946a15ce742817b92d887b247f152ce",
+    "reports/qaf_sv_qmf_5fold_dev/audit.json": "0ee7231d43784faa1252cd33b47105b42961375d3e779dad7b64103cc04a408f",
+    "reports/qaf_sv_qmf_5fold_dev/calibration_check.csv": "893394520fc8fb86a6302ff966227c360e863374ad924196d7d89b2a8a84a67b",
+    "reports/qaf_sv_qmf_5fold_dev/summary_means_tune.csv": "397f1f4030480bd5850340657b69c1ec955299943e305234e06a82ee5b6b81c6",
+    "reports/qaf_sv_qmf_5fold_dev/fold_metrics_tune.csv": "bdfe763f0b94353bebde96cff88f00ea1e9ee2f04f71d2be485a4e25d677ce47",
+    "reports/qaf_sv_qmf_5fold_dev/video_shuffle_tune.csv": "cabae431f193b1adbb3a5ab477b9f631b921259276f8f11614cd596234880cd6",
+    "reports/qaf_sv_qmf_5fold_dev/EXPLORATORY_SUMMARY.md": "f9f2bdef6429e66db796d4a4f400c3caf35877dc547a6060fa5e932db3fa7a6a",
+    "reports/qaf_sv_qmf_5fold_dev/megacluster_sensitivity.csv": "596c056c7778c3e53256343ccefe1e4b779393126944c3d54627262afaa81d40",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/PILOT_VERDICT.md": "2ea5a63d25ef3e1cba47687cdcf7c74339a2117898f9bb04607ca57e02e41dc4",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/audit.json": "42c9a5026c4cbaa2fabc0504ae10c17258cc945b136184282baa9bb7e7d62c24",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/paired_deltas.csv": "e519619844ae4d85001a374a4896df5557c9b4551d1a511ef273a8e6897eb4bd",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/shuffle_controls.csv": "6531096c1d4874ddf833db7e85e8b06b69518c45559f2113bdcf9ad18b570c7e",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/fold_metrics.csv": "ea23404842dc5f3cb6241af9d52948d4cd3b66f8fe162933de9dd621c204d6d0",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_02/megacluster_sensitivity.csv": "274908e5db73a6531805aaca192a82aac0054387b32d6ab6f35285cdc6b45234",
+    "reports/qaf_sv_qmf_preflight/preflight_audit.json": "756816fc82e609f847bfc7cafc65cb773b3121a65f8ad9b73b7bf1df5e638719",
+    "reports/qaf_sv_t1_aug_diag/T1_DIAGNOSTIC_SUMMARY.md": "a912a0c465512f0fd1a1f16f58e282e21dd3fd9c3fa352ac620d119d94003ce7",
+    "reports/qaf_sv_t1_aug_diag/evidence.sha256": "c7b83cbf53eacd9a0f2ccf995e442dbb78778c3eea02646fc13a88f7fb7caf20",
+    "reports/qaf_sv_t1_aug_diag/t1_audit.json": "f39fb6163373a1ac8ce8f1369e3c87217866d058ff5c32f5da67732665d95edb",
+    "reports/qaf_sv_t1_aug_diag/t1_calibration_check.csv": "d43321bc8494a3b7f7fb2131907034812315301b28c70bee233ea3c3dba95ddc",
+    "reports/qaf_sv_t1_aug_diag/t1_means_tune.csv": "954f9e2d7ac1b8ca9460b77cef80e917480d350bd1760f31af0a6bfce8fe05b9",
+    "reports/qaf_sv_t1_aug_diag/t1_paired_ci_tune.csv": "a3ab44cfc35f9b1765f57f58b67c7f8dd011e4412775980fc3fd7666c70483a2",
+    "reports/qaf_sv_t1_aug_diag/t1_sensitivity_5050_tune.csv": "97df2cd62cf7064eb84ef988ea35ba577e753d874cdd049d00e9a8bac93b02fe",
+    "reports/qaf_sv_t1_aug_diag/t1_video_shuffle_tune.csv": "48fba59f5f7cf0a10387f201ad3a71222f71abcafb8130ce8a9a97b8adc928c0",
+    "src/qaf_sv/v3_1.py": "22edd92cd69ace8cd614b4aae51832a959fa93713a48f556a9d02801bd2d28df",
+    "scripts/run_qaf_temporal_pilot.py": "8ba31a310e37f8dd3e03e908dd87ceb221f0e5a58cd0c25bb9fc0ed138a0ecd2",
+    "scripts/run_qmf_5fold_dev.py": "8a187248fdd1ceef1b37ec6e2ef1babfbe94f77ac8559bbc02f7c3f8a5a80751",
+    "scripts/run_t1_aug_controls.py": "1a57f9dda34dcb0162d1ff9b1a5f7b3cbdc80e38d78bf9816e066f88dd47bcba",
+    "reports/qaf_sv_temporal_pilot/audit.json": "1ce51c0060cf995a2eb13a1ac6e5f03359ce005eadbc866f67b382cce016ce3c",
+    "reports/qaf_sv_temporal_pilot/dev_mode_b_01/audit.json": "622d21cdedce9440f43b99e70a27e37442d92353e711809c7e37f8ec2114f958",
+    "reports/paa_manuscript_t4b/T3B_PREP_AUDIT.md": "8151696385dc176c33b072fc6627893372d5b3c2bc527deff43491e1b185afeb",
+    "reports/paa_manuscript_t4b/T4B_RECONCILIATION_AUDIT.md": "68427d1d79cf95a957c8bd4e07716b01d2e075f6c47865f67421b374720c4ae8",
+    "docs/research/CODEX_01_SENSOR_VISION_20261216/receipt.json": "7305448aa36768656d893179cd1c5a620d51b9a302c56384561a5e52edc0b1df",
+    "notebooks/01_colab_extract_features.ipynb": "9196e2cbc8d0cc891dff04fd8543bf50b2730cc1ca406c0f3c5ed461e05e3b43",
+    "docs/research/S1_VZCRASH_PILOT.md": "0d2e0f696fcef4e57461d572a48b8a876bf13e75a40946b969ba4711db02f97d",
+    "MASTER_EXECUTION_STATUS.md": "ef9334cca92d1d9174a7fc380c25731bdedf8f822689f4aefb6737355f6d0332",
+    "reports/qaf_sv_v3/audit.json": "5e8099815abb5e167e7223450516fd330c01ecd3dcb7394aba0930e409e148d6",
+    "reports/qaf_sv_v3_1/PHASE1_SUMMARY.md": "339a65750b7ad7536859ae914f41180587ed86176695adfe6e98f168b1deff6c",
+    "reports/qaf_sv_v2/protocol.md": "966ec4b21065f5eb967f1dfb826c2fc0ea4172413217f45459d031dcb33b0f56"
+  },
+  "S0_sha256": {
+    "SIVP_SCOPE.md": "9ffde5cf2d43af3ec1d643a2c68d2334258953fdb85e3758f372208e25ac3bc7",
+    "DATASET_FEASIBILITY.md": "e344429e73af3482fb8ca87e36693ae9da9d367d576deee0a42bf76942cb6088",
+    "PRIOR_ART_MATRIX.csv": "4f810774f6847b4d8aaa6f215b5d92bb1fdbcbcf1fda09039f3452dc8d10c44f",
+    "PROTOCOL_DRAFT.md": "c8a307a4560b7a29c4ee9c376613584cbe1c5121f9ced928d2930d078a8ea7a8"
+  }
+}

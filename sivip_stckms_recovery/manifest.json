@@ -1,0 +1,146 @@
+[
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 9 bloom square 2.csv",
+    "local": "2_9.csv",
+    "blob": "ad8ec92fe9818ae99b1a4405cfb53bc89146b15e",
+    "size": 2707624,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Bottom/DOT%209%20bloom%20square%202.csv",
+    "sha256": "d3d8befeabc6a53ac5a5c9b28e9deb24ff0ddd682273ade4e3c046bb8eee02cf"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 10 bloom square 2.csv",
+    "local": "2_10.csv",
+    "blob": "235b2333cc141a645b27dc9c81844fb961793bfd",
+    "size": 2749784,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Bottom/DOT%2010%20bloom%20square%202.csv",
+    "sha256": "ffc6060c79ad6a82f07f172163a3b59c70fd450550c7cc67fa7a3f61bfdd1481"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 11 bloom square 2.csv",
+    "local": "2_11.csv",
+    "blob": "2508c1e91177d623fe8a101c0218fcb1a099589c",
+    "size": 2711643,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Bottom/DOT%2011%20bloom%20square%202.csv",
+    "sha256": "62f682eb4df354a5e184a325c4be081a7d4711ae6e9dea13f36c76cef8f1f39a"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Bottom/DOT 15 bloom square 2.csv",
+    "local": "2_15.csv",
+    "blob": "64a0b7221a49697d888aa78b20f6c5264461f531",
+    "size": 2718047,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Bottom/DOT%2015%20bloom%20square%202.csv",
+    "sha256": "117f62e5501fa0182284a12e85b441a890f7711ace064cfea12026f574ea9cd5"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 5 bloom square 2.csv",
+    "local": "2_5.csv",
+    "blob": "60b8463f70b765e5ec0a24392fe2dcee3271f23c",
+    "size": 2738012,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Top/DOT%205%20bloom%20square%202.csv",
+    "sha256": "1e4010833718a71685941c95088d9fff30f924df08545f2cfe3fabf44b675476"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 7 bloom square 2.csv",
+    "local": "2_7.csv",
+    "blob": "0ce0046544a6d9b9fe79fb30d790405bfc5f80cc",
+    "size": 2729875,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Top/DOT%207%20bloom%20square%202.csv",
+    "sha256": "1fd3f44e1f8e451cdece9f288c248bf7a8ba827ea50ab2dab81468bfaaff227f"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 8 bloom square 2.csv",
+    "local": "2_8.csv",
+    "blob": "5acf3f5f193d933ee9dbc50feaf7104a46edecfc",
+    "size": 2745959,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Top/DOT%208%20bloom%20square%202.csv",
+    "sha256": "d5558f1da41ebcd632e176bdb93dd3769da72e582225003f1e33392add62668b"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/DOTs/Top/DOT 12 bloom square 2.csv",
+    "local": "2_12.csv",
+    "blob": "90125e38238fde77072009d560d36d30fec295c1",
+    "size": 2721008,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/DOTs/Top/DOT%2012%20bloom%20square%202.csv",
+    "sha256": "c484e060fedaa11be56e2af8b43c16dfa51b71b7dca622a5e9234f4eb6a778b6"
+  },
+  {
+    "path": "Data/Car_Exp/Conf_2/MRU/MRU measurs bloom square 2.csv",
+    "local": "2_MRU.csv",
+    "blob": "a99ff8ce06edb106ff4d09bd89ba0b6e54600656",
+    "size": 1823662,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/Car_Exp/Conf_2/MRU/MRU%20measurs%20bloom%20square%202.csv",
+    "sha256": "8fbf0619d5cdb07ef3545657eb189c69b3f059c9f0a9b3e23a59f8de6c32de70"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 9 sine fast 2.csv",
+    "local": "3_9.csv",
+    "blob": "a75bed3ab0c79bfd3523209314d5c28dbd223215",
+    "size": 1218904,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT%209%20sine%20fast%202.csv",
+    "sha256": "e9b136f500370884c727a44ba0fa06db21145ffca8e8173004d0d49078437ef0"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 10 sine fast 2.csv",
+    "local": "3_10.csv",
+    "blob": "b78dd1ffcb8fa8451538a0ec4ea03509ab9ed5fc",
+    "size": 1235307,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT%2010%20sine%20fast%202.csv",
+    "sha256": "cd530f039f3bdbdcc4bfdd28bfd609b642b3bf6b9ea44a0ec14631b5a871de68"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 11 sine fast 2.csv",
+    "local": "3_11.csv",
+    "blob": "5537a0796961aed1832d63f2954c661a9902bdd0",
+    "size": 1215834,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT%2011%20sine%20fast%202.csv",
+    "sha256": "7228170e6f1088187fec89e48c5f9099e64f040346a0332840a444b7b6a1b35f"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT 15 sine fast 2.csv",
+    "local": "3_15.csv",
+    "blob": "676449b482371ff0954a653576fe886c0de42ef5",
+    "size": 1217535,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Bottom/DOT%2015%20sine%20fast%202.csv",
+    "sha256": "9424495ae45114f2aaf8fd9d01139f5b415a6cd633cba50b8816af1e3450bcb4"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 5 sine fast 2.csv",
+    "local": "3_5.csv",
+    "blob": "0376e915baeb68c20e4f6e486c16840b473d39f8",
+    "size": 1226472,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT%205%20sine%20fast%202.csv",
+    "sha256": "6dca939478f1b46bd3518025c0e1aae02c867fbdbd73b5ad8a8a252bdb7e6aac"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 7 sine fast 2.csv",
+    "local": "3_7.csv",
+    "blob": "3fb384d3fce298381364fe36f8e7ca29423a0302",
+    "size": 1223076,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT%207%20sine%20fast%202.csv",
+    "sha256": "f8593a1c338ee60db04b4614c3b5703dc05afe2d8aa860a4b3cd92f6db653e1a"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 8 sine fast 2.csv",
+    "local": "3_8.csv",
+    "blob": "f88e586c0d4f2f0c86dca726971e8d70261f63dc",
+    "size": 1228181,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT%208%20sine%20fast%202.csv",
+    "sha256": "91f1560327205ff2466889a6df25be956b06142b5c806876940939b601bf616c"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT 12 sine fast 2.csv",
+    "local": "3_12.csv",
+    "blob": "ac600fd67cbae0d850572a7d5b643dd032916d17",
+    "size": 1230748,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/DOTs/Top/DOT%2012%20sine%20fast%202.csv",
+    "sha256": "caa789ed1fd6d9528e21d96c2b3fcad680696377fc8f43372f8aa4194d7308d7"
+  },
+  {
+    "path": "Data/ROSBOT_Exp/Conf_3/MRU/MRU measurs sine fast 2.csv",
+    "local": "3_MRU.csv",
+    "blob": "df64ca9852e4c2399e73f20ba6a68f8f3c8e0d71",
+    "size": 813479,
+    "url": "https://raw.githubusercontent.com/ansfl/MAGF-ID/4db09264c293d72406af65f0851509bd34dc2f2e/Data/ROSBOT_Exp/Conf_3/MRU/MRU%20measurs%20sine%20fast%202.csv",
+    "sha256": "86a2ba11714b13050b9e3bea02349d7c860bd317704ff36a4235508d2e1c8aef"
+  }
+]

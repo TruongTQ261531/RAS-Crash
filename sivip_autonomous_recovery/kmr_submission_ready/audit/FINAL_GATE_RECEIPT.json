@@ -1,0 +1,123 @@
+{
+  "verdict": "READY_FOR_HUMAN_SIGN_OFF",
+  "refs": {
+    "Crossref": 28,
+    "PMLR": 1,
+    "JMLR": 1,
+    "http_200": 30,
+    "metadata_normalized_matches": 30,
+    "full_text_certification": false
+  },
+  "stress": {
+    "models": [
+      "Gated_B2",
+      "M1",
+      "Dual"
+    ],
+    "rows": [
+      [
+        "Level",
+        49,
+        2,
+        2
+      ],
+      [
+        "Held tilt",
+        60,
+        11,
+        15
+      ],
+      [
+        "Continuous pitch",
+        145,
+        62,
+        71
+      ],
+      [
+        "Total",
+        254,
+        75,
+        88
+      ]
+    ],
+    "ratios": [
+      "254/75",
+      "127/44",
+      "114/7"
+    ],
+    "pre_veto": [
+      114,
+      7
+    ],
+    "joint": [
+      0,
+      28,
+      28
+    ]
+  },
+  "table_hashes": {
+    "manuscript/records.tex": "f41a2afa91db3621777620cf709014a4eb62a66987855c95725b150a8e110663",
+    "manuscript/prospective.tex": "c0712e865214026b124fac84b666d15d40b8e6b0b222425a185b20a3629a4e93",
+    "manuscript/rescue.tex": "15bdf1b4d4c1c768b0cf7e1b50c7127f877aba20d6b2244ca0de3af2cefe72be",
+    "manuscript/branches.tex": "a7a2558881e3507b23fe9aaecb90066a184c8a720a2105781fd22467140f4ed2",
+    "manuscript/challenge.tex": "b20ec905e539445626abc3eb92c6c6dc3009169975305c90e62fb51b9944bfd3",
+    "manuscript/labels.tex": "a811bdfd00e1501f19c68b1bfd78eed8f1c2584aa31880c75542f23370541bbd",
+    "manuscript/benefits.tex": "a3de7bef74ebaebceb1d7b43a511e07a6452924689494af59912ace2f3b382e4",
+    "supplement/duality.tex": "15b1e414dbba96c1c394d8b42795c3d78c95c6b2460cc9a8efe3a249dc967693",
+    "supplement/byrecord.tex": "a7a4110541fdf61bd40ed427af68cab6593b1af7f19b16e62cfbe60351166be1",
+    "supplement/negative.tex": "76ea7c39b79fbc5a53fcea8169b7a89a14219ae1151ac53f37179d302ebceee2",
+    "supplement/snr.tex": "48935e2bd72f3bcf6dbd7b5dfdadf3e78a3f5b7197439d034b7f7e2193e93555",
+    "supplement/ablation.tex": "91b432f6b80231c9523306db7f7b920ca767c6ce61ea6d5ab22b5cbd14391c85",
+    "supplement/sensitivity.tex": "4b06034f8085427c7617ff209fe493f7a85aaf54b816303a2384f1bad0016d06",
+    "supplement/radius.tex": "55122425cba2d60899d6d16b069aafccfdb701a0130a55ec81b0865602d9e8db",
+    "supplement/stress.tex": "b1435937221350d953bb89b58ee1102b60d0ccf91b4c12ea826e3311d384dbe4",
+    "supplement/tilt.tex": "cb7c04760358f7d31c4727d07d20aaf6e931d6083fc279438c57e355abe91540"
+  },
+  "main": {
+    "pages": 10,
+    "rendered_at_dpi": 150,
+    "sha256": "5abea89d9f0357b053d5ae6cb9d19478be8b253b103f0eda827df653f0287b2e",
+    "warnings": [],
+    "overfull_hbox_pt": [],
+    "underfull_hbox": 70,
+    "underfull_vbox": 10
+  },
+  "supplement": {
+    "pages": 4,
+    "rendered_at_dpi": 150,
+    "sha256": "1451b89cb906a053edeeee77ab723ce443cac7b94eede67c19a2ff371631ad53",
+    "warnings": [],
+    "overfull_hbox_pt": [],
+    "underfull_hbox": 0,
+    "underfull_vbox": 4
+  },
+  "unblinded_template": {
+    "pages": [
+      10,
+      4
+    ],
+    "warnings": [],
+    "overfull_hbox_pt": [],
+    "underfull_hbox": 70,
+    "underfull_vbox": 10
+  },
+  "pytest": {
+    "original_passed": 11,
+    "excluded_simulator_tests": [
+      "test_fresh_ledger",
+      "test_secondary_safeguard"
+    ],
+    "additional_stored_csv_passed": 2
+  },
+  "zip_entries": 29,
+  "clean_rebuild": "byte-identical",
+  "zip_sha256": "5f15d74133d627ed82931cc36bcb4751fd546e590ff4993a09cbace515944a9f",
+  "visual_review": "14 pages at 150 dpi, see VISUAL_REVIEW.md",
+  "new_simulations": 0,
+  "measurement_downloads": 0,
+  "authorization": "Human approval required before release or submission",
+  "unchanged": {
+    "history": 757,
+    "kmr_technical": 186
+  }
+}

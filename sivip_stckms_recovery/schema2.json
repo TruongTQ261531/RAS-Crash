@@ -1,0 +1,151 @@
+{
+  "2_9.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20643,
+    "first": 3613095296.0,
+    "last": 3785105082.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_10.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20661,
+    "first": 3612953635.0,
+    "last": 3785113415.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_11.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20660,
+    "first": 3612953635.0,
+    "last": 3785105082.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_15.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20657,
+    "first": 3613020299.0,
+    "last": 3785146747.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_5.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20638,
+    "first": 3613120295.0,
+    "last": 3785088416.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_7.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20638,
+    "first": 3613120295.0,
+    "last": 3785088416.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_8.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20642,
+    "first": 3613103629.0,
+    "last": 3785105082.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "2_12.csv": {
+    "header": ",SampleTimeFine [micro_sec],Acc_X [m_sec_2],Acc_Y [m_sec_2],Acc_Z [m_sec_2],Gyr_X [dps],Gyr_Y [dps],Gyr_Z [dps]",
+    "used": [
+      "SampleTimeFine [micro_sec]",
+      "Acc_X [m_sec_2]",
+      "Acc_Y [m_sec_2]",
+      "Acc_Z [m_sec_2]"
+    ],
+    "n": 20653,
+    "first": 3613011966.0,
+    "last": 3785105082.0,
+    "max_step": 8333.0,
+    "missing_internal": 0
+  },
+  "grid": {
+    "origin": 3612953635.0,
+    "n": 20637,
+    "dt": 0.008333
+  },
+  "2_MRU.csv": {
+    "header": ",Time_Sample [sec],Lat_GNSS [deg],Long_GNSS [deg],Height_GNSS [m],Acc_X [g],Acc_Y [g],Acc_Z [g],Gyro_X [dps],Gyro_Y [dps],Gyro_Z [dps],Magn_X [nT],Magn_Y [nT],Magn_Z [nT]",
+    "used": [
+      "Time_Sample [sec]",
+      "Acc_X [g]",
+      "Acc_Y [g]",
+      "Acc_Z [g]",
+      "Gyro_X [dps]",
+      "Gyro_Y [dps]",
+      "Gyro_Z [dps]"
+    ],
+    "n": 17221,
+    "first": 0.0,
+    "last": 172.20000000000002,
+    "max_step": 0.010000000000019327,
+    "missing_internal": 0
+  },
+  "alignment": {
+    "MRU_minus_DOT_s": 0.681,
+    "cosine": 0.8371377773646016,
+    "gap50": 0.7176048179667517,
+    "alternate": [
+      0.682,
+      0.8270855380068748,
+      0.5235723117275197
+    ]
+  },
+  "static_bias_rad_s": [
+    -0.0006108652381980156,
+    -0.00015227997723650543,
+    0.00011301006906663283
+  ]
+}

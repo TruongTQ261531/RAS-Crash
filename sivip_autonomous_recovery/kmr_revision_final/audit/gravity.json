@@ -1,0 +1,18 @@
+{
+  "chord": 0.03490481287456702,
+  "chord8": 0.0987257195186154,
+  "sine": 0.03489949670250097,
+  "kappa": 0.09877085164746852,
+  "gravity_per_sensor": 0.3422992831763727,
+  "gravity_frobenius": 0.9681685773172297,
+  "raw_orthogonal": {
+    "chord_times_norm": 0.3462803454964312,
+    "margin": 0.433463816101994,
+    "veto_without_tau": 0.9798764644970587
+  },
+  "centered": {
+    "chord_times_norm": 0.052357219311850535,
+    "margin": 2.8668443812107944,
+    "veto_without_tau": 0.14815627747120277
+  }
+}

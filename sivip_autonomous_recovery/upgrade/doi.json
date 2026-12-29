@@ -1,0 +1,1990 @@
+{
+ "mag": {
+  "doi": "10.1038/s41597-024-03917-6",
+  "title": "Multiple and Gyro-Free Inertial Datasets",
+  "openalex": "https://openalex.org/W4403106339",
+  "crossref": "https://api.crossref.org/works/10.1038/s41597-024-03917-6",
+  "response_sha256": "17a2a6e9d5a272fb69d577c3c0a836414ddb6001f6ccd81e7c9a319a69eac7e1",
+  "metadata": {
+   "author": [
+    {
+     "given": "Zeev",
+     "family": "Yampolsky",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yair",
+     "family": "Stolero",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Nitsan",
+     "family": "Pri-Hadash",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Dan",
+     "family": "Solodar",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Shira",
+     "family": "Massas",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Itai",
+     "family": "Savin",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Itzik",
+     "family": "Klein",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Scientific Data"
+   ],
+   "volume": "11",
+   "published": {
+    "date-parts": [
+     [
+      2024,
+      10,
+      3
+     ]
+    ]
+   },
+   "article-number": "1080",
+   "type": "journal-article"
+  }
+ },
+ "smimu": {
+  "doi": "10.1109/tim.2026.3676210",
+  "title": "Attitude and Heading Estimation in Symmetrical Inertial Arrays",
+  "openalex": "https://openalex.org/W4416383410",
+  "crossref": "https://api.crossref.org/works/10.1109/tim.2026.3676210",
+  "response_sha256": "237b1587f3f34cc82600527ba3ff99c577f6c61a88d15709bdfba2b5eca20f9b",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0001-5213-9985",
+     "authenticated-orcid": false,
+     "given": "Yaakov",
+     "family": "Libero",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Hatter Department of Marine Technologies, Charney School of Marine Sciences, University of Haifa, Haifa, Israel"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-7846-0654",
+     "authenticated-orcid": false,
+     "given": "Itzik",
+     "family": "Klein",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Hatter Department of Marine Technologies, Charney School of Marine Sciences, University of Haifa, Haifa, Israel"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Instrumentation and Measurement"
+   ],
+   "volume": "75",
+   "page": "1-11",
+   "published": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "skog": {
+  "doi": "10.1109/tsp.2016.2560136",
+  "title": "Inertial Sensor Arrays, Maximum Likelihood, and Cramér–Rao Bound",
+  "openalex": "https://openalex.org/W2340525930",
+  "crossref": "https://api.crossref.org/works/10.1109/tsp.2016.2560136",
+  "response_sha256": "3442da9bbc3e76e1f57251d90963dd4e211d314e047060be40f3b0590fd0f7fb",
+  "metadata": {
+   "author": [
+    {
+     "given": "Isaac",
+     "family": "Skog",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "John-Olof",
+     "family": "Nilsson",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Peter",
+     "family": "Handel",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Arye",
+     "family": "Nehorai",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Signal Processing"
+   ],
+   "volume": "64",
+   "page": "4218-4227",
+   "published": {
+    "date-parts": [
+     [
+      2016,
+      8,
+      15
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "naa": {
+  "doi": "10.1109/jsen.2021.3107470",
+  "title": "Angular Velocity Estimation Using Non-Coplanar Accelerometer Array",
+  "openalex": "https://openalex.org/W3193735397",
+  "crossref": "https://api.crossref.org/works/10.1109/jsen.2021.3107470",
+  "response_sha256": "fde6702cae429aa534a0c7de5f1abc860db23e7a4b948b7ce8e1fd3a6ac6639b",
+  "metadata": {
+   "author": [
+    {
+     "given": "Michael",
+     "family": "Maynard",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-5850-7945",
+     "authenticated-orcid": false,
+     "given": "Vishesh",
+     "family": "Vikas",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Sensors Journal"
+   ],
+   "volume": "21",
+   "page": "23452-23459",
+   "published": {
+    "date-parts": [
+     [
+      2021,
+      10,
+      15
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "schopp": {
+  "doi": "10.1109/tim.2016.2549758",
+  "title": "Self-Calibration of Accelerometer Arrays",
+  "openalex": "https://openalex.org/W2337486992",
+  "crossref": "https://api.crossref.org/works/10.1109/tim.2016.2549758",
+  "response_sha256": "3363a4f0598c76829289dfe8bfe11a3616b83d979b65a5ad8e8e837d8791185b",
+  "metadata": {
+   "author": [
+    {
+     "given": "Patrick",
+     "family": "Schopp",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Hagen",
+     "family": "Graf",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Wolfram",
+     "family": "Burgard",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yiannos",
+     "family": "Manoli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Instrumentation and Measurement"
+   ],
+   "volume": "65",
+   "page": "1913-1925",
+   "published": {
+    "date-parts": [
+     [
+      2016,
+      8
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "unc": {
+  "doi": "10.1109/jsen.2021.3090273",
+  "title": "Quantifying the Uncertainty of the Relative Geometry in Inertial Sensors Arrays",
+  "openalex": "https://openalex.org/W3174504880",
+  "crossref": "https://api.crossref.org/works/10.1109/jsen.2021.3090273",
+  "response_sha256": "266850b145ec72180874ab86bacf4f80a204d9055c40c8b19160fac173c20a46",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-3509-4708",
+     "authenticated-orcid": false,
+     "given": "Hakan",
+     "family": "Carlsson",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-3054-6413",
+     "authenticated-orcid": false,
+     "given": "Isaac",
+     "family": "Skog",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-5183-234X",
+     "authenticated-orcid": false,
+     "given": "Thomas B.",
+     "family": "Schon",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-6630-243X",
+     "authenticated-orcid": false,
+     "given": "Joakim",
+     "family": "Jalden",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Sensors Journal"
+   ],
+   "volume": "21",
+   "page": "19362-19373",
+   "published": {
+    "date-parts": [
+     [
+      2021,
+      9,
+      1
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "unlab": {
+  "doi": "10.1109/tit.2018.2809002",
+  "title": "Unlabeled Sensing With Random Linear Measurements",
+  "openalex": "https://openalex.org/W2184362313",
+  "crossref": "https://api.crossref.org/works/10.1109/tit.2018.2809002",
+  "response_sha256": "977b1864c91c45956ad0fd09b3a409b9ccfd7fb35252b9ce8fa4147814f731a3",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-8464-4641",
+     "authenticated-orcid": false,
+     "given": "Jayakrishnan",
+     "family": "Unnikrishnan",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-9063-3105",
+     "authenticated-orcid": false,
+     "given": "Saeid",
+     "family": "Haghighatshoar",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-6122-1216",
+     "authenticated-orcid": false,
+     "given": "Martin",
+     "family": "Vetterli",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Information Theory"
+   ],
+   "volume": "64",
+   "page": "3237-3253",
+   "published": {
+    "date-parts": [
+     [
+      2018,
+      5
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "tan": {
+  "doi": "10.1109/tim.2005.858129",
+  "title": "Design of Accelerometer-Based Inertial Navigation Systems",
+  "openalex": "https://openalex.org/W2104511362",
+  "crossref": "https://api.crossref.org/works/10.1109/tim.2005.858129",
+  "response_sha256": "d9c80767f2ab1b62245479beb3580ff4b607dbd06ff3f6216ddb3d2c38a952da",
+  "metadata": {
+   "author": [
+    {
+     "family": "C.-W. Tan",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "family": "S. Park",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Instrumentation and Measurement"
+   ],
+   "volume": "54",
+   "page": "2520-2530",
+   "published": {
+    "date-parts": [
+     [
+      2005,
+      12
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "field": {
+  "doi": "10.1016/j.jmps.2020.104014",
+  "title": "An accelerometer-only algorithm for determining the acceleration field of a rigid body, with application in studying the mechanics of mild traumatic brain injury",
+  "openalex": "https://openalex.org/W2991491006",
+  "crossref": "https://api.crossref.org/works/10.1016/j.jmps.2020.104014",
+  "response_sha256": "118fe128419a878b670920763a2533f0a4577c7f7251c20aebe0fe2b3b0ed377",
+  "metadata": {
+   "author": [
+    {
+     "given": "Mohammad Masiur",
+     "family": "Rahaman",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Wenqiang",
+     "family": "Fang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Alice Lux",
+     "family": "Fawzi",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Yang",
+     "family": "Wan",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Haneesh",
+     "family": "Kesari",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of the Mechanics and Physics of Solids"
+   ],
+   "volume": "143",
+   "page": "104014",
+   "published": {
+    "date-parts": [
+     [
+      2020,
+      10
+     ]
+    ]
+   },
+   "article-number": "104014",
+   "type": "journal-article"
+  }
+ },
+ "lu": {
+  "doi": "10.1088/1361-6501/ae131d",
+  "title": "An innovative high-precision gyroscope-free strapdown inertial navigation scheme",
+  "openalex": "https://openalex.org/W4415190839",
+  "crossref": "https://api.crossref.org/works/10.1088/1361-6501/ae131d",
+  "response_sha256": "fc9b2758c4f7a53b624068e0d1d02b9ba576ab75aa988bbd9745885c38dfd5cd",
+  "metadata": {
+   "author": [
+    {
+     "given": "Kewen",
+     "family": "Lu",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-9817-5068",
+     "authenticated-orcid": true,
+     "given": "Jie",
+     "family": "Yang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-2122-8763",
+     "authenticated-orcid": true,
+     "given": "Xinlong",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Guanghao",
+     "family": "Nie",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Measurement Science and Technology"
+   ],
+   "volume": "36",
+   "page": "106309",
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      27
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "carl": {
+  "doi": "10.1109/jsen.2021.3050010",
+  "title": "Self-Calibration of Inertial Sensor Arrays",
+  "openalex": "https://openalex.org/W3118554961",
+  "crossref": "https://api.crossref.org/works/10.1109/jsen.2021.3050010",
+  "response_sha256": "f755581c8168fd751d0d8e561ebdb7442160700de298de7b9adf900d98c4dca8",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-3509-4708",
+     "authenticated-orcid": false,
+     "given": "Hakan",
+     "family": "Carlsson",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Intelligent Systems, KTH Royal Institute of Technology, Stockholm, Sweden"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-3054-6413",
+     "authenticated-orcid": false,
+     "given": "Isaac",
+     "family": "Skog",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Electrical Engineering, Linköping University, Linköping, Sweden"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-6630-243X",
+     "authenticated-orcid": false,
+     "given": "Joakim",
+     "family": "Jalden",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Intelligent Systems, KTH Royal Institute of Technology, Stockholm, Sweden"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Sensors Journal"
+   ],
+   "volume": "21",
+   "page": "8451-8463",
+   "published": {
+    "date-parts": [
+     [
+      2021,
+      3,
+      15
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "chang": {
+  "doi": "10.1088/1361-6501/adc9cf",
+  "title": "General measurement model of distributed accelerometers for inertial navigation",
+  "openalex": "https://openalex.org/W4409232683",
+  "crossref": "https://api.crossref.org/works/10.1088/1361-6501/adc9cf",
+  "response_sha256": "44a90ad03d35be07480fd66e00d9da4caa2be306ea89d6c0a6e6c796b0ca04cd",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0001-6392-3265",
+     "authenticated-orcid": true,
+     "given": "Guobin",
+     "family": "Chang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0009-0005-1586-6936",
+     "authenticated-orcid": true,
+     "given": "Yingtong",
+     "family": "Ye",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0009-0001-4013-1721",
+     "authenticated-orcid": true,
+     "given": "Shibo",
+     "family": "Gong",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0009-0005-2774-0732",
+     "authenticated-orcid": true,
+     "given": "Yusong",
+     "family": "Yuan",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Measurement Science and Technology"
+   ],
+   "volume": "36",
+   "page": "056204",
+   "published": {
+    "date-parts": [
+     [
+      2025,
+      4,
+      24
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "parity": {
+  "doi": "10.3390/app8060865",
+  "title": "Fault Detection and Isolation for Redundant Inertial Measurement Unit under Quantization",
+  "openalex": "https://openalex.org/W2806968572",
+  "crossref": "https://api.crossref.org/works/10.3390/app8060865",
+  "response_sha256": "63fb2c4272de4cfc11b019cfc30678a12ad54a32d5ce5343a75984a9d43ffe10",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-4775-2472",
+     "authenticated-orcid": false,
+     "given": "Tong",
+     "family": "Zhang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Astronautics, Northwestern Polytechnical University, Xi’an 710072, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Fenfen",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Astronautics, Northwestern Polytechnical University, Xi’an 710072, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Wenxing",
+     "family": "Fu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Astronautics, Northwestern Polytechnical University, Xi’an 710072, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Applied Sciences"
+   ],
+   "volume": "8",
+   "page": "865",
+   "published": {
+    "date-parts": [
+     [
+      2018,
+      5,
+      25
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "sapd": {
+  "doi": "10.1109/access.2020.2978521",
+  "title": "A Novel Algorithm for the Fault Diagnosis of a Redundant Inertial Measurement Unit",
+  "openalex": "https://openalex.org/W3009983419",
+  "crossref": "https://api.crossref.org/works/10.1109/access.2020.2978521",
+  "response_sha256": "c5e4d37e16632d6ee84e1fa1440ba40f227600c1ca37b9a467e02e5be0ff4a63",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-3538-3761",
+     "authenticated-orcid": false,
+     "given": "Xiaoqiang",
+     "family": "Hu",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-0918-2483",
+     "authenticated-orcid": false,
+     "given": "Xiaoli",
+     "family": "Zhang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-2633-7712",
+     "authenticated-orcid": false,
+     "given": "Xiafu",
+     "family": "Peng",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-8913-3886",
+     "authenticated-orcid": false,
+     "given": "Delong",
+     "family": "Yang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "volume": "8",
+   "page": "46081-46091",
+   "published": {
+    "date-parts": [
+     [
+      2020
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "mpca": {
+  "doi": "10.5139/ijass.2012.13.3.398",
+  "title": "A Fault Detection Method of Redundant IMU Using Modified Principal Component Analysis",
+  "openalex": "https://openalex.org/W2168688511",
+  "crossref": "https://api.crossref.org/works/10.5139/ijass.2012.13.3.398",
+  "response_sha256": "7fd8746e6560df69d0ea1e30e6fea4403dff2fa98dd3bce42c0486686e2cae44",
+  "metadata": {
+   "author": [
+    {
+     "given": "Won-Hee",
+     "family": "Lee",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Chan-Gook",
+     "family": "Park",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "International Journal of Aeronautical and Space Sciences"
+   ],
+   "volume": "13",
+   "page": "398-404",
+   "published": {
+    "date-parts": [
+     [
+      2012,
+      9,
+      30
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "watson": {
+  "doi": "10.36001/phmconf.2021.v13i1.2999",
+  "title": "Fault and calibration shift detection in a robust MEMS accelerometer array",
+  "openalex": "https://openalex.org/W3217294151",
+  "crossref": "https://api.crossref.org/works/10.36001/phmconf.2021.v13i1.2999",
+  "response_sha256": "cdc9fb4a59456b52bd97a71b982cfba1ffeabc72f101de75298ddd746af87718",
+  "metadata": {
+   "author": [
+    {
+     "given": "Daniel",
+     "family": "Watson",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Karl",
+     "family": "Reichard",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Annual Conference of the PHM Society"
+   ],
+   "volume": "13",
+   "published": {
+    "date-parts": [
+     [
+      2021,
+      11,
+      24
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "mvmd": {
+  "doi": "10.3390/mi17030374",
+  "title": "Fault Detection and Isolation of MEMS IMU Array Based on WOA-MVMD-GLT",
+  "openalex": "https://openalex.org/W7138892435",
+  "crossref": "https://api.crossref.org/works/10.3390/mi17030374",
+  "response_sha256": "6dcfcd56866563ae0edde95e15d25bb7a99d031ad112efc8469c7ecdcaa08e7c",
+  "metadata": {
+   "author": [
+    {
+     "given": "Hanyan",
+     "family": "Li",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Automation, Guangxi University of Science and Technology, Liuzhou 545006, China"
+      },
+      {
+       "name": "Guangxi Key Laboratory of Logistics Unmanned Aircraft Technology for Transportation Industry, Liuzhou 545616, China"
+      },
+      {
+       "name": "Guangxi Low-Altitude Unmanned Aircraft Key Technologies Engineering Research Center, Liuzhou 545616, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Fayou",
+     "family": "Sun",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Automation, Guangxi University of Science and Technology, Liuzhou 545006, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jingbei",
+     "family": "Tian",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Automation, Guangxi University of Science and Technology, Liuzhou 545006, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Xiaoyang",
+     "family": "He",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Automation, Guangxi University of Science and Technology, Liuzhou 545006, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-8633-4877",
+     "authenticated-orcid": false,
+     "given": "Ting",
+     "family": "Zhu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Automation, Guangxi University of Science and Technology, Liuzhou 545006, China"
+      },
+      {
+       "name": "Guangxi Key Laboratory of Logistics Unmanned Aircraft Technology for Transportation Industry, Liuzhou 545616, China"
+      },
+      {
+       "name": "Guangxi Low-Altitude Unmanned Aircraft Key Technologies Engineering Research Center, Liuzhou 545616, China"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Micromachines"
+   ],
+   "volume": "17",
+   "page": "374",
+   "published": {
+    "date-parts": [
+     [
+      2026,
+      3,
+      19
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "lee": {
+  "doi": "10.1109/lra.2022.3143290",
+  "title": "Extrinsic Calibration of Multiple Inertial Sensors From Arbitrary Trajectories",
+  "openalex": "https://openalex.org/W4206790194",
+  "crossref": "https://api.crossref.org/works/10.1109/lra.2022.3143290",
+  "response_sha256": "53b0ed14f2129c96279438870965568a9939ac439492605ac58211753f18999e",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-9900-4532",
+     "authenticated-orcid": false,
+     "given": "Jongwon",
+     "family": "Lee",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-6648-8246",
+     "authenticated-orcid": false,
+     "given": "David",
+     "family": "Hanley",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-7883-7300",
+     "authenticated-orcid": false,
+     "given": "Timothy",
+     "family": "Bretl",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Robotics and Automation Letters"
+   ],
+   "volume": "7",
+   "page": "2055-2062",
+   "published": {
+    "date-parts": [
+     [
+      2022,
+      4
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "yu": {
+  "doi": "10.1109/icra48891.2023.10161187",
+  "title": "Fast Extrinsic Calibration for Multiple Inertial Measurement Units in Visual-Inertial System",
+  "openalex": "https://openalex.org/W4383108779",
+  "crossref": "https://api.crossref.org/works/10.1109/icra48891.2023.10161187",
+  "response_sha256": "1271ec84914d7c232382e995202f93b9be90308fabfbcee41623aa2e68816c5d",
+  "metadata": {
+   "author": [
+    {
+     "given": "Youwei",
+     "family": "Yu",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yanqing",
+     "family": "Liu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Fengjie",
+     "family": "Fu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sihan",
+     "family": "He",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Dongchen",
+     "family": "Zhu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Lei",
+     "family": "Wang",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Xiaolin",
+     "family": "Zhang",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jiamao",
+     "family": "Li",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences,Bionic Vision System Laboratory, State Key Laboratory of Transducer Technology,Shanghai,China,200050"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "2023 IEEE International Conference on Robotics and Automation (ICRA)"
+   ],
+   "page": "01-07",
+   "published": {
+    "date-parts": [
+     [
+      2023,
+      5,
+      29
+     ]
+    ]
+   },
+   "type": "proceedings-article"
+  }
+ },
+ "diverse": {
+  "doi": "10.1109/tit.2021.3127072",
+  "title": "The Benefits of Diversity: Permutation Recovery in Unlabeled Sensing From Multiple Measurement Vectors",
+  "openalex": "https://openalex.org/W3214659106",
+  "crossref": "https://api.crossref.org/works/10.1109/tit.2021.3127072",
+  "response_sha256": "880915a936782a0b534e8f03ff03b93a66d9eca58477e26cce28e0e5dc0c856e",
+  "metadata": {
+   "author": [
+    {
+     "given": "Hang",
+     "family": "Zhang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Cognitive Computing Laboratory, Baidu Research, Bellevue, WA, USA"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Martin",
+     "family": "Slawski",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Cognitive Computing Laboratory, Baidu Research, Bellevue, WA, USA"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-5979-8868",
+     "authenticated-orcid": false,
+     "given": "Ping",
+     "family": "Li",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Cognitive Computing Laboratory, Baidu Research, Bellevue, WA, USA"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Information Theory"
+   ],
+   "volume": "68",
+   "page": "2509-2529",
+   "published": {
+    "date-parts": [
+     [
+      2022,
+      4
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "local": {
+  "doi": "10.1109/ojsp.2021.3083479",
+  "title": "R-Local Unlabeled Sensing: A Novel Graph Matching Approach for Multiview Unlabeled Sensing Under Local Permutations",
+  "openalex": "https://openalex.org/W3169105243",
+  "crossref": "https://api.crossref.org/works/10.1109/ojsp.2021.3083479",
+  "response_sha256": "8ba018d14e3b97b18c54b434dcaa5d81626716ff226953d4fb2f2cba04015658",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0001-6044-2802",
+     "authenticated-orcid": false,
+     "given": "Ahmed",
+     "family": "Abbasi",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Abiy",
+     "family": "Tasissa",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-1049-9795",
+     "authenticated-orcid": false,
+     "given": "Shuchin",
+     "family": "Aeron",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Open Journal of Signal Processing"
+   ],
+   "volume": "2",
+   "page": "309-317",
+   "published": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "dok": {
+  "doi": "10.1109/lsp.2019.2908505",
+  "title": "Permutations Unlabeled Beyond Sampling Unknown",
+  "openalex": "https://openalex.org/W2903148077",
+  "crossref": "https://api.crossref.org/works/10.1109/lsp.2019.2908505",
+  "response_sha256": "a886d7e742f43f9cf486bfa092b76ba3b2e80f0e72e28cba3859276268af2931",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0001-7132-5214",
+     "authenticated-orcid": false,
+     "given": "Ivan",
+     "family": "Dokmanic",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Signal Processing Letters"
+   ],
+   "volume": "26",
+   "page": "823-827",
+   "published": {
+    "date-parts": [
+     [
+      2019,
+      6
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "mmv": {
+  "doi": "10.1109/tsp.2025.3575919",
+  "title": "Unlabeled Compressed Sensing From Multiple Measurement Vectors",
+  "openalex": "https://openalex.org/W4410985560",
+  "crossref": "https://api.crossref.org/works/10.1109/tsp.2025.3575919",
+  "response_sha256": "6c3df9044dcb34fef15b36677c7b348e40ba65b2ccc40b14898663da946a2917",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0001-8031-1543",
+     "authenticated-orcid": false,
+     "given": "Mohamed",
+     "family": "Akrout",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, University of Manitoba, Winnipeg, MB, Canada"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-7625-9436",
+     "authenticated-orcid": false,
+     "given": "Amine",
+     "family": "Mezghani",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, University of Manitoba, Winnipeg, MB, Canada"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-6630-6561",
+     "authenticated-orcid": false,
+     "given": "Faouzi",
+     "family": "Bellili",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, University of Manitoba, Winnipeg, MB, Canada"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Signal Processing"
+   ],
+   "volume": "73",
+   "page": "2768-2786",
+   "published": {
+    "date-parts": [
+     [
+      2025
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "chen": {
+  "doi": "10.2514/3.21195",
+  "title": "Gyroscope free strapdown inertial measurement unit by six linear accelerometers",
+  "openalex": "https://openalex.org/W1991451836",
+  "crossref": "https://api.crossref.org/works/10.2514/3.21195",
+  "response_sha256": "aa3bc188af14f6529199ba39fc5f16c5f5709288bd59f43b9ad858b44f0cccfc",
+  "metadata": {
+   "author": [
+    {
+     "given": "Jeng-Heng",
+     "family": "Chen",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Chung Shan Institute of Science and Technology, Lungtan, Taoyuan, Taiwan 325, Republic of China"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Sou-Chen",
+     "family": "Lee",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Chung Cheng Institute of Technology, Tahsi, Taoyuan, Taiwan 335, Republic of China"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Daniel B.",
+     "family": "DeBra",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Stanford University, Stanford, California 94305"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of Guidance, Control, and Dynamics"
+   ],
+   "volume": "17",
+   "page": "286-290",
+   "published": {
+    "date-parts": [
+     [
+      1994,
+      3
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "vib": {
+  "doi": "10.1155/2004/372037",
+  "title": "Identification of the 3D Vibratory Motion of a Rigid Body by Accelerometer Measurements",
+  "openalex": "https://openalex.org/W2140270306",
+  "crossref": "https://api.crossref.org/works/10.1155/2004/372037",
+  "response_sha256": "a54cd830f8ee0a666cb7a73e79d15c50ecf7d51f7b6613033b9cc49d82ffa9fb",
+  "metadata": {
+   "author": [
+    {
+     "given": "Francesca",
+     "family": "Di Puccio",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    },
+    {
+     "given": "Paola",
+     "family": "Forte",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Shock and Vibration"
+   ],
+   "volume": "11",
+   "page": "281-293",
+   "published": {
+    "date-parts": [
+     [
+      2004,
+      1
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ },
+ "zou": {
+  "doi": "10.1115/1.4039435",
+  "title": "An Algorithm for Rigid-Body Angular Velocity and Attitude Estimation Based on Isotropic Accelerometer Strapdowns",
+  "openalex": "https://openalex.org/W2788031440",
+  "crossref": "https://api.crossref.org/works/10.1115/1.4039435",
+  "response_sha256": "e62569d91591a0cd13539721cba2682825710dd97b8f2193af690c7403d67893",
+  "metadata": {
+   "author": [
+    {
+     "given": "Ting",
+     "family": "Zou",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Mechanical Engineering, Centre for Intelligent Machines, McGill University, Montréal, QC H3A 0C3, Canada e-mail:"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jorge",
+     "family": "Angeles",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Professor Fellow ASME Department of Mechanical Engineering, Centre for Intelligent Machines, McGill University, Montréal, QC H3A 0C3, Canada e-mail:"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of Applied Mechanics"
+   ],
+   "volume": "85",
+   "published": {
+    "date-parts": [
+     [
+      2018,
+      4,
+      5
+     ]
+    ]
+   },
+   "article-number": "061010",
+   "type": "journal-article"
+  }
+ },
+ "hong": {
+  "doi": "10.1109/tim.2021.3072112",
+  "title": "A Unified Method for Robust Self-Calibration of 3-D Field Sensor Arrays",
+  "openalex": "https://openalex.org/W3156409796",
+  "crossref": "https://api.crossref.org/works/10.1109/tim.2021.3072112",
+  "response_sha256": "99e69531663adca10ba79e094516650b3ac60b4965be4daf16645b2b8eb91cb8",
+  "metadata": {
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-2797-553X",
+     "authenticated-orcid": false,
+     "given": "Je Hyeong",
+     "family": "Hong",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-4362-1029",
+     "authenticated-orcid": false,
+     "given": "Donghoon",
+     "family": "Kang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-2741-7047",
+     "authenticated-orcid": false,
+     "given": "Ig-Jae",
+     "family": "Kim",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Transactions on Instrumentation and Measurement"
+   ],
+   "volume": "70",
+   "page": "1-11",
+   "published": {
+    "date-parts": [
+     [
+      2021
+     ]
+    ]
+   },
+   "type": "journal-article"
+  }
+ }
+}

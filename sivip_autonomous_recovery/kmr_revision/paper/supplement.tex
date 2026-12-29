@@ -1,0 +1,95 @@
+\pdftrailerid{}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\geometry{reset,a4paper,margin=23mm,headheight=16pt}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\let\readtable\@@input\makeatother
+\newcommand{\heading}[1]{\noindent{\Large\bfseries #1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\A}{\ensuremath{\mathrm{rad\,s^{-2}}}}
+\newcommand{\valWeakFace}{35.0}
+\begin{document}
+\heading{S1\quad Closed transfer for all lower assignments}
+The trial sign rows are $(-,+),(+,-),(+,+),(-,-)$, corresponding in MAGF-ID to DOTs 9, 10, 11 and 15. The order column gives the physical slot assigned to each row under zero-based indexing. Write $p=\omega_y^2+\omega_z^2$, $q=\omega_x^2+\omega_z^2$, $h=\alpha_z$, $u=\omega_x\omega_y$ and $\rho=X/Y$. For row entries $a,b,c,d$ of $M=B_\pi^\top B/4$ taken in row-major order, the lower projected field obeys
+\[
+ s_\pi=k h+(a-d)u/2+(\rho b p-c q/\rho)/2,\qquad
+ t_\pi=-ap-dq+(l\rho+m/\rho)h+(n\rho+o/\rho)u .
+\]
+The final five columns supply $k,l,m,n,o$. Trace uses both horizontal diagonal terms, with no contribution from a vertical derivative. Non-dihedral rows report projected components only.
+\begin{center}\small
+\begin{tabular}{rl l rrrrrrrrr}\toprule
+ID&Order&Class&$a$&$b$&$c$&$d$&$k$&$l$&$m$&$n$&$o$\\\midrule
+\readtable{duality.tex}
+\bottomrule\end{tabular}
+\end{center}
+The five classes are geometric families in the scaled sign coordinates. A rectangular quarter-turn is generally nonorthogonal in physical coordinates. For index 17, $s=(\rho p+q/\rho)/2$ and $t=(\rho+1/\rho)h+(\rho-1/\rho)u$. With $u=-1$ and $\rho=2$, values $h=\pm0.1$ both yield negative trace. This explicitly limits the sign argument to appropriate motions. At a single instant such rates and derivatives are compatible with a differentiable body-rate trajectory.
+
+\textbf{Common rotations.} Reindex both faces by the same square rotation using their physical sign rows. This multiplies the entire centered design by an invertible matrix. Its column projector is unchanged for every input, including noise. Common affine candidates therefore tie. For a pure yaw trajectory satisfying the theorem, the two horizontal columns of the common rigid field already violate semidefiniteness somewhere under each wrong turn. A fully centrifugal matrix has negative semidefinite principal blocks. Its distance is consequently positive for the wrong turn, while the correct noiseless candidate has distance zero. The discrete gate can still withhold a label if the selected time set lacks the required excitation.
+
+\newpage
+\heading{S2\quad Whole-record comparisons and negative checks}
+The first four entries are exposed development recordings. The following 18 are the historical comparison cohorts, then eight MC1, two car C1 and four robot C1 runs. A means abstention. Ratios $r_3$ and $r_M$ are for B3 and M1. The last columns give percentage gains of M1 over drawing in lower angular acceleration RMSE versus external ($G_e$) and upper gyro ($G_u$) and inter-face disagreement on full DOT support ($I$). A dash indicates an unavailable comparison. D1--D4 denote the four development records in source order.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+ID&B1&B2&B3&M1&$r_3$&$r_M$&$G_e$&$G_u$&$I$\\\midrule
+\readtable{byrecord.tex}
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Upper plate.} Counts are identity / change / abstain. M1 needs a lower anchor. Holding the drawing fixed can force an apparent change on the opposite plate. The second M1 check assumes the historically inferred cycle. Neither assumption establishes physical truth. RN rows are exploratory.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Group&B3 upper&M1 lower fixed at 0&M1 lower fixed at 17\\\midrule
+\readtable{negative.tex}
+\bottomrule\end{tabular}
+\end{center}
+\newpage
+\heading{S3\quad Stress design and recording integrity}
+Use the rigid generator $x_i=R_i(f+\alpha\times r_i+\omega\times(\omega\times r_i))+e_i$ with perturbed locations, independent isotropic mounting axes and location-error directions. Use two seconds of rest and four seconds of motion at 40 Hz. The short synthetic rest replaces the measured 2--10 s interval. There is no synthetic B1 initialization shake. Use three-axis signed $\sin^2$ rates with relative scales $(0.45,0.55,1)$, driving frequencies 0.45--1.6 Hz and analytic derivatives. Common acceleration has amplitude 1.5 m/s$^2$ along each axis and angular frequency 1--10 rad/s.
+
+Cross all 24 lower assignments with $X/Y$ of 0.5, 0.75, 1, 1.5 and 2, $Y=0.15$ m, $Z=0.10$ m, Gaussian noise SD of 0.005, 0.03 and 0.10 m/s$^2$, angles of 0, 1 and 2 degrees, offset norms of 0, 1.5 and 3 mm and rate scales of 0, 0.003, 0.04, 0.2 and 0.8 rad/s. One draw per cell is shared by all rules. SNR is the linear ratio of rotational acceleration RMS per component during motion to per-axis noise SD. Bins exclude the lower endpoint and include the upper one. No trial under translation has an identifiable correct label. The veto uses a fixed angle cap on replay of the original draws.
+\begin{center}\small
+\begin{tabular}{llrrrrrr}\toprule
+Method&SNR&Trials&Accepted&Errors&Top-1 (\%)&Coverage (\%)&FAR (\%)\\\midrule
+\readtable{snr.tex}
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{Ablation on identical draws.} The first row omits the translation veto. The threshold, scores and ranks are identical. The final column counts decisions under pure translation, where every acceptance is erroneous.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Rule & Accepted & Wrong & Coverage (\%) & Risk (\%) & Translation\\\midrule
+\readtable{ablation.tex}
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Sampling and timing.} Complete streams are interpolated only inside mutual support. Absolute times are omitted from distributed figures. The turntable clock uses the relative elapsed MEMSense timestamp at nominal 200 Hz. The four RN absolute clock intersections omit the initial rest interval. A separate diagnostic assumes aligned ends and refines against DOT 10 using initialization acceleration only. This diagnostic was specified after discovering the timestamp problem but before reading the measured assignments. Those recordings remain ineligible under the original clock rule. The independent board uses static alignment to its upper reference unit and supplied dynamic intervals. No new MIMU data were acquired for this extension.
+
+\textbf{Decision accounting.} A new cohort needed at least 75\% M1 coverage, paired improvements in both metrics on at least 75\% of all runs and no more than one conflicting accepted assignment. A withheld or unsynchronized case cannot supply a positive paired result. Simulations required conditional and unconditional error at most 1\%, no accepted translations and at least 50\% coverage at maximum amplitude. The original M1 result remains below the strict translation criterion. S4 retains the earlier excerpts.
+\newpage
+\heading{S4\quad Testing which face carries the response}
+Six disjoint historical excerpts are retained for traceability. Both the index assignment and the windows were fixed before reading those signals. Each file contributed an identical byte range. Scored durations reflect the resulting timestamp intersections and removal of one second at either edge. Centering suppresses constant terms, so no result on these excerpts establishes accuracy for constant spin.
+
+\textbf{Reference sensitivity.} Let $v_D,v_R$ denote the fixed estimates, $h$ the processed reference, and $E_D,E_R$ the corresponding errors. The signed RMS distance to a tie is
+\[
+ \rho=\frac{E_D^2-E_R^2}{2\|v_D-v_R\|}.
+\]
+Adding $e$ to the reference changes the squared loss difference by $-2\operatorname{mean}[(v_D-v_R)e]$. Cauchy--Schwarz gives the minimum perturbation norm $|\rho|$, attained by $e=\rho(v_D-v_R)/\|v_D-v_R\|$. It is an arbitrary waveform sensitivity calculation. It is neither a physical calibration nor a probability of reversal.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ID & Scored seconds & $E_D$ & $E_R$ & $\rho$ (\A) & $100\rho/\|h\|$\\\midrule
+\readtable{radius.tex}
+\bottomrule\end{tabular}
+\end{center}
+The first six rows use both faces and the MRU-P. The last six use the lower plate and the median DOT gyroscope derivative. All errors are in \A. The denominator of the final column is reference RMS on that interval. Numerical tie checks use absolute tolerance $10^{-12}$.
+
+\textbf{Post hoc stress tests on the six excerpts.} Each entry is a median across recordings. Shift denotes samples of reference advance. $G$ is relative error reduction, $A$ absolute reduction in \A, and $I$ relative inter-face RMS reduction. The final three columns are signed slopes. Only the 4 Hz, all-gyroscope, unshifted row was specified for the original decision.
+\begin{center}\small
+\begin{tabular}{rlrrrrrrr}\toprule
+Hz & Gyros & Shift & $G$ & $A$ & $I$ & Upper & Lower $D$ & Lower $R$\\\midrule
+\readtable{stress.tex}
+\bottomrule\end{tabular}
+\end{center}
+The upper-only reference shares no individual sensing unit with the lower accelerometers. It still shares the rig, environment and timing system. The accelerometer-only comparison between faces does not involve a gyroscope. On F3, a noisy upper plate limits the reduction in disagreement to \valWeakFace{}\% despite the improvement relative to the rate derivative.
+
+\end{document}

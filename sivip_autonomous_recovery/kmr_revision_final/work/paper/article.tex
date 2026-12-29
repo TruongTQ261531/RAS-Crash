@@ -1,0 +1,249 @@
+\pdftrailerid{}
+\RequirePackage{fix-cm}
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\makeatletter\let\readtable\@@input\makeatother
+\input{numbers.tex}
+\input{revised.tex}
+\raggedbottom
+\begin{document}
+\title[Skew and trace in a permuted array]{When angular acceleration appears in the trace of an accelerometer array}
+\author{\fnm{Author information} \sur{withheld for review}}
+\abstract{A rigid accelerometer array can fit an affine motion field exactly even when its channels occupy the wrong nominal positions. We establish a closed-form transfer between the skew component and the horizontal trace for all 24 assignments of a rectangular plate. We give sufficient conditions for unique registration during planar rotation and characterize a sampling ambiguity. KMR-Select combines spatial residuals with centrifugal compatibility and a rejection rule for translation under bounded mounting error. It resolves all \valJointA{} controlled joint orientations on MAGF-ID and all \valJointB{} on MIMU4444, where the affine residual ties. With nominal channel order it retains the MIMU4444 layout in all ten recordings. On six synchronized turntable recordings, a shared cyclic reassignment reduces lower-plate angular acceleration error by a median \valExtGain\%. A fixed rate estimator improves on five recordings, while a sign reversal increases pooled rate error. In a retrospective replay of \valTrials{} simulations, the rejection rule withholds all \valTranslations{} pure translations at \valCover\% overall coverage. These results identify when a physical field constraint separates layouts and when a registration decision still leaves angular-rate direction ambiguous.}
+\keywords{Inertial sensor arrays, angular acceleration, discrete registration, selective decisions}
+\maketitle
+\section{Introduction}
+A least-squares acceleration field can fit a mislabeled array exactly. For example, applying the same quarter-turn convention to both faces of a cuboid preserves the affine column space. What additional observation can distinguish the two conventions? The symmetric part of the field must be compatible with rigid rotation. The question here is whether that physical constraint has discriminatory value beyond choosing a longer segment with stronger motion.
+
+We study a one-face ambiguity suggested by MAGF-ID \cite{mag} and a separate simultaneous ambiguity introduced by controlled injection. We give a finite classification of the spatial transformations, a single-plate identifiability result, and a diagnostic requiring no rate measurements at decision time. We test three claims separately. Does a full recording resolve a weak initialization shake? Does a rigid-field penalty add information in an affine tie? Do nominal negative controls actually support their intended labels?
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.90\textwidth]{layouts.pdf}
+\caption{Channel conventions viewed from positive $z$. The lower drawing is a reading of Fig.~7 of Yampolsky et al.~\cite{mag}. The right panel is index 17 under the order in Supplement S1. A different file convention, viewpoint or mounting history could produce an effective reassignment. No physical cause is assumed.}\label{layout}
+\end{figure*}
+
+\section{Related work}
+\textbf{Rigid fields and rate estimation.} Geometry and excitation determine the information available to accelerometer-only navigation \cite{tan}. Spatial reconstruction \cite{field} and maximum likelihood \cite{skog} exploit the linear dependence on angular acceleration and the quadratic dependence on rate. Non-coplanar filters account for correlated process and measurement errors \cite{naa}. Distributed sensing and motion constraints extend these models to navigation \cite{chang,lu}. Each approach assigns measurements to positions before interpreting the field. We ask which components remain physically meaningful when that correspondence changes.
+
+\textbf{Geometry and discrete registration.} Joint estimation of poses and motion \cite{schopp}, inertial array self-calibration and geometry uncertainty \cite{carl,unc} address continuous parameters. Unlabeled sensing gives recovery conditions for random measurement designs \cite{unlab}. A rectangular array presents a different problem. Its symmetries can preserve the entire affine column space. The symmetric array of Libero and Klein \cite{smimu} provides a concrete example. The MAGF-ID pairs in their author version, $\{12,9\}$, $\{5,11\}$, $\{7,15\}$ and $\{8,10\}$, are opposite corners under Fig.~\ref{layout}a,b. We compare the drawing and an explicit cyclic reassignment without assuming how any other implementation maps its channels.
+
+\textbf{Scope of the comparison.} Work on inertial navigation, vibration and angular velocity relates reconstruction accuracy to motion and geometry \cite{chen,vib,zou}. Extrinsic calibration estimates continuous sensor parameters \cite{lee,yu,hong}. Multiple responses, local permutations and sampling diversity affect recovery from shuffled observations \cite{diverse,local,dok,mmv}. Redundancy and inter-sensor agreement can reveal faults \cite{parity,sapd,mpca,mvmd,watson}. Table~\ref{tab:scope} isolates our question across these approaches. For a fixed four-slot permutation shared by the entire recording, which signed component changes, and can the centrifugal constraint separate affine-equivalent layouts?
+
+
+\begin{table*}[t]
+\caption{Technical scope of the closest comparisons. The Schopp comparison is limited to the published abstract.}\label{tab:scope}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.21\textwidth}p{.36\textwidth}p{.36\textwidth}@{}}\toprule
+Source & Operation or assumption & Question addressed here\\\midrule
+Skog et al.~\cite{skog} & Concentrated likelihood with given offsets, Eq.~10 & Which skew component survives a discrete change of offsets?\\
+Schopp et al.~\cite{schopp} & Joint calibration of array geometry and motion & Can a fixed nominal layout explain a signed discrepancy?\\
+Unlabeled sensing \cite{unlab} & Random continuous design, signal recovery in Theorem II.1 & When do symmetric deterministic designs separate labels?\\
+Maynard and Vikas \cite{naa} & Non-coplanar correlated-error filter, Eqs.~16--18 & Is the spatial input informative before filtering?\\
+Libero and Klein \cite{smimu} & Opposite-corner constraint, Eq.~35 of the author version & How does changing one plate affect those pairings?\\
+\bottomrule\end{tabular}
+\end{table*}
+
+\section{Skew--trace duality}
+Let aligned triads measure $x_i=f+H r_i$, with body angular velocity $\omega$, angular acceleration $\alpha$ and
+\[
+ H=[\alpha]_\times+S,\qquad S=\omega\omega^\top-\|\omega\|^2 I .
+\]
+For any vector $v$, $v^\top S v=-\|\omega\times v\|^2$. Write $h=\alpha_z$, $u=\omega_x\omega_y$, $p=\omega_y^2+\omega_z^2$ and $q=\omega_x^2+\omega_z^2$. The horizontal block is
+\[
+ G=\begin{pmatrix}-p&u-h\\u+h&-q\end{pmatrix}.
+\]
+Translation, gravity and the fixed plate height enter the intercept. The correct horizontal trace is $-p-q$ and the skew contrast $(G_{21}-G_{12})/2$ equals $h$.
+
+Let $B$ have sign rows $(-,+),(+,-),(+,+),(-,-)$, $D=\mathrm{diag}(X,Y)$ and $\rho=X/Y>0$. In the trial order let the physical coordinates be $B_\pi D$, with the rows of $B$ permuted. Since $B^\top B=4I$, the fitted block is $G T$ where
+\[
+ M=B_\pi^\top B/4=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+ T=DMD^{-1}.
+\]
+Direct multiplication gives the complete transfer
+\begin{align}
+ 2s_\pi &=(a+d)h+(a-d)u+\rho bp-cq/\rho,\\
+ t_\pi &=-ap-dq+(\rho b-c/\rho)h\nonumber\\
+ &\quad+(\rho b+c/\rho)u .
+\end{align}
+Here $t_\pi$ is the trace of the estimated symmetric horizontal block. For index 17 the diagonal entries are $(h-u)/\rho$ and $\rho(h+u)$, yielding
+\[
+ t_{17}=(\rho+\rho^{-1})h+(\rho-\rho^{-1})u .
+\]
+The skew now contains only $(\rho p+q/\rho)/2$. On identically spaced upper and lower plates the pooled skew is their average. Thus a single misplaced plate can lose half the direct response while its trace carries a derivative coefficient of at least two. Index 22 changes both signs. With nonplanar rotation the nuisance term in $u$ can mask the trace sign.
+
+\subsection{What a single plate identifies}
+\textbf{Theorem.} Suppose the physical plate has known positive spans and aligned axes. The motion is pure rotation about $z$ plus arbitrary common translation. Suppose the observation set contains both signs of $h$ and at least one nonzero $\omega_z$. Only identity simultaneously fits an affine field and has a negative semidefinite symmetric horizontal part at every observation. In continuous time the sign condition implies the nonzero-rate condition on a differentiable trajectory.
+
+\emph{Proof.} Put $v=\omega_z^2$, so $G=-v I+hJ$ with $J$ the planar positive quarter-turn generator. A sample with $h\ne0$ has invertible $G$ since $\det G=v^2+h^2$. We consider five classes, enumerated in Supplement S1.
+
+\textit{Identity (one).} The symmetric block is $-vI$ and both tests hold.
+
+\textit{Half-turn (one).} The symmetric part changes sign. At a nonzero-rate sample it is $vI$, which fails. More generally the true horizontal block of $S$ has negative trace whenever $\omega\ne0$, so its negative has a positive eigenvalue.
+
+\textit{Quarter-turns (two).} Their traces are $\pm(\rho+\rho^{-1})h$. Each takes a positive value somewhere and must fail.
+
+\textit{Reflections (four).} For $T=\pm\mathrm{diag}(1,-1)$ the determinant of the symmetric block is $-v^2-h^2$. For $T=\pm\left(\begin{smallmatrix}0&\rho\\1/\rho&0\end{smallmatrix}\right)$ the diagonal entries at nonzero $h$ have opposite signs. Each case has a positive eigenvalue.
+
+\textit{Other permutations (sixteen).} In perimeter order opposing corners have the same sum as the other pair. Of three ways to partition the rectangle into two pairs only the diagonals have this property. Exactly eight permutations preserve that partition. The remaining sixteen have a nonzero pair-sum difference, still nonzero after applying invertible $G$. They violate the affine nullspace condition. This exhausts all cases. \hfill$\square$
+
+The parallelogram equation uses perimeter order. In our file order it compares rows 1 and 2 with rows 3 and 4. The theorem depends on excitation. For example, sampling $\omega_z=\sin t$ at multiples of $\pi$ observes alternating signs of $h$ but zero rate. Identity and the half-turn tie. At rest all assignments tie. For a nonplanar counterexample, constant spin about $x$ (the first horizontal axis) gives $G=\mathrm{diag}(0,-\omega_x^2)$, unchanged by flipping the first coordinate. Reflections are not unconditionally detectable. Filtering and noisy measurements also need not preserve pointwise semidefiniteness.
+
+\section{KMR-Select}
+\subsection{Two projection distances}
+For a measured symmetric matrix $A$ with eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$, any centrifugal tensor can be written as $\mu(nn^\top-I)$ for unit $n$ and $\mu\ge0$. Its spectrum is $(0,-\mu,-\mu)$. The von Neumann trace inequality maximizes the cross term in squared Frobenius distance by aligning the ordered eigenvectors. The scalar objective becomes
+\[
+ \lambda_1^2+(\lambda_2+\mu)^2+(\lambda_3+\mu)^2 .
+\]
+Minimization gives $\mu^*=\max(0,-(\lambda_2+\lambda_3)/2)$. Completing the square yields
+\[
+ d_{\mathcal C}^2=\lambda_1^2+\tfrac12(\lambda_2-\lambda_3)^2+
+ \tfrac12[\lambda_2+\lambda_3]_+^2 .
+\]
+When $\mu^*>0$, any leading eigenvector gives a minimizing axis. Its sign remains unknown. For a single plate only the horizontal block is observed. Orthogonal invariance and eigenvalue clipping give $d_-^2=[\gamma_1]_+^2+[\gamma_2]_+^2$ for its two symmetric eigenvalues. Every negative semidefinite horizontal block has a three-dimensional centrifugal completion. Choose $\omega_z^2=-\gamma_1$ and horizontal squared norm $\gamma_1-\gamma_2$ along the leading horizontal eigenvector.
+
+\subsection{Decision rule}
+Let $A_t$ have one row per triad and let $D_\pi$ contain a column of ones and the available coordinate columns. Fit the field by least squares. Write $E_\pi(t)=\|(I-D_\pi D_\pi^\dagger)A_t\|_F^2$. With $R$ the centered coordinate matrix, set $\beta=\lambda_{\min}(R^\top R)$ in fitted dimensions. This converts squared field-gradient error to acceleration-error units and downweights weakly supported dimensions. We minimize
+\[
+ J_\pi=\operatorname{mean}_{t\in\mathcal T}
+       [E_\pi(t)+\beta d^2(\hat S_\pi(t))] .
+\]
+The terms impose complementary checks. They do not form a calibrated likelihood.
+
+Subtract rest means and filter forward and backward with a fourth-order 4 Hz Butterworth filter. Use the 99.9th percentile of spatially centered Frobenius norms in separately filtered rest, removing 0.25 s at each end. Select all post-rest samples exceeding that threshold. Retain a winner only if at least one nominal second of samples qualifies, its skew RMS exceeds four rest RMS values and the second-to-best cost ratio reaches 1.50. Ties within $10^{-12}\max(1,J_{(2)})$ withhold the label. An abstention is a decision to request a physical check. It gives no statistical error guarantee. With fixed candidate count and dimension, matrix reductions and per-sample projections take linear time in recording length.
+
+B1 uses the isolated 13--19 s shake and affine residual. B2 uses the selected full-record samples and affine residual only. B3 uses just four lower accelerometers and $d_-$. M1 uses all eight corners and $d_{\mathcal C}$. B1 and B2 take the minimum except for ties or empty support. The selective methods withhold ambiguous labels. B3 computes its own excitation from the four allowed channels. All decisions exclude gyro and external reference measurements.
+
+\subsection{Rejecting common acceleration leakage}
+Even pure translation can look rotational if the accelerometer axes differ. Suppose the rest-centered, filtered acceleration at sensor $i$ is $a_i=R_i f$ under a common input $f$. Assume each fixed misalignment is at most $\theta<90^\circ$. Let $\bar{\mathbf f}$ denote the mean of the eight measured triads. Projecting onto $f$ gives $\|\bar{\mathbf f}\|\ge\cos(\theta)\|f\|$. The centered spatial energy thus satisfies
+\begin{align}
+ \|\Delta A\|_F^2
+ &=8(\|f\|^2-\|\bar{\mathbf f}\|^2)\nonumber\\
+ &\le 8\tan^2(\theta)\|\bar{\mathbf f}\|^2 .
+\end{align}
+For M1 we require one nominal second in total above the additional threshold
+\[
+ \|\Delta A_t\|_F>\tau_{\rm stat}
+     +\sqrt{8}\tan(2^\circ)\|\bar{\mathbf f}_t\|_2 .
+\]
+Here $\tau_{\rm stat}$ is the original rest cutoff. The veto can only withhold an existing assignment. It never changes the support for ranking. We fixed the angle at the upper end of the simulation design before replay. The inequality is exact for the noiseless model. Rest noise and actual mounting tolerances limit its use as a physical bound.
+
+\section{Evidence and timing}
+\textbf{Recording history.} Four development, twelve first-cohort and six replication recordings are already exposed. Both historical composite decisions remain negative. Six further excerpts remain historical in the original supplement. They are excluded here. The new comparison uses complete recordings, with no byte-range selection. The historical target on the two comparison cohorts is index 17, an effective convention rather than a surveyed wiring map.
+
+\textbf{New acquisitions.} The pinned MAGF-ID tree and Appendix A of \cite{mag} contain only the modified C1 layout for the turntable. The reference is a MEMSense IMU3025, with no encoder trace. We locked eight turntable recordings and six C1 road or robot recordings before retrieval. C1 and MC1 share corner spans of 160, 115 and 150 mm. We verified the ninth ceiling file separately and used eight corners for comparability. C2 and C3 follow the published origin corrections. The acquisitions span apparatus and maneuvers within one dataset. They do not constitute independent hardware surveys.
+
+We use a common 8333 microsecond DOT grid, remove initialization sentinels and center at seconds 2--10. Four C1 robot records lack shared rest support on the absolute clocks. We retained them as primary timing failures. Before scoring, a separate exploratory check aligned ends to DOT 10 and refined the offset within 0.4 s by shake acceleration alone. The corrected robot rows are marked with an asterisk.
+
+For each external instrument we search acceleration agreement on seconds 12--20 over $\pm5$ s at 10 ms, refining to 1 ms. A peak below 0.50, an advantage below 0.05 over competing lags outside 50 ms or a boundary peak invalidates the external pair. Evaluate only overlapping timestamps, including rest and shake. Differentiate filtered rate on this grid. For the theoretical trace filter squared rate components after squaring. We separately use median upper gyros sharing the housing and compute inter-face RMS without gyros. Measure paired gain as one minus selected over drawing error on identical support.
+
+\textbf{Stress design.} The lower-only test injects 24 label orders conditional on layout 17 for exposed MAGF-ID and identity for ten previously analyzed recordings from one MIMU4444 board \cite{carl}. The common-turn test searches four simultaneous orientations, with the two faces in corresponding physical slot order. The affine column space is identical under these invertible coordinate changes. An affine tie is therefore expected. Joint tests do not address arbitrary simultaneous permutations. Reordering a stream permutes a fixed score vector. We verify the group action by replaying the actual reordered arrays. These cases are dependent.
+
+\section{Results}
+\begin{table}[t]
+\caption{CB0 retrospective comparison. Ratio denotes second cost divided by best cost.}\label{cb}
+\centering\begin{tabular}{lrr}\toprule
+Rule&Index&Ratio\\\midrule
+\readtable{challenge.tex}
+\bottomrule\end{tabular}
+\end{table}
+\begin{table*}[t]
+\caption{Counts in the order identity / cycle 17 / index 1 / withheld. The robot C1 analysis is exploratory. MIMU4444 has no designated initialization shake.}\label{counts}
+\centering\begin{tabular}{lrrrrr}\toprule
+Group&Runs&B1&B2&B3&M1\\\midrule
+\readtable{labels.tex}
+\bottomrule\end{tabular}
+\end{table*}
+\subsection{Which operation fixes CB0?}
+All three full-window rules selected the fixed cycle on CB0 (Table~\ref{cb}). B2 separated it slightly more than M1 did. B3 exceeded a ratio of two. M1 cleared 1.50 but fell short of two. Table~\ref{counts} shows why this repair cannot be credited to the tensor penalty alone. B2 recovered the historical target throughout both cohorts. M1 withheld CH4 and therefore missed the all-record target. B3 withheld RH4, CB1 and RB1. 
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{trace_duality.pdf}
+\caption{Full common support for CB0 (\valCarSec{} s) and TT0 (\valTableSec{} s). Top panels overlay the drawing trace and the cycle prediction from external rates. Bottom panels compare the selected trace with the negative quadratic prediction. Scales vary by panel. Traces retain both positive excursions and initialization.}\label{trace}
+\end{figure*}
+\begin{table*}[t]
+\caption{M1 on complete recordings. $N$ denotes available reference pairs, $A$ accepted pairs and $B$ paired improvements in both criteria. Subsequent columns are medians over accepted pairs. $U,D,R$ are upper, lower drawing and selected lower angular acceleration RMSE in rad/s$^2$. $G$ and $I$ give paired error and disagreement reductions in percent. $P$ is percent of samples with positive trace. Upper denotes the upper-gyro cross-check.}\label{full}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrrrr}\toprule
+Group&Reference&$N$&$A$&$B$&$U$&$D$&$R$&$G$&$I$&$P_D$&$P_R$\\\midrule
+\readtable{benefits.tex}
+\bottomrule\end{tabular}
+\end{table*}
+
+\subsection{Whole-record transfer}
+The six synchronized turntable records improved in both criteria, exactly meeting the required six of eight (Table~\ref{full}). TT4 and TT5 missed the external synchronization threshold and remain in the denominator. The median paired lower RMSE reduction was \valExtGain\%, and disagreement fell by \valExtAgree\%. Upper gyros supported the direction on all eight. These numbers concern the effective reassignment shared by B1, B2, B3 and M1 on this apparatus.
+
+The traces in Fig.~\ref{trace} distinguish a derivative transient from a sustained rate plateau. Under the drawing, the signed derivative contribution is amplified during spin changes. Even after reassignment, positive traces occupied \valCarPositive\% of CB0 and \valTablePositive\% of TT0. Small fluctuations near zero, imperfect geometry and filtering can violate a strict sign test. On synchronized MC1 the median positive fraction fell from \valBefore\% to \valAfter\%. Assigning positivity at every turn or strict nonpositivity to every corrected sample would contradict the measurements.
+
+The C1 decisions favor a shared effective cycle over the proposed identity control. The two primary car recordings yielded one accepted cycle and one abstention. Exploratory robot corrections cannot enter the primary count. An independent wiring survey would be needed to assign a physical false-alarm rate. Upper checks in Supplement S2 show how change rates depend on the lower anchor.
+
+\subsection{Where the tensor constraint matters}
+\begin{table}[t]
+\caption{Accepted correct decisions per challenge. Joint affine ties count as withheld.}\label{inj}
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrrrr}\toprule
+Source&Group&B1&B2&B3&M1\\\midrule
+\readtable{injections.tex}
+\bottomrule\end{tabular}
+\end{table}
+Both affine controls tie on joint rotations (Table~\ref{inj}). M1 resolved all \valJointA{} MAGF-ID and \valJointB{} MIMU4444 orientations. B3 resolved every orientation on the second board. Its three MAGF-ID abstentions explain all 72 withheld lower permutations ($3\times24$). The veto preserved every measured decision.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{selective.pdf}
+\caption{Simulation. Left, risk versus coverage over fixed margins. Squares mark the two locked 1.50 gates. The B2 curve applies hypothetical margins only for illustration. Middle, ungated top-1 success. Right, erroneous decisions per attempt. Outer panels use a linear neighborhood of zero and logarithmic scaling above it. SNR bins show successive upper limits.}\label{risk}
+\end{figure*}
+\begin{table*}[t]
+\caption{Simulation outcomes in percent, except counts. Top-1 uses the ungated minimum. FAR divides errors by all trials. Risk divides by acceptances. A translation has no identifiable correct index.}\label{mon}
+\centering\small
+\begin{tabular}{lrrrrrrr}\toprule
+Method&Trials&Accept&Wrong&Top-1&Coverage&FAR&Risk\\\midrule
+\readtable{monte.tex}
+\bottomrule\end{tabular}
+\end{table*}
+\subsection{Selective error}
+M1 accepted \valAccepted{} of \valTrials{} simulations (\valCover\%) without observed errors (Fig.~\ref{risk}, Table~\ref{mon}). It withheld all \valTranslations{} translations but sacrificed \valLost{} correct decisions, mainly at weak excitation. Coverage reached \valHigh\% at the largest amplitude. We designed the veto after observing the original errors. Replaying identical draws isolates its effect without providing a prospective guarantee (Supplement S3).
+
+\subsection{Why a second plate can compress the margin}
+Write $W_\pi=\beta\,\mathrm{mean}_{\mathcal T}d^2$ and $c_0=\min_\pi\bar E_\pi$, where the bar averages the affine cost over the selected samples. Adding the common floor $c_0$ leaves the ranking unchanged but reduces the ratio from $1+\Delta J/(J_1-c_0)$ to $1+\Delta J/J_1$ for gap $\Delta J=J_2-J_1$ and $J_1>c_0$. In Table~\ref{parts}, the leading B3 candidates share the same affine residual. The horizontal penalty separates them. M1 has a larger absolute gap yet the affine floor accounts for over four fifths of the winning cost on each record. The runner-up and support also change. Removing the floor is a diagnostic calculation only. CH4 remains withheld.
+
+\begin{table*}[t]
+\caption{Decomposition by direct least squares over all 24 assignments. Subscripts 1 and 2 refer to the two lowest total costs. $\bar E$ and $W$ are in $10^{-3}$ m$^2$ s$^{-4}$. Here $\bar E_1=c_0$. $R$ is the observed ratio and $R_0$ removes the common floor.}\label{parts}
+\centering\small
+\begin{tabular}{llrrrrrrrrr}\toprule
+Record&Rule&Samples&$\pi_1$&$\pi_2$&$\bar E_1$&$W_1$&$\bar E_2$&$W_2$&$R$&$R_0$\\\midrule
+\readtable{components.tex}
+\bottomrule\end{tabular}
+\end{table*}
+
+\subsection{Does registration improve angular rate?}
+We propagated the drawing and M1 assignments through the same nonlinear rate estimator on the six synchronized MC1 runs. We fitted the full acceleration field by four iteratively reweighted least-squares updates and estimated its noise covariance at rest. A Rauch--Tung--Striebel smoother initialized a banded solver coupling rate differences to the skew field and quadratic rate products to the symmetric field. We kept the historical Huber objective, noise model and iteration cap of 240. No reference rate entered the solver. After estimation we filtered both rates at 4 Hz on their common support. All \valNconv{} solves reached a scaled gradient below $10^{-5}$ with a positive definite local Hessian.
+
+\begin{table}[t]
+\caption{MC1 rate RMSE (rad/s). Columns give medians by layout, median paired reduction in percent and number improved. Vector error is the root mean squared Euclidean distance.}\label{rates}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Axis&Drawing&M1&Gain&Improved\\\midrule
+\readtable{rates.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+The median paired vector gain was \valRateGain\% (Table~\ref{rates}). On TT1, error rose from \valDrawBad{} to \valRegBad{} rad/s. Post hoc replay reproduced every axis error. Estimated and measured TT1 vertical rates had cosine similarity $\valSign$ but magnitude RMSE of only \valAbsZ{} rad/s. Retaining this sign error reverses the pooled comparison. Vector RMSE across timestamps rises from \valDrawPool{} to \valRegPool{} rad/s.
+
+\section{Discussion}
+The full-window affine baseline recovered all 18 historical lower targets. Centrifugal compatibility contributes most when a common rotation preserves the affine space. This interpretation assumes known geometry and stable axes. Flex and orientation-dependent bias can perturb the trace near zero. Neither reference is exact, and clock error matters on a rotating fixture with unequal lever arms.
+
+Repeated orientations share recordings and all ten MIMU4444 runs share one board. Independent replication requires surveyed wiring and mounting tolerances. TT1 illustrates a distinct limitation. Opposite rates produce identical centrifugal tensors. A local optimum can therefore reproduce rate magnitude while missing direction, even with a plausible registration.
+
+\section{Conclusion}
+The closed-form skew--trace transfer explains an ambiguity in affine registration. KMR-Select resolved every tested joint orientation and retained every nominal MIMU4444 assignment. Accepted MAGF-ID assignments support a common effective lower-face convention across C1--C3 and MC1, with limited primary C1 evidence. The translation bound quantifies how mounting uncertainty limits decisions at weak excitation. Improved typical turntable rate error coexists with a need to check direction separately.
+
+\backmatter
+\section*{Data and code availability}
+MAGF-ID is credited to Yampolsky et al., data DOI 10.6084/m9.figshare.26927089.v1 (CC BY 4.0). The MIMU4444 data and MIT notice accompany the earlier artifact. The extension supplies pinned object lists, algorithms, trial tables and processed figure signals without navigation coordinates. The original six excerpt results remain in the archived supplement.
+\section*{Declarations}
+\textbf{Ethics and consent.} This secondary analysis uses public instrument recordings and simulations. No new participants were recruited and no identifying subject information is reported.
+
+\textbf{Funding, competing interests and contributions.} Author statements pending confirmation before submission.
+
+\textbf{AI assistance.} OpenAI Codex assisted with software development, numerical checks and manuscript drafting. The authors must review the analysis and text before submission.
+\begingroup\small\bibliography{sources}\endgroup
+\end{document}

@@ -1,6 +1,18 @@
 # RAS-Crash
 
-Research engineering for road-crash sensor time series. The project targets an international Q3 journal, with Q2 as a stretch goal. The current implementation supports dataset-independent testing on hosted CPUs.
+## Current research · KMR-Select
+
+**READY_FOR_HUMAN_SIGN_OFF** · Author approval and data rights checks remain open. No submission has been made.
+
+- [Main paper](sivip_autonomous_recovery/kmr_submission_ready/manuscript/main.pdf) · [Supplement](sivip_autonomous_recovery/kmr_submission_ready/supplement/supplement.pdf) · [LaTeX](sivip_autonomous_recovery/kmr_submission_ready/KMR_Submission_LaTeX.zip)
+- [Technical report in Vietnamese](sivip_autonomous_recovery/kmr_technical/BAO_CAO.md) · [Stored outcomes](sivip_autonomous_recovery/kmr_technical/results) · [Final checks](sivip_autonomous_recovery/kmr_submission_ready/audit/FINAL_GATE_RECEIPT.json)
+- [Author checklist](sivip_autonomous_recovery/kmr_submission_ready/submission_packet/AUTHOR_SIGN_OFF.md) · [Reference audit](sivip_autonomous_recovery/kmr_submission_ready/audit/REF_30_AUDIT.csv)
+
+Run **bash sivip_autonomous_recovery/kmr_submission_ready/build.sh** with TeX Live and Poppler to build both PDFs. The public checkout includes source, tables, simulation decisions and reports. The full historical manifests refer to the original workspace. Private review archives, local caches, raw measurements and restricted inputs are excluded. Root pytest runs public tests including the stored stress checks. Historical research suites have separate environments.
+
+## Earlier research
+
+See [ST-CKMS recovery](sivip_stckms_recovery/BAO_CAO.md), [Boreas feasibility](docs/sivip_vibr_s0c), [QMF-adapted](reports/qaf_sv_qmf_5fold_dev/EXPLORATORY_SUMMARY.md) and [temporal pilot](reports/qaf_sv_temporal_pilot/dev_mode_b_02/PILOT_VERDICT.md). The following sections describe earlier road-crash studies.
 
 ## Run on a cloud workspace
 

@@ -1,0 +1,104 @@
+\pdftrailerid{}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\geometry{reset,a4paper,margin=23mm,headheight=16pt}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\let\readtable\@@input\makeatother
+\newcommand{\heading}[1]{\noindent{\Large\bfseries #1}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\A}{\ensuremath{\mathrm{rad\,s^{-2}}}}
+\newcommand{\valWeakFace}{35.0}
+\begin{document}
+\renewcommand{\thepage}{S\arabic{page}}\pagestyle{headings}
+\heading{S1\quad Closed transfer for all lower assignments}
+The trial sign rows are $(-,+),(+,-),(+,+),(-,-)$, corresponding in MAGF-ID to DOTs 9, 10, 11 and 15. The order column gives the physical slot assigned to each row under zero-based indexing. Write $p=\omega_y^2+\omega_z^2$, $q=\omega_x^2+\omega_z^2$, $h=\alpha_z$, $u=\omega_x\omega_y$ and $\rho=X/Y$. For row entries $a,b,c,d$ of $M=B_\pi^\top B/4$ taken in row-major order, the lower projected field obeys
+\[
+ s_\pi=k h+(a-d)u/2+(\rho b p-c q/\rho)/2,\qquad
+ t_\pi=-ap-dq+(l\rho+m/\rho)h+(n\rho+o/\rho)u .
+\]
+The final five columns supply $k,l,m,n,o$. Trace uses both horizontal diagonal terms, with no contribution from a vertical derivative. Non-dihedral rows report projected components only.
+\begin{center}\small
+\begin{tabular}{rl l rrrrrrrrr}\toprule
+ID&Order&Class&$a$&$b$&$c$&$d$&$k$&$l$&$m$&$n$&$o$\\\midrule
+\readtable{duality.tex}
+\bottomrule\end{tabular}
+\end{center}
+The residual fraction is $\|(I-P_R)R_\pi\|_F^2/\|R_\pi\|_F^2$ for centered $R=BD$ and its column projector $P_R$. It vanishes on the eight dihedral rows. Eight remaining rows lose the $X$ component and eight lose $Y$, giving respectively $X^2/(X^2+Y^2)$ and $Y^2/(X^2+Y^2)$. No row has zero transfer.
+
+\textbf{Planar boundary.} Write $v=\omega_z^2$. The index 17 symmetric block has diagonal $(h/\rho,\rho h)$ and off-diagonal $v(\rho^{-1}-\rho)/2$. Index 22 negates it. Thus a wrong turn survives exactly when its signed trace is nonpositive and $h^2\ge v^2(\rho-\rho^{-1})^2/4$ at every sample. For $\rho=1/2$, $v=1$, $h=-2$ the two eigenvalues are $-4.177$ and $-0.823$. For $\rho=1,2,3$ the trace gains are $2,2.5,3.333$ and absolute cross couplings are $0,1.5,2.667$.
+
+\textbf{Nonplanar boundary.} Check both $\mathrm{tr}\le0$ and $\det\ge0$ on the symmetric block. Index 17 has diagonal $((h-u)/\rho,\rho(h+u))$ and off-diagonal $(q/\rho-\rho p)/2$. Reflections across the $y$ and $x$ axes survive respectively for pure $x$ and $y$ rates with $h=0$. The diagonal reflections have determinant $u^2-h^2-(\rho p+q/\rho)^2/4\le0$. Equality requires $h=\omega_z=0$ and $X|\omega_y|=Y|\omega_x|$. Select the reflection with nonpositive trace. The half-turn passes only at zero rate. For a square and $(1,1,0)$, row 0132 gives eigenvalues $-2,0$ in the declared slot order. These are instantaneous tests, subject to trajectory consistency.
+
+\textbf{Two faces.} Joint rotations preserve the centered affine column space. A wrong horizontal block violating semidefiniteness cannot occur in any full centrifugal tensor. For noiseless planar motion satisfying the theorem, the correct three-dimensional penalty is zero and each wrong joint turn has positive penalty somewhere.
+\newpage
+\heading{S2\quad Whole-record comparisons and negative checks}
+The first four entries are exposed development recordings. The following 18 are the historical comparison cohorts, then eight MC1, two car C1 and four robot C1 runs. A means abstention. Ratios $r_3$ and $r_M$ are for B3 and M1. The last columns give percentage gains of M1 over drawing in lower angular acceleration RMSE versus external ($G_e$) and upper gyro ($G_u$) and inter-face disagreement on full DOT support ($I$). A dash indicates an unavailable comparison. D1--D4 denote the four development records in source order.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+ID&B1&B2&B3&M1&$r_3$&$r_M$&$G_e$&$G_u$&$I$\\\midrule
+\readtable{byrecord.tex}
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Upper plate.} Counts are identity / change / abstain. M1 needs a lower anchor. Holding the drawing fixed can force an apparent change on the opposite plate. The second M1 check assumes the historically inferred cycle. Neither assumption establishes physical truth. RN rows are exploratory.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Group&B3 upper&M1 lower fixed at 0&M1 lower fixed at 17\\\midrule
+\readtable{negative.tex}
+\bottomrule\end{tabular}
+\end{center}
+\newpage
+\heading{S3\quad Stress design and translation sensitivity}
+The simulation rotates each perturbed triad measurement $f+\alpha\times r_i+\omega\times(\omega\times r_i)$ by an independent isotropic mounting rotation and adds Gaussian noise. Use 2 s rest then 4 s motion at 40 Hz, sinusoidal translation and signed squared-sine rates. Cross 24 lower permutations with five aspect ratios (0.5, 0.75, 1, 1.5, 2), three noise SDs (0.005, 0.03, 0.10 m\,s$^{-2}$), three angles (0, 1, 2 degrees), three offsets (0, 1.5, 3 mm) and five rate scales (0, 0.003, 0.04, 0.2, 0.8 rad\,s$^{-1}$). SNR is per-component rotational RMS divided by noise SD. Bins include the upper endpoint.
+\begin{center}\small
+\begin{tabular}{llrrrrrr}\toprule
+Method&SNR&Trials&Accepted&Errors&Top-1 (\%)&Coverage (\%)&FAR (\%)\\\midrule
+\readtable{snr.tex}
+\bottomrule\end{tabular}
+\end{center}
+
+\textbf{Ablation on identical draws.} The first row omits the translation veto. The threshold, scores and ranks are identical. The final column counts decisions under pure translation, where every acceptance is erroneous.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Rule & Accepted & Wrong & Coverage (\%) & Risk (\%) & Translation\\\midrule
+\readtable{ablation.tex}
+\bottomrule\end{tabular}
+\end{center}
+Before the veto, under the simulated angles through $2^\circ$ and rest subtraction, the error per attempt was $5/16200=0.0309\%$, conditional error $5/7854=0.0637\%$ and translation error $2/3240=0.0617\%$. Above SNR 1, zero errors occurred among 7316 original and 6793 revised acceptances. The replay is retrospective. With 1.5 m\,s$^{-2}$ orthogonal to gravity, retaining static gravity raises the per-sensor chord bound from 0.0524 to 0.3463 m\,s$^{-2}$. In the veto the equivalent contrast is measured about the array mean, hence the tangent in (3).
+
+\textbf{Separate sensitivity check.} Entries count instantaneous crossings per 4096 draws at 3 m\,s$^{-2}$ with per-axis noise SD 0.00912 m\,s$^{-2}$ and a separate rest cutoff. Each triplet uses angle caps of 2, 2.5 and 3 degrees, from left to right. These are contrast tests, not recording decisions. At $2.1^\circ$, opposite rotations exceed the $2^\circ$ slope in every noiseless draw. Adding noise and the empirical rest cutoff gives zero crossings in this cell.
+\begin{center}\small
+\begin{tabular}{lrrr|rrr}\toprule
+Angle & \multicolumn{3}{c}{Isotropic axes}&\multicolumn{3}{c}{Opposite rotations}\\\midrule
+\readtable{sensitivity.tex}
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Original decisions.} The simulation targets were risk and FAR at most 1\%, no translation acceptances and at least 50\% coverage at maximum amplitude. The original translation target was missed. Cohorts required 75\% coverage, paired improvements on 75\% of all runs and at most one conflict. Withheld and unsynchronized cases cannot count as gains. MC1 had six paired gains in eight attempts. Only one of six C1 runs qualified, and the intended identity control was unsupported.
+\newpage
+\heading{S4\quad Testing which face carries the response}
+Six disjoint historical excerpts are retained for traceability. Both the index assignment and the windows were fixed before reading those signals. Each file contributed an identical byte range. Scored durations reflect the resulting timestamp intersections and removal of one second at either edge. Centering suppresses constant terms, so no result on these excerpts establishes accuracy for constant spin.
+
+\textbf{Reference sensitivity.} Let $v_D,v_R$ denote the fixed estimates, $h$ the processed reference, and $E_D,E_R$ the corresponding errors. The signed RMS distance to a tie is
+\[
+ \rho=\frac{E_D^2-E_R^2}{2\|v_D-v_R\|}.
+\]
+Adding $e$ to the reference changes the squared loss difference by $-2\operatorname{mean}[(v_D-v_R)e]$. Cauchy--Schwarz gives the minimum perturbation norm $|\rho|$, attained by $e=\rho(v_D-v_R)/\|v_D-v_R\|$. It is an arbitrary waveform sensitivity calculation. It is neither a physical calibration nor a probability of reversal.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+ID & Scored seconds & $E_D$ & $E_R$ & $\rho$ (\A) & $100\rho/\|h\|$\\\midrule
+\readtable{radius.tex}
+\bottomrule\end{tabular}
+\end{center}
+The first six rows use both faces and the MRU-P. The last six use the lower plate and the median DOT gyroscope derivative. All errors are in \A. The denominator of the final column is reference RMS on that interval. Numerical tie checks use absolute tolerance $10^{-12}$.
+
+\textbf{Post hoc stress tests on the six excerpts.} Each entry is a median across recordings. Shift denotes samples of reference advance. $G$ is relative error reduction, $A$ absolute reduction in \A, and $I$ relative inter-face RMS reduction. The final three columns are signed slopes. Only the 4 Hz, all-gyroscope, unshifted row was specified for the original decision.
+\begin{center}\small
+\begin{tabular}{rlrrrrrrr}\toprule
+Hz & Gyros & Shift & $G$ & $A$ & $I$ & Upper & Lower $D$ & Lower $R$\\\midrule
+\readtable{stress.tex}
+\bottomrule\end{tabular}
+\end{center}
+The upper-only reference shares no individual sensing unit with the lower accelerometers. It still shares the rig, environment and timing system. The accelerometer-only comparison between faces does not involve a gyroscope. On F3, a noisy upper plate limits the reduction in disagreement to \valWeakFace{}\% despite the improvement relative to the rate derivative.
+
+\end{document}

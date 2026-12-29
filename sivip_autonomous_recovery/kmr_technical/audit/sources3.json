@@ -1,0 +1,147 @@
+[
+ [
+  "liang",
+  "https://api.crossref.org/works/10.1016/j.jsc.2025.102542",
+  14550,
+  "ef53479639d9141a745b6c65b1ab050ed9ddb61846ee523a81c625ffa61f012f"
+ ],
+ [
+  "gauge",
+  "https://api.crossref.org/works/10.1109/tim.2026.3738213",
+  6249,
+  "a75808ccedd5d702b1782b078798df42e94dd7958c253e27f04c84743a586218"
+ ],
+ [
+  "tune",
+  "https://api.crossref.org/works/10.1109/icra55743.2025.11127527",
+  5185,
+  "db86ae4995ba30705e72e2e7f1c532ab4d8fdb526eb89901e8f8d7709902534a"
+ ],
+ [
+  "pengpdf",
+  "https://proceedings.mlr.press/v139/peng21a/peng21a.pdf",
+  351618,
+  "8d823643f633ca2b7752ddd6a2d0a0e502909edb6e43a511176170d9d59e69ec"
+ ],
+ [
+  "mimd",
+  "https://www.openshoe.org/wp-content/uploads/2015/11/MIMU4444_Datasheet.pdf",
+  "<urlopen error Tunnel connection failed: 403 Forbidden>"
+ ],
+ [
+  "axapi3",
+  "https://export.arxiv.org/api/query?search_query=id:2403.15494&start=0&max_results=1",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query0",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=IEEE%20Sensors%20Journal%2025%206%209998%2010014%20inertial%20measurement%20units",
+  62658,
+  "51d86a23f70070bbb42ed2a4e2a80d3e1f7792af8a4e5d8873a1a9d5dd614d49"
+ ],
+ [
+  "alex0",
+  "https://api.openalex.org/works?search=IEEE%20Sensors%20Journal%2025%206%209998%2010014%20inertial%20measurement%20units&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query1",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=IEEE%20Sensors%20Journal%20fault%20detection%20isolation%20inertial%20sensor%20array%202025",
+  39173,
+  "17b49e51dc4ba05aceb859553a0e08842784f8cf6d01f062a2ef41648f01b3e0"
+ ],
+ [
+  "alex1",
+  "https://api.openalex.org/works?search=IEEE%20Sensors%20Journal%20fault%20detection%20isolation%20inertial%20sensor%20array%202025&per_page=5",
+  99998,
+  "b05bdb06c4b4f03b216bec3af65754154a173c543fc20553ef99e44171002f52"
+ ],
+ [
+  "query2",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=Yang%202024%20IJRR%20observability%20calibration%20inertial",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "alex2",
+  "https://api.openalex.org/works?search=Yang%202024%20IJRR%20observability%20calibration%20inertial&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query3",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=Chen%202021%20IEEE%20sensors%20journal%20gyro%20free%20inertial%20accelerometer%20arrays",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "alex3",
+  "https://api.openalex.org/works?search=Chen%202021%20IEEE%20sensors%20journal%20gyro%20free%20inertial%20accelerometer%20arrays&per_page=5",
+  103952,
+  "81beb94e386e25fe84109ac6f432cfe33570f413bea0b085efc8309b435db8e1"
+ ],
+ [
+  "query4",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=shuffled%20linear%20regression%20spectral%20matching",
+  33598,
+  "768295805d07df239ea170711fc45bc5dd834284f86034a94c27a55b48798390"
+ ],
+ [
+  "alex4",
+  "https://api.openalex.org/works?search=shuffled%20linear%20regression%20spectral%20matching&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query5",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=detection%20multivariate%20shuffled%20low-degree%20transition",
+  44474,
+  "cf573791e0e92183150eaf9d8b67ffa4038c36a87fc5407f8da6ba0e5427a44c"
+ ],
+ [
+  "alex5",
+  "https://api.openalex.org/works?search=detection%20multivariate%20shuffled%20low-degree%20transition&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query6",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=normal%20matrices%20variation%20spectrum%20Hoffman%20Wielandt",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "alex6",
+  "https://api.openalex.org/works?search=normal%20matrices%20variation%20spectrum%20Hoffman%20Wielandt&per_page=5",
+  76518,
+  "db03c2d15de9f5ae7dccf83043a654c4b7fda1045eaa6c99db9cd6377f8e43a0"
+ ],
+ [
+  "query7",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=self-calibration%20inertial%20sensor%20arrays%20Carlsson%20arxiv",
+  42112,
+  "2aa06b5212a779e8a127a7d25aef239b72e2146aec8d77f5be481b3d4d051256"
+ ],
+ [
+  "alex7",
+  "https://api.openalex.org/works?search=self-calibration%20inertial%20sensor%20arrays%20Carlsson%20arxiv&per_page=5",
+  104603,
+  "d20afe3a13cf568fbd9f2184fd16c15398af8010b494df46c90f873588c3af87"
+ ],
+ [
+  "query8",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=Osmium%20MIMU4444%20OpenShoe",
+  6871,
+  "86279e3589514bc7413adf15bac2eeb3827230a8d7e33f04873d689efa231d2e"
+ ],
+ [
+  "alex8",
+  "https://api.openalex.org/works?search=Osmium%20MIMU4444%20OpenShoe&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ],
+ [
+  "query9",
+  "https://api.crossref.org/works?rows=6&query.bibliographic=DE-FDI%20redundant%20inertial%20gyroscope%20fault",
+  23149,
+  "d477f51449cb60bfabe02982b58aa5ca8551b36f1d9772d75b1a568ed41f08a0"
+ ],
+ [
+  "alex9",
+  "https://api.openalex.org/works?search=DE-FDI%20redundant%20inertial%20gyroscope%20fault&per_page=5",
+  "HTTP Error 429: Too Many Requests"
+ ]
+]

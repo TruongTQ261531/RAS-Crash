@@ -1,0 +1,39 @@
+endpoint,query,body_bytes,sha256
+api.openalex.org/works,distributed accelerometer array dataset calibration inertial,0,
+api.openalex.org/works,gyroscope free inertial sensor arrays dataset,377589,7b11e7407697a6cd85b1ae85fae6367684c3647abec55a23cc5e9c9570f8a64b
+api.openalex.org/works,accelerometer array fault detection isolation redundant inertial,0,
+api.openalex.org/works,accelerometer array self calibration accelerometer triads,304695,d8d7e5280e529c03775c585212d6666945ebf07db693c1862c9c53dd3a0bfe5c
+api.openalex.org/works,unlabeled sensing permutation shuffled linear regression,236270,2914dcd0a83be3a2715a1b89877fee04bb5bbb59335894597db551ec83a9d689
+api.openalex.org/works,gyroscope free inertial measurement accelerometer configuration,229297,49a56c02899071682613260ea7b3752aa3f8c3fe89daeef41411556b68881783
+api.openalex.org/works,redundant IMU fault detection inertial sensors parity,0,
+api.openalex.org/works,accelerometer only rigid body acceleration field,281831,4c1f07371084afee5e1102a85f7b190c6eeb3b04048592343c661848eebdce2d
+api.datacite.org/dois,accelerometer array,0,
+api.datacite.org/dois,gyroscope-free,92798,75b70ef6c058350d17366167be5cc92119bf9599bac41cc4f3a0d37db6d47bf7
+api.datacite.org/dois,inertial sensor array,1250034,1f1cb5352cbacda8cbbbe8d50268e91878357737fb1935343a38a97e6c15df04
+api.openalex.org/works,fault detection redundant inertial measurement units parity space gyro,221322,04e297431170721f38c3e99523d46e8d6a32248cd4bcc4095a98cbb6c652003c
+api.openalex.org/works,sensor array fault isolation accelerometer redundancy,231761,cd55810354411a9e31093d4fc3d2536dd98e65aa5dfcd9556053061a8eab0ecb
+api.openalex.org/works,multi-imu dataset inertial arrays calibration dataset,0,
+api.openalex.org/works,MIMU inertial sensor array open dataset,316450,810b507298b251da356bae288b9448688a2864801f2515c0caf63e0649e60741
+api.openalex.org/works,permutation detection sensor mislabeling fault diagnosis,0,
+api.openalex.org/works,shuffled regression unlabeled sensing linear measurements permutations,206990,b1bbf1d9677cd24168dfc5db2626976c44862144cacbb92723c69c6c9001afb0
+api.openalex.org/works,self-calibration inertial sensor arrays Carlsson,260721,ee1432141ba592d113c0b7d0d206a513f38cb3fc9f3079444368e6c62e096908
+api.openalex.org/works,self calibration accelerometer arrays schopp,0,
+api.openalex.org/works,inertial sensor array gyroscope free array inertial datasets,0,
+api.openalex.org/works,accelerometer array accelerometer fault detection isolation,0,
+api.datacite.org/dois,"titles.title:""multi-imu dataset""",0,
+api.datacite.org/dois,"titles.title:""inertial sensor array""",0,
+api.datacite.org/dois,"titles.title:""imu array dataset""",0,
+api.datacite.org/dois,"titles.title:""multiple imu dataset""",0,
+api.openalex.org/works,Self-Calibration of Accelerometer Arrays,113141,a8dba51819f2473222d2a64ce3f1cff84f056913fa5ca5c7c4622e91be9dc35c
+api.openalex.org/works,Quantifying the Uncertainty of the Relative Geometry in Inertial Sensors Arrays,120940,77e3fab72cf23d6862ac82304e81f165f878517f61dd8e7de20568ba3de96de5
+api.openalex.org/works,Design of Accelerometer-Based Inertial Navigation Systems,103822,74502570381d40da9f5ed6103e49279195fff1191acae619313eeb1184d75c0f
+api.openalex.org/works,An innovative high-precision gyroscope-free strapdown inertial navigation scheme,117054,4e49168f1ec862d1326d3d5ccb4f199a25ec689c725784e3ca1f27a2774c6089
+api.openalex.org/works,Self-Calibration of Inertial Sensor Arrays,88961,0f379d349d4766f6303dab3e8a0b796e518eb97b6cea12075d043721d294e2e1
+api.openalex.org/works,General measurement model of distributed accelerometers for inertial navigation,96427,8c4391b62df1ce970853d6b14a15f0121cec172ffe4480302d82c0bdf817b19d
+api.crossref.org/works,sensor array permutation accelerometer channel swap,11064,01c563629d5da724c012ac0d7a3b48b0c26c602e3ffffa3212d6c257ac9a383d
+api.crossref.org/works,inertial sensors wrong axis mapping misconfiguration,68801,d7adb8f3a4297b84b0511ef92233b2df54d4e0fd2bcc68fd8e6a225f0146dfe6
+api.crossref.org/works,permutation rigid body accelerometers correspondence errors,40071,8dbc360271d3709030616658fbbc62217a61c650377fddb9f72b5aae9155381c
+api.crossref.org/works,sensor label swapping fault detection measurement channels,0,
+kth.diva-portal.org/smash/resultList.jsf,10.1109/JSEN.2021.3090273,0,
+liu.diva-portal.org/smash/resultList.jsf,10.1109/JSEN.2021.3050010,0,
+api.openalex.org/works,sensor fault detection accelerometer array permutation channels sensor swap,224377,19d337d63c7ed497a93d3671fc5411173a89cb9db738d7f6aec022b2958228c2

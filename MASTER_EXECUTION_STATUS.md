@@ -1,5 +1,8 @@
 # Master execution status
 
+> Current work is [KMR-Select](sivip_autonomous_recovery/kmr_submission_ready/manuscript/main.pdf), ready for [human sign-off](sivip_autonomous_recovery/kmr_submission_ready/submission_packet/AUTHOR_SIGN_OFF.md). Earlier workstream decisions below remain historical.
+
+
 | Workstream | Status | Evidence or dependency |
 | --- | --- | --- |
 | P00.5 Cloud feasibility | Complete for CPU engineering | [Cloud capability](docs/research/P00_5_CLOUD_CAPABILITY.md) |

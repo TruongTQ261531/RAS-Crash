@@ -1,0 +1,930 @@
+{
+  "commit": "4db09264c293d72406af65f0851509bd34dc2f2e",
+  "bytes": 346516183,
+  "records": {
+    "TT0": {
+      "conf": "MC1",
+      "scenario": "Fast 10 2 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Fast 10 2 1.csv",
+          "size": 2621091,
+          "sha": "ecd96448b7cf36346011454c5ddd9b55fc9d2b62"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Fast 10 2 1.csv",
+          "size": 2660042,
+          "sha": "d396a21c0183cc48a07d056ac3130a4824b7e464"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Fast 10 2 1.csv",
+          "size": 2617603,
+          "sha": "dd4d7daaea1869a7a4d785f8f18faadd4d5654f4"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Fast 10 2 1.csv",
+          "size": 2591891,
+          "sha": "520963aff752c4cdf8d10c29d399245b42aa968c"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Fast 10 2 1.csv",
+          "size": 2636846,
+          "sha": "434a699301eb3edac9e0611c9de059f9cf9cc6ea"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Fast 10 2 1.csv",
+          "size": 2662398,
+          "sha": "6a7a0714ef683bc6e8815629f3fa21fcea479c7e"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Fast 10 2 1.csv",
+          "size": 2641840,
+          "sha": "f9a0154d598e607f0d62b77272df013addbb3c82"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Fast 10 2 1.csv",
+          "size": 2630892,
+          "sha": "0eb0e7f2e0eac3062d368593274f37790a1a2116"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Fast 10 2 1.csv",
+          "size": 2638145,
+          "sha": "2cb6f44742f4b79ca689fa25e4b4c617fef01918"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Fast 10 2 1.csv",
+          "size": 4888873,
+          "sha": "543b5284ea6b64242f8ae861b10f13851bb80a76"
+        }
+      ]
+    },
+    "TT1": {
+      "conf": "MC1",
+      "scenario": "Fast 2 10 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Fast 2 10 1.csv",
+          "size": 2614512,
+          "sha": "892965d010c976ffe72892bdd62aa1921d7e7ac6"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Fast 2 10 1.csv",
+          "size": 2653318,
+          "sha": "900222c1400ea0c8fbc1e675a30d2642f72ace77"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Fast 2 10 1.csv",
+          "size": 2611269,
+          "sha": "d72a65b20ec6b5318cec467e1b539a3675b17192"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Fast 2 10 1.csv",
+          "size": 2586012,
+          "sha": "b7632622d79e2f18134b2871e5d33e6f6af7f4fc"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Fast 2 10 1.csv",
+          "size": 2631008,
+          "sha": "037747b2343dda39c836f95c2eaca8e87796aa11"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Fast 2 10 1.csv",
+          "size": 2655422,
+          "sha": "bb98a14d1647cfc15fa6ecb06892b26b4472a4a8"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Fast 2 10 1.csv",
+          "size": 2635328,
+          "sha": "66c0e4e5f619990aadcaa9507fb180b59a37cafd"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Fast 2 10 1.csv",
+          "size": 2626633,
+          "sha": "c92c892c7d4270605c5d9dece1771f624735e832"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Fast 2 10 1.csv",
+          "size": 2631283,
+          "sha": "b997aa023f5fc6c72b84c3344a453ad3f9ae1b50"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Fast 2 10 1.csv",
+          "size": 4871267,
+          "sha": "f338a05cb29a42418bebdf2e6fe6a1a001634251"
+        }
+      ]
+    },
+    "TT2": {
+      "conf": "MC1",
+      "scenario": "Fast 13 5 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Fast 13 5 1.csv",
+          "size": 2696339,
+          "sha": "b979c4f774bc16a7c005db1419995a29a59a0425"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Fast 13 5 1.csv",
+          "size": 2688763,
+          "sha": "dd21ed612de05b410f7b1dd46053b092c70adc26"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Fast 13 5 1.csv",
+          "size": 2652786,
+          "sha": "43cba79cf82b4a0a18e6889fb997b2d537f3a779"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Fast 13 5 1.csv",
+          "size": 2621595,
+          "sha": "63e78e6a7d12d2bafaa0b1b7c0875a5a3c6f222b"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Fast 13 5 1.csv",
+          "size": 2662367,
+          "sha": "8e3698e0470ec6e54b069a9176721f935a1c6d2b"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Fast 13 5 1.csv",
+          "size": 2654071,
+          "sha": "a3cf833b1055cc16d0cbe704222929daef5af43b"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Fast 13 5 1.csv",
+          "size": 2667940,
+          "sha": "ae094087172044764f0e940db8f1d98e619561f2"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Fast 13 5 1.csv",
+          "size": 2655923,
+          "sha": "b36f29c166b19cfdcae934e7ae4b8b56a65328e8"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Fast 13 5 1.csv",
+          "size": 2670267,
+          "sha": "614ddf11a392ca3d1fde31e5be34a6d88aefcb6d"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Fast 13 5 1.csv",
+          "size": 4886466,
+          "sha": "b35047ae9f90a796eb0cbc56703bb4efee14f3de"
+        }
+      ]
+    },
+    "TT3": {
+      "conf": "MC1",
+      "scenario": "Fast 5 13 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Fast 5 13 1.csv",
+          "size": 2627221,
+          "sha": "d01f97da7cad0e2bf2b79bedc9fd81775b8f16dc"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Fast 5 13 1.csv",
+          "size": 2658218,
+          "sha": "ca3b2918f60d269c511e4e7d6345742a42f380b0"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Fast 5 13 1.csv",
+          "size": 2624079,
+          "sha": "1328d55e8c0681a429129d1e57ccbdca59ebd09b"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Fast 5 13 1.csv",
+          "size": 2592363,
+          "sha": "cd7f9715863ff8489e5d9024c09e370dfaf01b57"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Fast 5 13 1.csv",
+          "size": 2633846,
+          "sha": "621a29173ad09c464f45a6e9aa9a5edd8ee4aeb6"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Fast 5 13 1.csv",
+          "size": 2624864,
+          "sha": "59c666ccdfb2513274cea1d8dd15c24faeaaa875"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Fast 5 13 1.csv",
+          "size": 2685317,
+          "sha": "c6fd346eb52205557035663fb31e8811bd8f8461"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Fast 5 13 1.csv",
+          "size": 2669402,
+          "sha": "f07b7090790cb276d64ca825d3b6114801a3d0cb"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Fast 5 13 1.csv",
+          "size": 2641621,
+          "sha": "ff942113d4dc6823c98dba68f8941ccf67d5e9e6"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Fast 5 13 1.csv",
+          "size": 4874992,
+          "sha": "85d7bbc08f410bbcd66debc66064bf4de357943f"
+        }
+      ]
+    },
+    "TT4": {
+      "conf": "MC1",
+      "scenario": "Slow 2 10 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Slow 2 10 1.csv",
+          "size": 2641899,
+          "sha": "3790e84f943fe5b3554ea430df78906c4b65cfa9"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Slow 2 10 1.csv",
+          "size": 2680337,
+          "sha": "fdf520b7f40b33538e34694fd5c8cec4075a711d"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Slow 2 10 1.csv",
+          "size": 2638559,
+          "sha": "dc7c4aca59c9534caf994a91937e0bd6a4efc9eb"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Slow 2 10 1.csv",
+          "size": 2613017,
+          "sha": "e6401222accb42a23e3bc9975d71ebe34940c8ea"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Slow 2 10 1.csv",
+          "size": 2659386,
+          "sha": "73ceca44f01f7c67b9218516425c3391e0d4fc78"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Slow 2 10 1.csv",
+          "size": 2643659,
+          "sha": "84df761ea02ceae4399c58ad051a35a6c1d05f69"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Slow 2 10 1.csv",
+          "size": 2663315,
+          "sha": "c31b42b1bedc225f78435f0083526e95a2042779"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Slow 2 10 1.csv",
+          "size": 2653642,
+          "sha": "143c41820df27a603c034742cab1c0e6e03647fa"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Slow 2 10 1.csv",
+          "size": 2659202,
+          "sha": "6c98f92e60d727c37e1bb1a351cbd621752a957c"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Slow 2 10 1.csv",
+          "size": 4876769,
+          "sha": "85a73833505ff48046160d63395980d0f7968cdf"
+        }
+      ]
+    },
+    "TT5": {
+      "conf": "MC1",
+      "scenario": "Free 10 13 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Free 10 13 1.csv",
+          "size": 2624281,
+          "sha": "127b943e098ee401bc1ebca993f41f42c4781945"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Free 10 13 1.csv",
+          "size": 2652902,
+          "sha": "8bf450cd3d9dda7ac752e052da6af2a8bd02f3dc"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Free 10 13 1.csv",
+          "size": 2620784,
+          "sha": "b58126ad5990656d3f36a2df01237026e5141126"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Free 10 13 1.csv",
+          "size": 2586972,
+          "sha": "aa15f3ccc97307396e4430d21174dfe19c3b03cd"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Free 10 13 1.csv",
+          "size": 2631057,
+          "sha": "9e179cb692f5189feb3ca9735d29591567624d91"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Free 10 13 1.csv",
+          "size": 2618083,
+          "sha": "c0747c4bed89d6e3ccc23b3618bc093231bcb37a"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Free 10 13 1.csv",
+          "size": 2632175,
+          "sha": "1b5e7720f85a3228fe4ffe02c0e96bba4665bb19"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Free 10 13 1.csv",
+          "size": 2665083,
+          "sha": "95d70bf7a6238b328cd57ef7ea252d36434fc33d"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Free 10 13 1.csv",
+          "size": 2639481,
+          "sha": "7f7a00a319c07089f5ea4db114214ceb0811ff97"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Free 10 13 1.csv",
+          "size": 4851632,
+          "sha": "f0ae966f057ab63acfe5dd20de5930ed0b571801"
+        }
+      ]
+    },
+    "TT6": {
+      "conf": "MC1",
+      "scenario": "Constant 13 13 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Constant 13 13 1.csv",
+          "size": 2645724,
+          "sha": "fbf3d4091049b887dfb417edb207cb76678ce211"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Constant 13 13 1.csv",
+          "size": 2665553,
+          "sha": "8c92b125fd7404fed03d35b8b75d84216cc914d4"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Constant 13 13 1.csv",
+          "size": 2641450,
+          "sha": "f2208afd9e15e2edd820cba7f5fe87d48dc012b5"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Constant 13 13 1.csv",
+          "size": 2601658,
+          "sha": "98614f97bfa760b71a9c82f3b2566ace2cbeb94b"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Constant 13 13 1.csv",
+          "size": 2641026,
+          "sha": "293f03b9ad993cb35b5986fbda1e35d4a8f58457"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Constant 13 13 1.csv",
+          "size": 2665320,
+          "sha": "3bbdcd21f49fe62fa5c47042ade2f4c1c008332c"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Constant 13 13 1.csv",
+          "size": 2644950,
+          "sha": "0bc8c3b93338d64ca83efdb5e6e379bcb5c91e40"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Constant 13 13 1.csv",
+          "size": 2668627,
+          "sha": "1cd1e7d2a46b5b43aef42c39f91decb2fe316d22"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Constant 13 13 1.csv",
+          "size": 2657253,
+          "sha": "df7ae5629f488b1f4e9b0a5b99a10fa10d99daaa"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Constant 13 13 1.csv",
+          "size": 4846776,
+          "sha": "c756aba31a98e58e69eaa648d0d7fd01d2bd5d50"
+        }
+      ]
+    },
+    "TT7": {
+      "conf": "MC1",
+      "scenario": "Constant 5 5 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 9 Constant 5 5 1.csv",
+          "size": 2638138,
+          "sha": "64ea398d5994479a6d8104b0ccdc0ab6a5aa9847"
+        },
+        {
+          "id": "10",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 10 Constant 5 5 1.csv",
+          "size": 2673236,
+          "sha": "462056b1a63c4f1847becd04ea88e126fce80adf"
+        },
+        {
+          "id": "11",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 11 Constant 5 5 1.csv",
+          "size": 2640214,
+          "sha": "f55601c8eaa27c468c41c69c2125359e7b1361b8"
+        },
+        {
+          "id": "15",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Bottom/DOT 15 Constant 5 5 1.csv",
+          "size": 2616708,
+          "sha": "a4cb43c946ebffba764e33a39a2360a344c9c53e"
+        },
+        {
+          "id": "5",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 5 Constant 5 5 1.csv",
+          "size": 2653857,
+          "sha": "fc6bcf5777f0ab4d18127e704940e481ea458692"
+        },
+        {
+          "id": "7",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 7 Constant 5 5 1.csv",
+          "size": 2648764,
+          "sha": "31ea5de5f4713492f319786b1a40e26626313dbc"
+        },
+        {
+          "id": "8",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 8 Constant 5 5 1.csv",
+          "size": 2657617,
+          "sha": "46bb0e7fec615292bdb9c32fc28a63de96b37b05"
+        },
+        {
+          "id": "12",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Top/DOT 12 Constant 5 5 1.csv",
+          "size": 2649560,
+          "sha": "402b610ac5bf7968a56667bdcc4d3d54d562507d"
+        },
+        {
+          "id": "6",
+          "key": "Data/Table_Exp/Conf_MC1/DOTs/Ceiling/DOT 6 Constant 5 5 1.csv",
+          "size": 2659279,
+          "sha": "9963daa03407abd3ebe6eeb81e4378ebcba9da51"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Table_Exp/Conf_MC1/MEMSense3025/MEMSense 3025 Constant 5 5 1.csv",
+          "size": 4891239,
+          "sha": "d14ac705d339792c14f6ef35ff5bc9a7d114040c"
+        }
+      ]
+    },
+    "CN0": {
+      "conf": "1",
+      "scenario": "Bloom LM 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 9 Bloom LM 1.csv",
+          "size": 3119801,
+          "sha": "3bc741b299836543c8829d1f232d8d43a4a71b55"
+        },
+        {
+          "id": "10",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 10 Bloom LM 1.csv",
+          "size": 3175565,
+          "sha": "0373f133d109782b29831eb3e5222814db3b313c"
+        },
+        {
+          "id": "11",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 11 Bloom LM 1.csv",
+          "size": 3129006,
+          "sha": "f27965f8cdf821d282a59e0ef35532596ab27eaa"
+        },
+        {
+          "id": "15",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 15 Bloom LM 1.csv",
+          "size": 3118521,
+          "sha": "3679ba6725f371a5294be88e5749c8ae35a9e8bb"
+        },
+        {
+          "id": "5",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 5 Bloom LM 1.csv",
+          "size": 3165101,
+          "sha": "9bce333c4313d6ba8205b2601f2d4ddc18c921c7"
+        },
+        {
+          "id": "7",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 7 Bloom LM 1.csv",
+          "size": 3142376,
+          "sha": "f5207ef834a47c9cdf94b360660fd879a41e57e0"
+        },
+        {
+          "id": "8",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 8 Bloom LM 1.csv",
+          "size": 3158970,
+          "sha": "b5faee2c7ad71f7fa0b0b4db93f4e6abf60aefc2"
+        },
+        {
+          "id": "12",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 12 Bloom LM 1.csv",
+          "size": 3142421,
+          "sha": "038b41c3d81117e7dc05fa25b9999233b13d6d00"
+        },
+        {
+          "id": "6",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Ceiling/DOT 6 Bloom LM 1.csv",
+          "size": 3133881,
+          "sha": "981fe0247875188f53ed9405c6a6b031323212e3"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Car_Exp/Conf_1/MRU/MRU measurs Bloom LM 1.csv",
+          "size": 2107095,
+          "sha": "7c7a817c7123f471c65cfe4183de3872c01044b0"
+        }
+      ]
+    },
+    "CN1": {
+      "conf": "1",
+      "scenario": "MP Square 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 9 MP Square 1.csv",
+          "size": 3415342,
+          "sha": "17b2cf66872f6b7f95f379e15e931153d8fce32f"
+        },
+        {
+          "id": "10",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 10 MP Square 1.csv",
+          "size": 3461319,
+          "sha": "0a84e4fa8080cbc74d57f947e03aa8cfd33d73de"
+        },
+        {
+          "id": "11",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 11 MP Square 1.csv",
+          "size": 3423223,
+          "sha": "65e12ab412f7d1a8c17ab0de919e31b2c59ca448"
+        },
+        {
+          "id": "15",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Bottom/DOT 15 MP Square 1.csv",
+          "size": 3412935,
+          "sha": "d6d5db0fcccc6f223f95e6f09c717feee71fddc0"
+        },
+        {
+          "id": "5",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 5 MP Square 1.csv",
+          "size": 3459171,
+          "sha": "fe4b2517f0961fe0026a02255588beb0a1d7d071"
+        },
+        {
+          "id": "7",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 7 MP Square 1.csv",
+          "size": 3436500,
+          "sha": "c1c9ef0cd3bd95a0728a36d3e82c7ef84da2c64e"
+        },
+        {
+          "id": "8",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 8 MP Square 1.csv",
+          "size": 3459729,
+          "sha": "bdd8a7bd0aeb3d7b50dcc41c6dae1c2bb1546121"
+        },
+        {
+          "id": "12",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Top/DOT 12 MP Square 1.csv",
+          "size": 3429899,
+          "sha": "03050a03860a35f44fd2d239eb654fa3ce032d9e"
+        },
+        {
+          "id": "6",
+          "key": "Data/Car_Exp/Conf_1/DOTs/Ceiling/DOT 6 MP Square 1.csv",
+          "size": 3427672,
+          "sha": "d87190d3e465ba1ee73e72eb15f1f2ab585ebdaf"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/Car_Exp/Conf_1/MRU/MRU measurs MP Square 1.csv",
+          "size": 2308264,
+          "sha": "57daed34f9a3c38c8db2a764d40b73fb996accbb"
+        }
+      ]
+    },
+    "RN0": {
+      "conf": "1",
+      "scenario": "circle fast 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 9 circle fast 1.csv",
+          "size": 1240952,
+          "sha": "d576a5d603659aa3fd2f6acb89b9566005a5a83d"
+        },
+        {
+          "id": "10",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 10 circle fast 1.csv",
+          "size": 1268846,
+          "sha": "fb3927a2f9bd8ba771376a1c86e0111d1b5cd5bb"
+        },
+        {
+          "id": "11",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 11 circle fast 1.csv",
+          "size": 1251435,
+          "sha": "e9fd81ddc20dc602883ef830d074953c93062660"
+        },
+        {
+          "id": "15",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 15 circle fast 1.csv",
+          "size": 1238773,
+          "sha": "efc8a6e3d7ca777702a649e14e06ceeab55b7ac8"
+        },
+        {
+          "id": "5",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 5 circle fast 1.csv",
+          "size": 1265672,
+          "sha": "01588bd7e91117fbbaee67a82ec480248cf31ea9"
+        },
+        {
+          "id": "7",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 7 circle fast 1.csv",
+          "size": 1250701,
+          "sha": "19fb4c07dc652a41ab90973c799ee2a9da14ad99"
+        },
+        {
+          "id": "8",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 8 circle fast 1.csv",
+          "size": 1261381,
+          "sha": "1759c7ba26d9444e39451f779ee17b8ce0ea1fd3"
+        },
+        {
+          "id": "12",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 12 circle fast 1.csv",
+          "size": 1246959,
+          "sha": "7cc1136ca5f882059ee12c190e0304d00b00e5d3"
+        },
+        {
+          "id": "6",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Ceiling/DOT 6 circle fast 1.csv",
+          "size": 1253577,
+          "sha": "d29657f6cef52ff68d37eb1e5b5778681293ef4e"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/ROSBOT_Exp/Conf_1/MRU/MRU measurs circle fast 1.csv",
+          "size": 821569,
+          "sha": "565320f6d5824361c69c562cc5d866cbcdfeff5c"
+        }
+      ]
+    },
+    "RN1": {
+      "conf": "1",
+      "scenario": "rectangle fast 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 9 rectangle fast 1.csv",
+          "size": 1419461,
+          "sha": "34b977ed51bb462b3c928c946fd3c44cc3f45a4b"
+        },
+        {
+          "id": "10",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 10 rectangle fast 1.csv",
+          "size": 1449152,
+          "sha": "8f73a7bd5b093cbf80b0bf671a14d70b08f10633"
+        },
+        {
+          "id": "11",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 11 rectangle fast 1.csv",
+          "size": 1429230,
+          "sha": "41b6a38773a7b387f11ba937655d8ccce878ed33"
+        },
+        {
+          "id": "15",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 15 rectangle fast 1.csv",
+          "size": 1416719,
+          "sha": "0a425d49b33476c442d53339fcb3ab40144507b6"
+        },
+        {
+          "id": "5",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 5 rectangle fast 1.csv",
+          "size": 1446151,
+          "sha": "85b9b0630497c60ce13b71f5b7cad1d395710611"
+        },
+        {
+          "id": "7",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 7 rectangle fast 1.csv",
+          "size": 1429008,
+          "sha": "0d4310efe3741946a36ff11b0cce8016ac1bf592"
+        },
+        {
+          "id": "8",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 8 rectangle fast 1.csv",
+          "size": 1441970,
+          "sha": "b09832f6329b0d1090821d8aac32318010d4a725"
+        },
+        {
+          "id": "12",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 12 rectangle fast 1.csv",
+          "size": 1427023,
+          "sha": "dbca328b378e8a6b2b5c0dab7044a04a076ac3a5"
+        },
+        {
+          "id": "6",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Ceiling/DOT 6 rectangle fast 1.csv",
+          "size": 1433470,
+          "sha": "17b3d9a09dfe02f5ded5b8fd8b29a69e189614f8"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/ROSBOT_Exp/Conf_1/MRU/MRU measurs rectangle fast 1.csv",
+          "size": 918345,
+          "sha": "9856e484a4f6e9ad76fb41c0e843c8dfea34fa2a"
+        }
+      ]
+    },
+    "RN2": {
+      "conf": "1",
+      "scenario": "sine fast 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 9 sine fast 1.csv",
+          "size": 1223229,
+          "sha": "c3b3321aae69ca14d4dcad7d07831b52d2595a02"
+        },
+        {
+          "id": "10",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 10 sine fast 1.csv",
+          "size": 1250575,
+          "sha": "06c78184011496855b255cc09a93079f35180fa8"
+        },
+        {
+          "id": "11",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 11 sine fast 1.csv",
+          "size": 1233660,
+          "sha": "87718568613446c96fffb1d83ae3a4055fcc3a8f"
+        },
+        {
+          "id": "15",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 15 sine fast 1.csv",
+          "size": 1221057,
+          "sha": "7092794ede595baaa34979acf21d666ce24d87dd"
+        },
+        {
+          "id": "5",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 5 sine fast 1.csv",
+          "size": 1245391,
+          "sha": "dd60cd85f63e90487475a09b0e5d6b05e7e8e504"
+        },
+        {
+          "id": "7",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 7 sine fast 1.csv",
+          "size": 1233500,
+          "sha": "4adf5da8e896d3ebd22735abfec70c35eb73eca4"
+        },
+        {
+          "id": "8",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 8 sine fast 1.csv",
+          "size": 1244414,
+          "sha": "063aec9a95db81dadff89cc9fa62ed0ac7af6eee"
+        },
+        {
+          "id": "12",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 12 sine fast 1.csv",
+          "size": 1229382,
+          "sha": "4cdc6c608a533b12e8fad5cb4ff97222b8514d79"
+        },
+        {
+          "id": "6",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Ceiling/DOT 6 sine fast 1.csv",
+          "size": 1237455,
+          "sha": "503e4708de322a73345d7db01bcefb9ff0994091"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/ROSBOT_Exp/Conf_1/MRU/MRU measurs sine fast 1.csv",
+          "size": 799898,
+          "sha": "c69008fbe879e0f1cae6414434309b2513032adc"
+        }
+      ]
+    },
+    "RN3": {
+      "conf": "1",
+      "scenario": "circle medium 1",
+      "files": [
+        {
+          "id": "9",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 9 circle medium 1.csv",
+          "size": 1621068,
+          "sha": "b88987dea6016a2d9f10fa5793ed00f9396f8720"
+        },
+        {
+          "id": "10",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 10 circle medium 1.csv",
+          "size": 1655665,
+          "sha": "5659a392e7113e1bea27b9e82d2f2cc0ddf3c1fd"
+        },
+        {
+          "id": "11",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 11 circle medium 1.csv",
+          "size": 1632922,
+          "sha": "19d90605b8d6d658fece8090d4d4099413c9007e"
+        },
+        {
+          "id": "15",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Bottom/DOT 15 circle medium 1.csv",
+          "size": 1617659,
+          "sha": "9665946507498d7acd31d656a1f53f42f20be5c3"
+        },
+        {
+          "id": "5",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 5 circle medium 1.csv",
+          "size": 1651824,
+          "sha": "f2ecdcf1e1159815d9a7548c192251382a35e192"
+        },
+        {
+          "id": "7",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 7 circle medium 1.csv",
+          "size": 1631433,
+          "sha": "728540c22adf588e33b04976d94cfbe3845cf586"
+        },
+        {
+          "id": "8",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 8 circle medium 1.csv",
+          "size": 1645554,
+          "sha": "f292e96d717f489023bdfd4a162a0df24ed25835"
+        },
+        {
+          "id": "12",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Top/DOT 12 circle medium 1.csv",
+          "size": 1629474,
+          "sha": "f50151cf140c99a33ac1cdc49957e7e13c990f4b"
+        },
+        {
+          "id": "6",
+          "key": "Data/ROSBOT_Exp/Conf_1/DOTs/Ceiling/DOT 6 circle medium 1.csv",
+          "size": 1637455,
+          "sha": "5b12c4e3e21a2b4f49fb72c44d6b58e0a521025a"
+        },
+        {
+          "id": "MRU",
+          "key": "Data/ROSBOT_Exp/Conf_1/MRU/MRU measurs circle medium 1.csv",
+          "size": 1084086,
+          "sha": "a7ce25cff07381bc11e3aa2bb3547d53448c9299"
+        }
+      ]
+    }
+  }
+}

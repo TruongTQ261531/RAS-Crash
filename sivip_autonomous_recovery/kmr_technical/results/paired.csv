@@ -1,0 +1,13 @@
+first,second,metric,first_only,second_only,p_exact
+Gated_B2,M1,correct,24,7,0.003326892852783203
+Gated_B2,M1,error,1,0,1.0
+Gated_B2,M1,accepted,25,7,0.0021024015732109547
+M1,Dual,correct,0,68,6.776263578034403e-21
+M1,Dual,error,0,0,1.0
+M1,Dual,accepted,0,68,6.776263578034403e-21
+B2_pre,Gated_B2,correct,972,0,5.010420900022432e-293
+B2_pre,Gated_B2,error,113,0,1.925929944387236e-34
+B2_pre,Gated_B2,accepted,1085,0,0.0
+M1_pre,M1,correct,916,0,3.610388751729659e-276
+M1_pre,M1,error,7,0,0.015625
+M1_pre,M1,accepted,923,0,2.8206162122887962e-278
