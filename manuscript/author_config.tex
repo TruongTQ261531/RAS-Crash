@@ -1,0 +1,20 @@
+% One author block for both documents and both journal layouts.
+\newif\ifreviewblind
+\reviewblindfalse
+\newcommand{\CorrespondingEmail}{tranminhtruong271105@gmail.com}
+\ifreviewblind
+  \newcommand{\PaperAuthors}{\author{\fnm{Anonymous} \sur{author}}}
+\else
+  \newcommand{\PaperAuthors}{%
+    \author*{\sur{Tong} \fnm{Quang Truong}}\email{\CorrespondingEmail}%
+    \affil{\orgname{FPT University}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}}}
+\fi
+\newcommand{\Funding}{No funding was received for conducting this study.}
+\newcommand{\Interests}{The authors have no competing interests to declare that are relevant to the content of this article.}
+\newcommand{\Contributions}{\ifreviewblind The sole author\else Tong Quang Truong\fi: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing -- original draft, Writing -- review \& editing.}
+\newcommand{\Ethics}{Not applicable. This study is a secondary analysis of publicly available instrument recordings and synthetic simulations; no human or animal participants were involved.}
+\newcommand{\DataAccess}{The MAGF-ID dataset is publicly available on Figshare under the CC BY 4.0 license~\cite{figshare}. The MIMU4444 recordings are accessed directly from the public calibration repository of Carlsson et al.~\cite{carl} (revision 2f2a8b1), whose software and documentation are distributed under the MIT license; raw third-party recordings are not redistributed in our release and are retrieved directly from the original repositories subject to their respective terms. This release provides deterministic fetch scripts, processing protocols, and SHA-256 verification checksums.}
+\newcommand{\CodeAccess}{The standalone codebase, locked protocols, fetch scripts, and offline verification bundle are included with this submission for peer review and will be archived publicly with a persistent DOI upon publication.}
+\newcommand{\ToolName}{OpenAI Codex}
+\newcommand{\ToolHistory}{\ToolName{} (December 2026)}
+\newcommand{\Verification}{The author independently verified all derivations, code, numerical results, and citations and takes full responsibility for the content.}

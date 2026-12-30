@@ -1,0 +1,45 @@
+{
+  "config": {
+    "angle_deg": 2,
+    "comparison": "MAGF raw convention index 17 (hypothesis only), board 0. Correct iff whole orbit matches 24/24 or 4/4, abstentions count against accuracy. Equivalent score permutation. Two-sided CP 95% by recording, stratify platform/configuration. One PCB. Prior exposed IDs marked separately.",
+    "filter": "rest means; zero-phase order 4 lowpass 4 Hz; trim separate rest edges 0.25 s for .999 quantile; power >16x rest at own winner",
+    "geometry": "C2 external lengths for simulation, sensor-origin lengths for real data. MC1 uses C1. Board uses source IMU positions and 20-pose calibration.",
+    "methods": [
+      "GB2",
+      "GLocLS",
+      "GSpec",
+      "B3_g",
+      "M1",
+      "M1_aniso",
+      "Dual",
+      "Dual_P2"
+    ],
+    "min_samples": 10,
+    "p2": "abstain even on M1 unless 10 lower-face instantaneous normalized spatial second singular values exceed own static .999 plus 4-sensor leakage",
+    "protocol": "all available ground and turntable records; no outcome exclusions; group by platform/configuration/scenario, require all 8 corner DOTs, finite nonduplicated increasing unwrapped samples, gaps <=250 ms; linear interpolation from second timestamp on common 8333us grid; require common coverage of 2-10 s presumed standstill relative to DOT10 and through 24 s; no clock rescue; motion from 10 s; log all failures. No verified stationary label assumed.",
+    "rates": "TT secondary analysis only, historical synchronized six, fixed lags, two initial signs and integrated skew mismatch; no gyro feedback into registration.",
+    "ratio": 1.5,
+    "sim": "76f32dfeb15f1465ab2f1192fa2b791b3cf00e0cffa2c498da3a0c12c1b92f98",
+    "sources": "Figshare 26927089 v1 or official GitHub 4db09264c293d72406af65f0851509bd34dc2f2e if unavailable; board 2f2a8b1",
+    "veto": "10 active exceed rest + sqrt8 * 2 sin(1 degree) * norm(dynamic mean); score all above rest; common support"
+  },
+  "files": {
+    "experiments/rate_tools/solver.py": "4a36a7b67d1f0b468ca1b92f4405c7b53dd8cae5d1b867617d719de75b5dca0c",
+    "experiments/rate_tools/spatial.py": "585ecfd2aa0a4aa8b289f5f6375d01f4fcac85624d8f68941be8d53a8f6397ac",
+    "experiments/rate_tools/temporal.py": "119619e36f7cf0d33f9e69b15221539f1a3b50596900cc20a194e2baf8b0fff0",
+    "experiments/record.py": "b7a3ee6cb38dbdf3e4aae0f9063962f4edc4b21970223d4fb21c4b2efdebcb2a",
+    "experiments/run_magfid_full115.py": "bdd06374fc130672856c28f2d7f60eae0cb7536f8bdc15148b247cde5dcb8d90",
+    "experiments/run_mimu4444_aniso.py": "fe809db1c9099cebafff3129fb83d57836fdcdd8b927eaeb077a5c40a6ad6806",
+    "manifests/board.sha256": "0c774c164223e8420ed33400ad562e7b02e76f740928582586efbbe781688efd",
+    "manifests/exposed.json": "02a59e3d38498c144684688c215c33f210e1eba29765d6e817458e860080ffd1",
+    "manifests/tt_sync.csv": "341f4bc055ecd736653057c7b43dd422a73ba938489545fdcd3ae0e95e495f35",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/baselines.py": "5e0d077926f82131a9320440ee4fdf3a3986d8b40747f8b93fec871a0abd1637",
+    "src/gates.py": "e438e13a96ab3d85769474c366449aa3a79bac888ffcfa837769b1792fbcbf89",
+    "src/geometry.py": "3e9a903dda57cc613f628369ab71790f49907b4ebc7bea03d6cfec548ea1a2a9",
+    "src/projections.py": "293945763408182c9cea542952b7a136dc4952144a8110d20c1d5e73d90a264a",
+    "src/rates.py": "d3c575927f9337840317f3812042fc6505e20244f4151d352338b14e9fe1e91f",
+    "src/selectors.py": "80a9b879bf76e5b1dd63daf02f85435320c289833bf3c740e80aa76d8b7f70e5"
+  },
+  "time_utc": "2026-12-29T19:37:01.130628+00:00"
+}

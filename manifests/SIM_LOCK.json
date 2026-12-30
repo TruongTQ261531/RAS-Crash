@@ -1,0 +1,32 @@
+{
+  "config": {
+    "primary": "all methods, FAR over attempts, risk over accepts, wrong includes any release on translation",
+    "seeds": {
+      "coherent": 17269543,
+      "independent": 90831257,
+      "jitter": 60482913,
+      "joint": 71382651,
+      "standard": 37841219,
+      "tilt": 48169273
+    },
+    "thresholds": [
+      2,
+      1.5,
+      10
+    ]
+  },
+  "files": {
+    "experiments/lock.py": "c58ba60bfd79aac9f9f67eec4f69506cc9999fe5984e8e0c3af0a2ae961c0d29",
+    "experiments/run_sim_fair_sota.py": "7b0a400b3ddf2bfcfa79686a267a0f6552706c2c7780ad8729f0ccb436fd0299",
+    "experiments/run_sim_stress.py": "d3775e288387c2b6c19a8bf186fd9e99e6ea158e17a16bd14f4b3a13e12a016d",
+    "experiments/simulation.py": "22413645d8e5a49edce9200b0b24e56b895d22ea92ceb36480aabde2e17c8625",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/baselines.py": "5e0d077926f82131a9320440ee4fdf3a3986d8b40747f8b93fec871a0abd1637",
+    "src/gates.py": "e438e13a96ab3d85769474c366449aa3a79bac888ffcfa837769b1792fbcbf89",
+    "src/geometry.py": "3e9a903dda57cc613f628369ab71790f49907b4ebc7bea03d6cfec548ea1a2a9",
+    "src/projections.py": "293945763408182c9cea542952b7a136dc4952144a8110d20c1d5e73d90a264a",
+    "src/rates.py": "d3c575927f9337840317f3812042fc6505e20244f4151d352338b14e9fe1e91f",
+    "src/selectors.py": "80a9b879bf76e5b1dd63daf02f85435320c289833bf3c740e80aa76d8b7f70e5"
+  },
+  "time_utc": "2026-12-29T19:36:00.431579+00:00"
+}

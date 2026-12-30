@@ -1,0 +1,46 @@
+key,doi,source,title,first_author,year,status
+mag,10.1038/s41597-024-03917-6,https://api.crossref.org/works/10.1038/s41597-024-03917-6,Multiple and Gyro-Free Inertial Datasets,Yampolsky,2024,MATCH
+smimu,10.1109/TIM.2026.3676210,https://api.crossref.org/works/10.1109/TIM.2026.3676210,Attitude and Heading Estimation in Symmetrical Inertial Arrays,Libero,2026,MATCH
+skog,10.1109/tsp.2016.2560136,https://api.crossref.org/works/10.1109/tsp.2016.2560136,"Inertial Sensor Arrays, Maximum Likelihood, and Cramér–Rao Bound",Skog,2016,MATCH
+naa,10.1109/jsen.2021.3107470,https://api.crossref.org/works/10.1109/jsen.2021.3107470,Angular Velocity Estimation Using Non-Coplanar Accelerometer Array,Maynard,2021,MATCH
+unc,10.1109/jsen.2021.3090273,https://api.crossref.org/works/10.1109/jsen.2021.3090273,Quantifying the Uncertainty of the Relative Geometry in Inertial Sensors Arrays,Carlsson,2021,MATCH
+unlab,10.1109/tit.2018.2809002,https://api.crossref.org/works/10.1109/tit.2018.2809002,Unlabeled Sensing With Random Linear Measurements,Unnikrishnan,2018,MATCH
+field,10.1016/j.jmps.2020.104014,https://api.crossref.org/works/10.1016/j.jmps.2020.104014,"An accelerometer-only algorithm for determining the acceleration field of a rigid body, with application in studying the mechanics of mild traumatic brain injury",Rahaman,2020,MATCH
+lu,10.1088/1361-6501/ae131d,https://api.crossref.org/works/10.1088/1361-6501/ae131d,An innovative high-precision gyroscope-free strapdown inertial navigation scheme,Lu,2025,MATCH
+carl,10.1109/jsen.2021.3050010,https://api.crossref.org/works/10.1109/jsen.2021.3050010,Self-Calibration of Inertial Sensor Arrays,Carlsson,2021,MATCH
+chang,10.1088/1361-6501/adc9cf,https://api.crossref.org/works/10.1088/1361-6501/adc9cf,General measurement model of distributed accelerometers for inertial navigation,Chang,2025,MATCH
+pan,10.1109/tit.2017.2776217,https://api.crossref.org/works/10.1109/tit.2017.2776217,Linear Regression With Shuffled Data: Statistical and Computational Limits of Permutation Recovery,Pananjady,2018,MATCH
+slaw,10.1214/18-ejs1498,https://api.crossref.org/works/10.1214/18-ejs1498,Linear regression with sparsely permuted data,Slawski,2019,MATCH
+koka,10.1016/j.sigpro.2024.109579,https://api.crossref.org/works/10.1016/j.sigpro.2024.109579,Shuffled multi-channel sparse signal recovery,Koka,2024,MATCH
+distill,10.1109/lsp.2026.3674623,https://api.crossref.org/works/10.1109/lsp.2026.3674623,IMUDistill: Knowledge Transfer for Enhancing Low Precision IMU Performance,Mishra,2026,MATCH
+micro,10.3390/mi15030346,https://api.crossref.org/works/10.3390/mi15030346,Attitude Algorithm of Gyroscope-Free Strapdown Inertial Navigation System Using Kalman Filter,Jiang,2024,MATCH
+nie,10.1016/j.measurement.2025.119426,https://api.crossref.org/works/10.1016/j.measurement.2025.119426,Design and evaluation of a 6-DOF vibration measurement device based on four triaxial accelerometers,Nie,2026,MATCH
+hoff,10.1215/s0012-7094-53-02004-3,https://api.crossref.org/works/10.1215/s0012-7094-53-02004-3,The variation of the spectrum of a normal matrix,Hoffman,1953,MATCH
+peng,10.1109/lsp.2020.3019693,https://api.crossref.org/works/10.1109/lsp.2020.3019693,Linear Regression Without Correspondences via Concave Minimization,Peng,2020,MATCH
+toepl,10.1109/icassp55912.2026.11462693,https://api.crossref.org/works/10.1109/icassp55912.2026.11462693,Toeplitz Unlabeled Sensing,Hong,2026,MATCH
+cross,10.1109/icassp49660.2025.10888212,https://api.crossref.org/works/10.1109/icassp49660.2025.10888212,Cross-Channel Unlabeled Sensing over a Union of Signal Subspaces,Koka,2025,MATCH
+spectral,10.1109/tsp.2025.3590466,https://api.crossref.org/works/10.1109/tsp.2025.3590466,Shuffled Linear Regression via Spectral Matching,Liu,2025,MATCH
+detect,10.1109/tit.2026.3659093,https://api.crossref.org/works/10.1109/tit.2026.3659093,A Computational Transition for Detecting Multivariate Shuffled Linear Regression by Low-Degree Polynomials,Li,2026,MATCH
+tune,10.1109/icra55743.2025.11127527,https://api.crossref.org/works/10.1109/icra55743.2025.11127527,Tunable Virtual IMU Frame by Weighted Averaging of Multiple Non-Collocated IMUs,Gao,2025,MATCH
+gauge,10.1109/tim.2026.3738213,https://api.crossref.org/works/10.1109/tim.2026.3738213,Gauge Freedom Optimization for Truncation Error Reduction in Inertial Navigation,Libero,2026,MATCH
+liang,10.1016/j.jsc.2025.102542,https://api.crossref.org/works/10.1016/j.jsc.2025.102542,A field-theoretic view of unlabeled sensing,Liang,2026,MATCH
+yang,10.1177/02783649241245726,https://api.crossref.org/works/10.1177/02783649241245726,"Multi-visual-inertial system: Analysis, calibration, and estimation",Yang,2024,MATCH
+yangchen,10.1109/jsen.2021.3054381,https://api.crossref.org/works/10.1109/jsen.2021.3054381,Gyro-Free Inertial Measurement Unit With Unfettered Accelerometer Array Distribution and for the Object With Position Change in Center of Gravity,Yang,2021,MATCH
+de,10.1109/jsen.2025.3536806,https://api.crossref.org/works/10.1109/jsen.2025.3536806,Multi-IMU System for Robust Inertial Navigation: Kalman Filters and Differential Evolution-Based Fault Detection and Isolation,Mounier,2025,MATCH
+icml,,https://proceedings.mlr.press/v139/peng21a.html,Homomorphic Sensing: Sparsity and Noise,Peng,2021,MATCH
+upca,,https://jmlr.org/papers/v25/22-0816.html,Unlabeled Principal Component Analysis and Matrix Completion,Yao,2024,MATCH
+schopp,10.1109/tim.2016.2549758,https://api.crossref.org/works/10.1109/tim.2016.2549758,Self-Calibration of Accelerometer Arrays,Schopp,2016,MATCH
+diverse,10.1109/tit.2021.3127072,https://api.crossref.org/works/10.1109/tit.2021.3127072,The Benefits of Diversity: Permutation Recovery in Unlabeled Sensing From Multiple Measurement Vectors,Zhang,2022,MATCH
+local,10.1109/ojsp.2021.3083479,https://api.crossref.org/works/10.1109/ojsp.2021.3083479,R-Local Unlabeled Sensing: A Novel Graph Matching Approach for Multiview Unlabeled Sensing Under Local Permutations,Abbasi,2021,MATCH
+mmv,10.1109/tsp.2025.3575919,https://api.crossref.org/works/10.1109/tsp.2025.3575919,Unlabeled Compressed Sensing From Multiple Measurement Vectors,Akrout,2025,MATCH
+lee,10.1109/lra.2022.3143290,https://api.crossref.org/works/10.1109/lra.2022.3143290,Extrinsic Calibration of Multiple Inertial Sensors From Arbitrary Trajectories,Lee,2022,MATCH
+chen,10.2514/3.21195,https://api.crossref.org/works/10.2514/3.21195,Gyroscope free strapdown inertial measurement unit by six linear accelerometers,Chen,1994,MATCH
+tan,10.1109/tim.2005.858129,https://api.crossref.org/works/10.1109/tim.2005.858129,Design of Accelerometer-Based Inertial Navigation Systems,C.-W. Tan,2005,MATCH
+zou,10.1115/1.4039435,https://api.crossref.org/works/10.1115/1.4039435,An Algorithm for Rigid-Body Angular Velocity and Attitude Estimation Based on Isotropic Accelerometer Strapdowns,Zou,2018,MATCH
+yu,10.1109/icra48891.2023.10161187,https://api.crossref.org/works/10.1109/icra48891.2023.10161187,Fast Extrinsic Calibration for Multiple Inertial Measurement Units in Visual-Inertial System,Yu,2023,MATCH
+abbasi,10.1016/j.sigpro.2025.109927,https://api.crossref.org/works/10.1016/j.sigpro.2025.109927,Alternating minimization algorithm for unlabeled sensing and linked linear regression,Abbasi,2025,MATCH
+vaswani,10.1109/lsp.2025.3644669,https://api.crossref.org/works/10.1109/lsp.2025.3644669,Locally Shuffled Low Rank Column-Wise Sensing,Abbasi,2026,MATCH
+ota,,https://arxiv.org/abs/2601.14872,Finite-Sample Inference for Sparsely Permuted Linear Regression,Ota,2026,MATCH
+gong,,https://arxiv.org/abs/2611.29186,The broken-sample problem revisited II: Detecting hidden linear dependencies,Gong,2026,MATCH
+uav,10.1109/ISS58390.2023.10361917,https://api.crossref.org/works/10.1109/ISS58390.2023.10361917,Quadrotor Dead Reckoning with Multiple Inertial Sensors,Hurwitz,2023,MATCH
+figshare,10.6084/m9.figshare.26927089.v1,https://api.datacite.org/dois/10.6084/m9.figshare.26927089.v1,Multiple and Gyro-Free Inertial Datasets,Yampolsky,2024,MATCH

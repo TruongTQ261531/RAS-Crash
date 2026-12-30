@@ -1,0 +1,48 @@
+{
+  "toepl": {
+    "source": "https://api.crossref.org/works/10.1109/icassp55912.2026.11462693",
+    "sha256": "46fd80c5bcbfb81832ebcfa3639a7cb9b2c2d9a1395e43a364aeaef63c5a4ccc",
+    "doi": "10.1109/icassp55912.2026.11462693",
+    "title": "Toeplitz Unlabeled Sensing",
+    "authors": [
+      [
+        "Xin",
+        "Hong"
+      ],
+      [
+        "Manolis C.",
+        "Tsakiris"
+      ]
+    ],
+    "issued": [
+      2026,
+      5,
+      3
+    ],
+    "pages": "31-35",
+    "venue": "ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+    "volume": null
+  },
+  "vaswani": {
+    "source": "https://api.crossref.org/works/10.1109/LSP.2025.3644669",
+    "sha256": "45b1fde23719ed36e2995342bbce02f1433c675723d9cd5551e37e3b05ec35a2",
+    "doi": "10.1109/lsp.2025.3644669",
+    "title": "Locally Shuffled Low Rank Column-Wise Sensing",
+    "authors": [
+      [
+        "Ahmed Ali",
+        "Abbasi"
+      ],
+      [
+        "Namrata",
+        "Vaswani"
+      ]
+    ],
+    "issued": [
+      2026
+    ],
+    "pages": "446-450",
+    "venue": "IEEE Signal Processing Letters",
+    "volume": "33"
+  }
+}

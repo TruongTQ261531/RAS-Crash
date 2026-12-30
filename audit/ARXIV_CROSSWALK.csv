@@ -1,0 +1,8 @@
+key,version,title,api_doi,note
+gauge,2606.17202v1,Gauge Freedom Optimization for Truncation Error Reduction in Inertial Navigation,,title match
+gong,2611.29186v1,The broken-sample problem revisited II: Detecting hidden linear dependencies,,title match
+ota,2601.14872v3,Finite-Sample Inference for Sparsely Permuted Linear Regression,,title match
+smimu,2510.08161v1,Attitude and Heading Estimation in Symmetrical Inertial Arrays,10.1109/TIM.2026.3676210,title match
+toepl,2502.12778v2,Toeplitz Unlabeled Sensing: Algebraic Theory,,title differs; bibliographic relationship unconfirmed
+uav,2310.13452v2,Quadrotor Dead Reckoning with Multiple Inertial Sensors,10.1109/ISS58390.2023.10361917,title match
+vaswani,2509.09820v1,Locally Permuted Low Rank Column-wise Sensing,,title differs; bibliographic relationship unconfirmed

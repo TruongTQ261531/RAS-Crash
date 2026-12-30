@@ -1,0 +1,90 @@
+\pdftrailerid{}\pdfinfoomitdate=1
+\RequirePackage{fix-cm}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\geometry{reset,a4paper,margin=23mm,headheight=16pt}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\acc}{\mathrm{m\,s^{-2}}}
+\IfFileExists{author_config.tex}{\input{author_config}}{\input{../manuscript/author_config}}
+\raggedbottom
+\hypersetup{bookmarksdepth=2}
+\begin{document}
+\title[Supplementary material]{Supplementary material: corner assignment in gyro-free arrays}
+\PaperAuthors
+\maketitle
+\section*{S1. Algebra and failure witnesses}
+Write $B$ for the four horizontal sign pairs in the article and $C=B_\pi D$. A direct measure of failure to fit the nominal horizontal subspace is
+\[
+ N_F=\frac{\|(I-BB^\top/4)C\|_F^2}{\|C\|_F^2}.
+\]
+A balanced sign column of length four belongs, up to sign, to one of three mutually orthogonal contrasts. Two are the columns of $B$. The remaining one is their elementwise product. The permuted pair selects two different contrasts. Eight signed orders use both original columns. Eight replace only the first with the third and eight replace only the second. Their residual fractions are respectively $0$, $X^2/(X^2+Y^2)$ and $Y^2/(X^2+Y^2)$. This split concerns geometry. A motion field may annihilate the replaced direction.
+
+\paragraph{Four boundaries.}
+(i) At $X=1$, $Y=2$, $\omega_z=1$, $h=2$, the negative quarter-turn has symmetric eigenvalues approximately $-4.1771$ and $-0.8229$. A single sign can leave it admissible.
+(ii) At unit steady yaw on a square, both quarter-turns have zero symmetric block.
+(iii) On a square at $\omega=(1,1,0)$ and zero angular acceleration, reflection about the negative diagonal leaves eigenvalues $-2,0$. The permutation is $(2,1,0,3)$ in cyclic order $--,+-,++,-+$ and $(0,1,3,2)$ in the article order. Reflections across the $y$ and $x$ axes can also survive respectively for pure $x$ and $y$ rates because each flips a zero horizontal column.
+(iv) For pure pitch the $y$ column of the full field vanishes even at nonzero $\alpha_y$. Lower indices sharing $x$ can be swapped independently. In article order the exact zero-cost set for B2, M1 and B3 at the tested pitch samples is
+\[
+ \{(0,1,2,3),(0,2,1,3),(3,1,2,0),(3,2,1,0)\}.
+\]
+Agreement of the winners cannot resolve this symmetry. The acceleration due to distinct locations may be nonzero in the surviving direction.
+
+\paragraph{Numerical checks.}
+The symbolic enumeration and numerical witnesses are in the algebra audit. On 300 seeded symmetric Gaussian matrices the maximum relative objective discrepancy against three-start BFGS was $3.79\times10^{-15}$. The largest Frobenius discrepancy from realizing 300 clipped planar blocks in three dimensions was $9.43\times10^{-16}$ or less. The numerical optimizer is a cross-check of the closed form.
+
+\paragraph{Translation scale.}
+At $2^\circ$, $2\sqrt8\sin(1^\circ)=0.098726$ to six decimals. With $\omega_z=0.4\,\mathrm{rad\,s^{-1}}$, $\alpha_z=0.8\,\mathrm{rad\,s^{-2}}$ and an illustrative horizontal radius of 0.184 m, contrast is $0.184\sqrt{0.8^2+0.4^4}=0.1501\,\acc$. At horizontal acceleration $1.5\,\acc$, the one-sensor allowance is $0.05236\,\acc$. Retaining orthogonal gravity $9.80665\,\acc$ raises it to $0.34628\,\acc$. The respective margins are 2.87 and 0.43. This calculation uses the stipulated radius, distinct from the half-diagonal inferred from box dimensions.
+\clearpage
+
+\section*{S2. Geometry and experimental design}
+The nonzero eigenvalues of $RR^\top$ equal those of $R^\top R$. Denote the ordered positive values by $l_i$. Report $\min_i(l_i-l_{i+1})/l_1$. At C3 box dimensions the first gap is $1-(32.7/33.2)^2$. The dataset paper distinguishes external dimensions from sensor-axis origins. For C2 and C3 subtract $(1.5,1.8,0.5)$ cm from the three full box lengths. The C1 dimensions already refer to origins. Use C1 geometry for MC1.
+\input{spectra}
+\paragraph{What a small gap implies.}
+In a two-axis eigenbasis add off-diagonal perturbation $\epsilon$. The diagonalizing rotation obeys $|\tan(2\phi)|=2|\epsilon|/|l_i-l_j|$. Thus individual eigenvectors can rotate strongly at a small gap, and at equality the basis is arbitrary. This argument concerns individual modes. In GSpec a rotation within the leading subspace is absorbed by Procrustes. With leading orthonormal frames $U,V_\pi$, its squared loss is $6-2\|V_\pi^\top U\|_*$. The rank-three boundary and actual excitation matter. The measured Gram depends on the field covariance as well as geometry. The C3 gap alone cannot prove empirical failure of either spectral rule.
+
+\paragraph{Spectral matching.}
+For distinct half-lengths and isotropic latent covariance, the positive Gram modes are the normalized sign columns of $R$. Elementwise absolute values are all $1/\sqrt8$, hence every assignment ties. General field covariance can rotate the modes. For pure yaw the third observed mode can be noise. Using two horizontal modes removes that nuisance but their span still survives every common quarter-turn. A rank-two joint search therefore also ties.
+
+\paragraph{Frozen nominal grid.}
+Simulations use C2 box lengths $(0.247,0.350,0.165)$ m, isotropic noise SD $0.00912\,\acc$, 40 Hz, two seconds of rest and four seconds of motion. At each rate scale, three mounting angles $0,1,2$ degrees cross 1,080 draws. Each draw cycles through lower assignments and offsets of $0,1.5,3$ mm. Axis rates are scaled squared sinusoids at independent frequencies in $[0.45,1.6]$ Hz with signed amplitude factors $(0.45,0.55,1)$. The derivatives enter the rigid field analytically. The joint grid uses scale 0.8, no offset, 800 draws at each angle and four equally represented rotations. Perturbation directions are uniform on the sphere.
+\input{amplitude}
+
+The locked simulation seeds are 37841219 for the standard grid, 71382651 for joint rotations, 48169273 for tilt, 60482913 for delay, 90831257 for independent flex and 17269543 for coherent flex. Draw indices repeat across matched levels.
+\clearpage
+
+\section*{S3. Misalignment and timing}
+\paragraph{Tilt.}
+The same 480 random draws at six angles cover each of three disturbances. Half the trials per cell use independent mounting axes. The other half rotate about vertical with opposite signs on the two sides. Level translation and a held $10^\circ$ tilt after an omitted transition have no rotational contrast. Continuous pitch follows $10^\circ\sin^2(\pi t/2)$ for $0\le t<4$ s. Position, angular velocity, angular acceleration and gravity projection share that phase. For pitch the nominal assignment is recorded even though the ideal signal cannot identify all labels. A chance hit counts as a correct release. The decision rule receives no motion labels.
+
+\paragraph{Scale of the planar test.}
+For a pure yaw example at the $0.04\,\mathrm{rad\,s^{-1}}$ tier, the peak yaw acceleration at 1.6 Hz is $0.402\,\mathrm{rad\,s^{-2}}$. The weaker normalized face contrast is about $2X|\alpha_z|=0.099\,\acc$ for $2X=0.247$ m. A $10^\circ$ pitch changes gravity by $2g\sin(5^\circ)$, giving a four-sensor allowance of $4\sin(1^\circ)\,2g\sin(5^\circ)=0.119\,\acc$ at the mounting cap. These scales overlap. The multi-axis trials include additional common accelerations, so this comparison alone cannot attribute each abstention.
+
+\paragraph{Delay stress.}
+For spread $d$ each triad receives an independent time shift uniform on $[-d/2,d/2]$ held fixed for that trial, with $1.5^\circ$ mounting error. Sampling the analytic signals at these times avoids interpolation artifacts. The turning motion has vertical rate $0.4\sin^2(2t)\,\mathrm{rad\,s^{-1}}$. This tests bounded inter-device offsets relevant to Bluetooth synchronization. Packet loss, clock drift and rapidly varying jitter require different measurements.
+\input{ble}
+\paragraph{Statistical units.}
+The release ratio is the second smallest cost divided by the smallest. A ratio of one is assigned on a tie. For false releases the two-sided Fisher table contrasts errors with all other attempts in each method. With matched trials the exact two-sided binomial test on discordant pairs is a useful additional description. For M1 versus GB2 on the standard grid it gives $p=0.0625$ for errors. These values are exploratory, without multiplicity correction or an equivalence margin.
+
+For recording matches let $k$ of $n$ recordings pass every required relabelling. Write $B_q(a,b)$ for the beta quantile. The two-sided exact bounds are $B_{.025}(k,n-k+1)$ and $B_{.975}(k+1,n-k)$, with boundary values zero at $k=0$ and one at $k=n$, respectively. Reuse of hardware and routes limits the independent-binomial interpretation. The per-stratum file includes raw, lower and joint counts for all eight gated rules. No hardware-level interval is inferred from repeated measurements of the same board.
+\clearpage
+
+\section*{S4. Weak turns and recording provenance}
+For weak turns the yaw-rate amplitude is uniform on $[0.08,0.24]\,\mathrm{rad\,s^{-1}}$ and the rate is proportional to $\sin^2(kt)$ with $k$ uniform on $[1.2,2.4]\,\mathrm{s^{-1}}$. The upper triads receive additional sinusoids at frequencies uniform on $[1,4]$ Hz with random phase and peak equal to $\sqrt{2}$ times nominal RMS. Coherent forcing shares a vector across the upper face. Independent forcing varies it by sensor. These proxies test departures from rigidity. They are not estimates of the physical vibration on CH4.
+\input{flex}
+\paragraph{MAGF-ID.}
+Use bottom DOTs 9, 10, 11, 15 and top DOTs 5, 7, 8, 12. Sensor 6 is not a substitute under the frozen mapping. Unwrap microsecond timestamps modulo $2^{32}$ around the first DOT 9 timestamp. Require finite acceleration, increasing time and no gap above 250 ms. Linearly interpolate from the second sample on the common grid at 8,333 microseconds. Clock overlap must cover the presumed rest window $[2,10)$ s relative to DOT 10 and extend through 24 s. Availability does not prove standstill. No end matching or lag rescue was allowed. Score from 10 s. Across 26 turntable records the common grid covers approximately 1.20 hours of simultaneous samples. Sensor-hours and elapsed time are different quantities.
+
+\paragraph{Controlled labels.}
+Undo the hypothesized cycle for MAGF-ID or retain identity for the board. Compose this order with each lower permutation or common rotation. Permuting streams also permutes the candidate costs, leaving the winning margin and support unchanged. Accordingly the replay enumerates the orbit of each computed decision. It represents one measurement per recording. The joint group contains four rotations of the dihedral group, excluding reflections.
+
+\paragraph{Thin-board noise.}
+Write $w=(8X^2,8X^2,8Z^2)$ and $\kappa=w_1/w_3$. Independent, equal-variance errors give symmetric gradient noise $N$ with diagonal variances $\sigma^2/w_i$ and off-diagonal variances $\sigma^2(w_i^{-1}+w_j^{-1})/4$. Summing before projection gives
+\[
+ \mathbb E\,w_3\|N\|_F^2=(2+4/\kappa)\sigma^2,\qquad
+ \mathbb E\|R N^\top\|_F^2=(5+\kappa/2+1/(2\kappa))\sigma^2 .
+\]
+The coefficients are 2.045 and 49.657. For 50,000 Gaussian draws at zero motion (seed 20261230), adding the exact affine mean $3(8-4)\sigma^2$ to the projected penalties gave $13.523$ and $64.880$ in units of $\sigma^2$. The estimated factor was 4.798 (Monte Carlo SE 0.014). This diagnostic does not predict the signal-dependent ratio on a particular recording.
+
+\paragraph{Board and sign replay.}
+At 62.5 Hz fit an affine triad transform to a common reference from 20 static poses, then center on the first pose. For the historical turntable sign check use the previously synchronized six records and their stored lags. TT4 and TT5 lacked synchronization evidence. Fit a robust spatial field, initialize a banded Huber fit from both signs of a smoothed trajectory, and choose between converged fits by integrated-skew mismatch over 60, 240 and 960 samples. Only after selection compare with the MEMSense gyroscope. A choice of initialization does not establish global convergence.
+\end{document}

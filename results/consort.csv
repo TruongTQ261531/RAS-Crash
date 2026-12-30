@@ -1,0 +1,142 @@
+key,platform,config,scenario,exposed,reason,ms,rss_kib,n
+R100,Car,C1,bloom double lm 1,0,included,3519.546027,136832.0,26521.0
+R101,Car,C1,bloom double lm 2,0,included,2620.947315,131804.0,21124.0
+R102,Car,C1,bloom double lm 3,0,included,2963.796857,137664.0,28735.0
+CN0,Car,C1,bloom lm 1,1,included,2000.182414,139680.0,23745.0
+R104,Car,C1,bloom lm 2,0,included,2010.745257,139300.0,24091.0
+R105,Car,C1,bloom lm 3,0,included,4638.53871,140064.0,23122.0
+R106,Car,C1,bloom square 1,0,included,3616.290624,135672.0,23303.0
+R107,Car,C1,bloom square 2,0,included,3766.593411,136232.0,21901.0
+R108,Car,C1,bloom square 3,0,included,2615.86857,134476.0,22297.0
+R109,Car,C1,bloom to mp 1,0,included,3926.126765,145392.0,31344.0
+R110,Car,C1,bloom to mp 2,0,included,3053.0482859999997,145768.0,34019.0
+R111,Car,C1,mp lm 1,0,included,1271.4989030000002,133204.0,20229.0
+R112,Car,C1,mp lm 2,0,included,4913.815843,144008.0,33901.0
+CN1,Car,C1,mp square 1,1,included,3312.805251,140296.0,26003.0
+R114,Car,C1,mp square 2,0,included,3045.9905599999997,138804.0,25242.0
+R115,Car,C1,mp to bloom 1,0,included,4000.201046999999,147848.0,35752.0
+R116,Car,C1,mp to bloom 2,0,included,2976.4722,144728.0,30321.0
+R117,Car,C2,bloom double lm 1,0,missing DOT 12,,,
+R118,Car,C2,bloom double lm 2,0,missing DOT 12,,,
+R119,Car,C2,bloom lm 1,0,included,2051.243607,141156.0,26767.0
+R120,Car,C2,bloom lm 2,0,included,2651.974543,136300.0,21097.0
+R121,Car,C2,bloom square 1,0,included,2291.8773629999996,136224.0,20935.0
+C0,Car,C2,bloom square 2,1,included,1690.4047,135696.0,20637.0
+CH2,Car,C2,bloom to mp 1,1,included,2041.5614009999997,147216.0,32349.0
+R124,Car,C2,bloom to mp 2,0,missing DOT 12,,,
+R125,Car,C2,bloom to mp 3,0,missing DOT 12,,,
+R126,Car,C2,mp lm 1,0,included,2434.230232,147040.0,29751.0
+R127,Car,C2,mp lm 2,0,missing DOT 12,,,
+R128,Car,C2,mp lm 3,0,missing DOT 12,,,
+CH0,Car,C2,mp square 1,1,included,1439.74043,136972.0,24506.0
+R130,Car,C2,mp square 2,0,missing DOT 12,,,
+R131,Car,C2,mp to bloom 1,0,included,2387.6581199999996,147208.0,33952.0
+R132,Car,C2,mp to bloom 2,0,missing DOT 12,,,
+R133,Car,C2,mp to bloom 3,0,missing DOT 12,,,
+CH4,Car,C3,bloom double lm 1,1,included,2580.0923620000003,138700.0,26020.0
+C1,Car,C3,bloom lm 1,1,included,2200.977017,136160.0,22387.0
+R136,Car,C3,bloom lm 2,0,included,1864.782447,136620.0,20858.0
+R137,Car,C3,bloom square 1,0,included,1642.160328,136540.0,20550.0
+R138,Car,C3,bloom square 2,0,included,1809.7083679999998,137356.0,21095.0
+R139,Car,C3,bloom to mp 1,0,included,2850.319359,148284.0,32364.0
+CB1,Car,C3,bloom to mp 2,1,included,4160.329992999999,145672.0,33857.0
+CB0,Car,C3,mp lm 1,1,included,1606.870274,148632.0,32478.0
+CH1,Car,C3,mp lm 2,1,included,3865.486691,146660.0,30512.0
+R143,Car,C3,mp square 1,0,included,2649.4026570000005,137728.0,24588.0
+CH5,Car,C3,mp square 2,1,included,2337.749745,141684.0,24351.0
+CB2,Car,C3,mp to bloom 1,1,included,3220.750722,145404.0,33057.0
+CH3,Car,C3,mp to bloom 2,1,included,1699.0013370000001,143992.0,31468.0
+RN0,Robot,C1,circle fast 1,1,no common 2-10s rest window,,,
+R148,Robot,C1,circle fast 2,0,no common 2-10s rest window,,,
+RN3,Robot,C1,circle medium 1,1,no common 2-10s rest window,,,
+R150,Robot,C1,circle medium 2,0,no common 2-10s rest window,,,
+R151,Robot,C1,circle slow 1,0,no common 2-10s rest window,,,
+R152,Robot,C1,circle slow 2,0,no common 2-10s rest window,,,
+R153,Robot,C1,line fast 1,0,no common 2-10s rest window,,,
+R154,Robot,C1,line medium 1,0,no common 2-10s rest window,,,
+R155,Robot,C1,line slow 1,0,no common 2-10s rest window,,,
+RN1,Robot,C1,rectangle fast 1,1,no common 2-10s rest window,,,
+R157,Robot,C1,rectangle fast 2,0,no common 2-10s rest window,,,
+R158,Robot,C1,rectangle medium 1,0,no common 2-10s rest window,,,
+R159,Robot,C1,rectangle medium 2,0,no common 2-10s rest window,,,
+R160,Robot,C1,rectangle slow 1,0,no common 2-10s rest window,,,
+R161,Robot,C1,rectangle slow 2,0,no common 2-10s rest window,,,
+RN2,Robot,C1,sine fast 1,1,no common 2-10s rest window,,,
+R163,Robot,C1,sine fast 2,0,no common 2-10s rest window,,,
+R164,Robot,C1,sine medium 1,0,no common 2-10s rest window,,,
+R165,Robot,C1,sine medium 2,0,no common 2-10s rest window,,,
+R166,Robot,C1,sine slow 1,0,no common 2-10s rest window,,,
+R167,Robot,C1,sine slow 2,0,no common 2-10s rest window,,,
+R168,Robot,C1,square fast 1,0,no common 2-10s rest window,,,
+R169,Robot,C1,square fast 2,0,no common 2-10s rest window,,,
+R170,Robot,C1,square medium 1,0,no common 2-10s rest window,,,
+R171,Robot,C1,square medium 2,0,no common 2-10s rest window,,,
+R172,Robot,C1,square slow 1,0,no common 2-10s rest window,,,
+R173,Robot,C1,square slow 2,0,no common 2-10s rest window,,,
+R174,Robot,C2,circle fast 1,0,included,2130.2720230000004,132660.0,17802.0
+R175,Robot,C2,circle fast 2,0,included,2072.223496,135252.0,17491.0
+R1,Robot,C2,circle medium 1,1,included,2756.2448600000002,143376.0,22343.0
+R177,Robot,C2,circle medium 2,0,included,1795.269118,133528.0,19956.0
+R178,Robot,C2,circle slow 1,0,included,3157.02841,141120.0,27134.0
+R179,Robot,C2,circle slow 2,0,included,2463.544705,144292.0,22499.0
+R180,Robot,C2,rectangle fast 1,0,included,2486.2677740000004,137308.0,21553.0
+RB0,Robot,C2,rectangle fast 2,1,included,2259.48965,137004.0,21068.0
+R182,Robot,C2,rectangle medium 1,0,included,2568.3916209999998,146428.0,22947.0
+RH5,Robot,C2,rectangle medium 2,1,included,2673.741456,142320.0,23109.0
+R184,Robot,C2,rectangle slow 1,0,included,3005.364604,144348.0,27797.0
+RH1,Robot,C2,rectangle slow 2,1,included,3038.05263,148872.0,27728.0
+R186,Robot,C2,sine fast 1,0,included,823.2806029999999,132688.0,9152.0
+R187,Robot,C2,sine fast 2,0,included,400.50890300000003,130008.0,9461.0
+R188,Robot,C2,sine medium 1,0,included,772.2362119999999,131508.0,11445.0
+R189,Robot,C2,sine medium 2,0,included,813.609614,131452.0,11469.0
+RB2,Robot,C2,sine slow 1,1,included,1989.654524,141096.0,20024.0
+RH3,Robot,C2,sine slow 2,1,included,2150.523604,140652.0,19945.0
+R192,Robot,C2,straight line fast 1,0,included,806.987715,131892.0,9587.0
+R193,Robot,C2,straight line fast 2,0,included,1149.636655,132004.0,9612.0
+R194,Robot,C2,straight line medium 1,0,included,1653.2768600000002,132976.0,12873.0
+R195,Robot,C2,straight line medium 2,0,included,2083.773306,133048.0,12645.0
+R196,Robot,C3,circle fast 1,0,included,2027.3063300000001,138116.0,18048.0
+RH4,Robot,C3,circle fast 2,1,included,1751.4343049999998,138512.0,18278.0
+R198,Robot,C3,circle medium 1,0,included,1904.2048320000001,140284.0,19891.0
+R199,Robot,C3,circle medium 2,0,included,2334.194505,140564.0,19917.0
+R200,Robot,C3,circle slow 1,0,included,3383.4831569999997,141448.0,23102.0
+RB1,Robot,C3,circle slow 2,1,included,3810.933798,141924.0,23485.0
+RH0,Robot,C3,rectangle fast 1,1,included,4229.730986,141988.0,21083.0
+R203,Robot,C3,rectangle fast 2,0,included,2844.157007,142592.0,21550.0
+R204,Robot,C3,rectangle medium 1,0,included,3653.6974649999997,145340.0,23228.0
+R205,Robot,C3,rectangle medium 2,0,included,4247.204907,145916.0,23521.0
+R206,Robot,C3,rectangle slow 1,0,included,2885.487578,152992.0,28864.0
+R207,Robot,C3,rectangle slow 2,0,included,2380.327613,148432.0,28163.0
+R208,Robot,C3,sine fast 1,0,included,649.616781,134472.0,9525.0
+R0,Robot,C3,sine fast 2,1,included,707.782211,132780.0,9309.0
+RH2,Robot,C3,sine medium 1,1,included,659.417798,132688.0,11353.0
+R211,Robot,C3,sine medium 2,0,included,826.139156,133776.0,12711.0
+R212,Robot,C3,sine slow 1,0,included,1912.154291,138328.0,20241.0
+R213,Robot,C3,sine slow 2,0,included,2076.0601890000003,138192.0,20140.0
+R214,Robot,C3,straight line medium 1,0,included,1132.027481,135228.0,12664.0
+R215,Turntable,MC1,constant 10 10 1,0,included,1907.8085629999998,141220.0,19961.0
+R216,Turntable,MC1,constant 10 10 2,0,included,2100.2543090000004,141116.0,19997.0
+TT6,Turntable,MC1,constant 13 13 1,1,included,2313.5058599999998,145612.0,19963.0
+R218,Turntable,MC1,constant 13 13 2,0,included,2535.061705,138252.0,19863.0
+TT7,Turntable,MC1,constant 5 5 1,1,included,2712.245456,140532.0,20011.0
+R220,Turntable,MC1,constant 5 5 2,0,included,2704.12965,138296.0,20000.0
+TT0,Turntable,MC1,fast 10 2 1,1,included,2509.9848669999997,138236.0,19982.0
+R222,Turntable,MC1,fast 10 2 2,0,included,2299.770991,139636.0,20071.0
+TT2,Turntable,MC1,fast 13 5 1,1,included,2509.155904,139584.0,20082.0
+R224,Turntable,MC1,fast 13 5 2,0,included,2882.749041,141912.0,19939.0
+TT1,Turntable,MC1,fast 2 10 1,1,included,2045.096429,142328.0,19932.0
+R226,Turntable,MC1,fast 2 10 2,0,included,2419.660476,139060.0,20212.0
+TT3,Turntable,MC1,fast 5 13 1,1,included,912.110992,144464.0,19864.0
+R228,Turntable,MC1,fast 5 13 2,0,included,1866.055953,144400.0,19913.0
+R229,Turntable,MC1,free 10 10 1,0,included,2256.7133400000002,141192.0,19867.0
+TT5,Turntable,MC1,free 10 13 1,1,included,2545.864516,143920.0,19841.0
+R231,Turntable,MC1,free 2 13 1,0,included,1867.280665,142332.0,19968.0
+R232,Turntable,MC1,free 2 13 2,0,included,1998.1228820000001,141860.0,20252.0
+R233,Turntable,MC1,slow 10 2 1,0,included,1867.100009,144380.0,19985.0
+R234,Turntable,MC1,slow 10 2 2,0,included,2616.17537,144592.0,19967.0
+R235,Turntable,MC1,slow 13 5 1,0,included,2401.61944,145104.0,20436.0
+R236,Turntable,MC1,slow 13 5 2,0,included,1394.321142,144604.0,20032.0
+TT4,Turntable,MC1,slow 2 10 1,1,included,2375.58449,144596.0,19993.0
+R238,Turntable,MC1,slow 2 10 2,0,included,2670.7252809999995,144792.0,19982.0
+R239,Turntable,MC1,slow 5 13 1,0,included,2745.162322,144620.0,19826.0
+R240,Turntable,MC1,slow 5 13 2,0,included,2170.063207,144452.0,19914.0

@@ -1,0 +1,161 @@
+\pdftrailerid{}\pdfinfoomitdate=1
+\RequirePackage{fix-cm}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\geometry{reset,a4paper,margin=25mm,headheight=16pt}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\input{author_config}
+\newcommand{\acc}{\mathrm{m\,s^{-2}}}
+\newcommand{\rate}{\mathrm{rad\,s^{-1}}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cone}{\mathcal C_{\rm cent}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\raggedbottom
+\hypersetup{bookmarksdepth=2}
+\begin{document}
+\title[Registration of accelerometer arrays]{When an affine fit accepts the wrong corner assignment in a gyro-free accelerometer array}
+\PaperAuthors
+\abstract{Rotating both faces of an accelerometer array can preserve the affine fit while moving angular acceleration from skew to trace. We give excitation conditions under which the symmetric field identifies the assignment. With matched decision gates, a three-dimensional cone test and an affine baseline made zero and five false releases in 16,200 single-face simulations (two-sided Fisher $p=0.0625$). In 2,400 joint rotations the cone test identified every assignment and the affine fit always tied. A planar excitation check reduced continuous-pitch errors from 108 to 11 but accepted only 14 of 2,880 attempts. We audited 115 ground recordings and retained 79. The guarded rule matched a prespecified lower convention on 74, compared with 75 without the guard. We also evaluated 26 turntable records and ten recordings from one board. The results support a selective check of array correspondence under informative motion. Pitch remains hazardous even after screening.}
+\keywords{Accelerometer arrays, permutation recovery, rigid motion, selective registration}
+\maketitle
+
+\section{The correspondence problem}
+Eight synchronized triads occupy the corners of a box. Their axes have been aligned, but the channel names on one or both faces may be permuted. Which motion can expose the error? An affine fit tests whether the readings occupy a particular spatial subspace. A shared relabelling can leave this subspace unchanged. A rigid body imposes a second restriction on the fitted field that survives the removal of common acceleration. We study what this restriction adds when competing rules have the same opportunity to abstain.
+
+\paragraph{Inertial arrays.}
+Accelerometer strapdowns and array designs recover motion from spatial variation \cite{chen,tan,zou,skog,field,naa}. Distributed measurement and navigation algorithms address geometry, angular velocity, attitude or vibration \cite{yangchen,chang,lu,micro,nie}. Calibration studies estimate positions, axes and their uncertainty \cite{schopp,carl,unc,lee,yu,yang}. We hold the dictionary of offsets fixed and vary only its row assignment. Fault isolation and learned compensation instead address anomalous readings or sensor quality \cite{de,distill}. Symmetric arrays, tunable virtual frames and the $u$-space formulation change how readings are combined \cite{smimu,tune,gauge}. None of those operations provides ground truth about the channel labels in the present comparison.
+
+\paragraph{Unlabelled observations.}
+Random-design recovery \cite{unlab,pan}, multiple measurements \cite{diverse,mmv}, transformation families \cite{icml,liang}, concave minimization \cite{peng} and low-rank completion \cite{upca} motivate joint use of all samples. Sparsely displaced rows and finite-sample inference \cite{slaw,ota} pose a different question from a common rotation. Like Toeplitz designs \cite{toepl}, the cuboid falls outside generic random-matrix assumptions \cite{unlab,pan}. Its common $D_4$ actions preserve the affine subspace, obstructing linear recovery even when dependence is detectable \cite{detect,gong}. Local graph matching, alternating minimization and column-wise shuffles \cite{local,abbasi,vaswani} exploit restrictions on permutations or signals, as do sparse and union-of-subspaces models \cite{koka,cross}. Here a known subspace may itself admit the wrong labelling. We compare location fitting and a spectral subspace rule motivated by \cite{spectral} under this specific ambiguity.
+
+\section{When does the field identify the labels?}
+Write $r_i$ for a centered body-frame offset and $y_i=f+Hr_i$ for an ideal aligned observation, where
+\begin{equation}
+ H=[\alpha]_\times+S(\omega),\qquad S(\omega)=\omega\omega^\top-\norm{\omega}^2I .
+\end{equation}
+The common term absorbs gravity and translation. Since $v^\top S v=-\norm{\omega\times v}^2$, every principal block of $S$ is negative semidefinite (NSD). The horizontal block of $H$ is
+$G=\left(\begin{smallmatrix}-p&u-h\\u+h&-q\end{smallmatrix}\right)$
+with $p=\omega_y^2+\omega_z^2$, $q=\omega_x^2+\omega_z^2$, $u=\omega_x\omega_y$ and $h=\alpha_z$.
+
+\paragraph{Trace transfer.}
+Use lower sign rows $B=(-+,+-,++,--)$, meaning the four signed pairs in that order. Put $D=\mathrm{diag}(X,Y)$ and $\rho=X/Y$. Fitting nominal $BD$ to physical $B_\pi D$ changes $G$ to $GT$ with $T=D(B_\pi^\top B/4)D^{-1}$, since $B^\top B=4I$. For lexicographic permutation 17 (zero based), the diagonal of $GT$ is $((h-u)/\rho,\rho(h+u))$. Hence
+\begin{equation}
+ \tr(GT)=(\rho+\rho^{-1})h+(\rho-\rho^{-1})u .
+\end{equation}
+The reverse quarter-turn negates this trace. The derivative gain exceeds or equals two because its excess is $(\rho-1)^2/\rho$. The cross term vanishes for a square. Its magnitude otherwise scales as $|\rho-\rho^{-1}|$.
+
+\paragraph{Theorem 1 (one face).}
+Suppose the noiseless motion is pure yaw at the sampled instants. Require at least one nonzero rate and at least one strictly positive and one strictly negative yaw acceleration. The identity is the unique assignment with zero affine residual and NSD horizontal symmetric block at every sample. On a square these excitation conditions are also necessary under the instantaneous model.
+
+\emph{Proof.}
+With $v=\omega_z^2$, the determinant of $G$ is $v^2+h^2$. An invertible sample preserves the violation of opposite-corner pair sums by the 16 non-dihedral permutations. Among the eight surviving permutations a half-turn yields $vI$ in the symmetric part. Axis reflections give determinant $-v^2-h^2$, while diagonal reflections have opposite diagonal signs at a nonzero $h$. Each quarter-turn has positive trace at one of the two signed witnesses. Conversely, on a square the two quarter-turn symmetric parts are $\pm hI$. Missing one sign leaves an admissible turn and vanishing rate leaves a half-turn. \hfill$\square$
+
+\paragraph{Theorem 2 (joint rotations).}
+Let the centered cuboid have positive half-lengths and both faces undergo the same one of four cyclic assignments. For general motion require a sample with $p+q>0$ and samples of both strict signs of $(\rho+\rho^{-1})h+(\rho-\rho^{-1})u$. Then the true assignment uniquely has zero three-dimensional affine plus centripetal cost. Both weightings below have this property.
+
+\emph{Proof.}
+Each common rotation replaces $R$ by $RL$ for an invertible $L$ acting on horizontal coordinates and fixing height. The affine column space is unchanged. The fitted horizontal block transforms exactly as on one face. A half-turn reverses its trace to $p+q$, and each quarter-turn has a positive trace witness. No tensor in $\cone=\{S(\omega)\}$ has such a principal block. Positive coordinate weights force a positive penalty for each false alternative. \hfill$\square$
+
+These are sufficient persistent-excitation witnesses for the stated candidate sets. The second theorem does not cover independent unknown permutations of both faces. Pure pitch leaves a zero lateral column. Exchanging either pair of lower corners that share $x$ then leaves all observations unchanged. Supplement S1 checks this four-way tie and three other boundaries.
+
+\section{Scores and release policy}
+\subsection{Two projection distances}
+For spatially centered readings $A_t$, let $R_\pi$ stack candidate offsets and fit $\widehat H_t^\top=R_\pi^\dagger A_t$. Let $E$ be the mean squared Frobenius residual of this affine fit. For a single face use centered planar offsets and all three outputs for $E$, retaining the horizontal block for the cone check.
+
+\paragraph{Projection lemma.}
+For symmetric $S$ with eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$, write $M=\mu(nn^\top-I)$, $\norm n=1$ and $\mu\ge0$. At fixed positive $\mu$, minimizing $\norm{S-M}_F^2$ maximizes $n^\top S n$, attained on the top eigenspace \cite{hoff}. Minimizing $\lambda_1^2+(\lambda_2+\mu)^2+(\lambda_3+\mu)^2$ gives
+\[
+ \mu^*=[-(\lambda_2+\lambda_3)/2]_+,\qquad
+ d_{\cone}^2=\lambda_1^2+\tfrac12(\lambda_2-\lambda_3)^2+
+              \tfrac12[\lambda_2+\lambda_3]_+^2 .
+\]
+The cone is closed and nonconvex. Adding $\mathrm{diag}(0,-1,-1)$ and $\mathrm{diag}(-1,0,-1)$ gives a nonsingular matrix outside it. Distance is single valued and continuous by the triangle inequality. The minimizer is unique exactly when $\lambda_2+\lambda_3\ge0$ or $\lambda_1>\lambda_2$. For $\mathrm{diag}(2,2,-5)$ a circle of axes gives $\mu^*=1.5$ and squared distance 28.5. In two dimensions the NSD cone is closed and convex. Clipping positive eigenvalues to zero yields squared distance $d_-^2$ equal to the sum of their squares. For clipped eigenvalues $a\ge b$, choose $\omega_z^2=-a$ and horizontal squared norm $a-b$ along the leading eigenvector. This realizes the clipped block in three dimensions.
+
+\paragraph{Sensor weights.}
+Let $S=\sym\widehat H_t$, $\Delta=S-M^*$ and $\beta=\lambda_{\min}(R^\top R)$. M1 adds $\beta\,\mathrm{mean}_t\,d_{\cone}^2$ to $E$. M1-A adds the mean of
+\[
+ \norm{R_\pi\Delta^\top}_F^2
+ =\tr(\Delta R_\pi^\top R_\pi\Delta^\top)
+ \ge\beta\norm{\Delta}_F^2 .
+\]
+Both vanish at the true ideal field. For a cuboid the Gram diagonal is $8(X^2,Y^2,Z^2)$. Direct weighting retains the horizontal supports even when $Z$ is small. A vertical residual receives the minimum weight when $Z\le\min(X,Y)$. M1-A evaluates the Frobenius minimizer, without reoptimizing in the weighted norm. At a repeated leading eigenvalue the chosen axis can affect M1-A. For independent noise of variance $\sigma^2$, differentiation along axis $j$ has variance $\sigma^2/(R^\top R)_{jj}$. Symmetrizing the gradient mixes these variances before weighting (Supplement S4).
+
+\subsection{Common preprocessing and decision gates}
+Subtract each triad's static mean and apply a fourth-order 4 Hz Butterworth filter forward and backward. Denote the resulting streams by $x_i$. Filter rest separately, trim 0.25 s per end and take the empirical 99.9th percentile $\tau$ of spatially centered Frobenius norms. Average costs over all post-rest samples above $\tau$. Additionally require at least ten samples satisfying
+\begin{equation}
+ \norm{A_t}_F>\tau+\sqrt N\,2\sin(\theta_{\max}/2)\norm{\bar f_{\rm dyn}(t)}_2,\qquad
+ \bar f_{\rm dyn}=\frac1N\sum_i x_i=\mathcal F(\bar y-\widehat g).
+ \label{eq:gate}
+\end{equation}
+We set $N=8$ and $\theta_{\max}=2^\circ$. Here $\widehat g$ is the array mean at rest and $\mathcal F$ denotes filtering. A rotation of angle $\theta$ moves a vector by at most $2\sin(\theta/2)$ times its length, with equality perpendicular to its axis. Stacking $N$ bounds gives the displayed factor and centering cannot increase the norm. This bound uses the true common dynamic input. Its empirical substitute can underestimate that input. Static subtraction also leaves gravity changes during tilt. Equation~\eqref{eq:gate} is a veto, without a safety guarantee.
+
+\paragraph{Comparators.}
+GB2 ranks $E$. GLocLS fits lower locations to the upper gradient, refitting anchors for joint candidates. In the isotropic design Gram with distinct side lengths, each eigenvector for a positive eigenvalue has entries of magnitude $1/\sqrt8$. Thus absolute matching \cite[Eq.~(9)]{spectral} ties every permutation here. GSpec instead aligns the top three noise-corrected data modes to the design span by orthogonal Procrustes, retaining information for lower permutations. B3-g adds the planar minimum Gram eigenvalue times mean $d_-^2$ to the lower affine cost.
+
+All gated rules require the shared support veto, a runner-up to best cost ratio of at least 1.50 and a winning vertical skew RMS above four times its rest value. B3-g uses lower skew and a full 24-way lower search. Ties within $10^{-12}\max(1,J_{(2)})$ abstain. Ungated rows keep preprocessing and tie handling. Dual retains M1 releases. Otherwise it requires a common unique winner of M1, B3 and their geometric mean, both excitation tests and a geometric ratio of at least 1.50. If both costs share a winner with positive cost, every competing geometric ratio exceeds or equals $\sqrt{r_M r_{B3}}$. Correlated misalignment can therefore strengthen an incorrect choice.
+
+\paragraph{Dual-P2.}
+For the selected lower face let $Q$ contain the two coordinate columns normalized to unit length. The empirical planar energy matrix is $Q^\top A_L A_L^\top Q$ at each active sample. Its smaller eigenvalue is the squared weaker singular value. Require this singular value to exceed the lower rest threshold plus the four-sensor leakage term on at least ten samples. The projection has operator norm one, so a rank-one ideal signal perturbed within that floor cannot pass the second singular test. This extra check applies even to direct M1 releases. The active samples need not be consecutive. A band-limited disturbance can supply several correlated crossings.
+
+\section{Methods and experimental results}\label{sec:protocol}
+\paragraph{Protocol.}
+We locked 41,640 synthetic trials and froze registration before acquiring the full MAGF-ID archive (Supplement S2--S4). Any release on pure translation is false. False acceptance rate (FAR) divides errors by attempts and conditional risk divides them by releases. Two-sided Fisher tests describe marginal counts. Exact McNemar tests use paired discordances. Neither accounts for motion reuse across cells. We prompted \ToolHistory{} to implement the methods, check symbolic and numerical results, audit statistics and write deterministic table and plotting code. \Verification
+
+\input{fair}
+\paragraph{Single and joint searches.}
+On the standard grid M1 made 0/16,200 false releases and GB2 made 5/16,200 (Table~\ref{tab:fair}). Fisher and exact McNemar both give $p=0.0625$, inconclusive at $\alpha=0.05$. GB2 returned 64 more correct labels. On joint rotations all five physical rules returned 2,400 correct and zero wrong labels. GB2 and GSpec tied by span invariance. GLocLS tied because a further half-turn negates estimates and targets together.
+
+\input{pitch}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.91\linewidth]{figures/pitch.pdf}
+\caption{Continuous pitch. The guard reduces wrong releases mainly by withholding decisions. At two degrees it releases none, so conditional risk is undefined.}
+\end{figure}
+\paragraph{The cost of abstention.}
+In 8,640 stress trials FAR fell from 2.82\% for GB2 to 1.22\% for M1 and 0.20\% for Dual-P2 (17/8,640, a 14-fold reduction versus GB2). Fisher comparisons with GB2 give $p=3.97\times10^{-14}$ and $2.56\times10^{-53}$, respectively. Yet Dual-P2 erred on 17/20 releases (85.0\%), including 11/14 under continuous pitch (78.6\%, exact 95\% interval 49.2--95.3\%) and all six level or held-tilt releases above $2^\circ$. Dual made 108 pitch errors. At $2^\circ$ Dual-P2 always abstained (Table~\ref{tab:pitch}, Fig.~1). On the standard $0.04\,\rate$ tier, the weaker signal can fall below the $2^\circ$ leakage floor (S3). Releases fell from 1,597 for M1 to 60 for Dual-P2, a 96.24\% loss accounting for 99.81\% of the net decline across tiers.
+
+\paragraph{Delay and flex.}
+Over 4,800 delay trials, M1-A and Dual-P2 each made zero false releases against 27 for GB2 ($p=1.44\times10^{-8}$). M1 made four. All three physical rules matched every turn. GSpec covered 48.7\% of turns. Its three-mode fit includes a noise mode under rank-two yaw (S2). Dual-P2 exceeded M1 on coherent flex (3,576 versus 1,894, $p=2.33\times10^{-211}$) and independent flex (1,917 versus 1,200, $p=1.69\times10^{-65}$). GB2 matched all 6,000 coherent trials.
+
+\section{Recording-level replay}
+MAGF-ID \cite{mag,figshare} contributed 47 car, 68 robot and 26 turntable records. Of 115 ground trajectories, 79 qualified (24 previously examined and 55 additional, Tables~\ref{tab:flow}--\ref{tab:strata}). No robot C1 record met the clock requirement, so 41/41 robot matches describe only C2--C3.
+
+\input{flow}
+\input{overall}
+\input{strata}
+\paragraph{What the counts measure.}
+Against the prespecified cycle 17, GLocLS matched all 79 ground records. Dual-P2 matched 74/79 versus 61/79 for M1 (Fisher $p=0.00583$, exact McNemar $p=0.000244$). \par All five Dual-P2 abstentions were car C1 (12/17 matches versus 62/62 on C2--C3, $p=0.000275$). At sensor origins the squared horizontal lever arms on C2 and C3 are $4.23$ and $3.76$ times that on C1, respectively. Platform and motion also differ. Dual-P2 retained all 18 historical matches, including CH4, and matched all 26 turntable records.
+
+\paragraph{One physical board.}
+All ten MIMU4444 recordings matched under both weights (Table~\ref{tab:margins}, Fig.~\ref{fig:board}). At $(\pm9.45,\pm9.45,\pm1.00)$ mm \cite{carl,unc}, $\kappa=X^2/Z^2=89.3025$. Symmetrization carries derivative variance $\sigma^2/(8Z^2)$ into $S_{31},S_{32}$, where horizontal weighting adds a leading $\kappa\sigma^2/2$ term. The simulated identity floor rose by a factor of $4.798$ (SE $0.014$, Supplement S4). This can compress affine-dominated lower margins ($64.991$ to $10.159$, a factor of $6.40$), while tied joint fits can gain up to $\kappa$ in horizontal penalty and their median ratio rose $3.78$ times ($1.569$ to $5.933$). Future work could weight the horizontal block separately from vertical shear.
+\input{margins}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{figures/board.pdf}
+\caption{Paired cost ratios on ten recordings of one PCB. The dashed line marks 1.50. Vertical scales differ to show the joint margins near the threshold.}\label{fig:board}
+\end{figure}
+
+\paragraph{Rate sign as a diagnostic.}
+The symmetry $S(\omega)=S(-\omega)$ leaves the instantaneous sign undetermined \cite{skog,micro}. Signed increments inform the time sequence. Of six synchronized turntable records, only TT1 selected the negative initialization (Table~\ref{tab:rates}), changing its vertical cosine from $-0.979$ to $0.970$.
+\input{rates}
+
+\section{Limitations and conclusion}
+Joint excitation separates affine ties. Pitch risk precludes a safety claim. Excluding 27 robot C1 runs changes the motion spectrum. Allowing any outcome on excluded runs gives Manski bounds of 74/106 to 101/106 (69.81--95.28\%) for complete sensor sets and 74/115 to 110/115 (64.35--95.65\%) overall. The exact 95\% interval of 54.88--73.06\% applies only to the all-failure scenario. A correspondence convention and repeated trials on one board limit generalization. We excluded airborne records \cite{uav} lacking verified lever arms.
+
+\backmatter
+\section*{Declarations}
+\textbf{Funding.} \Funding
+
+\textbf{Competing interests.} \Interests
+
+\textbf{Author contributions (CRediT).} \Contributions
+
+\textbf{Ethics approval.} \Ethics
+
+\textbf{Data availability.} \DataAccess
+
+\textbf{Code availability.} \CodeAccess
+
+\textbf{AI Use Declaration.} In addition to the assistance in Section~\ref{sec:protocol}, \ToolName{} assisted with drafting, copy editing and \LaTeX{} typesetting. AI tools are not authors. The author takes full responsibility for the scientific accuracy, code, results and citations. Figures 1 and 2 are deterministic plots generated entirely from archived scores by the supplied code, with no generative imagery.
+\providecommand{\burl}[1]{\url{#1}}
+\providecommand{\doiurl}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\begingroup\interlinepenalty=10000\relax\setlength{\bibsep}{.25em}\small\bibliography{references}\endgroup
+\end{document}

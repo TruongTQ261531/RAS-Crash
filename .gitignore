@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.zip
+.venv/
+release_packages/
+audit/receipts/
